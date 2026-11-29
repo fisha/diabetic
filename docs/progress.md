@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-665, web #144, thread "Put language switch in footer links row"): Guy asked for English and
+Hebrew in the website footer to sit in the same row as the footer links. `LangSwitch` moved into the footer nav as its
+last item (`.foot-langs` keeps the pair together when the row wraps). No copy change. Checked: web tests, tsc, eslint,
+local footer screenshots before/after in English and Hebrew, day and night, 1440 and 390. Deploy: web.
+
 29 Nov 2026 (Jira PM-663, web #142, thread "Keep /get and /install out of Google forever"): Guy asked that /get and
 /install never be indexable. They are now noindex, nofollow on their own, independent of the site-wide setting:
 per-route `X-Robots-Tag` rules in `apps/web/next.config.ts` (`src/seo/never-indexed.ts`, listed last so they win), a
