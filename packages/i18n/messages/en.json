@@ -4149,7 +4149,7 @@
   "clc.adm_member_note": "One clinic per person. A new member is active. A suspended member sees nothing until restored.",
   "web.cl_nav": "For clinics",
   "web.cl_h": "For clinic teams",
-  "web.cl_b": "Before a visit, see a one-page summary of what your patient chose to share from Stedio: since the last visit or any dates you choose, next to the same number of days before, numbers first.",
+  "web.cl_b": "A direct line to what your patient chose to share: the summary and the patient’s questions are ready before the visit, so you can go over the most important data together with our smart insights.",
   "web.cl_1_t": "The patient decides",
   "web.cl_1_b": "You ask by email; the patient accepts in the app, chooses the parts to share and can stop at any time.",
   "web.cl_2_t": "One page, numbers first",
