@@ -8,6 +8,19 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-671, thread "Move meal photos to Cloudflare R2"): Guy asked that every meal photo, old and new,
+live in his Cloudflare R2 bucket `stedio-meals` instead of the server, each object with the AI description, the
+internal user id only and everything the analyzer found. API `photo_store.py`: new photos (app and WhatsApp) are sealed
+and put in the bucket under `photos/<user id>/<photo id>.<ext>` (`MealPhoto.path` = `r2:<key>`); metadata user-id,
+photo-id, image-type, source, uploaded-at, and after analysis provider, description, foods, totals (carbs-g, range,
+fiber, protein, fat, kcal, sugar, sat fat, sodium) and the full analysis JSON (percent-encoded; over R2's 8 KB limit it
+goes to a sealed `<key>.analysis` object). Reads, deletes, the photo retention sweep and account deletion go to R2; a
+removal R2 refuses is queued in `photo_cleanup` for the worker. Without the four STEADY_R2_* settings photos stay in
+the media folder as before. `stedio-fly photos status|migrate|refresh` copies older photos, verifies each (sha256) and
+deletes nothing; `prune-local` (server copies) only with Guy's OK. Bucket checked (read only): location EEUR, no public
+URL, no custom domain, no CORS. Privacy line (en + he) in the shared 2026-11-29T18:00:00Z version with PM-670.
+Checked: `tests/test_photo_store.py` 8 pass, related suites 244 pass, boto3 against moto.
+
 29 Nov 2026 (Jira PM-670, same thread): Guy found that "Ask for a demo" still opened the demo after signing out. The demo
 page kept a personal demo link (an admin's team link too) in localStorage on stedio.io, which a sign-out on
 app.stedio.io never clears. The link now lives only in the address (`#k=`), so /demo without it is always the request

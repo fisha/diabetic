@@ -36,7 +36,11 @@ Guy's rule (16 Nov 2026): every piece of development is checked against this ski
   the privacy policy and `docs/legal-open-items.md` (DPA and transfer mechanism to confirm).
 - Send the minimum. OpenAI calls use `store=false`. Never send a person's email or name to a provider unless the
   feature needs it.
-- Production data and all user data live on Fly.io (org `stedio`, region fra). Never copy user data elsewhere.
+- Production data and all user data live on Fly.io (org `stedio`, region fra). Never copy user data elsewhere. The one
+  exception (Guy, 29 Nov 2026, PM-671): meal photos live in the private Cloudflare R2 bucket `stedio-meals` (location
+  Eastern Europe), sealed by the API before upload, with only the internal user id and the analysis as metadata, read
+  only by the API through a token scoped to that bucket. Nothing account-wide or bucket-wide may be changed there (the
+  Cloudflare account holds other projects); no public URL, custom domain or CORS on the bucket.
 
 ### Access (need to know)
 - An admin never changes another person's treatment settings or preferences, only device connection settings.

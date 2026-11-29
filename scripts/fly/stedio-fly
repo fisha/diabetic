@@ -15,6 +15,9 @@
 #   stedio-fly research-setup   Create stedio-research, its read-only database login (new password each run) and its
 #                           secrets; then run deploy-research
 #   stedio-fly deploy-research  Deploy the research tool (Streamlit; stops when idle) and check it is closed and noindex
+#   stedio-fly photos status|migrate [--dry-run]|refresh   Meal photos in Cloudflare R2 (PM-671): counts; copy the
+#                           photos still on the server volume to R2, each verified (sha256) before the row moves; write
+#                           the metadata again. Deletes nothing on the server.
 #   stedio-fly trainer [--start]  Fix or create the forecast trainer Machine (PM-601) without a deploy; --start runs it now
 #   stedio-fly evals --food [--model M]                   Run the meal analyzer's food regression (PM-509) on Fly instead:
 #                                                          drinks, look-alike foods and portions; a few cents, no gate.
@@ -467,12 +470,29 @@ cmd_deploy_research() {
   say "up at $url (stops when idle). Sign-in: $(fly secrets list -a "$RESEARCH_APP" --json | grep STEADY_RESEARCH_GOOGLE_CLIENT_ID >/dev/null && echo Google || echo 'access token')"
 }
 
+cmd_photos() {
+  case "${1:-}" in
+    status|migrate|refresh) ;;
+    *) die "usage: stedio-fly photos status|migrate [--dry-run]|refresh" ;;
+  esac
+  # Runs on the API Machine with the app's own settings; reads the volume, writes only to R2 and the database; prints
+  # counts only.
+  # The API Machine is the started one with the media volume (not the forecast trainer or an evals Machine).
+  local id
+  id="$(fly machines list -a "$API_APP" --json | python3 -c '
+import json, sys
+print(next((m["id"] for m in json.load(sys.stdin) if m.get("state") == "started" and (m.get("config") or {}).get("mounts")), ""))')"
+  [ -n "$id" ] || die "no started API Machine with the media volume"
+  fly ssh console -a "$API_APP" --machine "$id" -C "sh -c 'cd /app && /app/.venv/bin/python -m steady_api.photo_store $*'"
+}
+
 case "${1:-help}" in
   setup) cmd_setup ;;
   secrets) cmd_secrets ;;
   deploy-db) cmd_deploy_db ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   trainer) shift; cmd_trainer "$@" ;;
+  photos) shift; cmd_photos "$@" ;;
   deploy-web) cmd_deploy_web ;;
   copy-data) cmd_copy_data ;;
   backup) cmd_backup ;;
@@ -480,5 +500,5 @@ case "${1:-help}" in
   research-setup) cmd_research_setup ;;
   deploy-research) cmd_deploy_research ;;
   evals) shift; cmd_evals "$@" ;;
-  *) sed -n '2,24p' "$0" ;;
+  *) sed -n '2,27p' "$0" ;;
 esac
