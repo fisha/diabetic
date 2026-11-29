@@ -21,6 +21,15 @@ sign-in page links to it. Admin user profile shows the phone; it is in the data 
 Privacy 2026-11-29T14:00:00Z adds the line (en + he), so everyone re-accepts. Checked: API tests, web tsc, lint, tests,
 i18n tests, next build, Playwright end to end (sign-up with Android saved on a waiting account, sign-in error and
 success), screenshots EN/HE, 1440/390, day/night (project files signin-pm666/). Deploy: API then web.
+29 Nov 2026 (Jira PM-668, api #331, web #149, thread "Add collapsible side menu to admin and clinics"): Guy's six
+fixes after PM-667 went live. Users sort and the Clinics organization filter use the site's own dropdown; the row menu
+draws three standing dots (the "⋯" glyph showed as a box); a Phone column in the users table (iPhone/Android from
+`phone_platform`, PM-666, else the install platform; `GET /admin/users` now returns `phone_platform`); the side menu
+paints over the page so tooltips are not under the content; the side menu is collapsed by default (only an open menu
+is stored, `stedio_side=open`, cookie policy updated); the collapse/expand control is a round button on the menu's
+border. Checked: API tests (48), web tsc/eslint/tests, Playwright on the production build (EN/HE, day/night, 42
+checks). Screenshots: project files side-menu-pm668/. Regulatory and privacy: pass. Deploy: API, then web.
+
 29 Nov 2026 (Jira PM-667, web #146, thread "Add collapsible side menu to admin and clinics"): Guy asked that the
 admin, the clinics and every other side menu can collapse and expand. One shared control (`apps/web/src/components/
 SideMenu.tsx`, `src/styles/side.css`) in the admin dashboard, the clinic dashboard and the personal pages an admin views:
