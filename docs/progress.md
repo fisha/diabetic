@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-676, thread "Fix set change shown for pump reminder"): Guy's Journal showed "החלפת סט" at 20:03
+from his 780G, but it was the pump's 3-day reminder. The data was right: CareLink 1.200, 3.328 ("Change Infusion Set")
+and 109 ("Set change reminder") are alert group `set_change`, while a real change is device event code `set_change`
+(group `set_changed`, "הסט הוחלף"), and set age, the set reminder, equipment details and findings read only that code.
+Only the Hebrew label was ambiguous ("החלפת סט" reads as done). Hebrew labels now say the pump asked: set_change
+"תזכורת להחלפת סט", sensor_change "המשאבה ביקשה להחליף חיישן", battery_replace "המשאבה ביקשה להחליף סוללה",
+transmitter_charge "המשאבה ביקשה לטעון את המשדר". English unchanged (the pump's own imperative). Dexcom Share and
+LibreLinkUp give no device alerts; Tandem's set change is its cannula fill event and it has no set reminder code.
+No rows changed. Ships with an OTA and a web deploy (catalog is shared).
 29 Nov 2026 (Jira PM-675, thread "Detect country at sign-up"): Guy asked that each person's country be known from where
 they sign up, and shown in full ("United States", not "US"), because the admin country was empty for many users. The
 API keeps `users.country` (two letters) and `country_source`: Cloudflare's `CF-IPCountry` at sign-up (email, Google,
