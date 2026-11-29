@@ -2422,3 +2422,11 @@ page link, "only for you", the other phone's steps).
 Not in the design: an insight about a single meal (all other routines need 3 or more). Built from the existing insight
 card (title, body, the before/after chart, advice line) with "One meal" in place of "1 of 1" and its own basis line;
 no ratio chart. Shown for 48 hours after the meal, never pushed.
+
+## Workouts look-back and coming back to an unanswered question (PM-716, 29 Nov 2026, Guy asked)
+
+Not in the design: the mentor's one follow-up message on a question it could not answer ("About your question
+yesterday on your last workout: I found it..."), sent like the other mentor messages (app push with generic lock-screen
+words, or WhatsApp check-in). Product windows, not clinical: glucose looked at from the start of a workout to two hours
+after it ends, meals in the two hours before, a summary of one kind from 3 workouts with readings, questions kept 4 days,
+followed up from the next local day and at least 6 hours later.

@@ -8,6 +8,53 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
+("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
+carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing
+context; `brain/event_notes.py` + tool `note_event_cause` keep the cause the person names for a low, high, rise or hard
+day (fixed list, 90 days, `late_bolus` never a pattern); `brain/dots.py` finds which signals and pairs lined up on
+their own harder days (Fisher, BH q < 0.1: sleep, steps, resting HR, HRV, late meal, no activity, night alerts, period
+and the week before, ill or stressed, weekend) plus yesterday's story; prompt rule "Join the dots" (spoken in voice too);
+snapshot s2 and outcomes carry burden (alerts, night alerts, sleep, steps, WHO-5 low band); `brain/consolidate.py`
+merges duplicate memories, drops unconfirmed impressions and writes a weekly episode (half a year); bandit report says
+when a channel is ready (300 decisions). App reads menstrual flow (Apple Health, Health Connect; asked once for female
+profiles; owner-only); Android needs the READ_MENSTRUATION permission in the next native build. Privacy
+2026-11-30T12:00:00Z with every pending line (learning loops, burnout set, PM-719). API #345, web #163, app #348 merged.
+At-risk items in PM-721 (needs-lawyer). Full API suite 1427 pass (forecast and body-history fail on main too at night).
+Evals not run. Ships with an API + web deploy together (re-accept screen), then an OTA.
+29 Nov 2026 (Jira PM-720, thread "Render mentor Markdown as rich text"): mentor replies showed raw Markdown (`**bold**`,
+pipe tables) in the chat. App: the companion bubble renders Markdown (`components/markdown.ts` parser, no new
+dependency; `MarkdownText.tsx`): bold, italic, underline, strikethrough, headings, nested lists, quotes, code, links
+(http/mailto/tel only) and tables, Duet type and colours, day and night; lists and columns follow the app direction;
+narrow tables are a grid, wide ones row by row. WhatsApp messages are read with WhatsApp marks; screen readers and
+insight cards get the text without marks. API: `textfmt.py` turns Markdown into WhatsApp marks for replies, proactive
+texts and content templates (tables as lines per row, links as words plus address), and into plain text for app
+pushes. Prompt (written replies only, not voice): how to use the rich text, and answer country-dependent questions
+(devices, coverage, services) for the person's own country (device region, else sign-up country), starting from their
+own devices and records. App #349, API #343 merged. Ships with an API deploy and an OTA (web build too). Evals not run.
+29 Nov 2026 (Jira PM-717, thread "Give voice mentor the same rules as text"): Guy: the voice and the text mentor are
+one entity with one brain. API only: `prompt.VOICE` replaces the drop-only `TOOL_RULES`, so every rule is written once and
+says how voice reads it (left out when the text model runs it on delegation, or spoken words with "delegate"); the
+load-easing set PM-681..PM-705 now reaches voice (speaking rules word for word, action rules as one "Doing it for
+them" offer that delegates). The spoken prompt puts the general playbook last in its data, so a size cut takes it first.
+`reach.call_question`: the same one-time questions, texts and marks as the messages; the call's glucose poll hands one to
+the voice mentor at a quiet moment (sensors/sets left at home after a device change in the last 7 days, then the PM-705
+questions); never in Fewer nudges or a break, at most one a day in calls, never asked again on any channel. No app
+change. API #342 merged (full suite 1402 pass; one forecast backtest test fails on main too). Teen demo accounts go over
+the 24,000-character voice cap by 1-1.6k and lose the playbook and last routine lines. Evals not run. Ships with an API
+deploy.
+29 Nov 2026 (Jira PM-716, thread "Fix mentor missing Itay's last workout"): Itay asked the voice mentor how his
+glucose went after his last workout and it could not find the workout (it saw only the last 24 hours of Health
+workouts and had no tool for it). API only: new read-only text tool `workouts` (`mentor.workouts`: last workouts up to
+90 days, logged or from Apple Health / Health Connect, with the glucose around each from any source, heart rate during,
+meals before, and how their own workouts of that kind usually go); the instructions always name the last workout and,
+with no reading in 24 hours, when the newest reading is; the voice delegation note names workouts. Guy: "tomorrow the
+mentor should text him: about your question yesterday on your last workout, I found it": new `note_unanswered` tool
+(`brain/unanswered.py`, kept 4 days in routine_state, memory on only, export "K", gone with memory or AI off) and reach
+trigger `answer_back` (once, from the next local day, no glucose value). `scripts/note_unanswered.py` notes Itay's
+question. A mentor message sent as an app push now also joins the conversation, and tapping it opens the
+conversation in text (app, Guy's decision 30 Nov). `tests/test_workouts.py` 11 pass; app typecheck + 351 tests. API
+#340, app #350 merged. Ships with an API deploy and an OTA. Privacy line for the next version: PM-719. Evals not run.
 29 Nov 2026 (Jira PM-718, thread "Let mentor answer with charts and reports"): Guy: when a person asks the mentor for a
 chart it comes back as a chart, downloadable as PDF; people can ask about their own data and get numbers, charts and a
 short presentation, also on WhatsApp. Mockups approved (https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3; Guy: both
@@ -21,7 +68,7 @@ draws the PDF on request, owner only, never stored (`mentor_charts_pdf.py`, en/h
 Fixed on the way: a reply's flags were never written past `provider` (support, booking, emergency, follow-up), now
 stored (`flag_modified`). App: `ChartCard`/`ReportCard` under the reply with View PDF (iOS viewer, web tab) and Share.
 History only, no insulin drawn, only the person's own range band. Off until `STEADY_MENTOR_CHARTS=true` is set (after
-the OTA). Privacy line for Meta queued for the next combined version (`docs/legal-open-items.md`). Evals not run.
+the OTA). Meta privacy line added to the 2026-11-30T12:00:00Z version (web #164). API #341, app #351 merged. Full API suite 1402 pass (forecast and body-history fail on main too at night). Evals not run.
 29 Nov 2026 (Jira PM-706, thread "Make every task build a smarter mentor"): Guy's north star is in the agent
 instructions: `CLAUDE.md` section "North star: every task makes the mentor smarter" (smarter mentor, learn the
 person's patterns, feed our models, always connect the dots across sources; guardrails unchanged), new root and API

@@ -68,7 +68,7 @@ below, which Guy and the lawyer can still change.
 | Consent to the external AI engine (PM-149) required for using Stedio, withdrawn only by deleting the account; whether an optional version (journal without the companion) is needed for consent to count as freely given | privacy | Lawyer (PM-99); texts `onb.c3`, `onb.c3b`, `ai.*`, `set.pv_ai*`; privacy policy "Who we share it with" names OpenAI |
 
 ## Queued for the next legal version
-- (Pending, PM-718, Guy approved 29 Nov 2026 for the next combined version.) Mentor charts and reports: in the Meta
+- (Done in privacy 2026-11-30T12:00:00Z, web #164, PM-718, Guy approved 29 Nov 2026.) Mentor charts and reports: in the Meta
   processor entry, after "the mentor's replies, which may include health information such as glucose, meals and
   medication", add "including charts and reports you ask for" (Hebrew: "כולל גרפים ודוחות שביקשת"). Already covered in
   substance (they are replies, uploaded to Meta as media and kept by Meta up to 30 days like any message); this makes it
