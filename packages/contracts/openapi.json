@@ -7932,7 +7932,8 @@
                     "sleep",
                     "workout",
                     "exercise_time",
-                    "stand_hour"
+                    "stand_hour",
+                    "menstrual_flow"
                   ],
                   "type": "string"
                 },
@@ -8022,7 +8023,8 @@
               "sleep",
               "workout",
               "exercise_time",
-              "stand_hour"
+              "stand_hour",
+              "menstrual_flow"
             ],
             "title": "Type",
             "type": "string"
@@ -28820,7 +28822,8 @@
                     "sleep",
                     "workout",
                     "exercise_time",
-                    "stand_hour"
+                    "stand_hour",
+                    "menstrual_flow"
                   ],
                   "type": "string"
                 },

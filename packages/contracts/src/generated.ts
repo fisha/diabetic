@@ -8347,7 +8347,7 @@ export interface components {
             /** Window To */
             window_to?: string | null;
             /** Window Types */
-            window_types?: ("heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour")[] | null;
+            window_types?: ("heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour" | "menstrual_flow")[] | null;
         };
         /** HealthExtraIn */
         HealthExtraIn: {
@@ -8376,7 +8376,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour";
+            type: "heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour" | "menstrual_flow";
             /** Unit */
             unit?: string | null;
             /** Value */
@@ -18910,7 +18910,7 @@ export interface operations {
             query: {
                 since: string;
                 until: string;
-                type?: ("heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour") | null;
+                type?: ("heart_rate" | "resting_heart_rate" | "hrv" | "steps" | "active_energy" | "distance" | "weight" | "carbs" | "insulin" | "spo2" | "sleep" | "workout" | "exercise_time" | "stand_hour" | "menstrual_flow") | null;
             };
             header?: never;
             path?: never;

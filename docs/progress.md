@@ -8,6 +8,20 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
+("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
+carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing
+context; `brain/event_notes.py` + tool `note_event_cause` keep the cause the person names for a low, high, rise or hard
+day (fixed list, 90 days, `late_bolus` never a pattern); `brain/dots.py` finds which signals and pairs lined up on
+their own harder days (Fisher, BH q < 0.1: sleep, steps, resting HR, HRV, late meal, no activity, night alerts, period
+and the week before, ill or stressed, weekend) plus yesterday's story; prompt rule "Join the dots" (spoken in voice too);
+snapshot s2 and outcomes carry burden (alerts, night alerts, sleep, steps, WHO-5 low band); `brain/consolidate.py`
+merges duplicate memories, drops unconfirmed impressions and writes a weekly episode (half a year); bandit report says
+when a channel is ready (300 decisions). App reads menstrual flow (Apple Health, Health Connect; asked once for female
+profiles; owner-only); Android needs the READ_MENSTRUATION permission in the next native build. Privacy
+2026-11-30T12:00:00Z with every pending line (learning loops, burnout set, PM-719). API #345, web #163, app #348 merged.
+At-risk items in PM-721 (needs-lawyer). Full API suite 1427 pass (forecast and body-history fail on main too at night).
+Evals not run. Ships with an API + web deploy together (re-accept screen), then an OTA.
 29 Nov 2026 (Jira PM-720, thread "Render mentor Markdown as rich text"): mentor replies showed raw Markdown (`**bold**`,
 pipe tables) in the chat. App: the companion bubble renders Markdown (`components/markdown.ts` parser, no new
 dependency; `MarkdownText.tsx`): bold, italic, underline, strikethrough, headings, nested lists, quotes, code, links
