@@ -2,6 +2,11 @@
 
 <!-- Short description and why. Link the Jira task (PM-…). -->
 
+## Mentor
+
+<!-- North star (CLAUDE.md, PM-706): what the mentor learns or connects from this change, what signal it feeds our
+models, or "nothing" and the small signal it could add. -->
+
 ## Checks run
 
 <!-- Tests, type checks, lint, screenshots. Only what you actually ran. A companion change (prompt, tools, model,
