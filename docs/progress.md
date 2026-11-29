@@ -18,6 +18,17 @@ texts and content templates (tables as lines per row, links as words plus addres
 pushes. Prompt (written replies only, not voice): how to use the rich text, and answer country-dependent questions
 (devices, coverage, services) for the person's own country (device region, else sign-up country), starting from their
 own devices and records. App #349, API #343 merged. Ships with an API deploy and an OTA (web build too). Evals not run.
+29 Nov 2026 (Jira PM-717, thread "Give voice mentor the same rules as text"): Guy: the voice and the text mentor are
+one entity with one brain. API only: `prompt.VOICE` replaces the drop-only `TOOL_RULES`, so every rule is written once and
+says how voice reads it (left out when the text model runs it on delegation, or spoken words with "delegate"); the
+load-easing set PM-681..PM-705 now reaches voice (speaking rules word for word, action rules as one "Doing it for
+them" offer that delegates). The spoken prompt puts the general playbook last in its data, so a size cut takes it first.
+`reach.call_question`: the same one-time questions, texts and marks as the messages; the call's glucose poll hands one to
+the voice mentor at a quiet moment (sensors/sets left at home after a device change in the last 7 days, then the PM-705
+questions); never in Fewer nudges or a break, at most one a day in calls, never asked again on any channel. No app
+change. API #342 merged (full suite 1402 pass; one forecast backtest test fails on main too). Teen demo accounts go over
+the 24,000-character voice cap by 1-1.6k and lose the playbook and last routine lines. Evals not run. Ships with an API
+deploy.
 29 Nov 2026 (Jira PM-716, thread "Fix mentor missing Itay's last workout"): Itay asked the voice mentor how his
 glucose went after his last workout and it could not find the workout (it saw only the last 24 hours of Health
 workouts and had no tool for it). API only: new read-only text tool `workouts` (`mentor.workouts`: last workouts up to
