@@ -748,6 +748,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/joining-as": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Joining As
+         * @description PM-670 (Guy, 29 Nov 2026): whether the account joins for the person themself or family (B2C) or for a clinic or care
+         *     team (B2B), asked on the website's sign-up, so the admin can tell the two apart. Under /auth/ for a waiting account.
+         */
+        put: operations["set_joining_as_auth_joining_as_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/me": {
         parameters: {
             query?: never;
@@ -5625,6 +5646,8 @@ export interface components {
             installs: components["schemas"]["AdminClientDeviceOut"][];
             /** Is Admin */
             is_admin: boolean;
+            /** Joining As */
+            joining_as?: string | null;
             /** Last Active At */
             last_active_at: string | null;
             /** Last Reading At */
@@ -5748,6 +5771,8 @@ export interface components {
              * @default false
              */
             is_admin: boolean;
+            /** Joining As */
+            joining_as?: string | null;
             /** Last Active At */
             last_active_at?: string | null;
             /** Last Reading At */
@@ -7029,7 +7054,10 @@ export interface components {
             message?: string | null;
             /** Name */
             name: string;
-            /** Organization */
+            /**
+             * Organization
+             * @default
+             */
             organization: string;
         };
         /** DemoRequestOut */
@@ -8495,6 +8523,17 @@ export interface components {
              * @enum {string}
              */
             state: "none" | "open" | "added" | "ready";
+        };
+        /**
+         * JoiningAsIn
+         * @description PM-670: whether the account joins for the person (B2C) or for a clinic or care team (B2B).
+         */
+        JoiningAsIn: {
+            /**
+             * Joining As
+             * @enum {string}
+             */
+            joining_as: "person" | "clinic";
         };
         /** KindOut */
         KindOut: {
@@ -13613,6 +13652,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IosDeviceAvailableOut"];
+                };
+            };
+        };
+    };
+    set_joining_as_auth_joining_as_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoiningAsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

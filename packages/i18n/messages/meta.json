@@ -19984,6 +19984,13 @@
       "translation"
     ]
   },
+  "web.dm_aud_person": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
   "web.dm_msg": {
     "board": "Website",
     "review": [
@@ -33536,6 +33543,48 @@
     ],
     "note": "Admin dashboard, website sign-in and organizations (PM-592..595, Guy 26 Nov 2026)."
   },
+  "ad.us_kind": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.k_all": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.k_b2c": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.k_b2b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.b2c": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.b2b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
   "ad.us_s_new": {
     "board": "WebDashboard",
     "review": [
@@ -34172,6 +34221,20 @@
       "translation"
     ],
     "note": "Admin dashboard, website sign-in and organizations (PM-592..595, Guy 26 Nov 2026)."
+  },
+  "ad.dm_kind": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "ad.dm_k_b2b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
   },
   "ad.dm_revoke_b": {
     "board": "WebDashboard",
@@ -36948,12 +37011,33 @@
     ],
     "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
   },
-  "au.phone_first": {
+  "au.for_q": {
     "board": "Website",
     "review": [
       "translation"
     ],
-    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "au.for_person": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "au.for_clinic": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
+  },
+  "au.both_first": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-670 (Guy, 29 Nov 2026): B2B or B2C."
   },
   "au.iphone": {
     "board": "Website",

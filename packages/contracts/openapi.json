@@ -559,6 +559,17 @@
             "title": "Is Admin",
             "type": "boolean"
           },
+          "joining_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Joining As"
+          },
           "last_active_at": {
             "anyOf": [
               {
@@ -932,6 +943,17 @@
             "default": false,
             "title": "Is Admin",
             "type": "boolean"
+          },
+          "joining_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Joining As"
           },
           "last_active_at": {
             "anyOf": [
@@ -4319,7 +4341,7 @@
         "properties": {
           "audience": {
             "default": "other",
-            "pattern": "^(investor|pharma|insurer|hospital|health_fund|other)$",
+            "pattern": "^(investor|pharma|insurer|hospital|health_fund|other|person)$",
             "title": "Audience",
             "type": "string"
           },
@@ -4390,7 +4412,7 @@
             "type": "boolean"
           },
           "audience": {
-            "pattern": "^(investor|pharma|insurer|hospital|health_fund|other)$",
+            "pattern": "^(investor|pharma|insurer|hospital|health_fund|other|person)$",
             "title": "Audience",
             "type": "string"
           },
@@ -4418,8 +4440,8 @@
             "type": "string"
           },
           "organization": {
+            "default": "",
             "maxLength": 160,
-            "minLength": 1,
             "title": "Organization",
             "type": "string"
           }
@@ -4427,7 +4449,6 @@
         "required": [
           "name",
           "email",
-          "organization",
           "audience",
           "agreed"
         ],
@@ -8678,6 +8699,25 @@
           "available"
         ],
         "title": "IosDeviceOut",
+        "type": "object"
+      },
+      "JoiningAsIn": {
+        "additionalProperties": false,
+        "description": "PM-670: whether the account joins for the person (B2C) or for a clinic or care team (B2B).",
+        "properties": {
+          "joining_as": {
+            "enum": [
+              "person",
+              "clinic"
+            ],
+            "title": "Joining As",
+            "type": "string"
+          }
+        },
+        "required": [
+          "joining_as"
+        ],
+        "title": "JoiningAsIn",
         "type": "object"
       },
       "KindOut": {
@@ -21105,6 +21145,46 @@
           }
         },
         "summary": "Ios Device Available",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/joining-as": {
+      "put": {
+        "description": "PM-670 (Guy, 29 Nov 2026): whether the account joins for the person themself or family (B2C) or for a clinic or care\nteam (B2B), asked on the website's sign-up, so the admin can tell the two apart. Under /auth/ for a waiting account.",
+        "operationId": "set_joining_as_auth_joining_as_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoiningAsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Joining As",
         "tags": [
           "auth"
         ]

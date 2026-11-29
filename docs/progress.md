@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-670, same thread): Guy found that "Ask for a demo" still opened the demo after signing out. The demo
+page kept a personal demo link (an admin's team link too) in localStorage on stedio.io, which a sign-out on
+app.stedio.io never clears. The link now lives only in the address (`#k=`), so /demo without it is always the request
+form; the old key is removed, and the demo's Clinic view gets the link the same way. Guy also asked to tell clinics (B2B)
+from individuals (B2C): the website sign-up asks "Who are you joining for?" (`users.joining_as`, `PUT /auth/joining-as`,
+export "Y" now `how_you_joined`), the demo form has a "Just me" audience (`person`, no organization), and Admin Users and
+Demo requests show a B2B/B2C tag and a filter. Privacy `2026-11-29T18:00:00Z`.
+
 29 Nov 2026 (Jira PM-666, thread "Redesign sign-in and sign-up pages"): Guy said the website sign-in and sign-up looked
 plain and not marketing-like, and that "Join the waiting list" should go straight to sign-up and ask iPhone or Android.
 Both pages now share `AuthShell` (apps/web `src/components/auth/`, `styles/auth.css`): the form beside a brand panel in
