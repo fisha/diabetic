@@ -8,6 +8,20 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-718, thread "Let mentor answer with charts and reports"): Guy: when a person asks the mentor for a
+chart it comes back as a chart, downloadable as PDF; people can ask about their own data and get numbers, charts and a
+short presentation, also on WhatsApp. Mockups approved (https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3; Guy: both
+View PDF and Share; 5 report pages by default plus any extra pages the person asks for, up to 10). API: mentor tools
+`make_chart` and `make_report` (`mentor_charts.py`): the model picks only the kind, period and a second source to
+compare; every value is computed from the person's records (glucose by hour, time in range by day, one day's trace with
+meals and activity marked, steps, sleep, carbs; a comparison splits their days at their own median of steps, sleep,
+carbs or activity); kept on the reply as `flags.chart` / `flags.report`. `GET /conversation/messages/{id}/chart.pdf`
+draws the PDF on request, owner only, never stored (`mentor_charts_pdf.py`, en/he). WhatsApp: a chart goes as an image
+(`mentor_charts_png.py`, numbers only, title in the caption), a report as a PDF document, only inside the reply.
+Fixed on the way: a reply's flags were never written past `provider` (support, booking, emergency, follow-up), now
+stored (`flag_modified`). App: `ChartCard`/`ReportCard` under the reply with View PDF (iOS viewer, web tab) and Share.
+History only, no insulin drawn, only the person's own range band. Off until `STEADY_MENTOR_CHARTS=true` is set (after
+the OTA). Privacy line for Meta queued for the next combined version (`docs/legal-open-items.md`). Evals not run.
 29 Nov 2026 (Jira PM-706, thread "Make every task build a smarter mentor"): Guy's north star is in the agent
 instructions: `CLAUDE.md` section "North star: every task makes the mentor smarter" (smarter mentor, learn the
 person's patterns, feed our models, always connect the dots across sources; guardrails unchanged), new root and API
