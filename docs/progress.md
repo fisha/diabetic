@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-720, thread "Render mentor Markdown as rich text"): mentor replies showed raw Markdown (`**bold**`,
+pipe tables) in the chat. App: the companion bubble renders Markdown (`components/markdown.ts` parser, no new
+dependency; `MarkdownText.tsx`): bold, italic, underline, strikethrough, headings, nested lists, quotes, code, links
+(http/mailto/tel only) and tables, Duet type and colours, day and night; lists and columns follow the app direction;
+narrow tables are a grid, wide ones row by row. WhatsApp messages are read with WhatsApp marks; screen readers and
+insight cards get the text without marks. API: `textfmt.py` turns Markdown into WhatsApp marks for replies, proactive
+texts and content templates (tables as lines per row, links as words plus address), and into plain text for app
+pushes. Prompt (written replies only, not voice): how to use the rich text, and answer country-dependent questions
+(devices, coverage, services) for the person's own country (device region, else sign-up country), starting from their
+own devices and records. App #349, API #343 merged. Ships with an API deploy and an OTA (web build too). Evals not run.
 29 Nov 2026 (Jira PM-717, thread "Give voice mentor the same rules as text"): Guy: the voice and the text mentor are
 one entity with one brain. API only: `prompt.VOICE` replaces the drop-only `TOOL_RULES`, so every rule is written once and
 says how voice reads it (left out when the text model runs it on delegation, or spoken words with "delegate"); the
