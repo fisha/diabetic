@@ -4155,7 +4155,7 @@
   "web.cl_2_t": "One page, numbers first",
   "web.cl_2_b": "Sensor metrics against the consensus targets, recorded patterns, insulin as recorded, lifestyle, tests and the patient’s own questions. Anything not recorded says Missing.",
   "web.cl_3_t": "A chart behind every number",
-  "web.cl_3_b": "Open any number to see it over the chosen period, from the same data.",
+  "web.cl_3_b": "Every number comes with a chart, so the care team can understand and analyze it alongside tailored insights.",
   "web.cl_4_t": "For the whole team",
   "web.cl_4_b": "Doctors, nurses, dietitians and social workers in one clinic, each with their own permissions. The team adds visit summaries, clinic measurements and targets; what the patient or a device recorded is never changed, and the patient sees who viewed last.",
   "web.cl_signin": "Clinic sign-in",
