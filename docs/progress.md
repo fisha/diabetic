@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-678, thread "Stop mobile site jumping to tabs"): on phones stedio.io jumped down to the "As simple
+as a conversation" tabs right after load. `Story.tsx` kept the open tab chip visible with `scrollIntoView`, which on
+mount (tab 0, pinned phone layout) also scrolled the window. It now scrolls only the tab row sideways (`scrollLeft`).
+Checked with Playwright (iPhone 13, Pixel 7, iPhone SE; en + he): scrollY stays 0 after load, tabs still switch while
+scrolling and the open chip stays inside the row. Web #157 merged; ships with a web deploy.
 29 Nov 2026 (Jira PM-676, thread "Fix set change shown for pump reminder"): Guy's Journal showed "החלפת סט" at 20:03
 from his 780G, but it was the pump's 3-day reminder. The data was right: CareLink 1.200, 3.328 ("Change Infusion Set")
 and 109 ("Set change reminder") are alert group `set_change`, while a real change is device event code `set_change`
