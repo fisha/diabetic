@@ -37365,5 +37365,152 @@
       "translation"
     ],
     "note": "Admin user profile: iPhone or Android from the website sign-up (PM-666)."
+  },
+  "chart.glucose_by_hour": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.glucose_by_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.glucose_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.steps_by_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.sleep_by_night": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.carbs_by_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.days": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.report_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.pages": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.view": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.share": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.mid": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.most": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.range": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.below": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.in": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.above": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.meal": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.activity": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.fail": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.a11y": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
   }
 }

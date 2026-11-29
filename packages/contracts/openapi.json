@@ -25070,6 +25070,71 @@
         ]
       }
     },
+    "/conversation/messages/{message_id}/chart.pdf": {
+      "get": {
+        "description": "The chart or short report on a mentor reply as a PDF (PM-718). Drawn now from the values kept on the reply and never\nstored; only the person whose conversation it is can open it.",
+        "operationId": "chart_pdf_conversation_messages__message_id__chart_pdf_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Message Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(en|he)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found: no such reply of theirs, or it has no chart"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Chart Pdf",
+        "tags": [
+          "conversation"
+        ]
+      }
+    },
     "/conversation/messages/{message_id}/proposal": {
       "post": {
         "description": "What the person did with a proposal card: saved (or waiting to sync) through the records API, or dismissed.",
