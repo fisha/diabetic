@@ -8,6 +8,18 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-716, thread "Fix mentor missing Itay's last workout"): Itay asked the voice mentor how his
+glucose went after his last workout and it could not find the workout (it saw only the last 24 hours of Health
+workouts and had no tool for it). API only: new read-only text tool `workouts` (`mentor.workouts`: last workouts up to
+90 days, logged or from Apple Health / Health Connect, with the glucose around each from any source, heart rate during,
+meals before, and how their own workouts of that kind usually go); the instructions always name the last workout and,
+with no reading in 24 hours, when the newest reading is; the voice delegation note names workouts. Guy: "tomorrow the
+mentor should text him: about your question yesterday on your last workout, I found it": new `note_unanswered` tool
+(`brain/unanswered.py`, kept 4 days in routine_state, memory on only, export "K", gone with memory or AI off) and reach
+trigger `answer_back` (once, from the next local day, no glucose value). `scripts/note_unanswered.py` notes Itay's
+question. A mentor message sent as an app push now also joins the conversation, and tapping it opens the
+conversation in text (app, Guy's decision 30 Nov). `tests/test_workouts.py` 11 pass; app typecheck + 351 tests. API
+#340, app #350 merged. Ships with an API deploy and an OTA. Privacy line for the next version: PM-719. Evals not run.
 29 Nov 2026 (Jira PM-706, thread "Make every task build a smarter mentor"): Guy's north star is in the agent
 instructions: `CLAUDE.md` section "North star: every task makes the mentor smarter" (smarter mentor, learn the
 person's patterns, feed our models, always connect the dots across sources; guardrails unchanged), new root and API
