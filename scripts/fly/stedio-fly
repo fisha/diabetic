@@ -360,6 +360,10 @@ cmd_deploy_web() {
     local ipa; ipa="$(grep -o '[^/]*\.ipa' "$stage/manifest.plist" | head -1)"
     [ -n "$ipa" ] && cp -L "$BUILDS_INSTALL/$ipa" "$stage"/
     sed -i '' "s#https://$OLD_WEB_HOST#$WEB_URL#g" "$stage/index.html" "$stage/manifest.plist"
+    # Never indexed, whatever the site-wide setting (Guy, 29 Nov 2026, PM-663): the page gets its own robots meta tag
+    # (the header comes from apps/web next.config.ts). Never block it in robots.txt instead: crawlers would not see this.
+    perl -0pi -e 's/(<head\b[^>]*>)/$1<meta name="robots" content="noindex, nofollow">/i unless /<meta\s+name="robots"/i' "$stage/index.html"
+    grep -Eqi '<meta name="robots" content="noindex, ?nofollow"' "$stage/index.html" || die "the install page has no noindex, nofollow robots meta tag"
     # The newest Android APK (PM-218), named stedio-<version>-<build>.apk; the highest build number wins.
     local apk; apk="$(cd "$BUILDS_INSTALL" && ls stedio-*-*.apk 2>/dev/null | sed -E 's/^stedio-[0-9.]+-([0-9]+)\.apk$/\1 &/' | sort -n | tail -1 | cut -d' ' -f2)"
     [ -n "$apk" ] && cp -L "$BUILDS_INSTALL/$apk" "$stage"/
@@ -370,6 +374,23 @@ cmd_deploy_web() {
   fi
   fly deploy "$REPO" -c "$REPO/deploy/fly/web/fly.toml" --dockerfile "$REPO/deploy/fly/web/Dockerfile" \
     --ignorefile "$REPO/.dockerignore" --ha=false --remote-only
+  check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
+}
+
+# The install guide and install page are never indexed (PM-663): after each website deploy, every address answers
+# X-Robots-Tag noindex, nofollow and each page has the robots meta tag, as Google sees it (through Cloudflare).
+check_never_indexed() {
+  local paths="/en/get /en/get/iphone /en/get/android" p h body bad=""
+  [ "$1" = with-install ] && paths="/install /install/index.html $paths"
+  h="$(mktemp)"; body="$(mktemp)"
+  for p in $paths; do
+    curl -sS -m 30 --retry 5 --retry-delay 5 --retry-all-errors -D "$h" -o "$body" "$WEB_URL$p" || { bad+=" $p(unreachable)"; continue; }
+    grep -Eqi '^x-robots-tag: *noindex, *nofollow' "$h" || bad+=" $p(header)"
+    grep -Eqi '<meta name="robots" content="noindex, ?nofollow"' "$body" || bad+=" $p(meta)"
+  done
+  rm -f "$h" "$body"
+  [ -z "$bad" ] || die "not noindex:$bad. If an old copy is cached, purge these URLs in Cloudflare"
+  say "never indexed: $paths answer noindex, nofollow"
 }
 
 cmd_copy_data() {

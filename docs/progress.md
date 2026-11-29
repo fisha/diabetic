@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-663, web #142, thread "Keep /get and /install out of Google forever"): Guy asked that /get and
+/install never be indexable. They are now noindex, nofollow on their own, independent of the site-wide setting:
+per-route `X-Robots-Tag` rules in `apps/web/next.config.ts` (`src/seo/never-indexed.ts`, listed last so they win), a
+/get layout with robots and googlebot meta tags, and `stedio-fly deploy-web` adds the meta tag to the static install
+page and checks every address live after the deploy (fails otherwise). robots.txt stays open on purpose; no sitemap.
+`test/never-indexed.test.ts` fails if a path loses its own noindex. Checked: web tests, tsc, eslint, local
+`next build` + `next start` headers and meta on all paths. Deploy: web.
+
 29 Nov 2026 (Jira PM-662, web #141, thread "Rewrite website copy for 'simple as a conversation'"): Guy asked for
 more marketing, search-friendly copy on the home page, English and Hebrew. Photo band now about the everyday ("Diabetes
 is every day. So is Stedio."), section heading "Life with diabetes, as simple as a conversation" with a new lead line

@@ -41,6 +41,11 @@ from the IPA name (`stedio-<version>-<build>.ipa`), else from `release.json` in 
 without `fly secrets set` (PM-217, 18 Nov 2026). `STEADY_APP_LATEST_BUILD` is only the fallback when the file can't
 be read.
 
+The install page and the /get install guide are never indexed, whatever the site-wide setting (PM-663): the deploy
+adds a noindex, nofollow robots meta tag to the staged install page, and after `fly deploy` it checks `/install`,
+`/install/index.html` and `/en/get*` on https://stedio.io (through Cloudflare) for the header and the meta tag, and
+fails if one is missing. If it fails right after a deploy, purge those URLs in Cloudflare and run the check again.
+
 ## Moving from the Mac
 
 1. `stedio-fly setup`, `stedio-fly deploy-db`, `stedio-fly secrets`.
