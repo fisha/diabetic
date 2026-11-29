@@ -2417,3 +2417,8 @@ wrong link (built from the /get page's shell: title, lead, one line with hello@s
 confirm dialog for "New link"). The guide pages lost their sign-up step and gained three "Good to know" lines (install
 page link, "only for you", the other phone's steps).
 
+## One meal's own insight (PM-680, 29 Nov 2026, Guy asked)
+
+Not in the design: an insight about a single meal (all other routines need 3 or more). Built from the existing insight
+card (title, body, the before/after chart, advice line) with "One meal" in place of "1 of 1" and its own basis line;
+no ratio chart. Shown for 48 hours after the meal, never pushed.

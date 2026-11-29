@@ -208,6 +208,14 @@ the Home/Overview reading tile and the reading line on Talk, Journal and Setting
 (compact icon too), the small family (CarPlay, Smart Stack), watch app and complication: Swift, next combined local
 build. Checked: API tests, app unit test, browser e2e en light + he dark. Visual on the phone surfaces: not yet.
 
+29 Nov 2026 (Jira PM-680, thread "Learn missed carbs from post-meal glucose"): Guy had a photo carb estimate at
+dinner, entered less on the pump, and was above range two hours later: "a classic case for an insight". New insight
+`meal_gap` for one meal: the latest of the last 48 h logged with an estimate whose pump entry (CareLink, Tandem) has
+clearly fewer carbs (G-47 rule) and whose 2-hour reading is above the person's own range. The card shows the meal and
+time, both carb amounts and the glucose at the meal and 2 h later, with the "are the carbs counted fully" line only.
+Never pushed, no "ended" update, only to clients sending `kinds=7` (app and personal area). api #337, app #346, web
+#161. Deploy order: API first, then web and OTA. Visual: not yet seen on a phone. Lawyer note on PM-655.
+
 28 Nov 2026 (Jira PM-654, thread "Learn missed carbs from post-meal glucose"): Guy asked whether, from how a meal
 raised glucose, we can tell how much insulin was missing and so how many carbs were left out of the count. Built behind
 the scenes only: for a photographed meal, the carbs that explain its 4-hour glucose change given the insulin that acted
