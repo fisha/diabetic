@@ -13,6 +13,21 @@ instructions: `CLAUDE.md` section "North star: every task makes the mentor smart
 person's patterns, feed our models, always connect the dots across sources; guardrails unchanged), new root and API
 `AGENTS.md`, the same short section in each submodule's `CLAUDE.md` and `AGENTS.md`, and a "Mentor" section in all four
 PR templates. App #347, web #162, API #338 merged. Docs only, no deploy.
+29 Nov 2026 (Jira PM-681 + PM-682..PM-704, DAP-104, thread "Ease diabetes burnout with the mentor"): Guy: "the
+mentor's goal is to take the difficulty of self-management off the person and bring their motivation back"; build all
+approved ideas. API only (no app screen changes): blame-free wording in the prompt and the pre-send check (PM-682); the
+Fewer nudges offer also after their own tired words, a low WHO-5 or a halved logging week (PM-683); "nothing until
+tomorrow" and Fewer nudges from the chat (`ease_off` tool, PM-684/696); questions for the care team kept as visit
+memories and listed first in visit prep (`memories.purpose`, migration b3d5f7a9c1e4, PM-685); device alarm counts in
+visit prep (CareLink, Tandem; PM-699); insight/progress/fact pushes fold into the morning note (PM-690); after a rough
+night one mentor message that day (PM-698); new reach triggers effort_week (PM-687), month_progress (PM-688),
+evening_wrap on request (PM-689), routine_ahead (PM-691), supplies_low (PM-695, `supplies.py`, `supplies` tool, export
+"U"); usual-meal check-in after a pump meal (PM-694); prompt rules for PM-686/692/693/697/700-704; six one-time
+learning questions tied to real events (PM-705, Guy: "the mentor should start questions to learn and get smarter").
+Voice prompt keeps none of the load rules (it is at the 16,000 characters OpenAI accepted). Guy approved the message
+preview (https://claude.ai/artifact/JoJrRvawmQKZrcRagUmswb). `tests/test_burnout.py` 20 pass. API #339 merged; Hebrew
+label alr.emergency now "התראת חירום" (Guy: device alarms are התראות). Ships with an API deploy (migration) and the
+next OTA for the label. Evals not run.
 29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
 another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
 the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,
