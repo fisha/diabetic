@@ -17,6 +17,14 @@ meals: tell Stedio what you ate on WhatsApp or in the app, or scan a barcode, ca
 everyday" / "משתלב ביום־יום שלכם". Copy only, no new claims. Checked: i18n and web tests, tsc, eslint, local
 screenshots at 1440 and 390 in both languages. Deploy: web.
 
+29 Nov 2026 (Jira PM-661, web #140, root #576, thread "Add \"why Stedio\" moat section to website"): Guy asked for the
+"what sets Stedio apart" answer as marketing copy on stedio.io without revealing any algorithm. New home page section
+`#why` between "For clinic teams" and the waiting list: lead line and five benefit cards (learns you, works with your
+devices, checks in when it matters, brings your people together, private and safe by design), `web.why_*` in English
+and Hebrew. No model names, provider, methods or predictions; not in the top navigation. Guy approved the EN/HE
+desktop and phone screenshots (project files website-pm661/). Checked: i18n tests, web typecheck, lint, tests, build,
+Playwright 1440 and 390 wide, day/night, noindex header. Deploy: web.
+
 29 Nov 2026 (Jira PM-660, api #329, thread "Fix sensor lifetime for Simplera users"): a tester with a MiniMed pump
 and a 7-day Simplera sensor saw "Sensor: Ends in 10 days" on Overview. For CareLink the row, the sensor sheet, the
 sensor-ending reminder and the mentor take the pump's own `sensorDurationHours`, which `pump_status` accepted up to 384
