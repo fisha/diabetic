@@ -8,6 +8,20 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-666, thread "Redesign sign-in and sign-up pages"): Guy said the website sign-in and sign-up looked
+plain and not marketing-like, and that "Join the waiting list" should go straight to sign-up and ask iPhone or Android.
+Both pages now share `AuthShell` (apps/web `src/components/auth/`, `styles/auth.css`): the form beside a brand panel in
+the home page's washes (companion, the home headline, three "Why Stedio" titles), language and day/night in the corner,
+form first on a phone, footer with the not-a-medical-device line. Apple and Google buttons match (Apple white at night).
+New website sign-up `/[locale]/signup` (served on app.stedio.io, `lib/hosts.ts`): asks the phone first (the sign-up
+buttons stay inert until then), then Apple, Google, or email when the server opens it, with the waiting-list note
+otherwise; after sign-up the answer is saved (`PUT /auth/phone`, `users.phone_platform`, migration e6f0a2c4b8d1) and the
+app opens as after any website sign-in. Every "Join the waiting list" button and the /get sign-up step open it; the
+sign-in page links to it. Admin user profile shows the phone; it is in the data export (section "phone_you_use").
+Privacy 2026-11-29T14:00:00Z adds the line (en + he), so everyone re-accepts. Checked: API tests, web tsc, lint, tests,
+i18n tests, next build, Playwright end to end (sign-up with Android saved on a waiting account, sign-in error and
+success), screenshots EN/HE, 1440/390, day/night (project files signin-pm666/). Deploy: API then web.
+
 29 Nov 2026 (Jira PM-665, web #144, thread "Put language switch in footer links row"): Guy asked for English and
 Hebrew in the website footer to sit in the same row as the footer links. `LangSwitch` moved into the footer nav as its
 last item (`.foot-langs` keeps the pair together when the row wraps). No copy change. Checked: web tests, tsc, eslint,

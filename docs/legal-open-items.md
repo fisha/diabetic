@@ -9,6 +9,8 @@ have a privacy lawyer review the whole text. None of this is legal advice.
 
 ## Filled in
 
+- 29 Nov 2026 (Guy, PM-666): privacy `2026-11-29T14:00:00Z` adds which phone the person uses (iPhone or Android), asked
+  on the website sign-up while joining the waiting list, kept with the account, in the export, deleted with it.
 - 28 Nov 2026 (Guy, PM-654): privacy `2026-11-28T15:00:00Z` adds that Stedio may look back at the glucose after a
   photographed meal, with logged insulin and the carb ratio and correction factor, as a weak signal for portion sizes
   (never shown, never an insulin amount). Lawyer review PM-655 (`needs-lawyer`).

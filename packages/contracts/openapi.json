@@ -617,6 +617,17 @@
             ],
             "title": "Persona"
           },
+          "phone_platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Platform"
+          },
           "readings_14d": {
             "title": "Readings 14D",
             "type": "integer"
@@ -12635,6 +12646,25 @@
         "title": "Phone",
         "type": "object"
       },
+      "PhoneIn": {
+        "additionalProperties": false,
+        "description": "PM-666: the phone the person uses, from the website's sign-up (the waitlist).",
+        "properties": {
+          "phone": {
+            "enum": [
+              "iphone",
+              "android"
+            ],
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "PhoneIn",
+        "type": "object"
+      },
       "PhotoOut": {
         "properties": {
           "photo_id": {
@@ -21251,6 +21281,46 @@
           }
         ],
         "summary": "Set Persona",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/phone": {
+      "put": {
+        "description": "PM-666 (Guy, 29 Nov 2026): which phone the person uses, iPhone or Android, asked on the website's sign-up so the\nteam knows which test build to send when the account is approved. Under /auth/ so a waiting account can answer.",
+        "operationId": "set_phone_auth_phone_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Phone",
         "tags": [
           "auth"
         ]
