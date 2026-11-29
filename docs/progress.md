@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-667, web #146, thread "Add collapsible side menu to admin and clinics"): Guy asked that the
+admin, the clinics and every other side menu can collapse and expand. One shared control (`apps/web/src/components/
+SideMenu.tsx`, `src/styles/side.css`) in the admin dashboard, the clinic dashboard and the personal pages an admin views:
+a toggle beside the logo (`aria-expanded`, `aria-controls`), icons only when collapsed with names kept for screen
+readers and shown as a tooltip on hover and keyboard focus (Escape hides it). The personal pages' menu got icons for
+this; phones are unchanged (no toggle under 761 px). The choice is kept per browser in local storage `stedio_side`,
+applied in <head> before paint, listed in the cookie policy (en, he, 2026-11-29) and cookie settings; no new cookie
+choice needed. Strings `web.side_*`. Checked: web and i18n tests, tsc, eslint, production build with Playwright on the
+API test server (admin and clinic, EN/HE, day/night, keyboard, reload, phone). Screenshots: project files
+side-menu-pm667/. Regulatory and privacy: pass. Deploy: web.
+
 29 Nov 2026 (Jira PM-665, web #144, thread "Put language switch in footer links row"): Guy asked for English and
 Hebrew in the website footer to sit in the same row as the footer links. `LangSwitch` moved into the footer nav as its
 last item (`.foot-langs` keeps the pair together when the row wraps). No copy change. Checked: web tests, tsc, eslint,
