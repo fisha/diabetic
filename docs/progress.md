@@ -15,6 +15,9 @@ Pixel 7; en + he): every tap shows only its own tab. Web #158 merged; ships with
 Live on v176-v178 it still slipped (a leftover scrollend released the lock; a glide cut short left the page on
 another stretch). Web #159: the lock holds until the page reaches the target or scrolling stops for 250 ms, then a
 short glide is finished in one step; the person's wheel, touchmove or scroll keys take over. No scrollend.
+v180 still missed 1 in 24 (quick 4 -> 3): traced live, an earlier tap's native smooth scroll landed after the later
+glide ended. Web #160: the glide is our own (instant scroll per frame, 300-650 ms ease), never a native smooth scroll;
+next tap or the person's scrolling cancels it; timer lands it if frames pause. Local stress 80/80, also at 6x CPU.
 29 Nov 2026 (Jira PM-678, thread "Stop mobile site jumping to tabs"): on phones stedio.io jumped down to the "As simple
 as a conversation" tabs right after load. `Story.tsx` kept the open tab chip visible with `scrollIntoView`, which on
 mount (tab 0, pinned phone layout) also scrolled the window. It now scrolls only the tab row sideways (`scrollLeft`).
