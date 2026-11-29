@@ -19047,6 +19047,13 @@
     ],
     "note": "Calmer home page (Guy, 15 Nov 2026)"
   },
+  "web.c_how_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Lead under the how-it-works heading (Guy, 29 Nov 2026, PM-662)"
+  },
   "web.c_pv_b": {
     "board": "Website",
     "review": [

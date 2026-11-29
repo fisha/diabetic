@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-662, web #141, thread "Rewrite website copy for 'simple as a conversation'"): Guy asked for
+more marketing, search-friendly copy on the home page, English and Hebrew. Photo band now about the everyday ("Diabetes
+is every day. So is Stedio."), section heading "Life with diabetes, as simple as a conversation" with a new lead line
+(`web.c_how_b`), longer chapter texts (talk: Guy's "tap, talk or type, your mentor is with you every day, all day";
+meals: tell Stedio what you ate on WhatsApp or in the app, or scan a barcode, carb and nutrition estimates; photo:
+"Meal ready? Snap it for an estimate"; check-ins: "A mentor that checks in on you"; patterns), and "Fits into your
+everyday" / "משתלב ביום־יום שלכם". Copy only, no new claims. Checked: i18n and web tests, tsc, eslint, local
+screenshots at 1440 and 390 in both languages. Deploy: web.
+
 29 Nov 2026 (Jira PM-660, api #329, thread "Fix sensor lifetime for Simplera users"): a tester with a MiniMed pump
 and a 7-day Simplera sensor saw "Sensor: Ends in 10 days" on Overview. For CareLink the row, the sensor sheet, the
 sensor-ending reminder and the mentor take the pump's own `sensorDurationHours`, which `pump_status` accepted up to 384
