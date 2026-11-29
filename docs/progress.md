@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-706, thread "Make every task build a smarter mentor"): Guy's north star is in the agent
+instructions: `CLAUDE.md` section "North star: every task makes the mentor smarter" (smarter mentor, learn the
+person's patterns, feed our models, always connect the dots across sources; guardrails unchanged), new root and API
+`AGENTS.md`, the same short section in each submodule's `CLAUDE.md` and `AGENTS.md`, and a "Mentor" section in all four
+PR templates. App #347, web #162, API #338 merged. Docs only, no deploy.
 29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
 another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
 the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,
