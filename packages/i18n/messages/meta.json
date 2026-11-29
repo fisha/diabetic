@@ -19841,6 +19841,27 @@
       "translation"
     ]
   },
+  "web.side_menu": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Collapse/expand control of the side menu in the admin, clinic and personal dashboards (Guy, 29 Nov 2026, PM-667). side_menu is the button name (with aria-expanded); collapse/expand are its tooltip."
+  },
+  "web.side_collapse": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Collapse/expand control of the side menu in the admin, clinic and personal dashboards (Guy, 29 Nov 2026, PM-667). side_menu is the button name (with aria-expanded); collapse/expand are its tooltip."
+  },
+  "web.side_expand": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Collapse/expand control of the side menu in the admin, clinic and personal dashboards (Guy, 29 Nov 2026, PM-667). side_menu is the button name (with aria-expanded); collapse/expand are its tooltip."
+  },
   "web.start_trial": {
     "board": "Website",
     "review": [
