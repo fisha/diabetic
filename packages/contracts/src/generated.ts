@@ -5678,6 +5678,10 @@ export interface components {
              * @default []
              */
             consents: components["schemas"]["AdminConsentOut"][];
+            /** Country */
+            country?: string | null;
+            /** Country Source */
+            country_source?: string | null;
             /**
              * Created At
              * Format: date-time
@@ -5849,6 +5853,8 @@ export interface components {
             clinic_role?: string | null;
             /** Clinic Status */
             clinic_status?: string | null;
+            /** Country */
+            country?: string | null;
             /**
              * Created At
              * Format: date-time

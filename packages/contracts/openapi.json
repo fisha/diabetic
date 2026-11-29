@@ -598,6 +598,28 @@
             "title": "Consents",
             "type": "array"
           },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "country_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Source"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -1103,6 +1125,17 @@
               }
             ],
             "title": "Clinic Status"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
           },
           "created_at": {
             "format": "date-time",
