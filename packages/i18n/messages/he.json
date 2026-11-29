@@ -21,7 +21,7 @@
   "alr.correction_prompt": "המשאבה הציעה תיקון",
   "alr.delivery_limit": "הגעה למגבלת מתן",
   "alr.delivery_stopped": "מתן האינסולין נעצר",
-  "alr.emergency": "אזעקת חירום",
+  "alr.emergency": "התראת חירום",
   "alr.fall_fast": "יורד מהר",
   "alr.flow_blocked": "חסימה בזרימת האינסולין",
   "alr.high": "סוכר גבוה",
