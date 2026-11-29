@@ -9,6 +9,9 @@ have a privacy lawyer review the whole text. None of this is legal advice.
 
 ## Filled in
 
+- 29 Nov 2026 (Guy, PM-675): privacy `2026-11-29T20:00:00Z` adds the country the account was made from (Cloudflare,
+  from the connection at sign-up or an older account's next sign-in, else the phone's region setting), the country
+  only and never the IP address, shown only to admins, in the export, deleted with the account.
 - 29 Nov 2026 (Guy, PM-670): privacy `2026-11-29T18:00:00Z` adds whether the person joins for themself or family or for
   a clinic or care team (sign-up), a "just me" demo request without an organization, and that the demo link is no longer
   kept in browser storage (cookie policy wording too).

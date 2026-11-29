@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-675, thread "Detect country at sign-up"): Guy asked that each person's country be known from where
+they sign up, and shown in full ("United States", not "US"), because the admin country was empty for many users. The
+API keeps `users.country` (two letters) and `country_source`: Cloudflare's `CF-IPCountry` at sign-up (email, Google,
+Apple) or at an older account's next sign-in, else the app's device region setting; only the country, never the IP
+address, and set once. The migration fills existing accounts from their newest install's region; the rest fill in at
+their next sign-in. Admin Users, the profile and Analytics show the full name in the page language. Export "Y" has a
+country column. Privacy line (en + he), version `2026-11-29T20:00:00Z` (the 18:00 version was already deploying).
+
 29 Nov 2026 (Jira PM-671, thread "Move meal photos to Cloudflare R2"): Guy asked that every meal photo, old and new,
 live in his Cloudflare R2 bucket `stedio-meals` instead of the server, each object with the AI description, the
 internal user id only and everything the analyzer found. API `photo_store.py`: new photos (app and WhatsApp) are sealed
