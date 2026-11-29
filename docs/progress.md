@@ -13,6 +13,17 @@ Hebrew in the website footer to sit in the same row as the footer links. `LangSw
 last item (`.foot-langs` keeps the pair together when the row wraps). No copy change. Checked: web tests, tsc, eslint,
 local footer screenshots before/after in English and Hebrew, day and night, 1440 and 390. Deploy: web.
 
+29 Nov 2026 (Jira PM-664, web #143, root #579, thread "Show mentor chats on website"): Guy asked the website to show that Stedio
+is a mentor that texts first, in the chat people already use, with chat windows and no people. New home page section
+`#texts` after "Fits into your everyday" (Guy): "A mentor that texts you first", two chat windows in phone frames drawn in HTML (`Chats`
+component). Guy asked for both channels: one window is the Stedio app chat (a meal told in words becomes a carb and
+nutrition estimate with a card to save it, as in the app today), the other looks like WhatsApp (Guy: "like WhatsApp really looks"), with the WhatsApp glyph beside its
+label and a trademark / no-affiliation line under the section (the before-lunch check-in with yesterday's look-back on the person's own
+range, the PM-532 WhatsApp-only line, then a meal photo and its estimate). No iMessage (Stedio has no such channel). The
+plate image is the demo's illustrated plate for now. `web.tx_*` in English and Hebrew. Guy reviewed the screenshots (project files
+website-pm664/) and asked to merge and deploy. Checked: i18n and web tests, tsc, eslint, Playwright 1440 and
+390 wide, EN/HE, day/night. Deploy: web.
+
 29 Nov 2026 (Jira PM-663, web #142, thread "Keep /get and /install out of Google forever"): Guy asked that /get and
 /install never be indexable. They are now noindex, nofollow on their own, independent of the site-wide setting:
 per-route `X-Robots-Tag` rules in `apps/web/next.config.ts` (`src/seo/never-indexed.ts`, listed last so they win), a
