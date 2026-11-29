@@ -35,8 +35,10 @@ WORKDIR /srv
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
 COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=node:node /repo/apps/web/public ./apps/web/public
-# Tester install page and IPAs (git-excluded; staged by the deploy script with this site's address in them).
-COPY --chown=node:node deploy/fly/web/.install ./apps/web/public/install
+# Tester install page and builds (git-excluded; staged by the deploy script with this site's address in them). Outside
+# public/ (PM-674): only apps/web src/app/install serves them, behind a person's own install link.
+COPY --chown=node:node deploy/fly/web/.install ./install
+ENV STEDIO_INSTALL_DIR=/srv/install
 USER node
 EXPOSE 3000
 CMD ["node", "apps/web/server.js"]

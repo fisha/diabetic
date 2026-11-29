@@ -15,6 +15,26 @@ Apple) or at an older account's next sign-in, else the app's device region setti
 address, and set once. The migration fills existing accounts from their newest install's region; the rest fill in at
 their next sign-in. Admin Users, the profile and Analytics show the full name in the page language. Export "Y" has a
 country column. Privacy line (en + he), version `2026-11-29T20:00:00Z` (the 18:00 version was already deploying).
+29 Nov 2026 (Jira PM-674, thread "Make app install link private per user"): Guy did not want anyone with the /get
+address to find how to install the app ("אני ממש לא רוצה שכל אחד שיש לו את הכתובת הזאת ימצא איך להתקין"). Each approved
+account now has its own install link: https://stedio.io/get/<token> (the guide) and https://stedio.io/install/<token>
+(the install page with both builds and what is new). The token is the link row's id plus an HMAC of it with a key derived
+from the server secret, so the address is never stored (API `install_links.py`, table `install_links`, migration
+f7a1b3c5d9e2). Approve makes it and puts it in the "you're in" email; the admin user profile has an Install link card
+(copy, email again, new link: the old one stops at once) with when it was last used and how many builds it downloaded.
+`GET /app/version` gives the install link only to a signed-in approved tester (their own page), so testers approved
+before this get theirs from the app's update check (app OTA: the check now sends the session) or the admin card. The
+iPhone "build ready" email carries the personal guide; "Add my iPhone" works with the token (no sign-in) and is closed
+to waitlisted accounts. The website serves the install files from outside public/ (`STEDIO_INSTALL_DIR`, image
+/srv/install) through `src/app/install/[[...path]]/route.ts` only after the API says the token is live; /get, /get/iphone,
+/get/android, /install, /install/index.html and any wrong or revoked token show one neutral "This link is not active"
+page, and direct .ipa/.apk/manifest.plist addresses answer 404. latest.json (build numbers only) stays public for the
+API. Tokens are masked in the API access log, never sent to Google Analytics (/get and /install excluded on web and
+API), and the pages send no referrer and are not cached. The app's "Invite someone" message now links to sign-up.
+`stedio-fly deploy-web` checks after deploy that the public install addresses no longer serve the files (a cached copy
+in Cloudflare must be purged). Privacy line (en + he) in a new version 2026-11-29T20:00:00Z (everyone re-accepts). Checked: API
+tests, web/i18n/app `pnpm check`, local production build end to end (old URLs closed, personal link works, altered
+token refused), screenshots project files install-links-pm674/. Deploy: API, then OTA, then web.
 
 29 Nov 2026 (Jira PM-671, thread "Move meal photos to Cloudflare R2"): Guy asked that every meal photo, old and new,
 live in his Cloudflare R2 bucket `stedio-meals` instead of the server, each object with the AI description, the

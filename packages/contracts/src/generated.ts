@@ -524,9 +524,35 @@ export interface paths {
         put?: never;
         /**
          * Approve
-         * @description Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it. Approving twice changes nothing.
+         * @description Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it, with the person's personal install link
+         *     (PM-674), made here. Approving twice changes nothing.
          */
         post: operations["approve_admin_users__user_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/users/{user_id}/install-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Install Link
+         * @description The person's personal install link (PM-674), for the user card's Copy. An account approved before PM-674 gets
+         *     its link here. A waitlisted or demo account has none.
+         */
+        get: operations["install_link_admin_users__user_id__install_link_get"];
+        put?: never;
+        /**
+         * Install Link Action
+         * @description A new link (the old one stops working at once) and/or the link emailed to the person again.
+         */
+        post: operations["install_link_action_admin_users__user_id__install_link_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -605,7 +631,10 @@ export interface paths {
         };
         /**
          * Version
-         * @description Public: it says only which build number is newest and where to install it.
+         * @description Which build number is newest and, for a signed-in approved tester, where to install it: their own install page
+         *     (PM-674, Guy 29 Nov 2026). Without a sign-in, or for an account that may not install, there is no install link, so
+         *     the public answer says nothing about where the builds are. An account approved before PM-674 gets its link here
+         *     the first time its app asks.
          */
         get: operations["version_app_version_get"];
         put?: never;
@@ -739,7 +768,8 @@ export interface paths {
         put?: never;
         /**
          * Add Ios Device
-         * @description The person's registration link: the open one they already have, or a new one. One link per account.
+         * @description The person's registration link: the open one they already have, or a new one. One link per account. Only for an
+         *     account that may install (PM-674): the install guide now opens from the personal install link, after approval.
          */
         post: operations["add_ios_device_auth_ios_device_post"];
         delete?: never;
@@ -3552,6 +3582,51 @@ export interface paths {
          * @description Seen or read on a screen: kept on the server, so the app and the website show the same state.
          */
         post: operations["set_state_insights__key__state_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/install-links/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check
+         * @description Whether the token is a live link. `use=download` when the website is about to hand out a build: counted, so the
+         *     admin sees a link that downloads far more than one person would.
+         */
+        get: operations["check_install_links__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/install-links/{token}/ios-device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ios Device
+         * @description Where the tester's iPhone stands (as GET /auth/ios-device), for the account the link belongs to.
+         */
+        get: operations["ios_device_install_links__token__ios_device_get"];
+        put?: never;
+        /**
+         * Add Ios Device
+         * @description The tester's Expo registration link (as POST /auth/ios-device).
+         */
+        post: operations["add_ios_device_install_links__token__ios_device_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8529,6 +8604,46 @@ export interface components {
             /** Window Days */
             window_days: number;
         };
+        /** InstallLinkActionIn */
+        InstallLinkActionIn: {
+            /**
+             * Email
+             * @default false
+             */
+            email: boolean;
+            /**
+             * New
+             * @default false
+             */
+            new: boolean;
+        };
+        /** InstallLinkActionOut */
+        InstallLinkActionOut: {
+            /** Emailed */
+            emailed?: boolean | null;
+            link: components["schemas"]["InstallLinkAdminOut"];
+        };
+        /** InstallLinkAdminOut */
+        InstallLinkAdminOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Downloads */
+            downloads: number;
+            /** Last Used At */
+            last_used_at: string | null;
+            /** Page Url */
+            page_url: string;
+            /** Url */
+            url: string;
+        };
+        /** InstallLinkOut */
+        InstallLinkOut: {
+            /** Platform */
+            platform: ("iphone" | "android") | null;
+        };
         /** InsulinData */
         InsulinData: {
             /** Insulin */
@@ -13393,6 +13508,86 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ApprovedOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    install_link_admin_users__user_id__install_link_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallLinkAdminOut"];
+                };
+            };
+            /** @description not_approved */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    install_link_action_admin_users__user_id__install_link_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallLinkActionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallLinkActionOut"];
+                };
+            };
+            /** @description not_approved */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -19274,6 +19469,115 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    check_install_links__token__get: {
+        parameters: {
+            query?: {
+                use?: "page" | "download";
+            };
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallLinkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ios_device_install_links__token__ios_device_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IosDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_ios_device_install_links__token__ios_device_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IosDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description expo_unavailable */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description expo_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

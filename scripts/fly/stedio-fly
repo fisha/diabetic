@@ -111,7 +111,7 @@ cmd_secrets() {
   fi
   if [ "$staged" -gt 0 ]; then printf '%s' "$lines" | fly secrets import -a "$API_APP" --stage >/dev/null; fi
   unset lines value
-  echo "Skipped on purpose: STEADY_DATABASE_URL (setup), STEADY_CORS_ORIGINS, STEADY_APNS_TEAM_ID and STEADY_APP_INSTALL_URL (deploy/fly/api/fly.toml), STEADY_APNS_KEY_PATH (start.sh)."
+  echo "Skipped on purpose: STEADY_DATABASE_URL (setup), STEADY_CORS_ORIGINS, STEADY_APNS_TEAM_ID (deploy/fly/api/fly.toml), STEADY_APNS_KEY_PATH (start.sh)."
   say "$staged secret(s) staged; they apply on the next deploy-api"
 }
 
@@ -248,10 +248,10 @@ cmd_deploy_api() {
   if companion_changed; then
     echo "NOTE   the companion changed since the last passing regression run; suggest \`stedio-fly evals\` at the end of the day"
   fi
-  # The install page address lives in fly.toml (PM-659). The secret staged before the stedio.io move named
-  # stedio-web.fly.dev and would win over fly.toml, so it goes (staged: it applies with this deploy).
+  # There is no public install address (PM-674: each tester has their own link). A STEADY_APP_INSTALL_URL secret left
+  # from before is no longer read; it goes (staged: it applies with this deploy).
   if has_secret "$API_APP" STEADY_APP_INSTALL_URL; then
-    fly secrets unset -a "$API_APP" --stage STEADY_APP_INSTALL_URL >/dev/null && echo "UNSET  STEADY_APP_INSTALL_URL secret (fly.toml has it)"
+    fly secrets unset -a "$API_APP" --stage STEADY_APP_INSTALL_URL >/dev/null && echo "UNSET  STEADY_APP_INSTALL_URL secret (no longer used)"
   fi
   # A backup before every deploy: the release command runs migrations.
   if fly status -a "$DB_APP" 2>/dev/null | grep started >/dev/null; then say "database backup first"; cmd_backup; fi
@@ -378,6 +378,20 @@ cmd_deploy_web() {
   fly deploy "$REPO" -c "$REPO/deploy/fly/web/fly.toml" --dockerfile "$REPO/deploy/fly/web/Dockerfile" \
     --ignorefile "$REPO/.dockerignore" --ha=false --remote-only
   check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
+  check_install_closed "$stage"
+}
+
+# The install page and builds open only behind a personal install link (PM-674): after each website deploy, the public
+# addresses of the staged files (and the old page) must not serve them, as anyone sees them through Cloudflare. A 200
+# here is usually an old copy in Cloudflare's cache: purge those URLs.
+check_install_closed() {
+  local stage="$1" f code bad=""
+  for f in index.html manifest.plist $(cd "$stage" 2>/dev/null && ls *.ipa *.apk 2>/dev/null); do
+    code="$(curl -sS -m 30 --retry 3 --retry-delay 5 -o /dev/null -w '%{http_code}' "$WEB_URL/install/$f")" || { bad+=" $f(unreachable)"; continue; }
+    case "$code" in 404|307|308) ;; *) bad+=" /install/$f($code)" ;; esac
+  done
+  [ -z "$bad" ] || die "public install files still answer:$bad. Purge these URLs in Cloudflare and check again"
+  say "install files closed: only personal install links open them"
 }
 
 # The install guide and install page are never indexed (PM-663): after each website deploy, every address answers
@@ -387,7 +401,8 @@ check_never_indexed() {
   [ "$1" = with-install ] && paths="/install /install/index.html $paths"
   h="$(mktemp)"; body="$(mktemp)"
   for p in $paths; do
-    curl -sS -m 30 --retry 5 --retry-delay 5 --retry-all-errors -D "$h" -o "$body" "$WEB_URL$p" || { bad+=" $p(unreachable)"; continue; }
+    # -L: since PM-674 /install answers a redirect to the neutral /en/get page, which must say noindex too.
+    curl -sSL -m 30 --retry 5 --retry-delay 5 --retry-all-errors -D "$h" -o "$body" "$WEB_URL$p" || { bad+=" $p(unreachable)"; continue; }
     grep -Eqi '^x-robots-tag: *noindex, *nofollow' "$h" || bad+=" $p(header)"
     grep -Eqi '<meta name="robots" content="noindex, ?nofollow"' "$body" || bad+=" $p(meta)"
   done

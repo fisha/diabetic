@@ -2409,3 +2409,11 @@ loading spinner and retry banner): a hero with the time left (sensor) or the set
 device service reported. Not designed and left as is: no icon per row, no per-source artwork, no link from the sheet to
 the device connection screen.
 
+## Personal install links (PM-674, 29 Nov 2026, Guy asked)
+
+Not in the design: the neutral "This link is not active" page shown for the old /get and /install addresses and any
+wrong link (built from the /get page's shell: title, lead, one line with hello@stedio.io), and the admin profile's
+"Install link" card (built from the profile's existing card, small text and secondary buttons, with the existing
+confirm dialog for "New link"). The guide pages lost their sign-up step and gained three "Good to know" lines (install
+page link, "only for you", the other phone's steps).
+
