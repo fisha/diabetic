@@ -980,6 +980,17 @@
             ],
             "title": "Persona"
           },
+          "phone_platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Platform"
+          },
           "platform": {
             "anyOf": [
               {

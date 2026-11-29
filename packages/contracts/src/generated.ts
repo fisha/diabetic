@@ -5756,6 +5756,8 @@ export interface components {
             last_sign_in_at?: string | null;
             /** Persona */
             persona?: string | null;
+            /** Phone Platform */
+            phone_platform?: string | null;
             /** Platform */
             platform?: string | null;
             /** Readings 14D */
