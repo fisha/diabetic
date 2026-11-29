@@ -29,6 +29,20 @@ from individuals (B2C): the website sign-up asks "Who are you joining for?" (`us
 export "Y" now `how_you_joined`), the demo form has a "Just me" audience (`person`, no organization), and Admin Users and
 Demo requests show a B2B/B2C tag and a filter. Privacy `2026-11-29T18:00:00Z`.
 
+29 Nov 2026 (Jira PM-672, lawyer PM-673, thread "Add liability waiver to terms of use"): Guy asked that the Terms say the
+user has no claim against Stedio, medical, technological or other, that Stedio is not a medical device, relies on the
+pump and sensor data from their makers and operators, and that only the care team is to be relied on; and that we can
+always see when each user read and accepted the terms. Terms (en, he): new section "Your acknowledgement and waiver of
+claims", "Disclaimers and limitation of liability" rewritten (as is, no warranties, cap), "Severability and the whole
+agreement", a line in "Changes" on the kept record; all "to the maximum extent permitted by law" with a carve-out for
+what cannot be waived. Terms and privacy share version 2026-11-29T18:00:00Z with PM-670/671, so one re-accept. What was
+recorded already: every acceptance as an append-only `consents` row with the version, device time and server time;
+but it was deleted with the account and not shown in admin. Now each row also keeps `source` (onboarding, update,
+settings, whatsapp) and `user_agent` (no IP); deleting an account (own or admin) first copies its rows to
+`acceptance_proofs` (email only as SHA-256, kept 7 years, worker purge); the admin user profile has a "Terms and
+consents" card with the whole history and whether the version in force is accepted; `POST /admin/acceptance-proofs`
+finds a deleted account's proof by email (API only, no screen). Privacy lines (en, he): legal basis, retention, admin
+access. Checked: API tests incl. new `test_acceptance_proof.py`, web tsc/eslint/tests, i18n tests. Deploy: API then web.
 29 Nov 2026 (Jira PM-666, thread "Redesign sign-in and sign-up pages"): Guy said the website sign-in and sign-up looked
 plain and not marketing-like, and that "Join the waiting list" should go straight to sign-up and ask iPhone or Android.
 Both pages now share `AuthShell` (apps/web `src/components/auth/`, `styles/auth.css`): the form beside a brand panel in

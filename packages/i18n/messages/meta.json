@@ -3464,6 +3464,146 @@
     ],
     "note": "Admin user profile, WhatsApp number (Guy, 27 Nov 2026, PM-632)."
   },
+  "wd.pr_legal": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_in_force": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_current": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_pending": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_terms": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_privacy": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_ai": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_service": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_training": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_k_whatsapp": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_agreed": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_withdrawn": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_version": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_times": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_src_onboarding": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_src_update": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_src_settings": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_src_whatsapp": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_none": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
+  "wd.pr_lg_kept": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: history of Terms, Privacy Policy and consent acceptances, as proof (Guy, 29 Nov 2026, PM-672)."
+  },
   "wd.pr_wa_off": {
     "board": "WebDashboard",
     "review": [

@@ -168,5 +168,7 @@ export type AdminSupportOut = S['AdminSupportOut'];
 export type AdminProfileOut = S['AdminProfileOut'];
 export type AdminWhatsAppOut = S['AdminWhatsAppOut'];
 export type AdminWhatsAppNumberOut = S['AdminWhatsAppNumberOut'];
+export type AdminConsentOut = S['AdminConsentOut'];
+export type AdminProofOut = S['AdminProofOut'];
 export type PasswordResetOut = S['PasswordResetOut'];
 export type TargetOut = S['TargetOut'];
