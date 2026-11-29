@@ -41,6 +41,12 @@ choice needed. Strings `web.side_*`. Checked: web and i18n tests, tsc, eslint, p
 API test server (admin and clinic, EN/HE, day/night, keyboard, reload, phone). Screenshots: project files
 side-menu-pm667/. Regulatory and privacy: pass. Deploy: web.
 
+29 Nov 2026 (Jira PM-669, web #150, same thread): Guy asked for the footer languages at the other side of the links row
+and never under the round help button. The links row spans the footer, the language pair sits at its far end (right
+in English, left in Hebrew), the footer keeps 112 px at the bottom so the widget's corner stays clear at the end of the
+page, and `scroll-padding-bottom` keeps keyboard focus clear of it. Checked: web tests, tsc, eslint, 16 local
+screenshots (1440/1024/390/320, en/he, day/night) with a widget stand-in, no overlap. Deploy: web.
+
 29 Nov 2026 (Jira PM-665, web #144, thread "Put language switch in footer links row"): Guy asked for English and
 Hebrew in the website footer to sit in the same row as the footer links. `LangSwitch` moved into the footer nav as its
 last item (`.foot-langs` keeps the pair together when the row wraps). No copy change. Checked: web tests, tsc, eslint,
