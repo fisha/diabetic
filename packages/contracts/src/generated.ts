@@ -80,6 +80,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/acceptance-proofs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Acceptance Proofs
+         * @description The kept proof of a deleted account's acceptances (PM-672), found by the email it used: the server compares hashes,
+         *     so the address is never stored. A POST so the address stays out of URLs and access logs. Admins only.
+         */
+        post: operations["acceptance_proofs_admin_acceptance_proofs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/analytics": {
         parameters: {
             query?: never;
@@ -5606,6 +5627,32 @@ export interface components {
             /** Time Zone */
             time_zone: string | null;
         };
+        /**
+         * AdminConsentOut
+         * @description One record of the Terms, the Privacy Policy or a consent (PM-672): the proof of what was agreed and when.
+         */
+        AdminConsentOut: {
+            /**
+             * Given At
+             * Format: date-time
+             */
+            given_at: string;
+            /** Granted */
+            granted: boolean;
+            /** Kind */
+            kind: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Source */
+            source: string | null;
+            /** User Agent */
+            user_agent: string | null;
+            /** Version */
+            version: string | null;
+        };
         /** AdminDeleteIn */
         AdminDeleteIn: {
             /** Confirm Email */
@@ -5626,6 +5673,11 @@ export interface components {
             app_language: string | null;
             /** Approved At */
             approved_at: string | null;
+            /**
+             * Consents
+             * @default []
+             */
+            consents: components["schemas"]["AdminConsentOut"][];
             /**
              * Created At
              * Format: date-time
@@ -5656,6 +5708,13 @@ export interface components {
             last_sign_in_at: string | null;
             /** Last Sign In Via */
             last_sign_in_via: string | null;
+            /**
+             * Legal Current
+             * @default {}
+             */
+            legal_current: {
+                [key: string]: string;
+            };
             /** Persona */
             persona: string | null;
             /** Phone Platform */
@@ -5671,6 +5730,46 @@ export interface components {
             /** Time Zone */
             time_zone: string | null;
             whatsapp?: components["schemas"]["AdminWhatsAppOut"] | null;
+        };
+        /** AdminProofLookupIn */
+        AdminProofLookupIn: {
+            /** Email */
+            email: string;
+        };
+        /** AdminProofOut */
+        AdminProofOut: {
+            /** Account Created At */
+            account_created_at: string | null;
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /**
+             * Deleted At
+             * Format: date-time
+             */
+            deleted_at: string;
+            /**
+             * Given At
+             * Format: date-time
+             */
+            given_at: string;
+            /** Granted */
+            granted: boolean;
+            /** Kind */
+            kind: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Source */
+            source: string | null;
+            /** User Agent */
+            user_agent: string | null;
+            /** Version */
+            version: string | null;
         };
         /** AdminSupportOut */
         AdminSupportOut: {
@@ -12386,6 +12485,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SimilarOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    acceptance_proofs_admin_acceptance_proofs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminProofLookupIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminProofOut"][];
                 };
             };
             /** @description Validation Error */

@@ -454,6 +454,73 @@
         "title": "AdminClientDeviceOut",
         "type": "object"
       },
+      "AdminConsentOut": {
+        "description": "One record of the Terms, the Privacy Policy or a consent (PM-672): the proof of what was agreed and when.",
+        "properties": {
+          "given_at": {
+            "format": "date-time",
+            "title": "Given At",
+            "type": "string"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "kind",
+          "granted",
+          "version",
+          "given_at",
+          "recorded_at",
+          "source",
+          "user_agent"
+        ],
+        "title": "AdminConsentOut",
+        "type": "object"
+      },
       "AdminDeleteIn": {
         "properties": {
           "confirm_email": {
@@ -522,6 +589,14 @@
               }
             ],
             "title": "Approved At"
+          },
+          "consents": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AdminConsentOut"
+            },
+            "title": "Consents",
+            "type": "array"
           },
           "created_at": {
             "format": "date-time",
@@ -616,6 +691,14 @@
               }
             ],
             "title": "Last Sign In Via"
+          },
+          "legal_current": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Legal Current",
+            "type": "object"
           },
           "persona": {
             "anyOf": [
@@ -712,6 +795,113 @@
           "tickets"
         ],
         "title": "AdminProfileOut",
+        "type": "object"
+      },
+      "AdminProofLookupIn": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "AdminProofLookupIn",
+        "type": "object"
+      },
+      "AdminProofOut": {
+        "properties": {
+          "account_created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Created At"
+          },
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "title": "Deleted At",
+            "type": "string"
+          },
+          "given_at": {
+            "format": "date-time",
+            "title": "Given At",
+            "type": "string"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "kind",
+          "granted",
+          "version",
+          "given_at",
+          "recorded_at",
+          "source",
+          "user_agent",
+          "account_id",
+          "account_created_at",
+          "deleted_at"
+        ],
+        "title": "AdminProofOut",
         "type": "object"
       },
       "AdminSupportOut": {
@@ -19386,6 +19576,57 @@
         "summary": "Similar Workouts",
         "tags": [
           "daily"
+        ]
+      }
+    },
+    "/admin/acceptance-proofs": {
+      "post": {
+        "description": "The kept proof of a deleted account's acceptances (PM-672), found by the email it used: the server compares hashes,\nso the address is never stored. A POST so the address stays out of URLs and access logs. Admins only.",
+        "operationId": "acceptance_proofs_admin_acceptance_proofs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminProofLookupIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminProofOut"
+                  },
+                  "title": "Response Acceptance Proofs Admin Acceptance Proofs Post",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Acceptance Proofs",
+        "tags": [
+          "admin"
         ]
       }
     },
