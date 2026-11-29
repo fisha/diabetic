@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-660, api #329, thread "Fix sensor lifetime for Simplera users"): a tester with a MiniMed pump
+and a 7-day Simplera sensor saw "Sensor: Ends in 10 days" on Overview. For CareLink the row, the sensor sheet, the
+sensor-ending reminder and the mentor take the pump's own `sensorDurationHours`, which `pump_status` accepted up to 384
+hours; the only way to 240+ hours is that value, so an earlier poll sent an out-of-range one (255 is the pump's
+"unknown", 10.6 days). Her stored status read correctly afterwards (read-only check, Guy's OK). Fix for all users: a time
+left longer than a whole sensor life (7 days + 2 h warm-up; every MiniMed-read sensor is rated 7 days) is dropped; then
+CareLink uses the pump's own warm-up start plus the rated days, labeled an estimate, like Libre and Tandem (797/798 no
+longer count as a start). Checked: API tests. Deploy: API only (no app change).
+
 28 Nov 2026 (Jira PM-659, api #328, web #139, thread "Fix app update link to use stedio.io"): the app's "new
 version to install" link opened https://stedio-web.fly.dev/install/index.html. Cause: `GET /app/version` read the
 `STEADY_APP_INSTALL_URL` fly secret, staged before the stedio.io move (PM-451) and never updated (`stedio-fly secrets`
