@@ -11,9 +11,10 @@ verified only against test stand-ins or not at all. See `docs/integration-status
 29 Nov 2026 (Jira PM-664, web #143, thread "Show mentor chats on website"): Guy asked the website to show that Stedio
 is a mentor that texts first, in the chat people already use, with chat windows and no people. New home page section
 `#texts` after the photo band: "A mentor that texts you first", two chat windows in phone frames drawn in HTML (`Chats`
-component, neutral messenger look in brand colours, no third-party logo or look): a meal photo with a carb and
-nutrition estimate and a portion correction, and the before-lunch check-in with yesterday's look-back on the person's
-own range (the PM-532 WhatsApp line). Both are WhatsApp features today; no iMessage (Stedio has no such channel). The
+component). Guy asked for both channels: one window is the Stedio app chat (a meal told in words becomes a carb and
+nutrition estimate with a card to save it, as in the app today), the other a WhatsApp-style chat in a neutral look in
+brand colours, no third-party logo or look (the before-lunch check-in with yesterday's look-back on the person's own
+range, the PM-532 WhatsApp-only line, then a meal photo and its estimate). No iMessage (Stedio has no such channel). The
 plate image is the demo's illustrated plate for now. `web.tx_*` in English and Hebrew. Waiting on Guy's OK of the
 screenshots (project files website-pm664/) before deploy. Checked: i18n and web tests, tsc, eslint, Playwright 1440 and
 390 wide, EN/HE, day/night. Deploy: web, after Guy's OK.

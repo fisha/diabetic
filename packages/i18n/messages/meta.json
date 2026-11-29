@@ -25839,7 +25839,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_h": {
     "board": "Website",
@@ -25847,7 +25847,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_b": {
     "board": "Website",
@@ -25855,7 +25855,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_status": {
     "board": "Website",
@@ -25863,7 +25863,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_today": {
     "board": "Website",
@@ -25871,7 +25871,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_input": {
     "board": "Website",
@@ -25879,7 +25879,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_you": {
     "board": "Website",
@@ -25887,7 +25887,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_mentor": {
     "board": "Website",
@@ -25895,7 +25895,31 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx_app": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx_wa": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx_app_input": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_cap": {
     "board": "Website",
@@ -25903,15 +25927,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
-  },
-  "web.tx1_photo": {
-    "board": "Website",
-    "review": [
-      "translation",
-      "copy"
-    ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_m1": {
     "board": "Website",
@@ -25919,7 +25935,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_m2": {
     "board": "Website",
@@ -25927,7 +25943,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_m3": {
     "board": "Website",
@@ -25935,15 +25951,31 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
-  "web.tx1_m4": {
+  "web.tx1_card_t": {
     "board": "Website",
     "review": [
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx1_card_c": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx1_card_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_at1": {
     "board": "Website",
@@ -25951,7 +25983,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx1_at2": {
     "board": "Website",
@@ -25959,7 +25991,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_cap": {
     "board": "Website",
@@ -25967,7 +25999,15 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
+  },
+  "web.tx2_photo": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_m1": {
     "board": "Website",
@@ -25975,7 +26015,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_m2": {
     "board": "Website",
@@ -25983,7 +26023,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_m3": {
     "board": "Website",
@@ -25991,7 +26031,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_at1": {
     "board": "Website",
@@ -25999,7 +26039,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx2_at2": {
     "board": "Website",
@@ -26007,7 +26047,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.tx_note": {
     "board": "Website",
@@ -26015,7 +26055,7 @@
       "translation",
       "copy"
     ],
-    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): things Stedio does today on WhatsApp; look-back on the person own data only, never a forecast, dose or cause"
+    "note": "Chat windows on the home page (PM-664, Guy 29 Nov 2026): one Stedio app chat, one WhatsApp chat, each showing only what that channel does today; look-back on the person own data only (WhatsApp), never a forecast, dose or cause"
   },
   "web.dm_clinic_h": {
     "board": "Website",
