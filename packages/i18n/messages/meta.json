@@ -25730,6 +25730,102 @@
     ],
     "note": "Clinics section and demo clinic view (PM-275, Guy 19 Nov 2026)"
   },
+  "web.why_h": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_1_t": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_1_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_2_t": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_2_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_3_t": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_3_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_4_t": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_4_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_5_t": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
+  "web.why_5_b": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
+  },
   "web.dm_clinic_h": {
     "board": "Website",
     "review": [
