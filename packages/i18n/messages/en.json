@@ -5366,7 +5366,6 @@
   "ad.si_go": "Sign in",
   "ad.si_forgot": "Forgot your password?",
   "ad.si_new": "New to Stedio?",
-  "ad.si_create": "Create an account",
   "ad.si_opening": "Opening…",
   "ad.si_open_fail": "This could not be opened. Try again.",
   "ad.si_retry": "Try again",
@@ -5593,5 +5592,19 @@
   "yg.own_remove_t": "Remove this challenge?",
   "yg.own_keep": "Keep",
   "wdg.mode_until": "until {t}",
-  "wdg.mode_since": "since {t}"
+  "wdg.mode_since": "since {t}",
+  "au.in_t": "Welcome back",
+  "au.join": "Join the waiting list",
+  "au.up_t": "Join the waiting list",
+  "au.up_b": "Stedio is free while we’re on a waiting list. Create your account and we’ll email you as soon as it’s approved.",
+  "au.phone_q": "Which phone do you use?",
+  "au.phone_b": "So we send you the right app.",
+  "au.phone_first": "Choose your phone to continue.",
+  "au.iphone": "iPhone",
+  "au.android": "Android",
+  "au.closed": "Sign-up with email isn’t open yet. Continue with Apple or Google to join the waiting list.",
+  "au.pwh": "At least 10 characters",
+  "au.create": "Create account",
+  "au.have": "Already have an account?",
+  "wd.pr_phone": "Phone"
 }

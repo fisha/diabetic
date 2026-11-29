@@ -847,6 +847,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/phone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Phone
+         * @description PM-666 (Guy, 29 Nov 2026): which phone the person uses, iPhone or Android, asked on the website's sign-up so the
+         *     team knows which test build to send when the account is approved. Under /auth/ so a waiting account can answer.
+         */
+        put: operations["set_phone_auth_phone_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/refresh": {
         parameters: {
             query?: never;
@@ -5614,6 +5635,8 @@ export interface components {
             last_sign_in_via: string | null;
             /** Persona */
             persona: string | null;
+            /** Phone Platform */
+            phone_platform?: string | null;
             /** Readings 14D */
             readings_14d: number;
             /** Region */
@@ -9864,6 +9887,17 @@ export interface components {
             /** Visit Questions */
             visit_questions?: string[];
         };
+        /**
+         * PhoneIn
+         * @description PM-666: the phone the person uses, from the website's sign-up (the waitlist).
+         */
+        PhoneIn: {
+            /**
+             * Phone
+             * @enum {string}
+             */
+            phone: "iphone" | "android";
+        };
         /** PhotoOut */
         PhotoOut: {
             /**
@@ -13724,6 +13758,37 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Me"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_phone_auth_phone_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhoneIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

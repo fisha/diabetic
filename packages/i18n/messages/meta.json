@@ -34383,13 +34383,6 @@
     ],
     "note": "Admin dashboard, website sign-in and organizations (PM-592..595, Guy 26 Nov 2026)."
   },
-  "ad.si_create": {
-    "board": "WebDashboard",
-    "review": [
-      "translation"
-    ],
-    "note": "Admin dashboard, website sign-in and organizations (PM-592..595, Guy 26 Nov 2026)."
-  },
   "ad.si_opening": {
     "board": "WebDashboard",
     "review": [
@@ -36912,5 +36905,103 @@
       "translation"
     ],
     "note": "Temp target start time when the pump gives no end (Tandem Exercise), same places: {t} is a clock time (PM-656)."
+  },
+  "au.in_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.join": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.up_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.up_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.phone_q": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.phone_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.phone_first": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.iphone": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.android": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.closed": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.pwh": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.create": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "au.have": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Website sign-in and sign-up (PM-666, Guy 29 Nov 2026)."
+  },
+  "wd.pr_phone": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin user profile: iPhone or Android from the website sign-up (PM-666)."
   }
 }

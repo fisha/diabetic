@@ -8,6 +8,19 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-666, thread "Redesign sign-in and sign-up pages"): Guy said the website sign-in and sign-up looked
+plain and not marketing-like, and that "Join the waiting list" should go straight to sign-up and ask iPhone or Android.
+Both pages now share `AuthShell` (apps/web `src/components/auth/`, `styles/auth.css`): the form beside a brand panel in
+the home page's washes (companion, the home headline, three "Why Stedio" titles), language and day/night in the corner,
+form first on a phone, footer with the not-a-medical-device line. Apple and Google buttons match (Apple white at night).
+New website sign-up `/[locale]/signup` (served on app.stedio.io, `lib/hosts.ts`): asks the phone first (the sign-up
+buttons stay inert until then), then Apple, Google, or email when the server opens it, with the waiting-list note
+otherwise; after sign-up the answer is saved (`PUT /auth/phone`, `users.phone_platform`, migration e6f0a2c4b8d1) and the
+app opens as after any website sign-in. Every "Join the waiting list" button and the /get sign-up step open it; the
+sign-in page links to it. Admin user profile shows the phone; it is in the data export (section "phone_you_use").
+Privacy 2026-11-29T14:00:00Z adds the line (en + he), so everyone re-accepts. Checked: API tests, web tsc, lint, tests,
+i18n tests, next build, Playwright end to end (sign-up with Android saved on a waiting account, sign-in error and
+success), screenshots EN/HE, 1440/390, day/night (project files signin-pm666/). Deploy: API then web.
 29 Nov 2026 (Jira PM-667, web #146, thread "Add collapsible side menu to admin and clinics"): Guy asked that the
 admin, the clinics and every other side menu can collapse and expand. One shared control (`apps/web/src/components/
 SideMenu.tsx`, `src/styles/side.css`) in the admin dashboard, the clinic dashboard and the personal pages an admin views:
