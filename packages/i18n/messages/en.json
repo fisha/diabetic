@@ -3057,7 +3057,7 @@
   "web.c_dev_opt": "Optional. Stedio works fine without a device too.",
   "web.c_pv_b": "See what the mentor remembers, and export or delete everything at any time.",
   "web.m_talk_t": "Just talk to it",
-  "web.m_talk_b": "Tap, talk or type: your mentor is with you every day, all day. Ask about a meal, a glucose reading or a rough day, and pick up right where you left off. It listens only while the mic is on.",
+  "web.m_talk_b": "Tap, talk or type: your mentor is with you every day, all day. Ask about a meal, a glucose reading or a rough day, and pick up right where you left off.",
   "web.m_photo_t": "Meal ready? Snap it for an estimate",
   "web.m_photo_b": "By voice, text or photo: carbs and nutrition, estimated in a moment. Stedio lists each food with its amount, and you check it before you save.",
   "web.m_scr_photo": "Check the foods after a meal photo: grilled salmon, brown rice and a green salad, each with an estimated amount and carbs, and Save meal",
