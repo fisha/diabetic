@@ -5857,6 +5857,28 @@
             ],
             "title": "End Mgdl"
           },
+          "entered_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered G"
+          },
+          "estimate_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate G"
+          },
           "factor_high": {
             "anyOf": [
               {
@@ -5922,7 +5944,8 @@
               "heat_glucose",
               "prev_steps_glucose",
               "weekend_glucose",
-              "best_days"
+              "best_days",
+              "meal_gap"
             ],
             "title": "Kind",
             "type": "string"
@@ -5948,6 +5971,18 @@
               }
             ],
             "title": "Lows"
+          },
+          "meal_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal At"
           },
           "of": {
             "title": "Of",

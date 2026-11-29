@@ -7655,6 +7655,10 @@ export interface components {
             } | null;
             /** End Mgdl */
             end_mgdl?: number | null;
+            /** Entered G */
+            entered_g?: number | null;
+            /** Estimate G */
+            estimate_g?: number | null;
             /** Factor High */
             factor_high?: number | null;
             /** Factor Low */
@@ -7667,11 +7671,13 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "food" | "late_meal" | "suspend" | "high_alert" | "auto_exit" | "timing_good" | "range_good" | "activity_gap" | "activity_good" | "carb_gap" | "meal_time" | "late_rise" | "workout" | "set_interval" | "set_overdue" | "sensor_short" | "sleep_glucose" | "steps_glucose" | "rhr_glucose" | "heat_glucose" | "prev_steps_glucose" | "weekend_glucose" | "best_days";
+            kind: "food" | "late_meal" | "suspend" | "high_alert" | "auto_exit" | "timing_good" | "range_good" | "activity_gap" | "activity_good" | "carb_gap" | "meal_time" | "late_rise" | "workout" | "set_interval" | "set_overdue" | "sensor_short" | "sleep_glucose" | "steps_glucose" | "rhr_glucose" | "heat_glucose" | "prev_steps_glucose" | "weekend_glucose" | "best_days" | "meal_gap";
             /** Label */
             label?: string | null;
             /** Lows */
             lows?: number | null;
+            /** Meal At */
+            meal_at?: string | null;
             /** Of */
             of: number;
             /** Other Mgdl */
