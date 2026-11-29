@@ -8,6 +8,10 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
+another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
+the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,
+Pixel 7; en + he): every tap shows only its own tab. Web #158 merged; ships with a web deploy.
 29 Nov 2026 (Jira PM-678, thread "Stop mobile site jumping to tabs"): on phones stedio.io jumped down to the "As simple
 as a conversation" tabs right after load. `Story.tsx` kept the open tab chip visible with `scrollIntoView`, which on
 mount (tab 0, pinned phone layout) also scrolled the window. It now scrolls only the tab row sideways (`scrollLeft`).
