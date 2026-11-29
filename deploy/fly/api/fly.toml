@@ -38,6 +38,11 @@ swap_size_mb = 512
   # Forecast training runs only on the separate trainer Machine (PM-601, Guy 27 Nov 2026: training must never slow the
   # server for users). The worker here keeps the light steps (estimate every 30 min, scoring). Rollback: 'false'.
   STEADY_FORECAST_TRAIN_REMOTE = 'true'
+  # Meal photos in the private Cloudflare R2 bucket stedio-meals (PM-671, Guy 29 Nov 2026). Not secrets: the bucket is
+  # private and needs the key pair, which only fly secrets hold (STEADY_R2_ACCESS_KEY_ID, STEADY_R2_SECRET_ACCESS_KEY,
+  # from a token scoped to this bucket only). Until both secrets are set, photos stay in STEADY_MEDIA_DIR as before.
+  STEADY_R2_ENDPOINT = 'https://a1ab04bbd1e99c8813546d00114c85d2.r2.cloudflarestorage.com'
+  STEADY_R2_BUCKET = 'stedio-meals'
   # Every other setting is a Fly secret, filled from services/api/.env by scripts/fly/stedio-fly secrets
   # (STEADY_DATABASE_URL points at stedio-db.internal).
 
