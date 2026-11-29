@@ -8656,6 +8656,111 @@
         "title": "InsightsOut",
         "type": "object"
       },
+      "InstallLinkActionIn": {
+        "properties": {
+          "email": {
+            "default": false,
+            "title": "Email",
+            "type": "boolean"
+          },
+          "new": {
+            "default": false,
+            "title": "New",
+            "type": "boolean"
+          }
+        },
+        "title": "InstallLinkActionIn",
+        "type": "object"
+      },
+      "InstallLinkActionOut": {
+        "properties": {
+          "emailed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emailed"
+          },
+          "link": {
+            "$ref": "#/components/schemas/InstallLinkAdminOut"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "title": "InstallLinkActionOut",
+        "type": "object"
+      },
+      "InstallLinkAdminOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "downloads": {
+            "title": "Downloads",
+            "type": "integer"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "page_url": {
+            "title": "Page Url",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "page_url",
+          "created_at",
+          "last_used_at",
+          "downloads"
+        ],
+        "title": "InstallLinkAdminOut",
+        "type": "object"
+      },
+      "InstallLinkOut": {
+        "properties": {
+          "platform": {
+            "anyOf": [
+              {
+                "enum": [
+                  "iphone",
+                  "android"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "title": "InstallLinkOut",
+        "type": "object"
+      },
       "InsulinData": {
         "additionalProperties": false,
         "properties": {
@@ -20925,7 +21030,7 @@
     },
     "/admin/users/{user_id}/approve": {
       "post": {
-        "description": "Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it. Approving twice changes nothing.",
+        "description": "Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it, with the person's personal install link\n(PM-674), made here. Approving twice changes nothing.",
         "operationId": "approve_admin_users__user_id__approve_post",
         "parameters": [
           {
@@ -20967,6 +21072,118 @@
           }
         ],
         "summary": "Approve",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/users/{user_id}/install-link": {
+      "get": {
+        "description": "The person's personal install link (PM-674), for the user card's Copy. An account approved before PM-674 gets\nits link here. A waitlisted or demo account has none.",
+        "operationId": "install_link_admin_users__user_id__install_link_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallLinkAdminOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "not_approved"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Install Link",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "description": "A new link (the old one stops working at once) and/or the link emailed to the person again.",
+        "operationId": "install_link_action_admin_users__user_id__install_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallLinkActionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallLinkActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "not_approved"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Install Link Action",
         "tags": [
           "admin"
         ]
@@ -21121,7 +21338,7 @@
     },
     "/app/version": {
       "get": {
-        "description": "Public: it says only which build number is newest and where to install it.",
+        "description": "Which build number is newest and, for a signed-in approved tester, where to install it: their own install page\n(PM-674, Guy 29 Nov 2026). Without a sign-in, or for an account that may not install, there is no install link, so\nthe public answer says nothing about where the builds are. An account approved before PM-674 gets its link here\nthe first time its app asks.",
         "operationId": "version_app_version_get",
         "responses": {
           "200": {
@@ -21135,6 +21352,11 @@
             "description": "Successful Response"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Version",
         "tags": [
           "app"
@@ -21371,7 +21593,7 @@
         ]
       },
       "post": {
-        "description": "The person's registration link: the open one they already have, or a new one. One link per account.",
+        "description": "The person's registration link: the open one they already have, or a new one. One link per account. Only for an\naccount that may install (PM-674): the install guide now opens from the personal install link, after approval.",
         "operationId": "add_ios_device_auth_ios_device_post",
         "responses": {
           "200": {
@@ -29451,6 +29673,153 @@
         "summary": "Set State",
         "tags": [
           "insights"
+        ]
+      }
+    },
+    "/install-links/{token}": {
+      "get": {
+        "description": "Whether the token is a live link. `use=download` when the website is about to hand out a build: counted, so the\nadmin sees a link that downloads far more than one person would.",
+        "operationId": "check_install_links__token__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "use",
+            "required": false,
+            "schema": {
+              "default": "page",
+              "enum": [
+                "page",
+                "download"
+              ],
+              "title": "Use",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallLinkOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check",
+        "tags": [
+          "install"
+        ]
+      }
+    },
+    "/install-links/{token}/ios-device": {
+      "get": {
+        "description": "Where the tester's iPhone stands (as GET /auth/ios-device), for the account the link belongs to.",
+        "operationId": "ios_device_install_links__token__ios_device_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IosDeviceOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ios Device",
+        "tags": [
+          "install"
+        ]
+      },
+      "post": {
+        "description": "The tester's Expo registration link (as POST /auth/ios-device).",
+        "operationId": "add_ios_device_install_links__token__ios_device_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IosDeviceOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "expo_unavailable"
+          },
+          "503": {
+            "description": "expo_unconfigured"
+          }
+        },
+        "summary": "Add Ios Device",
+        "tags": [
+          "install"
         ]
       }
     },
