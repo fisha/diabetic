@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-734, thread "Remove routine and memory screen from Settings"): Guy: the "Routine, check-ins and
+memory" screen holds important data but need not be shown. The Settings row, `/routine` and `/routine/first-days` are
+gone with their views, dev previews and tests. Nothing is lost for the mentor: routine, follow-ups, memories and the
+learning loops are unchanged on the server. The choices that lived only there moved unchanged: check-in frequency,
+check-in quiet hours and Fewer nudges to Settings > Notifications (its row opened the removed screen), Remember things
+to Settings > Privacy, AI & data. The person's right to see and delete memories now goes through the mentor (new
+`forget` tool, one or all, only on request) and the export (new `what_the_mentor_remembers.csv`, which the privacy
+policy already promised); a new `stop_follow_up` tool cancels a reminder or check-in on request. Privacy policy text
+unchanged. Web-export check (en light, he dark): row gone, Fewer nudges, frequency and memory switch save. Deploy API
+before the OTA.
+
 30 Nov 2026 (Jira PM-732, thread "Send approval email in user's language"): Guy got the approval email as a Hebrew
 user in English and Hebrew together, laid out right to left (",Hi"). The approval and install-link emails were
 hard-coded bilingual, and the API did not know a waitlisted account's language. Now every account email is in one

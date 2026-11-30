@@ -99,24 +99,8 @@ const server = http.createServer((req, res) => {
       ok(`${lang}-${scheme} no Increase contrast`, !a11y.includes(he ? 'הגברת ניגודיות' : 'Increase contrast') && a11y.includes(he ? 'גודל טקסט' : 'Text size'));
       await page.screenshot({ path: path.join(out, `${lang}-${scheme}-00d-accessibility.png`) });
       await page.goBack().catch(() => null); await page.waitForTimeout(2500);
-      await page.getByText(he ? 'שגרה, בדיקות וזיכרון' : 'Routine, check-ins and memory', { exact: true }).last().click(); await page.waitForTimeout(4000);
-      const head = page.getByText(he ? 'פעילות וכושר' : 'Activity & fitness', { exact: true }).first();
-      await head.scrollIntoViewIfNeeded().catch(() => null); await page.waitForTimeout(600);
-      const steps = page.getByRole('heading', { name: he ? 'צעדים' : 'Steps', exact: true }).last();
-      const row = page.getByText(/A usual day:|יום רגיל:/).last();
-      const fs1 = await steps.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) * 1000 + parseInt(getComputedStyle(e).fontWeight, 10)).catch(() => 0);
-      const fs2 = await row.evaluate((e) => parseFloat(getComputedStyle(e).fontSize) * 1000 + parseInt(getComputedStyle(e).fontWeight, 10)).catch(() => 0);
-      ok(`${lang}-${scheme} block heading stronger than its rows`, fs1 > fs2 && fs1 >= Math.floor(fs2 / 1000) * 1000, `${fs1} vs ${fs2}`);
-            await steps.evaluate((e) => e.scrollIntoView({ block: 'start' })); await page.evaluate(() => window.scrollBy(0, -140)); await page.waitForTimeout(500);
-      // Scroll the screen's own scroller so the card starts near the top.
-      await steps.evaluate((e) => { let p = e.parentElement; while (p && !(p.scrollHeight > p.clientHeight + 10 && getComputedStyle(p).overflowY !== 'visible')) p = p.parentElement; if (p) p.scrollTop += e.getBoundingClientRect().top - 170; });
-      await page.waitForTimeout(600);
-      await page.screenshot({ path: path.join(out, `${lang}-${scheme}-01-routine-activity.png`) });
-      await steps.evaluate((e) => { let p = e.parentElement; while (p && !(p.scrollHeight > p.clientHeight + 10 && getComputedStyle(p).overflowY !== 'visible')) p = p.parentElement; if (p) p.scrollTop += 560; });
-      await page.waitForTimeout(600);
-      await page.screenshot({ path: path.join(out, `${lang}-${scheme}-02-routine-activity-more.png`) });
-
-      await page.goBack().catch(() => null); await page.waitForTimeout(2500);
+      // PM-734 (30 Nov 2026): the Routine, check-ins and memory row is gone from Settings.
+      ok(`${lang}-${scheme} routine row gone`, (await page.getByText(he ? 'שגרה, בדיקות וזיכרון' : 'Routine, check-ins and memory', { exact: true }).count()) === 0);
       await page.getByText('WhatsApp', { exact: true }).last().click(); await page.waitForTimeout(3500);
       const note = await page.getByText(/in the last day|ביממה האחרונה/).count();
       ok(`${lang}-${scheme} WhatsApp note gone`, note === 0, String(note));
