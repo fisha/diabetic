@@ -45,6 +45,20 @@ on won't do, after a year or with memory/AI off; export section J; deleted with 
 `STEADY_UNSUPPORTED_FOLLOW_UP` (off: unlinked counts only) until the privacy line queued in `docs/legal-open-items.md`
 is released. Web: Admin > Mentor requests (mockup approved by Guy). Voice: through its delegation to the text tools
 only (voice prompt at its size limit). Evals not run.
+30 Nov 2026 (Jira PM-723 gap review, built as PM-726..730, thread "Find mentor request gaps"): Guy asked what people may
+ask the mentor that is not covered, then "תבנה את כל מה שמצאת". API: `mentor_numbers.py` + tool `my_numbers` (any period
+up to 90 days, compare with the period before or other dates, part of day; stretches of 15+ minutes below or above their
+own range; what the pump recorded: boluses by kind, pump modes, alarms with the device's words; A1c beside their sensor
+mean, no GMI; meter vs sensor per sensor); `mentor_patterns.py` + tool `my_patterns` (part of day, sensor day, set day,
+one named signal, good days, meals by slot ranked by their own rise after); `food_lookup` (Israeli MoH list with
+portions, USDA, barcode); reminders weekly, every 2-9 days and on a date ahead; `propose_medicine` (medicines habit);
+supplies keep pens, vials, strips, needles, ketone strips, glucagon and its expiry; knowledge cards fasting, yearly
+checks, menopause, thyroid/celiac, shift work, US and Israel coverage; prompt rules for numbers, food, sick days, travel
+letters and a caregiver sheet (left out of voice, which delegates); follower look-ups `shared_day`, `shared_numbers`,
+`shared_patterns` within the owner's scopes (never labs, memories, cycle or ill/stressed); `calendar_file` tool and
+`GET /calendar/{token}.ics` (signed 7-day token, masked in the access log); chart kind lows_by_day (resting
+heart rate and weight come from measure_by_day; no insulin chart). App: medicines card, repeat labels, lows chart. Out: dosing, prediction,
+thresholds, alarms, diagnosis, family summary. At risk: PM-733 (calendar token in URL). Evals not run.
 30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
 ("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
 carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing

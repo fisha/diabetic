@@ -13623,6 +13623,20 @@
       "translation"
     ]
   },
+  "rtn.weekly": {
+    "board": "Routine",
+    "review": [
+      "translation"
+    ],
+    "note": "A mentor reminder that repeats weekly (PM-728)."
+  },
+  "rtn.every_n_days": {
+    "board": "Routine",
+    "review": [
+      "translation"
+    ],
+    "note": "A mentor reminder that repeats every N days, N 2-9 (PM-728)."
+  },
   "rtn.day": {
     "board": "Localization",
     "review": [
@@ -37848,6 +37862,13 @@
       "translation"
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.lows_by_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "More mentor chart kinds (PM-730, Guy 30 Nov 2026: build everything you found). Generic bars."
   },
   "chart.days": {
     "board": "Companion",
