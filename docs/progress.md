@@ -8,6 +8,29 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-724, thread "Raise mentor daily messages to three"): Guy: "raise it to three, and the first
+message should not be at six but at 08:00, and offer the person to set another time through the mentor", for both
+WhatsApp and the app. API: the send policy budget is 3 a day (`brain/policy.BUDGET`, was 2; halving, stop after 4,
+fewer nudges unchanged). New `contact_time.py`: nothing Stedio starts on its own goes before 08:00 local, or the time
+the person chose (05:00-12:00, `ease_off` action `reach_from`); `policy.hold` answers "early". The 06:00 came from the
+WhatsApp morning note: prepared from 06:00 (`agents/prepare.MORNING_HOUR`) and sent at once since WhatsApp has no fixed
+night; `proactive.notes_due` now waits. The app's own check-ins wait for the time instead of being dropped. The first
+message Stedio starts carries a one-time offer to choose another time (WhatsApp text, the conversation copy of a mentor
+trigger, or a mentor line in the conversation after the app's first check-in push). The mentor sees the time in
+app_data settings; the export lists it. Evals not run. Ships with an API deploy only.
+30 Nov 2026 (Jira PM-722, thread "Track unsupported mentor requests and follow up"): Guy: when the mentor tells someone
+it can't do something, log it for the team, decide what to build, and when it's built the mentor tells that person once
+and offers to do it (app and WhatsApp). API `brain/unsupported.py` on the PM-716 path: `note_unanswered` topic
+`not_supported` (category + a few general English words, cleaned of addresses and long numbers) and any tool result
+`{"status": "not_supported", "missing"}` (the chart tools, PM-718; insulin and dose wording left out) add an ask to a
+grouped request (tables `feature_requests`, `feature_asks`). Admin `GET/PATCH /admin/mentor-requests`, merge; counts
+only, never who. Shipped needs English and Hebrew phrases; reach `answer_back` then sends one message per request
+(`built_back`, WhatsApp only if connected, else push into the conversation; caps, quiet hours, Fewer nudges), and the
+prompt line has the mentor act on a yes. Links to people only with memory and AI on, removed 48 h after the message,
+on won't do, after a year or with memory/AI off; export section J; deleted with the account. Held behind
+`STEADY_UNSUPPORTED_FOLLOW_UP` (off: unlinked counts only) until the privacy line queued in `docs/legal-open-items.md`
+is released. Web: Admin > Mentor requests (mockup approved by Guy). Voice: through its delegation to the text tools
+only (voice prompt at its size limit). Evals not run.
 30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
 ("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
 carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing
