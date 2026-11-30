@@ -72,9 +72,9 @@ const server = http.createServer((req, res) => {
           await api('/follow-ups/fewer-nudges', { method: 'DELETE', token: tk });
         }
       }
-      // The switch on Routine > Check-ins.
-      await page.goto(`${base}/routine?tab=checkins`); await page.waitForTimeout(3500);
-      await shot('02a-routine');
+      // The switch in Settings > Notifications (PM-734: the routine screen is gone).
+      await page.goto(`${base}/settings/notifications`); await page.waitForTimeout(3500);
+      await shot('02a-notifications');
       const sw = page.getByRole('switch', { name: T.title }).first();
       await sw.scrollIntoViewIfNeeded();
       await shot('02-switch-off');
@@ -84,16 +84,14 @@ const server = http.createServer((req, res) => {
       let st = (await api('/follow-ups/fewer-nudges', { token: tk })).json;
       const days = st.until ? (Date.parse(st.until) - Date.now()) / 86_400_000 : 0;
       ok(`${lang} ${scheme}: two weeks saved`, st.on === true && days > 13.9 && days < 14.1, JSON.stringify(st));
-      await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(500);
-      await shot('04-on-banner');
-      ok(`${lang} ${scheme}: banner shows`, (await page.getByText(T.off, { exact: true }).count()) > 0);
-      await page.getByText(T.off, { exact: true }).first().click(); await page.waitForTimeout(1500);
+      await shot('04-on');
+      ok(`${lang} ${scheme}: switch shows on`, (await sw.getAttribute('aria-checked')) === 'true');
+      await sw.click(); await page.waitForTimeout(1500);
       st = (await api('/follow-ups/fewer-nudges', { token: tk })).json;
-      ok(`${lang} ${scheme}: turned off from the banner`, st.on === false, JSON.stringify(st));
+      ok(`${lang} ${scheme}: turned off from the switch`, st.on === false, JSON.stringify(st));
       if (lang === 'en') {
         await page.getByRole('switch', { name: T.title }).first().click(); await page.waitForTimeout(800);
         await page.getByText('Until I turn it off', { exact: true }).last().click(); await page.waitForTimeout(1500);
-        ok('until turned off: banner words', (await page.getByText(T.onOff, { exact: true }).count()) > 0);
         st = (await api('/follow-ups/fewer-nudges', { token: tk })).json;
         ok('until turned off: saved', st.on === true && st.until === null, JSON.stringify(st));
         await page.getByRole('switch', { name: T.title }).first().click(); await page.waitForTimeout(1500);
