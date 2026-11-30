@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-732, thread "Send approval email in user's language"): Guy got the approval email as a Hebrew
+user in English and Hebrew together, laid out right to left (",Hi"). The approval and install-link emails were
+hard-coded bilingual, and the API did not know a waitlisted account's language. Now every account email is in one
+language: `mailer.account_lang` = app language, else the sign-up language (new `users.locale`, sent by the website's
+sign-up and sign-in pages), else Hebrew for an account made from Israel, else English. The caller's language sets
+`dir`, so a Hebrew clinic name no longer flips an English email. iPhone-ready email got a Hebrew version. Export lists
+the language. API #350, web #169 merged. Deploy API first, then web.
+
 30 Nov 2026 (Jira PM-731, thread "Use Stedio loader in admin pages"): Guy: the plain "Loading..." in the admin area
 should be our loader with the companion in the middle of the screen. Web `components/Loader.tsx` reuses the PM-568
 loader (orb + bar, orb shared with PageLoader); page loads fill the rest of the screen below the heading and controls
