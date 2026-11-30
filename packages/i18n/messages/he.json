@@ -5725,6 +5725,7 @@
   "au.have": "כבר יש לכם חשבון?",
   "wd.pr_phone": "טלפון",
   "chart.glucose_by_hour": "סוכר לפי שעה ביום",
+  "chart.glucose_by_hour_from": "סוכר לפי שעה ביום, מ־{h}",
   "chart.glucose_by_day": "זמן בטווח שלך, יום אחרי יום",
   "chart.glucose_day": "הסוכר ב־{day}",
   "chart.steps_by_day": "צעדים, יום אחרי יום",

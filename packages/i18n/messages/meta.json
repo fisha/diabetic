@@ -37807,6 +37807,13 @@
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
   },
+  "chart.glucose_by_hour_from": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
   "chart.glucose_by_day": {
     "board": "Companion",
     "review": [
