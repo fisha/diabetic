@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-731, thread "Use Stedio loader in admin pages"): Guy: the plain "Loading..." in the admin area
+should be our loader with the companion in the middle of the screen. Web `components/Loader.tsx` reuses the PM-568
+loader (orb + bar, orb shared with PageLoader); page loads fill the rest of the screen below the heading and controls
+and center it there, in-card loads (chart, rise details, app updates, install link) get a small one. Admin pages, the
+admin frame before the session, and the clinic area. Web #168 merged. Ships with a web deploy only.
+
 30 Nov 2026 (Jira PM-724, thread "Raise mentor daily messages to three"): Guy: "raise it to three, and the first
 message should not be at six but at 08:00, and offer the person to set another time through the mentor", for both
 WhatsApp and the app. API: the send policy budget is 3 a day (`brain/policy.BUDGET`, was 2; halving, stop after 4,
