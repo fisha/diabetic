@@ -99,6 +99,8 @@ skip while scrolling. One swipe with momentum (1,500-2,000 px) raced through sev
 snap points (scroll-snap-stop: always) where the tabs pin, at each chapter's middle and where they unpin; html
 scroll-snap-type y proximity only while the pinned phone layout is on; the tap glide pauses snapping. Headed Chromium
 touch flings (en + he): medium swipes move one tab each, never skip. Not yet checked on iOS Safari. Web #165.
+Guy on v186: the snap stops felt sticky (the last tab held the scroll). Web #167 removes them; each chapter instead
+gets 75svh of scrolling (was 55svh), native scroll only. A very hard flick can still pass more than one tab.
 29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
 another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
 the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,
