@@ -37512,5 +37512,194 @@
       "translation"
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.glucose_night": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.glucose_hours": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.glucose_after_meals": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.measure_by_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.measure_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.measure_night": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.measure_hours": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.meals_n": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.heart_rate": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.resting_heart_rate": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.hrv": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.steps": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.active_energy": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.distance": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.weight": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.spo2": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.exercise_time": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.m.stand_hour": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.bpm": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.ms": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.steps": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.kcal": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.km": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.kg": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.%": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.min": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "chart.mu.h": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
   }
 }

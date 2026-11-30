@@ -55,6 +55,11 @@ trigger `answer_back` (once, from the next local day, no glucose value). `script
 question. A mentor message sent as an app push now also joins the conversation, and tapping it opens the
 conversation in text (app, Guy's decision 30 Nov). `tests/test_workouts.py` 11 pass; app typecheck + 351 tests. API
 #340, app #350 merged. Ships with an API deploy and an OTA. Privacy line for the next version: PM-719. Evals not run.
+30 Nov 2026 (Jira PM-718, Guy's WhatsApp tests): mentor charts now cover a night (their own sleep, else 21:00-09:00),
+the last N hours, a day or the usual day from any start hour, any Health measure (heart rate, resting HR, HRV, steps,
+energy, distance, weight, oxygen, exercise, stand hours) by day or over a stretch, and glucose after meals; y-axis
+headroom with a top label; WhatsApp caption names the stretch and explains marks; unsupported requests return
+`not_supported` + `missing` for the PM-722 log. API, app and root merged together; evals not run.
 29 Nov 2026 (Jira PM-718, thread "Let mentor answer with charts and reports"): Guy: when a person asks the mentor for a
 chart it comes back as a chart, downloadable as PDF; people can ask about their own data and get numbers, charts and a
 short presentation, also on WhatsApp. Mockups approved (https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3; Guy: both
