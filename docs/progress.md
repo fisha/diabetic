@@ -94,6 +94,11 @@ Voice prompt keeps none of the load rules (it is at the 16,000 characters OpenAI
 preview (https://claude.ai/artifact/JoJrRvawmQKZrcRagUmswb). `tests/test_burnout.py` 20 pass. API #339 merged; Hebrew
 label alr.emergency now "התראת חירום" (Guy: device alarms are התראות). Ships with an API deploy (migration) and the
 next OTA for the label. Evals not run.
+30 Nov 2026 (Jira PM-725, thread "Stop mobile site jumping to tabs"): Guy, on his iPhone, still saw the story tabs
+skip while scrolling. One swipe with momentum (1,500-2,000 px) raced through several 55svh chapter stretches. Native
+snap points (scroll-snap-stop: always) where the tabs pin, at each chapter's middle and where they unpin; html
+scroll-snap-type y proximity only while the pinned phone layout is on; the tap glide pauses snapping. Headed Chromium
+touch flings (en + he): medium swipes move one tab each, never skip. Not yet checked on iOS Safari. Web #165.
 29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
 another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
 the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,
