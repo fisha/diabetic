@@ -5725,6 +5725,7 @@
   "au.have": "Already have an account?",
   "wd.pr_phone": "Phone",
   "chart.glucose_by_hour": "Glucose by hour of day",
+  "chart.glucose_by_hour_from": "Glucose by hour of day, from {h}",
   "chart.glucose_by_day": "Time in your range, day by day",
   "chart.glucose_day": "Glucose on {day}",
   "chart.steps_by_day": "Steps, day by day",
