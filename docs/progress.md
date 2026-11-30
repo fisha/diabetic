@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+30 Nov 2026 (Jira PM-724, thread "Raise mentor daily messages to three"): Guy: "raise it to three, and the first
+message should not be at six but at 08:00, and offer the person to set another time through the mentor", for both
+WhatsApp and the app. API: the send policy budget is 3 a day (`brain/policy.BUDGET`, was 2; halving, stop after 4,
+fewer nudges unchanged). New `contact_time.py`: nothing Stedio starts on its own goes before 08:00 local, or the time
+the person chose (05:00-12:00, `ease_off` action `reach_from`); `policy.hold` answers "early". The 06:00 came from the
+WhatsApp morning note: prepared from 06:00 (`agents/prepare.MORNING_HOUR`) and sent at once since WhatsApp has no fixed
+night; `proactive.notes_due` now waits. The app's own check-ins wait for the time instead of being dropped. The first
+message Stedio starts carries a one-time offer to choose another time (WhatsApp text, the conversation copy of a mentor
+trigger, or a mentor line in the conversation after the app's first check-in push). The mentor sees the time in
+app_data settings; the export lists it. Evals not run. Ships with an API deploy only.
 30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
 ("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
 carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing
