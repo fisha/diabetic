@@ -37,6 +37,14 @@ const server = http.createServer((req, res) => {
       if (items.length === 1000) { await api('/glucose/import', { method: 'POST', token: tk, body: { store: 'health_connect', items } }); items = []; }
     }
     if (items.length) await api('/glucose/import', { method: 'POST', token: tk, body: { store: 'health_connect', items } });
+    // A day and a half of heart rate from a watch, every 10 minutes (Guy, 30 Nov 2026: heart rate on a chart).
+    items = []; n = 0;
+    for (let t = Date.now() - 36 * 3600000; t < Date.now(); t += 10 * 60000) {
+      const at = new Date(t).toISOString();
+      items.push({ type: 'heart_rate', sample_id: `e2e-hr-${n}`, start: at, end: at, value: 62 + ((n++ * 7) % 25), unit: 'count/min', origin: 'watch' });
+    }
+    const hr = await api('/health-data/samples', { method: 'POST', token: tk, body: { store: 'apple_health', items } });
+    ok('heart rate import', hr.status < 300, String(hr.status));
     for (const [lang, scheme] of (process.env.ONLY ? [process.env.ONLY.split(':')] : [['en', 'light'], ['he', 'dark']])) {
       await api('/profile', { method: 'PUT', token: tk, body: { locale: lang, answers: ANSWERS } });
       const he = lang === 'he';
@@ -72,6 +80,15 @@ const server = http.createServer((req, res) => {
       await say(he ? 'תכין לי דוח קצר לרופא' : 'Make me a short report for my doctor');
       ok(`${lang}-${scheme} report card`, await page.getByText(he ? 'הדוח שלך' : 'Your report', { exact: true }).last().isVisible());
       await shot('02-report');
+      // Guy's WhatsApp tests (30 Nov 2026): last night only, heart rate, and an hour axis that starts at 14:00.
+      await say(he ? 'תן לי גרף של הלילה האחרון' : 'Make me a chart of last night');
+      ok(`${lang}-${scheme} night card`, await page.getByText(he ? /^הסוכר בלילה, עד/ : /^Glucose at night, to/).last().isVisible());
+      await shot('03-night');
+      await say(he ? 'תן לי גרף של הדופק שלי ב 24 שעות האחרונות' : 'Make me a chart of my heart rate in the last 24 hours');
+      ok(`${lang}-${scheme} heart rate card`, await page.getByText(he ? 'דופק ב־24 השעות האחרונות' : 'Heart rate, last 24 hours', { exact: true }).last().isVisible());
+      await shot('04-heart');
+      await say(he ? 'גרף לפי שעה של השבוע שמתחיל ב 14' : 'Chart by hour for the week starting at 14');
+      await shot('05-from14');
       // The PDF behind the card opens from the API for this person only.
       const thread = (await api('/conversation/messages', { token: tk })).json.messages;
       const withChart = thread.filter((m) => m.flags && (m.flags.chart || m.flags.report));
