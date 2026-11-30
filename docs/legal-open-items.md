@@ -68,6 +68,31 @@ below, which Guy and the lawyer can still change.
 | Consent to the external AI engine (PM-149) required for using Stedio, withdrawn only by deleting the account; whether an optional version (journal without the companion) is needed for consent to count as freely given | privacy | Lawyer (PM-99); texts `onb.c3`, `onb.c3b`, `ai.*`, `set.pv_ai*`; privacy policy "Who we share it with" names OpenAI |
 
 ## Queued for the next legal version
+- **PENDING (PM-722, Guy 30 Nov 2026): what people asked the mentor for that it can't do yet.** Not in any version
+  yet. Until it is released, the API keeps these asks as unlinked counts only; after the deploy set
+  `STEADY_UNSUPPORTED_FOLLOW_UP=true` on stedio-api so asks are linked (memory on) and the one message goes when built.
+  - en, under "How the AI uses your data", after the paragraph that ends "...questions it could not answer yet...":
+    "When the mentor tells you it cannot do something you asked for yet (for example a kind of chart), it keeps a short
+    note of what was missing, in general words without your details (for example "heart rate on a chart"), with the
+    kind of request, whether you were writing, speaking or on WhatsApp, and when. Our team sees these notes only grouped
+    and counted, never with your name, your account or your own words, to decide what to build next. When memory is on,
+    the note is linked to your account so that, if we build it, the mentor tells you once and offers to do it; the link
+    is removed 48 hours after that message, when we decide not to build it, after a year at most, or when you turn
+    memory or the AI features off. Without memory, the note is kept with no link to you. Notes linked to you are
+    included in your data export and deleted with your account."
+  - he: "כשהמנטור אומר לך שמשהו שביקשת עדיין לא אפשרי (למשל סוג מסוים של גרף), הוא שומר הערה קצרה על מה שחסר, במילים
+    כלליות ובלי פרטים שלך (למשל "דופק בגרף"), יחד עם סוג הבקשה, האם כתבת, דיברת או היית בוואטסאפ, ומתי. הצוות שלנו
+    רואה את ההערות האלה רק מקובצות וספורות, אף פעם לא עם השם שלך, החשבון שלך או המילים שלך, כדי להחליט מה לבנות בהמשך.
+    כשהזיכרון פועל, ההערה מקושרת לחשבון שלך כדי שאם נבנה את זה, המנטור יספר לך פעם אחת ויציע לעשות את זה; הקישור נמחק
+    48 שעות אחרי ההודעה הזו, כשאנחנו מחליטים לא לבנות את זה, לכל היותר אחרי שנה, או כשמכבים את הזיכרון או את תכונות
+    ה־AI. בלי זיכרון, ההערה נשמרת בלי שום קישור אלייך. הערות שמקושרות אלייך כלולות בייצוא המידע שלך ונמחקות יחד עם
+    החשבון."
+  - Retention list, en: "What you asked for that the mentor could not do yet: linked to your account until 48 hours
+    after we tell you it is built, until we decide not to build it, or a year at most; after that only as a count with
+    no link to you." he: "מה שביקשת מהמנטור ועדיין לא היה אפשרי: מקושר לחשבון שלך עד 48 שעות אחרי שנספר לך שזה נבנה,
+    עד שנחליט לא לבנות את זה, או לכל היותר שנה; אחר כך רק כספירה בלי קישור אלייך."
+  - For the lawyer (PM-722 at-risk item): unlinked counts kept indefinitely (de-identified product analytics), and
+    whether asks from under-18s may be linked for the follow-up.
 - (Done in privacy 2026-11-30T12:00:00Z, web #164, PM-718, Guy approved 29 Nov 2026.) Mentor charts and reports: in the Meta
   processor entry, after "the mentor's replies, which may include health information such as glucose, meals and
   medication", add "including charts and reports you ask for" (Hebrew: "כולל גרפים ודוחות שביקשת"). Already covered in
