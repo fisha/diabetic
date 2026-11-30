@@ -18,6 +18,19 @@ night; `proactive.notes_due` now waits. The app's own check-ins wait for the tim
 message Stedio starts carries a one-time offer to choose another time (WhatsApp text, the conversation copy of a mentor
 trigger, or a mentor line in the conversation after the app's first check-in push). The mentor sees the time in
 app_data settings; the export lists it. Evals not run. Ships with an API deploy only.
+30 Nov 2026 (Jira PM-722, thread "Track unsupported mentor requests and follow up"): Guy: when the mentor tells someone
+it can't do something, log it for the team, decide what to build, and when it's built the mentor tells that person once
+and offers to do it (app and WhatsApp). API `brain/unsupported.py` on the PM-716 path: `note_unanswered` topic
+`not_supported` (category + a few general English words, cleaned of addresses and long numbers) and any tool result
+`{"status": "not_supported", "missing"}` (the chart tools, PM-718; insulin and dose wording left out) add an ask to a
+grouped request (tables `feature_requests`, `feature_asks`). Admin `GET/PATCH /admin/mentor-requests`, merge; counts
+only, never who. Shipped needs English and Hebrew phrases; reach `answer_back` then sends one message per request
+(`built_back`, WhatsApp only if connected, else push into the conversation; caps, quiet hours, Fewer nudges), and the
+prompt line has the mentor act on a yes. Links to people only with memory and AI on, removed 48 h after the message,
+on won't do, after a year or with memory/AI off; export section J; deleted with the account. Held behind
+`STEADY_UNSUPPORTED_FOLLOW_UP` (off: unlinked counts only) until the privacy line queued in `docs/legal-open-items.md`
+is released. Web: Admin > Mentor requests (mockup approved by Guy). Voice: through its delegation to the text tools
+only (voice prompt at its size limit). Evals not run.
 30 Nov 2026 (Jira PM-707..715, thread "Close the mentor's learning loops"): Guy approved items 1 to 8 of the gap review
 ("תעשה את 1 עד 8 כולל ה cycle data"). API `brain/learned.py` puts learned meal traits (shrunk toward group priors),
 carb-count vs photo bias, closed plans with their look-backs and the plans people keep into the mentor's standing
@@ -104,6 +117,11 @@ Voice prompt keeps none of the load rules (it is at the 16,000 characters OpenAI
 preview (https://claude.ai/artifact/JoJrRvawmQKZrcRagUmswb). `tests/test_burnout.py` 20 pass. API #339 merged; Hebrew
 label alr.emergency now "התראת חירום" (Guy: device alarms are התראות). Ships with an API deploy (migration) and the
 next OTA for the label. Evals not run.
+30 Nov 2026 (Jira PM-725, thread "Stop mobile site jumping to tabs"): Guy, on his iPhone, still saw the story tabs
+skip while scrolling. One swipe with momentum (1,500-2,000 px) raced through several 55svh chapter stretches. Native
+snap points (scroll-snap-stop: always) where the tabs pin, at each chapter's middle and where they unpin; html
+scroll-snap-type y proximity only while the pinned phone layout is on; the tap glide pauses snapping. Headed Chromium
+touch flings (en + he): medium swipes move one tab each, never skip. Not yet checked on iOS Safari. Web #165.
 29 Nov 2026 (Jira PM-679, same thread): tapping a story tab on phones ("הארוחה מוכנה? צלמו כדי להעריך") jumped to
 another tab: the tap's smooth glide fed the scroll-linked tab sync, which opened each tab it passed. A tap now locks
 the tapped tab until `scrollend`, the person's own touch or wheel, or 1.5 s. Checked with Playwright (iPhone 13,

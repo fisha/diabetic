@@ -3147,6 +3147,433 @@
       "translation"
     ]
   },
+  "wd.mr_t": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_loading": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_fail": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_empty": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_none": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_open": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_open_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_asks": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_waiting": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_waiting_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_told": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_k_told_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_filter": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_s_all": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_s_open": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_s_building": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_s_shipped": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_s_wont_do": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_category": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_all": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_chart": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_report": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_data": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_device": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_logging": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_reminder": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_voice": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_whatsapp": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_c_other": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_request": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_asks_30": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_people": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_channels": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_ch_text": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_ch_voice": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_ch_whatsapp": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_last": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_status": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_wordings": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_details": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_asked": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_asked_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_first": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_how": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_how_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_ship": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_say_en": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_say_he": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_preview": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_msg_en": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_msg_he": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_reach": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_note": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_save": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_saved": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_save_fail": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_say_required": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_merge": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_merge_pick": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "wd.mr_merge_go": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
   "wd.an_total": {
     "board": "WebDashboard",
     "review": [
@@ -33141,6 +33568,13 @@
       "translation"
     ],
     "note": "Admin dashboard, website sign-in and organizations (PM-592..595, Guy 26 Nov 2026)."
+  },
+  "ad.nav_mentor_requests": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
   },
   "ad.nav_g_areas": {
     "board": "WebDashboard",
