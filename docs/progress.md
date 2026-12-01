@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+1 Dec 2026 (Jira PM-739, thread "Show pump carb ratio and basal program"): Guy: the carb ratio in Settings must come
+from the pump, and the pump's manual basal program (the backup when the sensor or auto mode is off) must be viewable.
+Found: Tandem Source already sends ratios and basal by time (ratios shown read-only since 13 Nov); CareLink's API sends
+only the active basal pattern and its rate now, no carb ratio and no pattern list (the open CareLink clients ask users
+to type the ratio). Built: `device_basal` on `GET /profile` and `/profile/device` (new `pump_settings.py`, shared with
+the clinic summary), never for a follower; Settings > Treatment shows a read-only "Basal program" card (Tandem rates by
+time; CareLink active pattern, rate now only outside SmartGuard, and a note that CareLink sends no full program). The
+mentor does NOT get these values: regulatory-check rule 1 keeps ratios and basal out of its context; asked Guy. Asked
+Guy whether to look (names only) at his signed-in CareLink website for a device-settings request. e2e
+`tools/e2e/pump-basal.cjs`. Deploy API before the OTA.
+
 1 Dec 2026 (Jira PM-737, thread "Fix missed night low alert for Yonatan"): Guy follows his son as his confirmed parent
 and heard nothing at a night low. Cause: no glucose notice ever went to a follower (DAP-19), and the person's own
 look-back was silent (passive). Prod check: Yonatan's own notice reached his phone at 00:03, no misses in 7 days; the

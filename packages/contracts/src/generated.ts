@@ -7444,6 +7444,37 @@ export interface components {
             /** Scopes */
             scopes: string[];
         };
+        /**
+         * DeviceBasalOut
+         * @description The basal program as set on the connected pump (PM-739): Tandem's active profile by time, or CareLink's active
+         *     pattern name and its rate now (CareLink sends no full program). Shown only; never edited, never used in a
+         *     calculation or a suggestion (G-48).
+         */
+        DeviceBasalOut: {
+            /** Name */
+            name?: string | null;
+            /** Rate Now U H */
+            rate_now_u_h?: number | null;
+            /**
+             * Segments
+             * @default []
+             */
+            segments: components["schemas"]["DeviceBasalSegmentOut"][];
+            /** Smartguard */
+            smartguard?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "tandem" | "carelink";
+        };
+        /** DeviceBasalSegmentOut */
+        DeviceBasalSegmentOut: {
+            /** From */
+            from: string;
+            /** U H */
+            u_h: number;
+        };
         /** DeviceEventOut */
         DeviceEventOut: {
             /** Code */
@@ -7517,6 +7548,7 @@ export interface components {
         };
         /** DeviceSettingsOut */
         DeviceSettingsOut: {
+            device_basal?: components["schemas"]["DeviceBasalOut"] | null;
             device_ratios?: components["schemas"]["DeviceRatiosOut"] | null;
             device_target?: components["schemas"]["DeviceTargetOut"] | null;
         };
@@ -10367,6 +10399,7 @@ export interface components {
             changed: {
                 [key: string]: components["schemas"]["ChangeMetaOut"];
             };
+            device_basal?: components["schemas"]["DeviceBasalOut"] | null;
             device_ratios?: components["schemas"]["DeviceRatiosOut"] | null;
             device_target?: components["schemas"]["DeviceTargetOut"] | null;
             /** Diabetes Type */

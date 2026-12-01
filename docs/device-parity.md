@@ -30,7 +30,7 @@ it, Stedio does not use it yet; reason given), **no** (the source does not send 
 | Closed loop off (SmartGuard off / Control-IQ off) | yes (`manual`, `safe_basal`) | n/a | n/a | **built 27 Nov** (event 230, `loop_off`; PM-635) | no |
 | Exercise / sleep activity | Temp Target only | n/a | n/a | yes (event 229) | workouts, sleep (separately) |
 | Read-only target range (G-48) | yes (alert limits, SG Review range) | **built 27 Nov** (`connection.targetLow/targetHigh`, Libre app's target range; PM-636) | no | yes (CGM alert limits, Tandem Source range) | no |
-| Treatment settings (ratios, basal program) | basal pattern + rate now | n/a | n/a | yes (active profile) | no |
+| Treatment settings (ratios, basal program) | basal pattern + rate now, shown in Settings > Treatment (PM-739); no carb ratio or full program in CareLink's API | n/a | n/a | yes (active profile): ratios and basal program shown in Settings > Treatment (PM-739) | no |
 | Active insulin beside the reading | yes (live) | n/a | n/a | available, not built: only in a fingerstick or daily-status event, hours old because uploads are not live; showing it as "now" would mislead | no |
 | Pump status card (reservoir, battery, in range) | yes (live) | no | no | available, not built: daily status only, not live | no |
 | Insulin per day, time in closed loop, sensor wear (Overview pump card) | yes (CareLink history) | n/a | n/a | available, not built: daily basal total (event 81) is not in the events Tandem Source's web page asks for, and adding events up would be our own derived number; needs a shape check on a real account first | no |

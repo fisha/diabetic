@@ -16350,6 +16350,94 @@
     ],
     "note": "Carb ratio and correction factor read from the pump; shown, not edited."
   },
+  "set.bp_title": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "Heading for the pump's own basal program, read-only (PM-739)."
+  },
+  "set.bp_period": {
+    "board": "SET-02",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "A basal rate as set on the pump. Not a recommendation."
+  },
+  "set.bp_pattern": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "The basal pattern the pump runs, as CareLink reports it."
+  },
+  "set.bp_now": {
+    "board": "SET-02",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "The pump's basal rate now, as the pump reports it. Not a recommendation."
+  },
+  "set.bp_note": {
+    "board": "SET-02",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Explains what the manual basal program is. Describes the pump; no instruction."
+  },
+  "set.bp_auto": {
+    "board": "SET-02",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Describes the pump's state; no instruction."
+  },
+  "set.bp_cl_only": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "Why a CareLink pump shows no rates by time."
+  },
+  "set.bp_src_carelink": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "Source of the basal pattern; shown, not edited."
+  },
+  "set.bp_pat_n": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "A MiniMed basal pattern number as the pump names it."
+  },
+  "set.bp_pat_workday": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "MiniMed basal pattern name."
+  },
+  "set.bp_pat_day_off": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "MiniMed basal pattern name."
+  },
+  "set.bp_pat_sick_day": {
+    "board": "SET-02",
+    "review": [
+      "translation"
+    ],
+    "note": "MiniMed basal pattern name."
+  },
   "set.icr": {
     "board": "Settings",
     "review": [
