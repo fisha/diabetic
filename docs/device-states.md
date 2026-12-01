@@ -26,7 +26,7 @@ any account. Field names only, no personal values.
 | Class | When | Overview tile | Live Activity / Dynamic Island | Watch / CarPlay / Smart Stack / widgets | Status |
 |---|---|---|---|---|---|
 | **R — replace** | The device says there is no valid sensor value | Device's title in red, no value. A meter reading shows for 10 min, then the title again | Same title in red, no value (`sa`/`sak`/`ss`/`sf`) | Same, short title | Built (PM-742), native part in the next build |
-| **B — beside** | The device asks for something but the sensor value is still current | Value as usual + the device's title beside it | Value + short title | Value + short title | Building now (PM-747, kind `bg`) |
+| **B — beside** | The device asks for something but the sensor value is still current | Value as usual + the device's title beside it | Value + short title | Value + short title | Built (PM-747, kind `bg`) |
 | **P — pump stopped** | The pump reports insulin delivery stopped | Red bar "המשאבה נעצרה" / "Pump stopped" | Red bar (`pz`/`pzs`) | Red mark | Built (PM-742) |
 | **W — warm-up** | New sensor warming up | Countdown + ready time | Grey pill "warming up", ready time | Dash + ready time | Built (G-80) |
 | **U — updating** | Sensor updating (CareLink 801) | "Sensor updating" note | Same | Same | Built |
@@ -59,12 +59,12 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 | Change sensor | Change sensor | **החלף חיישן** (confirmed) | Insert a new sensor | `sensorState` CHANGE_SENSOR, 777 | No | R `change` | Built |
 | Sensor expired | Sensor expired | פג תוקף החיישן | Insert a new sensor | `sensorState` SENSOR_END_OF_LIFE, 794 | No | R `expired` | Built |
 | Lost sensor signal | Lost sensor signal | אובדן אות חיישן | Move pump closer to sensor; wait up to 15 min | `sensorState` SENSOR_DISCONNECTED / SEARCHING_FOR_SENSOR_SIGNAL, 780, 795, 796; `conduitSensorInRange` false | No | R `lost` | Built |
-| Possible signal interference | Possible signal interference | הפרעה אפשרית באות | Move away from electronics | 781 | No | R `lost` | **To build** (add 781 to `MESSAGE_KIND`) |
+| Possible signal interference | Possible signal interference | הפרעה אפשרית באות | Move away from electronics | 781 | No | R `lost` | Built (api #362) |
 | Sensor signal not found | Sensor signal not found | אות חיישן לא נמצא | Confirm; change sensor if it persists | no code seen yet (G4 guide title) | No | R `lost` | Map when seen |
-| No SG for 30 min | No SG values | אין ערכי חיישן | Pump tells the person readings stopped | 1.205 | No | R `lost` | **To review**: today 1.205 *ends* a run in `MESSAGE_ENDS`; it should be treated as a "lost" message instead |
+| No SG for 30 min | No SG values | אין ערכי חיישן | Pump tells the person readings stopped | 1.205 | No | R `lost` | Built (api #362; no longer ends a run) |
 | Calibration required / Enter BG to calibrate | Calibration required / Enter BG now | נדרש כיול | Enter a meter BG | `sensorState` CALIBRATION_REQUIRED, 775, 832 | No | R `calibration` | Built |
-| SG unavailable until BG accepted | Check BG with meter | בדוק סוכר במד | Enter a meter BG | 2.209 | No | R `calibration` | Being added (PM-747) |
-| Calibration not accepted | Calibration not accepted | הכיול לא התקבל | Wait 15 min, wash hands, test again | 776, 838 (sensor info unavailable up to 2 h), 2.210 | No | R new kind `cal_wait` (new string, same red slot) | **To build** |
+| SG unavailable until BG accepted | Check BG with meter | בדוק סוכר במד | Enter a meter BG | 2.209 | No | R `calibration` | Built (PM-747) |
+| Calibration not accepted | Calibration not accepted | הכיול לא התקבל | Wait 15 min, wash hands, test again | 776, 838 (sensor info unavailable up to 2 h), 2.210 | No | R `cal_wait` (LA word `sw`) | Built (api #362, app #365) |
 | Sensor failed to start / pair | Sensor failed to start / Sensor failed to pair | החיישן לא הופעל | Retry or change sensor | not seen in CareLink data yet | No | R `change` | Map when seen |
 | Sensor too hot / too cold | Sensor too hot / Sensor too cold | החיישן חם/קר מדי | Move to a moderate temperature | not seen yet (G4 guide escalation list) | No | R new kind `temp` | Map when seen |
 | Grace period starting / ending soon | Sensor grace period… | תקופת החסד של החיישן | Change the sensor soon (within 12 h) | 128, 3.221 | Yes | J (+ sensor-end reminder) | Built (journal) |
@@ -75,9 +75,9 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 
 | State | Pump title (EN) | Hebrew (proposed) | What the person does | Signal | Value valid? | Class | Status |
 |---|---|---|---|---|---|---|---|
-| BG required for SmartGuard | BG required | נדרש ערך סוכר | Enter a meter BG to stay in SmartGuard | 829 | Yes | B `bg` | Building (PM-747) |
-| SmartGuard min delivery | Enter BG now | הזן ערך סוכר עכשיו | Enter a meter BG | 821, 831, 841 | Yes | B `bg` | Building (PM-747) |
-| SmartGuard max delivery | SmartGuard max delivery | — | Enter a meter BG | 822 | Yes | B `bg` | Building (PM-747) |
+| BG required for SmartGuard | BG required | נדרש ערך סוכר | Enter a meter BG to stay in SmartGuard | 829 | Yes | B `bg` | Built (PM-747) |
+| SmartGuard min delivery | Enter BG now | הזן ערך סוכר עכשיו | Enter a meter BG | 821, 831, 841 | Yes | B `bg` | Built (PM-747) |
+| SmartGuard max delivery | SmartGuard max delivery | — | Enter a meter BG | 822 | Yes | B `bg` | Built (PM-747) |
 | SmartGuard exit | SmartGuard exit / Auto Mode exit | יציאה מ-SmartGuard | Review the pump's checklist | 819, 820; shield FEATURE_OFF | Yes | M `manual` | Built (mode); the message itself J |
 | Safe Basal | (shield state) | Safe Basal (kept untranslated) | — | shield SAFE_BASAL | Yes | M `safe_basal` | Built |
 | Temp Target | (banner) | יעד זמני | — | `pumpBannerState` TEMP_TARGET | Yes | M | Built |
@@ -105,9 +105,7 @@ Alert on low/high, before low/high, rise/fall, Low SG, High SG > 1 h, urgent low
 separate. Bolus messages (100, 50, 51, 2.253, 2.350, 2.353): J.
 
 **Regulatory flag:** 833 ("bolus recommended" for an entered BG) is the pump's dosing suggestion. Stedio must not show
-its text, in the Journal or to the mentor as advice. Show a neutral label ("Pump message") or drop it. Same for 52
-("delivery limit exceeded, check BG"): title only. Currently `carelink_messages.json` text goes into the Journal; the
-PM-747 thread should confirm 833 is filtered.
+its text, in the Journal or to the mentor as advice. Same for 52. Done in api #362: both keep only their titles.
 
 ## 2. Tandem t:slim X2 / Mobi (Tandem Source)
 
