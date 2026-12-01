@@ -10571,9 +10571,12 @@ export interface components {
         };
         /**
          * PumpStoppedOut
-         * @description The pump reporting insulin delivery stopped now (PM-742), since when. Display only.
+         * @description The pump reporting insulin delivery stopped now (PM-742), since when, and the pump's reason when it names one
+         *     (PM-748; none is a suspend). Display only.
          */
         PumpStoppedOut: {
+            /** Reason */
+            reason?: ("flow_blocked" | "pump_error" | "battery_out") | null;
             /**
              * Since
              * Format: date-time
@@ -12472,6 +12475,12 @@ export interface components {
             mu?: string | null;
             /** Old */
             old: string;
+            /** Pb */
+            pb?: string | null;
+            /** Pe */
+            pe?: string | null;
+            /** Pf */
+            pf?: string | null;
             /** Pz */
             pz?: string | null;
             /** Sb */
