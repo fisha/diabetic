@@ -15183,6 +15183,7 @@
               "expired",
               "lost",
               "calibration",
+              "cal_wait",
               "ended",
               "bg"
             ],
@@ -19288,6 +19289,18 @@
               }
             ],
             "title": "Sl"
+          },
+          "sw": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sw"
           },
           "sx": {
             "anyOf": [

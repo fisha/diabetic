@@ -11016,7 +11016,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "change" | "expired" | "lost" | "calibration" | "ended" | "bg";
+            kind: "change" | "expired" | "lost" | "calibration" | "cal_wait" | "ended" | "bg";
             /**
              * Since
              * Format: date-time
@@ -12486,6 +12486,8 @@ export interface components {
             sk?: string | null;
             /** Sl */
             sl?: string | null;
+            /** Sw */
+            sw?: string | null;
             /** Sx */
             sx?: string | null;
             /** Te */
