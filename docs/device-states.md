@@ -90,9 +90,9 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 | Suspend on low | Suspend on low / Alert on low (suspended) | השהיה בערך נמוך | Check BG | 809, 803; `pumpSuspended` | Yes | P | Built |
 | Delivery suspended (by person or auto) | Delivery suspended / Pump suspended / Auto suspend | המשאבה נעצרה | Resume when ready | 2.340, 2.344, 140, 12; `pumpSuspended` | Yes | P | Built |
 | Basal resumed | Basal delivery resumed | הזרקה בסיסית חודשה | Check BG | 807, 814, 815 | Yes | ends P; J | Built |
-| Insulin flow blocked | Insulin flow blocked | זרימת האינסולין חסומה | Check BG, ketones, set and reservoir | 7, 1.310 | Yes | **P (variant text)** | **Needs approval**: delivery stops but `pumpSuspended` may stay false |
-| Pump error, delivery stopped | Pump error / Pump restarted / Motor error / Settings error / Critical pump error | שגיאת משאבה | Follow the pump; call Medtronic for critical | 2, 16, 24, 29, 37, 43, 77, 1.301, 1.307, 130 | Yes | **P (variant text)** | **Needs approval** |
-| Battery out / insert battery | Insert battery / Battery depleted / Battery failed | החלף סוללה | Insert a new battery now | 5, 6, 11, 55, 84 | Yes | **P (variant text)** | **Needs approval** |
+| Insulin flow blocked | Insulin flow blocked | זרימת האינסולין חסומה | Check BG, ketones, set and reservoir | 7, 1.310 | Yes | **P (variant text)** | Approved by Guy 1 Dec, building: delivery stops but `pumpSuspended` may stay false |
+| Pump error, delivery stopped | Pump error / Pump restarted / Motor error / Settings error / Critical pump error | שגיאת משאבה | Follow the pump; call Medtronic for critical | 2, 16, 24, 29, 37, 43, 77, 1.301, 1.307, 130 | Yes | **P (variant text)** | Approved by Guy 1 Dec, building |
+| Battery out / insert battery | Insert battery / Battery depleted / Battery failed | החלף סוללה | Insert a new battery now | 5, 6, 11, 55, 84 | Yes | **P (variant text)** | Approved by Guy 1 Dec, building |
 | Battery low | Battery low / Replace battery soon | סוללה חלשה | Replace battery soon | 104, 73, 81, 86; `pumpBatteryLevelPercent` | Yes | J (+ pump card %) | Built |
 | Low reservoir | Low reservoir | מאגר נמוך | Change reservoir soon | 105, 82, 113, 2.326, 2.500, 3.327; `reservoirRemainingUnits` | Yes | J (+ pump card) | Built |
 | Change infusion set | Change infusion set / Set change reminder | החלף סט עירוי | Change the set | 1.200, 109, 3.328 | Yes | J (+ set reminder) | Built |
