@@ -2430,3 +2430,9 @@ yesterday on your last workout: I found it..."), sent like the other mentor mess
 words, or WhatsApp check-in). Product windows, not clinical: glucose looked at from the start of a workout to two hours
 after it ends, meals in the two hours before, a summary of one kind from 3 workouts with readings, questions kept 4 days,
 followed up from the next local day and at least 6 hours later.
+
+## Save photos to the phone (PM-744)
+
+Not in the design: Settings > Privacy has one more switch, "Also save photos to my phone" / "לשמור תמונות גם בטלפון",
+in its own group under the meal-photos choice, with the usual helper line (Guy, 1 Dec 2026). Off unless turned on.
+When refused by the phone, a footnote under the switch says how to allow it (same pattern as the weather switch).

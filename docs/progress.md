@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+1 Dec 2026 (Jira PM-744, thread "Let users choose saving photos to camera roll"): Guy: Settings must let the person
+choose whether photos taken in the app are also saved to the phone's camera roll. Found: nothing was ever saved there.
+Built: switch "Also save photos to my phone" in Settings > Privacy (off by default, local preference `saveToGallery`),
+`features/settings/gallery.ts` (`saveCapture` after the meal camera, the LiDAR camera, a favorite's photo and the lab
+report camera; picked photos are not copied). New native module `expo-media-library` (add-only on iOS, no media read
+permissions on Android; Android 11+ needs none), so the switch appears only from the next combined local build; older
+builds hide it (guarded require), so the OTA is safe. No privacy policy line (nothing new reaches Stedio); the helper
+says Stedio cannot delete the copies. NEXT: raise `version` to 0.9.0 with the next combined native build.
+
 1 Dec 2026 (Jira PM-739, thread "Show pump carb ratio and basal program"): Guy: the carb ratio in Settings must come
 from the pump, and the pump's manual basal program (the backup when the sensor or auto mode is off) must be viewable.
 Found: Tandem Source already sends ratios and basal by time (ratios shown read-only since 13 Nov); CareLink's API sends
