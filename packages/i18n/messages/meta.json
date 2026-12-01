@@ -2669,6 +2669,30 @@
     ],
     "note": "Under 'Pump suspended', clock time (PM-742)."
   },
+  "com.pz_flow_blocked": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Red bar title when the pump names its reason for stopping delivery (CareLink 7, 1.310), instead of 'Pump suspended' (PM-748, approved by Guy 1 Dec 2026). The pump's own title; Hebrew is a proposal until checked on the pump."
+  },
+  "com.pz_pump_error": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Red bar title when the pump names its reason for stopping delivery (CareLink pump errors that stop delivery), instead of 'Pump suspended' (PM-748, approved by Guy 1 Dec 2026). The pump's own title; Hebrew is a proposal until checked on the pump."
+  },
+  "com.pz_battery_out": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Red bar title when the pump names its reason for stopping delivery (CareLink 5, 6, 11, 55, 84), instead of 'Pump suspended' (PM-748, approved by Guy 1 Dec 2026). The pump's own title; Hebrew is a proposal until checked on the pump."
+  },
   "sup.cat": {
     "board": "Settings",
     "review": [

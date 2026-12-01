@@ -14007,8 +14007,24 @@
         "type": "object"
       },
       "PumpStoppedOut": {
-        "description": "The pump reporting insulin delivery stopped now (PM-742), since when. Display only.",
+        "description": "The pump reporting insulin delivery stopped now (PM-742), since when, and the pump's reason when it names one\n(PM-748; none is a suspend). Display only.",
         "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "flow_blocked",
+                  "pump_error",
+                  "battery_out"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
           "since": {
             "format": "date-time",
             "title": "Since",
@@ -19205,6 +19221,42 @@
             "maxLength": 80,
             "title": "Old",
             "type": "string"
+          },
+          "pb": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pb"
+          },
+          "pe": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pe"
+          },
+          "pf": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pf"
           },
           "pz": {
             "anyOf": [
