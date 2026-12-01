@@ -38349,5 +38349,26 @@
       "translation"
     ],
     "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "set.pv_gallery": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
+  },
+  "set.pv_gallery_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
+  },
+  "set.pv_gallery_denied": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
   }
 }

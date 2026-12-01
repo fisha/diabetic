@@ -5799,5 +5799,8 @@
   "chart.mu.kg": "kg",
   "chart.mu.%": "%",
   "chart.mu.min": "min",
-  "chart.mu.h": "h"
+  "chart.mu.h": "h",
+  "set.pv_gallery": "Also save photos to my phone",
+  "set.pv_gallery_b": "Photos you take in Stedio (meals, lab reports) are also saved to your phone's photos. Stedio can't delete those copies; you can delete them in your photos app.",
+  "set.pv_gallery_denied": "Saving photos wasn't allowed. You can allow it in the phone's settings."
 }

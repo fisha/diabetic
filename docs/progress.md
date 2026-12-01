@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+1 Dec 2026 (Jira PM-744, thread "Let users choose saving photos to camera roll"): Guy: Settings must let the person
+choose whether photos taken in the app are also saved to the phone's camera roll. Found: nothing was ever saved there.
+Built: switch "Also save photos to my phone" in Settings > Privacy (off by default, local preference `saveToGallery`),
+`features/settings/gallery.ts` (`saveCapture` after the meal camera, the LiDAR camera, a favorite's photo and the lab
+report camera; picked photos are not copied). New native module `expo-media-library` (add-only on iOS, no media read
+permissions on Android; Android 11+ needs none), so the switch appears only from the next combined local build; older
+builds hide it (guarded require), so the OTA is safe. No privacy policy line (nothing new reaches Stedio); the helper
+says Stedio cannot delete the copies. Merged early for Guy's 1 Dec native build: app `version` raised to 0.9.0 and the
+switch hidden (`GALLERY_SETTING_SHOWN = false`) until Guy approves its look; then flip it by OTA.
+
 1 Dec 2026 (Jira PM-742, thread "Show sensor and pump status"): Guy's 780G said "Change sensor" while the app showed
 a stale 122 in green. Guy approved the mockups (`/mnt/project-files/sensor-status-pm742/`) and asked that the Hebrew 118
 not sit at the left edge (it was the mockup only; the app keeps the value at the start edge). Built: API
