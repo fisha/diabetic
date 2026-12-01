@@ -50,3 +50,8 @@ users. Guy, 27 Nov 2026: no change, Dexcom stays on Share only.
 The new Libre range source and the Control-IQ off mode need the strings `set.tg_src_libre`, `mode.loop_off` and
 `mode.b_loop_off`. An app or website without them would show the raw key for a Libre range, so the OTA and the website
 go out before the API.
+
+## All device states
+
+Every pump and sensor alert state per source, with its API signal and how Stedio shows it: `docs/device-states.md`
+(PM-748).
