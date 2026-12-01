@@ -2597,6 +2597,14 @@
     ],
     "note": "The pump's state 'Calibration required' (PM-742), in red instead of the last reading."
   },
+  "com.sa_bg": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump asking for a fingerstick BG while the sensor still reads (PM-747), on a red chip beside the value. The pump's own words; Hebrew to be checked against Guy's pump."
+  },
   "com.sa_ended": {
     "board": "Companion",
     "review": [

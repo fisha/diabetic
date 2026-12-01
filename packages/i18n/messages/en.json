@@ -3377,6 +3377,7 @@
   "com.sa_expired": "Sensor expired",
   "com.sa_lost": "Lost sensor signal",
   "com.sa_calibration": "Calibration required",
+  "com.sa_bg": "Enter BG now",
   "com.sa_ended": "Sensor ended",
   "com.sa_from_pump": "From the pump",
   "com.sa_from_start": "By its start date",

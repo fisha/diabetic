@@ -15183,7 +15183,8 @@
               "expired",
               "lost",
               "calibration",
-              "ended"
+              "ended",
+              "bg"
             ],
             "title": "Kind",
             "type": "string"
@@ -19215,6 +19216,18 @@
               }
             ],
             "title": "Pz"
+          },
+          "sb": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sb"
           },
           "sc": {
             "anyOf": [
