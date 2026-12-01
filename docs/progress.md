@@ -8,6 +8,18 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+1 Dec 2026 (Jira PM-737, thread "Fix missed night low alert for Yonatan"): Guy follows his son as his confirmed parent
+and heard nothing at a night low. Cause: no glucose notice ever went to a follower (DAP-19), and the person's own
+look-back was silent (passive). Prod check: Yonatan's own notice reached his phone at 00:03, no misses in 7 days; the
+PM-724/PM-690/WhatsApp changes never touched `glucose_alert`. Guy decided: on a low both the person and the parent get a
+push with sound, also in quiet hours. Built: below-range look-back with `glucose_low.wav`, high priority, iOS
+time-sensitive, Android channel `glucose-low` (made by the app, sound already in every build, OTA is enough); new
+`follower_notice.py` sends the same notice to every confirmed parent (on by default, switch on the child's page under
+"Reminders for you about {name}"), once per stretch, 2 h apart, never WhatsApp. Above range stays quiet. Monitoring:
+`push.watch_safety` logs a warning every 15 min for a safety notice that missed a phone; admin analytics `safety`.
+Privacy 2026-12-01 (also carries the pending PM-722 line). Regulatory exception registered; lawyer PM-738. The trigger
+is still a full hour below range. Deploy API, then web, then OTA.
+
 30 Nov 2026 (Jira PM-734, thread "Remove routine and memory screen from Settings"): Guy: the "Routine, check-ins and
 memory" screen holds important data but need not be shown. The Settings row, `/routine` and `/routine/first-days` are
 gone with their views, dev previews and tests. Nothing is lost for the mentor: routine, follow-ups, memories and the

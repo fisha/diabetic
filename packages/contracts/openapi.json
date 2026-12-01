@@ -1555,6 +1555,21 @@
             "minLength": 20,
             "title": "Id Token",
             "type": "string"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "he"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
           }
         },
         "required": [
@@ -6460,10 +6475,6 @@
             "title": "Reason"
           },
           "repeat": {
-            "enum": [
-              "once",
-              "daily"
-            ],
             "title": "Repeat",
             "type": "string"
           },
@@ -7817,6 +7828,21 @@
             "minLength": 20,
             "title": "Id Token",
             "type": "string"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "he"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
           }
         },
         "required": [
@@ -16023,6 +16049,21 @@
             "title": "Email",
             "type": "string"
           },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "he"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          },
           "password": {
             "maxLength": 256,
             "minLength": 10,
@@ -18100,6 +18141,17 @@
       "ViewerRemindersIn": {
         "additionalProperties": false,
         "properties": {
+          "low": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
           "sensor": {
             "additionalProperties": {
               "items": {
@@ -18132,6 +18184,16 @@
       "ViewerRemindersOut": {
         "description": "The viewer's own set and sensor reminders about the person they follow (PM-422), and what can be chosen: the\nsensor types the person's device services can tell the end of, and the set times for the person's set type.",
         "properties": {
+          "low": {
+            "default": false,
+            "title": "Low",
+            "type": "boolean"
+          },
+          "low_available": {
+            "default": false,
+            "title": "Low Available",
+            "type": "boolean"
+          },
           "sensor": {
             "additionalProperties": {
               "items": {
@@ -22437,6 +22499,49 @@
         "summary": "Send Verification",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/calendar/{token}.ics": {
+      "get": {
+        "operationId": "calendar_calendar__token__ics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Calendar",
+        "tags": [
+          "calendar"
         ]
       }
     },

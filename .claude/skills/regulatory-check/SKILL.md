@@ -57,7 +57,7 @@ diagnose, give dosing advice or provide treatment.
 
 - No real-time high/low alarm that competes with the sensor's or pump's own alarms: no sound, no time-sensitive or
   critical interruption, no urgent-low level, for anything about glucose values.
-- Glucose notices are a quiet look back only (`steady_api/glucose_alerts.py`: an hour out of the person's own range,
+- Glucose notices are a look back only (`steady_api/glucose_alerts.py`: an hour out of the person's own range,
   passive, no value in the text, rely on the device alarms). The push no longer says "a look back, not an alarm"
   (Guy, 23 Nov 2026, PM-435); its title says "for the past hour" and the Settings note keeps "not an alarm, not real time".
 - Exception approved by Guy (26 Nov 2026, PM-542 phase C, lawyer review PM-567): the glucose check suggestion
@@ -72,6 +72,13 @@ diagnose, give dosing advice or provide treatment.
   how the person feels and whether they want to talk about what happened. Check that it stays this narrow: a low only
   once it is over, a high once over or after 2 hours, no value, dose, advice or cause in the text, no sound, not
   time-sensitive, quiet hours hold it, at most 2 a day per side, none in a break. Any other use of these numbers fails.
+- Exception approved by Guy (1 Dec 2026, PM-737, thread "Fix missed night low alert for Yonatan"; lawyer review
+  PM-738): the below-range look-back (`steady_api/glucose_alerts.py`, `steady_api/follower_notice.py`) comes with sound
+  (`glucose_low.wav`), high priority and the iOS time-sensitive level, also in quiet hours, to the person (when they
+  turned the look-back on) and to every confirmed parent (guardian share, on by default, the parent can turn it off).
+  Check that it stays this narrow: the trigger stays an hour of readings below the person's own low level, no value or
+  advice in the text, the text keeps the device's own alarms in front, never critical, never on WhatsApp, never to a
+  follower who is not a confirmed parent, above range stays quiet and passive. Any other widening fails.
 - Relaying a device's own alarms is at risk; supply logistics (reservoir, battery, sensor ending, set change) are fine.
 - Routine prompts (meal check-ins, reminders the person set, summaries) are fine. They carry no medical claim.
 
