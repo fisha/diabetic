@@ -73,5 +73,6 @@ const server = http.createServer((req, res) => {
     ok('no page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     console.log(results.join('\n'));
     await browser.close(); server.close();
+    if (results.some((r) => /^(FAIL|ERROR)/.test(r))) process.exitCode = 1;
   }
 });
