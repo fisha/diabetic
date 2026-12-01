@@ -6641,6 +6641,11 @@
             "title": "Carbs G",
             "type": "number"
           },
+          "carbs_partial": {
+            "default": false,
+            "title": "Carbs Partial",
+            "type": "boolean"
+          },
           "complete": {
             "title": "Complete",
             "type": "boolean"
@@ -14001,6 +14006,26 @@
         "title": "PumpStatusOut",
         "type": "object"
       },
+      "PumpStoppedOut": {
+        "description": "The pump reporting insulin delivery stopped now (PM-742), since when. Display only.",
+        "properties": {
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "since"
+        ],
+        "title": "PumpStoppedOut",
+        "type": "object"
+      },
       "PushTokenIn": {
         "additionalProperties": false,
         "properties": {
@@ -15147,6 +15172,38 @@
           "reply"
         ],
         "title": "SendOut",
+        "type": "object"
+      },
+      "SensorAlertOut": {
+        "description": "The device's own message that the sensor gives no reading now (PM-742): change (sensor), expired, lost (signal),\ncalibration (required) or ended (a Libre past its rated days), since when, with no sensor reading since.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "change",
+              "expired",
+              "lost",
+              "calibration",
+              "ended"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "kind",
+          "since"
+        ],
+        "title": "SensorAlertOut",
         "type": "object"
       },
       "SensorDetailsOut": {
@@ -18819,6 +18876,26 @@
       },
       "WarmupStateOut": {
         "properties": {
+          "pump_stopped": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PumpStoppedOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sensor_alert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorAlertOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "updating": {
             "anyOf": [
               {
@@ -19126,6 +19203,90 @@
             "maxLength": 80,
             "title": "Old",
             "type": "string"
+          },
+          "pz": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pz"
+          },
+          "sc": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sc"
+          },
+          "se": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Se"
+          },
+          "sf": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sf"
+          },
+          "sk": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sk"
+          },
+          "sl": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sl"
+          },
+          "sx": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sx"
           },
           "te": {
             "anyOf": [
@@ -27111,7 +27272,7 @@
     },
     "/devices/warmup": {
       "get": {
-        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown.",
+        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no\nreading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and\na parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin\ndelivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know).",
         "operationId": "sensor_warmup_devices_warmup_get",
         "responses": {
           "200": {

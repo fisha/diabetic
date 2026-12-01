@@ -3373,6 +3373,17 @@
   "com.up_text": "Updating for {minutes} min",
   "com.up_text_h": "Updating for {h} h {m} min",
   "com.up_none": "No current reading",
+  "com.sa_change": "Change sensor",
+  "com.sa_expired": "Sensor expired",
+  "com.sa_lost": "Lost sensor signal",
+  "com.sa_calibration": "Calibration required",
+  "com.sa_ended": "Sensor ended",
+  "com.sa_from_pump": "From the pump",
+  "com.sa_from_start": "By its start date",
+  "com.sa_since": "since {time}",
+  "com.sa_meter": "Meter",
+  "com.pz_title": "Pump suspended",
+  "com.pz_sub": "Insulin delivery stopped · since {time}",
   "wdg.up_for": "Updating for {t}",
   "ovr.stale_up": "No new sensor data for {minutes} minutes: the pump says the sensor is updating.",
   "sum.body_1": "{readings, plural, one {# reading} other {# readings}} on this day. Everything here comes from what you logged.",
@@ -5806,5 +5817,8 @@
   "meal.photo_only_failed": "Couldn't save the photo. Try again",
   "jrn.meal_photo_t": "Meal photo",
   "jrn.meal_src_photo_only": "Photo only, carbs not counted",
-  "jrn.meal_photo_d": "Carbs not counted"
+  "jrn.meal_photo_d": "Carbs not counted",
+  "set.pv_gallery": "Also save photos to my phone",
+  "set.pv_gallery_b": "Photos you take in Stedio (meals, lab reports) are also saved to your phone's photos. Stedio can't delete those copies; you can delete them in your photos app.",
+  "set.pv_gallery_denied": "Saving photos wasn't allowed. You can allow it in the phone's settings."
 }

@@ -2439,3 +2439,9 @@ Not in the design: on a found food, an answered question shown as the answer wit
 photo only, no carbs" under "Finish later", with a footnote. In the journal, "Meal photo / Carbs not counted". All
 built from the existing question box, chips, text field, buttons and journal row. Shown to Guy as screenshots before
 deploy.
+
+## Save photos to the phone (PM-744)
+
+Not in the design: Settings > Privacy has one more switch, "Also save photos to my phone" / "לשמור תמונות גם בטלפון",
+in its own group under the meal-photos choice, with the usual helper line (Guy, 1 Dec 2026). Off unless turned on.
+When refused by the phone, a footnote under the switch says how to allow it (same pattern as the weather switch).

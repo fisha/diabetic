@@ -2565,6 +2565,94 @@
     ],
     "note": "While the sensor updates (PM-320): said plainly that there is no current glucose reading."
   },
+  "com.sa_change": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump's own message (780G 'Change sensor'), shown in red instead of the last reading (PM-742). Hebrew as the 780G shows it."
+  },
+  "com.sa_expired": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump's message 'Sensor expired' (PM-742), in red instead of the last reading."
+  },
+  "com.sa_lost": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump's message 'Lost sensor signal' (PM-742), in red instead of the last reading."
+  },
+  "com.sa_calibration": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump's state 'Calibration required' (PM-742), in red instead of the last reading."
+  },
+  "com.sa_ended": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "A Libre sensor past its rated days with no reading since (PM-742), in red instead of the last reading."
+  },
+  "com.sa_from_pump": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Under the sensor message: where it comes from (PM-742)."
+  },
+  "com.sa_from_start": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Under 'Sensor ended': worked out from the sensor's start and rated days (PM-742)."
+  },
+  "com.sa_since": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "After the source, when the message began, clock time (PM-742)."
+  },
+  "com.sa_meter": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "A fingerstick (blood glucose meter) reading shown for 10 minutes while the sensor gives none (PM-742)."
+  },
+  "com.pz_title": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Red bar: the pump reports insulin delivery stopped (PM-742). Status only, no instruction."
+  },
+  "com.pz_sub": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Under 'Pump suspended', clock time (PM-742)."
+  },
   "sup.cat": {
     "board": "Settings",
     "review": [
@@ -38387,5 +38475,26 @@
       "translation"
     ],
     "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "set.pv_gallery": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
+  },
+  "set.pv_gallery_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
+  },
+  "set.pv_gallery_denied": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
   }
 }
