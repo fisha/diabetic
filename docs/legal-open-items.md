@@ -93,8 +93,8 @@ below, which Guy and the lawyer can still change.
     עד שנחליט לא לבנות את זה, או לכל היותר שנה; אחר כך רק כספירה בלי קישור אלייך."
   - For the lawyer (PM-722 at-risk item): unlinked counts kept indefinitely (de-identified product analytics), and
     whether asks from under-18s may be linked for the follow-up.
-- (In privacy 2026-12-01, web #170, PM-737, waiting on Guy's choice on the decision card.) A confirmed parent's own quiet
-  below-range look-back about the child they follow: parent section, before "The parent cannot change treatment settings".
+- (In privacy 2026-12-01, web #170, PM-737, Guy chose sound for person and parent, lawyer PM-738.) A confirmed parent's low notice
+  (with sound, on by default) about the child they follow: parent section, before "The parent cannot change treatment settings".
   For the lawyer: a glucose-derived notice to a follower is new (regulatory exception, needs-lawyer task on approval).
 - (Done in privacy 2026-11-30T12:00:00Z, web #164, PM-718, Guy approved 29 Nov 2026.) Mentor charts and reports: in the Meta
   processor entry, after "the mentor's replies, which may include health information such as glucose, meals and
