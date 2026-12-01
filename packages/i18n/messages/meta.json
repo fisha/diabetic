@@ -2597,6 +2597,14 @@
     ],
     "note": "The pump's state 'Calibration required' (PM-742), in red instead of the last reading."
   },
+  "com.sa_cal_wait": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "The pump's 'Calibration not accepted' (CareLink 776, 838, 2.210; PM-748): no sensor value meanwhile, in red instead of the last reading. Hebrew to be checked against the pump."
+  },
   "com.sa_bg": {
     "board": "Companion",
     "review": [

@@ -3377,6 +3377,7 @@
   "com.sa_expired": "פג תוקף החיישן",
   "com.sa_lost": "אובדן אות חיישן",
   "com.sa_calibration": "נדרש כיול",
+  "com.sa_cal_wait": "הכיול לא התקבל",
   "com.sa_bg": "הזן ב״ס",
   "com.sa_ended": "החיישן הסתיים",
   "com.sa_from_pump": "מהמשאבה",
