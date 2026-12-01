@@ -4994,6 +4994,83 @@
         "title": "DemoViewingOut",
         "type": "object"
       },
+      "DeviceBasalOut": {
+        "description": "The basal program as set on the connected pump (PM-739): Tandem's active profile by time, or CareLink's active\npattern, its rate now and, from its Device Settings report, the active pattern's rates by time. Shown only; never edited, never used in a\ncalculation or a suggestion (G-48).",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "rate_now_u_h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Now U H"
+          },
+          "segments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DeviceBasalSegmentOut"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "smartguard": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Smartguard"
+          },
+          "source": {
+            "enum": [
+              "tandem",
+              "carelink"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "DeviceBasalOut",
+        "type": "object"
+      },
+      "DeviceBasalSegmentOut": {
+        "properties": {
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "u_h": {
+            "title": "U H",
+            "type": "number"
+          }
+        },
+        "required": [
+          "from",
+          "u_h"
+        ],
+        "title": "DeviceBasalSegmentOut",
+        "type": "object"
+      },
       "DeviceEventOut": {
         "properties": {
           "code": {
@@ -5146,8 +5223,11 @@
             "type": "array"
           },
           "source": {
-            "const": "tandem",
             "default": "tandem",
+            "enum": [
+              "tandem",
+              "carelink"
+            ],
             "title": "Source",
             "type": "string"
           }
@@ -5160,6 +5240,16 @@
       },
       "DeviceSettingsOut": {
         "properties": {
+          "device_basal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeviceBasalOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "device_ratios": {
             "anyOf": [
               {
@@ -13379,6 +13469,16 @@
             "default": {},
             "title": "Changed",
             "type": "object"
+          },
+          "device_basal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeviceBasalOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "device_ratios": {
             "anyOf": [

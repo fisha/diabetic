@@ -7444,6 +7444,37 @@ export interface components {
             /** Scopes */
             scopes: string[];
         };
+        /**
+         * DeviceBasalOut
+         * @description The basal program as set on the connected pump (PM-739): Tandem's active profile by time, or CareLink's active
+         *     pattern, its rate now and, from its Device Settings report, the active pattern's rates by time. Shown only; never edited, never used in a
+         *     calculation or a suggestion (G-48).
+         */
+        DeviceBasalOut: {
+            /** Name */
+            name?: string | null;
+            /** Rate Now U H */
+            rate_now_u_h?: number | null;
+            /**
+             * Segments
+             * @default []
+             */
+            segments: components["schemas"]["DeviceBasalSegmentOut"][];
+            /** Smartguard */
+            smartguard?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "tandem" | "carelink";
+        };
+        /** DeviceBasalSegmentOut */
+        DeviceBasalSegmentOut: {
+            /** From */
+            from: string;
+            /** U H */
+            u_h: number;
+        };
         /** DeviceEventOut */
         DeviceEventOut: {
             /** Code */
@@ -7511,12 +7542,13 @@ export interface components {
             /**
              * Source
              * @default tandem
-             * @constant
+             * @enum {string}
              */
-            source: "tandem";
+            source: "tandem" | "carelink";
         };
         /** DeviceSettingsOut */
         DeviceSettingsOut: {
+            device_basal?: components["schemas"]["DeviceBasalOut"] | null;
             device_ratios?: components["schemas"]["DeviceRatiosOut"] | null;
             device_target?: components["schemas"]["DeviceTargetOut"] | null;
         };
@@ -10367,6 +10399,7 @@ export interface components {
             changed: {
                 [key: string]: components["schemas"]["ChangeMetaOut"];
             };
+            device_basal?: components["schemas"]["DeviceBasalOut"] | null;
             device_ratios?: components["schemas"]["DeviceRatiosOut"] | null;
             device_target?: components["schemas"]["DeviceTargetOut"] | null;
             /** Diabetes Type */

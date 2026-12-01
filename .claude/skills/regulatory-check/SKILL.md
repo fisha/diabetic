@@ -53,6 +53,16 @@ diagnose, give dosing advice or provide treatment.
   put in the companion's context; never about a meal not yet eaten; only after the person accepted the privacy version
   that describes it. Any widening fails, including any user-visible line drawn from it, until Guy approves a mockup.
 
+- Exception approved by Guy (1 Dec 2026, PM-739, decision card in thread "Show pump carb ratio and basal program":
+  "yes, as an observation only"; lawyer review PM-740): the mentor's context carries the
+  carb ratio and basal program (`steady_api/pump_settings.mentor_lines`, from Tandem's profile or CareLink's active
+  pattern, else the ratio the person typed), so it can name the time block a meal or a night fell in. Check that it
+  stays this narrow: each line says the values are the person's and their care team's, observation only, never a base
+  for a dose or an amount, never a suggestion to change them, never called wrong; the basal program is described as
+  the pump's backup that runs only when the automatic mode stops (Guy: not the treatment while the sensor works); the
+  safety filter stays on every reply; never in a follower's conversation; nothing calculated from these values. Any
+  widening fails.
+
 ### 2. Alerts and notifications (fail if broken)
 
 - No real-time high/low alarm that competes with the sensor's or pump's own alarms: no sound, no time-sensitive or
