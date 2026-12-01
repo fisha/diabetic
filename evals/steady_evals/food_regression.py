@@ -125,6 +125,17 @@ CASES: list[FoodCase] = [
         notes="Naama's plate (PM-644), 36 g read, 15 g on the pump",
         tags=["portion", "starch"],
     ),
+    # PM-743 (Guy, 1 Dec 2026): one small baguette roll cut lengthwise into two slices, with cream cheese, read as "two
+    # small rolls, about 150 g", 41 g. A French roll is about 38 g (USDA SR Legacy) at about 50-55 g carbs per 100 g,
+    # 19-21 g; Guy counted about 20 g. Band 12-30: one roll, never two.
+    FoodCase(
+        "roll-cut-in-two-slices",
+        "On a small plate: one small baguette roll cut lengthwise into two slices, each spread with cream cheese.",
+        12,
+        30,
+        notes="Guy's breakfast (PM-743), 41 g read as two rolls, about 20 g real",
+        tags=["portion", "pieces"],
+    ),
     FoodCase(
         "rice-thin-layer", "A thin layer of cooked white rice, about 1 cm high, over a quarter of a dinner plate", 10, 30, tags=["portion", "starch"]
     ),

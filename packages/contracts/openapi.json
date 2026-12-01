@@ -7160,6 +7160,21 @@
       },
       "FoodQuestion": {
         "properties": {
+          "about": {
+            "anyOf": [
+              {
+                "enum": [
+                  "amount",
+                  "food"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "About"
+          },
           "options": {
             "items": {
               "type": "string"
@@ -10310,10 +10325,17 @@
             "title": "Carbs Low Total G"
           },
           "carbs_total_g": {
-            "maximum": 2000,
-            "minimum": 0,
-            "title": "Carbs Total G",
-            "type": "number"
+            "anyOf": [
+              {
+                "maximum": 2000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs Total G"
           },
           "confidence": {
             "anyOf": [
@@ -10424,6 +10446,11 @@
             ],
             "default": null,
             "title": "Photo Ids"
+          },
+          "photo_only": {
+            "default": false,
+            "title": "Photo Only",
+            "type": "boolean"
           },
           "protein_total_g": {
             "anyOf": [
@@ -10644,6 +10671,19 @@
             "minimum": 0,
             "title": "Qty",
             "type": "number"
+          },
+          "said": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Said"
           },
           "sat_fat_g": {
             "anyOf": [

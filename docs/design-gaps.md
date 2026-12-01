@@ -2430,3 +2430,12 @@ yesterday on your last workout: I found it..."), sent like the other mentor mess
 words, or WhatsApp check-in). Product windows, not clinical: glucose looked at from the start of a workout to two hours
 after it ends, meals in the two hours before, a summary of one kind from 3 workouts with readings, questions kept 4 days,
 followed up from the next local day and at least 6 hours later.
+
+## Meal check: one amount, the person's own words, photo-only meals (PM-743, PM-746, 1 Dec 2026, Guy asked)
+
+Not in the design: on a found food, an answered question shown as the answer with a check and "Change"; a last chip
+"Something else..." and a small accent link "Not right? Describe it" that open a text field with Cancel and Update; a
+"Updating the estimate..." line with a spinner, and a "You said: ..." line. On the photo screen, a tertiary button "Save
+photo only, no carbs" under "Finish later", with a footnote. In the journal, "Meal photo / Carbs not counted". All
+built from the existing question box, chips, text field, buttons and journal row. Shown to Guy as screenshots before
+deploy.

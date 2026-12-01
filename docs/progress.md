@@ -8,6 +8,23 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+1 Dec 2026 (Jira PM-743 and PM-746, thread "Fix bread amount conflict in meal check"): Guy's meal check showed "How
+much bread was served?" answered "Two small rolls, about 150 g total" (41 g) while the amount said 1 piece of 75 g; it
+was one baguette roll cut into two slices, about 20 g. Built: one value for the amount (an answer to a question about
+the amount re-estimates the food and sets its amount and unit; changing the amount by hand clears that answer and the
+question goes; questions now carry `about`: amount or food); an answered question collapses to the answer with Change
+(PM-484 kept); "Something else..." and "Not right? Describe it" let the person say what the food really is, re-estimated
+from their words through `/meal/parse`, shown as "You said" and saved on the food as `said` (export too) beside the
+first estimate, so `food_corrections` sees the correction. Analyzer rule `_PIECES`: pieces of one roll, bun, pita or
+sandwich are one item, bread sized from USDA roll weights, amount questions ask about whole items. Food eval case
+`roll-cut-in-two-slices` (12-30 g). PM-746 (Guy: "only a photo of what he ate"): "Save photo only, no carbs" on the photo
+screen (not with photos deleted after analysis); `MealData.photo_only`, `carbs_total_g` null only then; never counted as
+0 g (forecast and evening patterns skip it, the pump entry is not linked to it, clinic report and mentor say "photo
+only, carbs not counted"); journal "Meal photo / Carbs not counted", foods can be added later in the editor. e2e
+`tools/e2e/meal-check.cjs` 29/29 (en/he, day/night); screenshots in project files `meal-check-pm743/`. NEXT: Guy
+approves the look, then deploy API before the OTA (an older API refuses `said` and `photo_only`). Food eval run
+suggested at end of day (not run).
+
 1 Dec 2026 (Jira PM-739, thread "Show pump carb ratio and basal program"): Guy: the carb ratio in Settings must come
 from the pump, and the pump's manual basal program (the backup when the sensor or auto mode is off) must be viewable.
 Found: Tandem Source already sends ratios and basal by time (ratios shown read-only since 13 Nov); CareLink's API sends

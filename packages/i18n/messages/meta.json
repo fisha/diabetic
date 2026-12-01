@@ -38261,5 +38261,131 @@
       "translation"
     ],
     "note": "Mentor chart windows and measures (PM-718, Guy's WhatsApp tests 30 Nov 2026)."
+  },
+  "meal.updating": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.you_said": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.q_change": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.q_change_a": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.q_other": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe_again": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe_l": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe_ph": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe_b": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.describe_go": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.photo_only": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.photo_only_b": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.photo_only_done": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "meal.photo_only_failed": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "jrn.meal_photo_t": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "jrn.meal_src_photo_only": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
+  },
+  "jrn.meal_photo_d": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-743/PM-746 meal check, Guy 1 Dec 2026."
   }
 }

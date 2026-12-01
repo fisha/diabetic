@@ -8116,6 +8116,8 @@ export interface components {
         };
         /** FoodQuestion */
         FoodQuestion: {
+            /** About */
+            about?: ("amount" | "food") | null;
             /** Options */
             options: string[];
             /** Text */
@@ -9270,7 +9272,7 @@ export interface components {
              */
             carbs_low_total_g: number | null;
             /** Carbs Total G */
-            carbs_total_g: number;
+            carbs_total_g: number | null;
             /**
              * Confidence
              * @default null
@@ -9308,6 +9310,11 @@ export interface components {
              * @default null
              */
             photo_ids: string[] | null;
+            /**
+             * Photo Only
+             * @default false
+             */
+            photo_only: boolean;
             /**
              * Protein Total G
              * @default null
@@ -9385,6 +9392,11 @@ export interface components {
             prov: "est" | "user" | "wt" | "q" | "man";
             /** Qty */
             qty: number;
+            /**
+             * Said
+             * @default null
+             */
+            said: string | null;
             /**
              * Sat Fat G
              * @default null
