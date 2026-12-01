@@ -42,8 +42,9 @@ only (regulatory-check rule 1 exception, lawyer PM-740), worded as the pump's BA
 or auto mode is off (Guy: in SmartGuard the pump sets basal itself). CareLink: its website makes a "Device Settings"
 PDF (generateReport -> reportStatus -> reportPdf, seen on Guy's signed-in site, names only); Guy shared his 780G report.
 `carelink_settings.py` parses it in memory (pypdf; only carb ratio by time and basal patterns kept, unknown layout gives
-nothing); `_sync_settings` fetches it daily behind flag `STEADY_CARELINK_SETTINGS_REPORT` (default off). NEXT: one live
-check that the CarePartner token and the request body are accepted (needs Guy's OK), then turn the flag on. e2e
+nothing); `_sync_settings` fetches it daily behind flag `STEADY_CARELINK_SETTINGS_REPORT` (default off). Live check
+passed on the third try (the body must be the website's own report request, api #358); Guy approved and the flag is on
+in deploy/fly/api/fly.toml. e2e
 `tools/e2e/pump-basal.cjs` (Tandem, CareLink auto/manual, CareLink with report). Deploy API before the OTA.
 
 1 Dec 2026 (Jira PM-737, thread "Fix missed night low alert for Yonatan"): Guy follows his son as his confirmed parent
