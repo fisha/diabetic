@@ -2627,7 +2627,8 @@ export interface paths {
          * @description Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no
          *     reading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services
          *     (read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and
-         *     a parent following a child needs to see that the pump stopped as much as the reading.
+         *     a parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin
+         *     delivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know).
          */
         get: operations["sensor_warmup_devices_warmup_get"];
         put?: never;
@@ -7983,6 +7984,11 @@ export interface components {
         FoodDayOut: {
             /** Carbs G */
             carbs_g: number;
+            /**
+             * Carbs Partial
+             * @default false
+             */
+            carbs_partial: boolean;
             /** Complete */
             complete: boolean;
             /** Complete By */
@@ -8118,6 +8124,8 @@ export interface components {
         };
         /** FoodQuestion */
         FoodQuestion: {
+            /** About */
+            about?: ("amount" | "food") | null;
             /** Options */
             options: string[];
             /** Text */
@@ -9272,7 +9280,7 @@ export interface components {
              */
             carbs_low_total_g: number | null;
             /** Carbs Total G */
-            carbs_total_g: number;
+            carbs_total_g: number | null;
             /**
              * Confidence
              * @default null
@@ -9310,6 +9318,11 @@ export interface components {
              * @default null
              */
             photo_ids: string[] | null;
+            /**
+             * Photo Only
+             * @default false
+             */
+            photo_only: boolean;
             /**
              * Protein Total G
              * @default null
@@ -9387,6 +9400,11 @@ export interface components {
             prov: "est" | "user" | "wt" | "q" | "man";
             /** Qty */
             qty: number;
+            /**
+             * Said
+             * @default null
+             */
+            said: string | null;
             /**
              * Sat Fat G
              * @default null
