@@ -42,6 +42,9 @@ swap_size_mb = 512
   # from a token scoped to this bucket only). Until both secrets are set, photos stay in STEADY_MEDIA_DIR as before.
   STEADY_R2_ENDPOINT = 'https://a1ab04bbd1e99c8813546d00114c85d2.r2.cloudflarestorage.com'
   STEADY_R2_BUCKET = 'stedio-meals'
+  # The CareLink pump's carb ratio and basal patterns from its Device Settings report, once a day per link (PM-739, Guy
+  # 1 Dec 2026, after the live check passed). Rollback: 'false'.
+  STEADY_CARELINK_SETTINGS_REPORT = 'true'
   # Every other setting is a Fly secret, filled from services/api/.env by scripts/fly/stedio-fly secrets
   # (STEADY_DATABASE_URL points at stedio-db.internal).
 
