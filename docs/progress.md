@@ -18,7 +18,9 @@ time-sensitive, Android channel `glucose-low` (made by the app, sound already in
 "Reminders for you about {name}"), once per stretch, 2 h apart, never WhatsApp. Above range stays quiet. Monitoring:
 `push.watch_safety` logs a warning every 15 min for a safety notice that missed a phone; admin analytics `safety`.
 Privacy 2026-12-01 (also carries the pending PM-722 line). Regulatory exception registered; lawyer PM-738. The trigger
-is still a full hour below range. Deploy API, then web, then OTA.
+was then made immediate (Guy: "it is hypoglycemia, it must be immediate"): the first fresh reading below the person's
+own low level, repeat every 30 min while below, never capped; privacy 2026-12-01T12:00:00Z (api #355, web #171,
+root #630). Deploy API, then web, then OTA.
 
 30 Nov 2026 (Jira PM-734, thread "Remove routine and memory screen from Settings"): Guy: the "Routine, check-ins and
 memory" screen holds important data but need not be shown. The Settings row, `/routine` and `/routine/first-days` are

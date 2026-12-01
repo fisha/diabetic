@@ -76,8 +76,9 @@ diagnose, give dosing advice or provide treatment.
   PM-738): the below-range look-back (`steady_api/glucose_alerts.py`, `steady_api/follower_notice.py`) comes with sound
   (`glucose_low.wav`), high priority and the iOS time-sensitive level, also in quiet hours, to the person (when they
   turned the look-back on) and to every confirmed parent (guardian share, on by default, the parent can turn it off).
-  Check that it stays this narrow: the trigger stays an hour of readings below the person's own low level, no value or
-  advice in the text, the text keeps the device's own alarms in front, never critical, never on WhatsApp, never to a
+  Guy then made it immediate ("it is hypoglycemia, it must be immediate"): the first fresh sensor reading below the
+  person's own low level, repeating at most every 30 minutes (the person's repeat setting) while still below. Check that
+  it stays this narrow: only the person's own low level, no app threshold, no value or advice in the text, the text keeps the device's own alarms in front, never critical, never on WhatsApp, never to a
   follower who is not a confirmed parent, above range stays quiet and passive. Any other widening fails.
 - Relaying a device's own alarms is at risk; supply logistics (reservoir, battery, sensor ending, set change) are fine.
 - Routine prompts (meal check-ins, reminders the person set, summaries) are fine. They carry no medical claim.
