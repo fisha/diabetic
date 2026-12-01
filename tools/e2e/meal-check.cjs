@@ -96,6 +96,7 @@ const server = http.createServer((req, res) => {
   } finally {
     ok('no page errors', errors.length === 0, errors.join(' | '));
     console.log(results.join('\n'));
+    if (results.some((r) => r.startsWith('FAIL'))) process.exitCode = 1;
     await browser.close(); server.close();
   }
 });
