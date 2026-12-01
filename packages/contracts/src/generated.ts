@@ -2624,8 +2624,10 @@ export interface paths {
         };
         /**
          * Sensor Warmup
-         * @description Whether a new sensor is warming up, or the sensor is updating (PM-320), now, from the connected device services
-         *     (read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown.
+         * @description Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no
+         *     reading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services
+         *     (read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and
+         *     a parent following a child needs to see that the pump stopped as much as the reading.
          */
         get: operations["sensor_warmup_devices_warmup_get"];
         put?: never;
@@ -10549,6 +10551,19 @@ export interface components {
             /** Transmitter Battery Percent */
             transmitter_battery_percent?: number | null;
         };
+        /**
+         * PumpStoppedOut
+         * @description The pump reporting insulin delivery stopped now (PM-742), since when. Display only.
+         */
+        PumpStoppedOut: {
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Source */
+            source: string;
+        };
         /** PushTokenIn */
         PushTokenIn: {
             /**
@@ -10972,6 +10987,25 @@ export interface components {
             conversation_id: string;
             message: components["schemas"]["MessageOut"];
             reply: components["schemas"]["MessageOut"];
+        };
+        /**
+         * SensorAlertOut
+         * @description The device's own message that the sensor gives no reading now (PM-742): change (sensor), expired, lost (signal),
+         *     calibration (required) or ended (a Libre past its rated days), since when, with no sensor reading since.
+         */
+        SensorAlertOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "change" | "expired" | "lost" | "calibration" | "ended";
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Source */
+            source: string;
         };
         /**
          * SensorDetailsOut
@@ -12313,6 +12347,8 @@ export interface components {
         };
         /** WarmupStateOut */
         WarmupStateOut: {
+            pump_stopped?: components["schemas"]["PumpStoppedOut"] | null;
+            sensor_alert?: components["schemas"]["SensorAlertOut"] | null;
             updating?: components["schemas"]["UpdatingOut"] | null;
             warmup?: components["schemas"]["WarmupOut"] | null;
         };
@@ -12418,6 +12454,20 @@ export interface components {
             mu?: string | null;
             /** Old */
             old: string;
+            /** Pz */
+            pz?: string | null;
+            /** Sc */
+            sc?: string | null;
+            /** Se */
+            se?: string | null;
+            /** Sf */
+            sf?: string | null;
+            /** Sk */
+            sk?: string | null;
+            /** Sl */
+            sl?: string | null;
+            /** Sx */
+            sx?: string | null;
             /** Te */
             te?: string | null;
             /** Tt */
