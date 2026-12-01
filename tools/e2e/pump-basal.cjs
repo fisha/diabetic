@@ -24,6 +24,7 @@ const TANDEM = { settings: { profile: { name: 'Weekday', segments: [
   { from: '20:00', grams_per_unit: 10, correction_mgdl: 50, target_mgdl: 110, basal_u_h: 0.75 },
 ] } } };
 const CARELINK = { status: { basal_pattern: 'PATTERN_1', basal_u_h: 0.85, smartguard: 'auto', at: new Date().toISOString() } };
+const MANUAL = { status: { ...CARELINK.status, smartguard: 'manual' } };
 
 const server = http.createServer((req, res) => {
   let p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -44,11 +45,11 @@ const server = http.createServer((req, res) => {
       sql(`delete from device_links where user_id = '${uid}'`);
       sql(`insert into device_links (id, user_id, kind, region, sealed, status, last_sync_at, last_attempt_at, device) values (gen_random_uuid(), '${uid}', '${kind}', 'us', 'x', 'connected', now(), now(), '${JSON.stringify(device)}')`);
     };
-    const runs = [['tandem', 'en', 'light'], ['tandem', 'he', 'dark'], ['carelink', 'en', 'light'], ['carelink', 'he', 'dark'], ['carelink', 'he', 'light']];
+    const runs = [['tandem', 'en', 'light'], ['tandem', 'he', 'dark'], ['carelink', 'en', 'light'], ['carelink', 'he', 'dark'], ['carelink', 'he', 'light'], ['manual', 'en', 'light'], ['manual', 'he', 'dark']];
     for (const [kind, lang, scheme] of runs) {
-      link(kind, kind === 'tandem' ? TANDEM : CARELINK);
+      link(kind === 'manual' ? 'carelink' : kind, { tandem: TANDEM, carelink: CARELINK, manual: MANUAL }[kind]);
       const prof = (await api('/profile', { method: 'PUT', token: tk, body: { locale: lang, answers: ANSWERS } })).json;
-      ok(`${kind} api device_basal`, prof && prof.device_basal && prof.device_basal.source === kind, JSON.stringify(prof && prof.device_basal));
+      ok(`${kind} api device_basal`, prof && prof.device_basal && prof.device_basal.source === (kind === 'manual' ? 'carelink' : kind), JSON.stringify(prof && prof.device_basal));
       const he = lang === 'he';
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, locale: he ? 'he-IL' : 'en-US', deviceScaleFactor: 2 });
       const page = await ctx.newPage();

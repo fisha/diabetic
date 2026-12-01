@@ -16386,7 +16386,7 @@
       "translation",
       "clinical"
     ],
-    "note": "Explains what the manual basal program is. Describes the pump; no instruction."
+    "note": "Explains the manual basal program as the pump's backup (Guy, 1 Dec 2026). Describes the pump; no instruction."
   },
   "set.bp_auto": {
     "board": "SET-02",
@@ -16395,6 +16395,14 @@
       "clinical"
     ],
     "note": "Describes the pump's state; no instruction."
+  },
+  "set.bp_manual": {
+    "board": "SET-02",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Describes the pump's state as CareLink reports it; no instruction."
   },
   "set.bp_cl_only": {
     "board": "SET-02",
