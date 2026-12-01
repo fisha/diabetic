@@ -30092,6 +30092,20 @@
     ],
     "note": "Set change reminder and the viewer's own set and sensor reminders (PM-422, Guy 22 Nov 2026)."
   },
+  "vrem.low": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent's own quiet look-back about the young person they follow (PM-737, Guy 1 Dec 2026)."
+  },
+  "vrem.low_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent's own quiet look-back about the young person they follow (PM-737, Guy 1 Dec 2026)."
+  },
   "set.games": {
     "board": "Games",
     "review": [

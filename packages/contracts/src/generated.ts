@@ -1100,6 +1100,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/calendar/{token}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Calendar */
+        get: operations["calendar_calendar__token__ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/care-team": {
         parameters: {
             query?: never;
@@ -6150,6 +6167,8 @@ export interface components {
         AppleIn: {
             /** Id Token */
             id_token: string;
+            /** Locale */
+            locale?: ("en" | "he") | null;
         };
         /** ApprovedOut */
         ApprovedOut: {
@@ -7907,11 +7926,8 @@ export interface components {
             origin: "user" | "conversation" | "app";
             /** Reason */
             reason?: string | null;
-            /**
-             * Repeat
-             * @enum {string}
-             */
-            repeat: "once" | "daily";
+            /** Repeat */
+            repeat: string;
             /** Sent At */
             sent_at: string | null;
             /**
@@ -8372,6 +8388,8 @@ export interface components {
         GoogleIn: {
             /** Id Token */
             id_token: string;
+            /** Locale */
+            locale?: ("en" | "he") | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -11235,6 +11253,8 @@ export interface components {
              * Format: email
              */
             email: string;
+            /** Locale */
+            locale?: ("en" | "he") | null;
             /** Password */
             password: string;
         };
@@ -12023,6 +12043,8 @@ export interface components {
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
+            /** Low */
+            low?: boolean | null;
             /** Sensor */
             sensor?: {
                 [key: string]: number[];
@@ -12036,6 +12058,16 @@ export interface components {
          *     sensor types the person's device services can tell the end of, and the set times for the person's set type.
          */
         ViewerRemindersOut: {
+            /**
+             * Low
+             * @default false
+             */
+            low: boolean;
+            /**
+             * Low Available
+             * @default false
+             */
+            low_available: boolean;
             /**
              * Sensor
              * @default {}
@@ -14642,6 +14674,44 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    calendar_calendar__token__ics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
