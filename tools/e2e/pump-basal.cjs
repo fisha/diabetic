@@ -25,6 +25,11 @@ const TANDEM = { settings: { profile: { name: 'Weekday', segments: [
 ] } } };
 const CARELINK = { status: { basal_pattern: 'PATTERN_1', basal_u_h: 0.85, smartguard: 'auto', at: new Date().toISOString() } };
 const MANUAL = { status: { ...CARELINK.status, smartguard: 'manual' } };
+// CareLink with its Device Settings report read (made-up values): the carb ratio and the active pattern's rates.
+const REPORT = { status: CARELINK.status, settings: { carb_ratio: [{ from: '00:00', grams: 12 }, { from: '07:00', grams: 10 }, { from: '12:00', grams: 10 }], patterns: [
+  { name: 'Basal 1', active: true, segments: [{ from: '00:00', u_h: 0.7 }, { from: '04:00', u_h: 0.6 }, { from: '07:00', u_h: 1.0 }, { from: '16:00', u_h: 0.9 }, { from: '22:00', u_h: 0.8 }] },
+  { name: 'Basal 2', active: false, segments: [] },
+] } };
 
 const server = http.createServer((req, res) => {
   let p = path.join(root, decodeURIComponent(req.url.split('?')[0]));
@@ -45,11 +50,13 @@ const server = http.createServer((req, res) => {
       sql(`delete from device_links where user_id = '${uid}'`);
       sql(`insert into device_links (id, user_id, kind, region, sealed, status, last_sync_at, last_attempt_at, device) values (gen_random_uuid(), '${uid}', '${kind}', 'us', 'x', 'connected', now(), now(), '${JSON.stringify(device)}')`);
     };
-    const runs = [['tandem', 'en', 'light'], ['tandem', 'he', 'dark'], ['carelink', 'en', 'light'], ['carelink', 'he', 'dark'], ['carelink', 'he', 'light'], ['manual', 'en', 'light'], ['manual', 'he', 'dark']];
+    const runs = [['tandem', 'en', 'light'], ['tandem', 'he', 'dark'], ['carelink', 'en', 'light'], ['carelink', 'he', 'dark'], ['carelink', 'he', 'light'], ['manual', 'en', 'light'], ['manual', 'he', 'dark'], ['report', 'en', 'light'], ['report', 'he', 'dark'], ['report', 'he', 'light']];
+    const KIND = { manual: 'carelink', report: 'carelink' };
     for (const [kind, lang, scheme] of runs) {
-      link(kind === 'manual' ? 'carelink' : kind, { tandem: TANDEM, carelink: CARELINK, manual: MANUAL }[kind]);
+      link(KIND[kind] || kind, { tandem: TANDEM, carelink: CARELINK, manual: MANUAL, report: REPORT }[kind]);
       const prof = (await api('/profile', { method: 'PUT', token: tk, body: { locale: lang, answers: ANSWERS } })).json;
-      ok(`${kind} api device_basal`, prof && prof.device_basal && prof.device_basal.source === (kind === 'manual' ? 'carelink' : kind), JSON.stringify(prof && prof.device_basal));
+      ok(`${kind} api device_basal`, prof && prof.device_basal && prof.device_basal.source === (KIND[kind] || kind), JSON.stringify(prof && prof.device_basal));
+      if (kind === 'report') ok('report api ratio and rates', prof.device_ratios && prof.device_ratios.source === 'carelink' && prof.device_basal.segments.length === 5, JSON.stringify(prof.device_ratios));
       const he = lang === 'he';
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, locale: he ? 'he-IL' : 'en-US', deviceScaleFactor: 2 });
       const page = await ctx.newPage();
@@ -62,6 +69,7 @@ const server = http.createServer((req, res) => {
       await page.goto(base + '/'); await page.waitForTimeout(5000);
       await page.goto(base + '/settings/treatment'); await page.waitForTimeout(3500);
       await page.screenshot({ path: path.join(out, `${kind}-${lang}-${scheme}-top.png`) });
+      if (kind === 'report') ok(`${kind}-${lang}-${scheme} pump ratio shown`, (await page.getByText(he ? 'MiniMed' : 'your MiniMed pump (CareLink)', { exact: false }).count()) >= 1);
       const card = page.getByText(L.title, { exact: true });
       ok(`${kind}-${lang}-${scheme} basal card shown`, (await card.count()) === 1);
       await card.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 300); await page.waitForTimeout(800);

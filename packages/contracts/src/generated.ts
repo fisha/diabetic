@@ -7447,7 +7447,7 @@ export interface components {
         /**
          * DeviceBasalOut
          * @description The basal program as set on the connected pump (PM-739): Tandem's active profile by time, or CareLink's active
-         *     pattern name and its rate now (CareLink sends no full program). Shown only; never edited, never used in a
+         *     pattern, its rate now and, from its Device Settings report, the active pattern's rates by time. Shown only; never edited, never used in a
          *     calculation or a suggestion (G-48).
          */
         DeviceBasalOut: {
@@ -7542,9 +7542,9 @@ export interface components {
             /**
              * Source
              * @default tandem
-             * @constant
+             * @enum {string}
              */
-            source: "tandem";
+            source: "tandem" | "carelink";
         };
         /** DeviceSettingsOut */
         DeviceSettingsOut: {

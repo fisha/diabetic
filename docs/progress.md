@@ -14,10 +14,14 @@ Found: Tandem Source already sends ratios and basal by time (ratios shown read-o
 only the active basal pattern and its rate now, no carb ratio and no pattern list (the open CareLink clients ask users
 to type the ratio). Built: `device_basal` on `GET /profile` and `/profile/device` (new `pump_settings.py`, shared with
 the clinic summary), never for a follower; Settings > Treatment shows a read-only "Basal program" card (Tandem rates by
-time; CareLink active pattern, rate now only outside SmartGuard, and a note that CareLink sends no full program). The
-mentor does NOT get these values: regulatory-check rule 1 keeps ratios and basal out of its context; asked Guy. Asked
-Guy whether to look (names only) at his signed-in CareLink website for a device-settings request. e2e
-`tools/e2e/pump-basal.cjs`. Deploy API before the OTA.
+time; CareLink active pattern, rate now only outside SmartGuard). Guy approved the mentor seeing them as observation
+only (regulatory-check rule 1 exception, lawyer PM-740), worded as the pump's BACKUP program used only when the sensor
+or auto mode is off (Guy: in SmartGuard the pump sets basal itself). CareLink: its website makes a "Device Settings"
+PDF (generateReport -> reportStatus -> reportPdf, seen on Guy's signed-in site, names only); Guy shared his 780G report.
+`carelink_settings.py` parses it in memory (pypdf; only carb ratio by time and basal patterns kept, unknown layout gives
+nothing); `_sync_settings` fetches it daily behind flag `STEADY_CARELINK_SETTINGS_REPORT` (default off). NEXT: one live
+check that the CarePartner token and the request body are accepted (needs Guy's OK), then turn the flag on. e2e
+`tools/e2e/pump-basal.cjs` (Tandem, CareLink auto/manual, CareLink with report). Deploy API before the OTA.
 
 1 Dec 2026 (Jira PM-737, thread "Fix missed night low alert for Yonatan"): Guy follows his son as his confirmed parent
 and heard nothing at a night low. Cause: no glucose notice ever went to a follower (DAP-19), and the person's own
