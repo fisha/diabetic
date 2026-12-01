@@ -15,7 +15,21 @@ Built: switch "Also save photos to my phone" in Settings > Privacy (off by defau
 report camera; picked photos are not copied). New native module `expo-media-library` (add-only on iOS, no media read
 permissions on Android; Android 11+ needs none), so the switch appears only from the next combined local build; older
 builds hide it (guarded require), so the OTA is safe. No privacy policy line (nothing new reaches Stedio); the helper
-says Stedio cannot delete the copies. NEXT: raise `version` to 0.9.0 with the next combined native build.
+says Stedio cannot delete the copies. Merged early for Guy's 1 Dec native build: app `version` raised to 0.9.0 and the
+switch hidden (`GALLERY_SETTING_SHOWN = false`) until Guy approves its look; then flip it by OTA.
+
+1 Dec 2026 (Jira PM-742, thread "Show sensor and pump status"): Guy's 780G said "Change sensor" while the app showed
+a stale 122 in green. Guy approved the mockups (`/mnt/project-files/sensor-status-pm742/`) and asked that the Hebrew 118
+not sit at the left edge (it was the mockup only; the app keeps the value at the start edge). Built: API
+`device_status.py` (CareLink live sensor_state + messages 777/794/780/795/796/775/832, ended by 797/798/801/1.205 or a
+sensor reading; Libre sensor past its rated days; pump suspended from CareLink's live state and Tandem suspend events
+with a recent upload), `sensor_alert` and `pump_stopped` on `GET /devices/warmup` (pump only with a follower's journal
+scope), Live Activity fields `sa/sak/ss/sf/pz/pzs` (meter value for 10 minutes, stale-date at its end), mentor context
+lines. App: red glucose tile with the pump's message, meter chip, red "Pump suspended" bar above the Overview tiles.
+Swift (Live Activity, Dynamic Island, watch complication, iOS widgets) and Kotlin (Android widget) written, not
+compiled here: next combined native build. Tests: API full suite (only the pre-existing PM-737 `test_logs` push.py
+failure), app 360, e2e `tools/e2e/sensor-status.cjs` 24/24 en/he day/night. Hebrew pump strings other than
+"החלף חיישן" need Guy's check against his pump. Next: API deploy before the OTA.
 
 1 Dec 2026 (Jira PM-739, thread "Show pump carb ratio and basal program"): Guy: the carb ratio in Settings must come
 from the pump, and the pump's manual basal program (the backup when the sensor or auto mode is off) must be viewable.
