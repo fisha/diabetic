@@ -19,6 +19,8 @@ Key rules from the brief:
 - No dose recommendations, invented clinical thresholds or escalation text.
 - Update `docs/progress.md` and `docs/integration-status.md` at the end of each work session.
 - Track tasks in Jira (project PM on stedio.atlassian.net, in English), not in GitHub issues or projects.
+- Write to Jira only through `scripts/jira/stedio-jira` (REST API with the user's own token, so nothing shows
+  "Claude with"); the Atlassian connector is for reads only. See `docs/jira.md` (Guy, 2 Dec 2026, PM-764).
 
 ## North star: every task makes the mentor smarter
 

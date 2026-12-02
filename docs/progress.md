@@ -4175,3 +4175,10 @@ gone but the mentor's voice on calls is still soft at gain 2. WebRTC calls play 
 in-call manager), so the remote track gain on Android goes to 4 (+12 dB over default; libwebrtc saturates, so only the
 loudest peaks can clip). iOS unchanged. App #337 (typecheck, lint, rtcTalk tests pass). Next: OTA, then the tester's
 next call. If still soft: native change to play WebRTC on the media stream, after an echo check on a real Android phone.
+
+2 Dec 2026 (Jira PM-764, thread "Post Jira updates without "Claude with" label"): Jira labels every write made through
+the Atlassian connector "Claude with Guy Fisher". New `scripts/jira/stedio-jira` writes through the REST API with a
+regular user's classic API token (`STEADY_JIRA_PM_EMAIL` / `STEADY_JIRA_PM_TOKEN`, set by Guy), and the rule is in
+`CLAUDE.md` and `docs/jira.md`: connector for reads, script for writes, no fallback. Tested: Markdown to wiki
+conversion and the missing-credentials stop; the live calls wait for the token. Next: Guy adds the token, then
+`stedio-jira whoami` and one comment on PM-764.
