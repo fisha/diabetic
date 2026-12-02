@@ -10154,6 +10154,24 @@
         "title": "LiveGlucoseOut",
         "type": "object"
       },
+      "LocaleIn": {
+        "additionalProperties": false,
+        "properties": {
+          "locale": {
+            "enum": [
+              "en",
+              "he"
+            ],
+            "title": "Locale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale"
+        ],
+        "title": "LocaleIn",
+        "type": "object"
+      },
       "Me": {
         "properties": {
           "age_band": {
@@ -32699,6 +32717,49 @@
           }
         ],
         "summary": "Profile History",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/profile/locale": {
+      "put": {
+        "description": "The app's language, sent when the person changes it or when it differs from the stored one (2 Dec 2026). Pushes,\ncheck-ins and messages from the server follow it. Only the person's own profile: a viewer gets view_only.",
+        "operationId": "put_locale_profile_locale_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocaleIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "no_profile"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Locale",
         "tags": [
           "profile"
         ]

@@ -2445,3 +2445,12 @@ deploy.
 Not in the design: Settings > Privacy has one more switch, "Also save photos to my phone" / "לשמור תמונות גם בטלפון",
 in its own group under the meal-photos choice, with the usual helper line (Guy, 1 Dec 2026). Off unless turned on.
 When refused by the phone, a footnote under the switch says how to allow it (same pattern as the weather switch).
+
+## Glucose look-back opens the graph on its reading (PM-749, PM-753, 2 Dec 2026)
+
+Built (PM-749, no new UI): tapping the person's own glucose look-back opens the Overview on the 24 hours that hold the
+reading. Not in the design: anything on the graph that says which moment the notice was about. **Decision needed**
+(Guy). Proposal: open with the graph's existing tap selection already on the notice's reading (the highlighted band and
+the "time · value · source" line under the graph, exactly as when the person taps the graph), no new element; the
+person taps elsewhere to move it. Mockups: project files `push-alert-tap-pm753/` (en, he). The alternative, a
+permanent marker line on the graph, is new UI and is not proposed.

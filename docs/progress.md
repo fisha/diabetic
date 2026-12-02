@@ -8,6 +8,21 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+2 Dec 2026 (Jira PM-749..PM-753, thread "Finish Hebrew push and alert tap fixes"): pushes reached Guy in English because
+a profile save from a client open in English overwrote `Profile.locale`, and a language change in Settings stayed on the
+phone. Merged (Guy's own session): api #364 (a website profile save keeps the locale; `PUT /profile/locale`, 204 / 404;
+the glucose look-back push carries `{glucose_alert, at}`, the reading's time, never its value) and app #367 (ProfileSync
+sends the app language when it differs, not while viewing and not on the web; tapping the look-back opens
+`/overview?show=glucose&at=...` on the 24 hours that hold the reading; parent `view_as` notices unchanged). This thread:
+`packages/contracts` regenerated for `PUT /profile/locale`; PM-750: the check-in push tap did nothing while the phone
+viewed a followed person's data (the tap listeners ran only for the phone's own data, and the view is kept across
+launches); now a tap goes back to the phone's own data, as "My data" does, then opens the check-in (app #368); dismiss and
+"Not today" act on the account's own follow-up without leaving the view. PM-751: `test_logs` passes again (api #365).
+Decisions for Guy: PM-752 (let go of a night high check-in held by quiet hours) and PM-753 (open the graph with the
+notice's reading selected, mockups in project files `push-alert-tap-pm753/`, design gap below). NEXT: API deploy, then
+OTA; Guy checks on his phone that pushes come in Hebrew, that "above range" opens the Overview on the right window, and
+that a check-in tapped while viewing Yonatan opens the check-in.
+
 1 Dec 2026 (Jira PM-743 and PM-746, thread "Fix bread amount conflict in meal check"): Guy's meal check showed "How
 much bread was served?" answered "Two small rolls, about 150 g total" (41 g) while the amount said 1 piece of 75 g; it
 was one baguette roll cut into two slices, about 20 g. Built: one value for the amount (an answer to a question about
