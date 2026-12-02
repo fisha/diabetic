@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+2 Dec 2026 (Jira PM-754, thread "Fix missing WhatsApp and check-in messages"): Guy got no WhatsApp message and no
+check-in. Prod metadata (`scripts/quiet_mentor.py`): send policy clear (0 of 3, no streak), WhatsApp link healthy, but
+(1) the only check-in, retimed to 08:00 by PM-724, was scheduled on the phone as a local notification, so the server
+counted it sent and skipped WhatsApp and the policy; and (2) the morning note failed its pre-send check on 29 Nov, 1 Dec
+and 2 Dec (`nothing_passed critic3`) because the critic read only the first 6,000 characters of the note's data.
+Merged api #366 (mentor check-ins, origin "app", are server-only: the device-scheduled report is not kept, `tick` sends
+them, `FollowUpOut.server_only`; critic reads 48,000 characters; runs record the critic's problem codes `c.nd` etc.)
+and app #370 (no local notification for them, already scheduled ones cancelled). NEXT: API deploy, then OTA; tomorrow
+morning check that the morning note and check-ins reach Guy on WhatsApp (`quiet_mentor.py` shows the run's codes).
+
 2 Dec 2026 (Jira PM-749..PM-753, thread "Finish Hebrew push and alert tap fixes"): pushes reached Guy in English because
 a profile save from a client open in English overwrote `Profile.locale`, and a language change in Settings stayed on the
 phone. Merged (Guy's own session): api #364 (a website profile save keeps the locale; `PUT /profile/locale`, 204 / 404;
