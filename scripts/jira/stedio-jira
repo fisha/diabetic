@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Write to Stedio's Jira (stedio.atlassian.net) as a regular user, through the REST API (PM-764).
+
+Why: anything written through the Atlassian MCP connector is shown in Jira as "Claude with <user>". Guy asked
+(2 Dec 2026) that comments, issues and edits show only the user's own name, so every agent WRITE to Jira goes
+through this script with that user's API token. Reads may still use the connector.
+
+Credentials (never printed, never passed on the command line):
+  STEADY_JIRA_PM_EMAIL   the Atlassian account's email
+  STEADY_JIRA_PM_TOKEN   a classic API token of that account (id.atlassian.com > Security > API tokens >
+                         "Create API token", not "with scopes")
+They are read from the environment, else from ~/.config/stedio/jira.env (KEY=value lines, chmod 600). Without them
+the request is sent without credentials, so a cloud environment's Network secret for stedio.atlassian.net works too.
+These are NOT the API's STEADY_JIRA_EMAIL / STEADY_JIRA_API_TOKEN (the support desk's agent account on Fly).
+
+Text is Markdown by default (headings, bullets, numbered lists, **bold**, *italic*, `code`, ``` fences, [t](url),
+tables are passed as-is) and is converted to Jira wiki markup; --wiki sends it unchanged.
+
+  stedio-jira whoami
+  stedio-jira get PM-12 [--fields summary,status,labels] [--comments]
+  stedio-jira search 'project = PM AND status = "To Do"' [--limit 50] [--fields summary,status]
+  stedio-jira create --summary "..." [--project PM] [--type Task] [--body-file f.md | --body "..."]
+                     [--label x]... [--parent PM-535] [--assignee me|<accountId>] [--mention <accountId>]...
+  stedio-jira comment PM-12 [--body-file f.md | --body "..." | stdin] [--mention <accountId>]...
+  stedio-jira edit PM-12 [--summary "..."] [--body-file f.md | --body "..."] [--add-label x]... [--remove-label x]...
+  stedio-jira transition PM-12 ["Done"]        (no name: list the available transitions)
+  stedio-jira link PM-12 PM-13 [--type Relates]
+  stedio-jira user "Itay"                       (find an accountId for --mention / --assignee)
+
+Prints the issue key and its browse URL (or JSON for get/search). Exit 2 on missing credentials, 1 on an API error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+SITE = os.environ.get("STEADY_JIRA_PM_SITE", "https://stedio.atlassian.net").rstrip("/")
+ENV_FILE = Path.home() / ".config" / "stedio" / "jira.env"
+
+
+# ---------------------------------------------------------------- credentials + HTTP
+
+
+def _credentials() -> tuple[str, str]:
+    email = os.environ.get("STEADY_JIRA_PM_EMAIL", "").strip()
+    token = os.environ.get("STEADY_JIRA_PM_TOKEN", "").strip()
+    if (not email or not token) and ENV_FILE.is_file():
+        for line in ENV_FILE.read_text().splitlines():
+            key, sep, value = line.strip().partition("=")
+            value = value.strip().strip('"').strip("'")
+            if sep and key == "STEADY_JIRA_PM_EMAIL" and not email:
+                email = value
+            elif sep and key == "STEADY_JIRA_PM_TOKEN" and not token:
+                token = value
+    # Missing: the request goes without an Authorization header, so a cloud environment's Network secret for
+    # stedio.atlassian.net (added by the proxy) still works. A 401 then means no credentials at all.
+    return email, token
+
+
+MISSING = (
+    "stedio-jira: no Jira credentials: STEADY_JIRA_PM_EMAIL / STEADY_JIRA_PM_TOKEN are not set (environment or "
+    f"{ENV_FILE}) and no Network secret was added. Do not fall back to the Atlassian connector for writes; ask Guy "
+    "to add them (docs/jira.md).\n"
+)
+
+
+def _request(method: str, path: str, body: dict | None = None, query: dict | None = None):
+    email, token = _credentials()
+    url = SITE + path
+    if query:
+        url += "?" + urllib.parse.urlencode(query, doseq=True)
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    if email and token:
+        req.add_header("Authorization", "Basic " + base64.b64encode(f"{email}:{token}".encode()).decode())
+    req.add_header("Accept", "application/json")
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode(errors="replace")[:2000]
+        hint = ""
+        if err.code == 401 and not (email and token):
+            sys.stderr.write(MISSING)
+            sys.exit(2)
+        if err.code == 401:
+            hint = " (token rejected: check it is a classic API token of the same account as the email)"
+        sys.stderr.write(f"stedio-jira: {method} {path} -> HTTP {err.code}{hint}\n{detail}\n")
+        sys.exit(1)
+    return json.loads(raw) if raw else None
+
+
+# ---------------------------------------------------------------- Markdown -> Jira wiki markup
+
+
+def _inline(text: str) -> str:
+    codes: list[str] = []
+
+    def keep_code(m: re.Match) -> str:
+        codes.append("{{" + m.group(1) + "}}")
+        return f"\x00{len(codes) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", keep_code, text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"[\1|\2]", text)
+    text = re.sub(r"\*\*(.+?)\*\*", "\x01\\1\x01", text)  # bold, protected from the italic rule
+    text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"_\1_", text)
+    text = text.replace("\x01", "*")
+    return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
+
+
+def markdown_to_wiki(md: str) -> str:
+    out: list[str] = []
+    in_code = False
+    for line in md.splitlines():
+        fence = re.match(r"^\s*```(\w*)\s*$", line)
+        if fence:
+            if in_code:
+                out.append("{code}")
+            else:
+                out.append("{code:" + fence.group(1) + "}" if fence.group(1) else "{code}")
+            in_code = not in_code
+            continue
+        if in_code:
+            out.append(line)
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.*)$", line)
+        bullet = re.match(r"^(\s*)[-*+]\s+(.*)$", line)
+        number = re.match(r"^(\s*)\d+[.)]\s+(.*)$", line)
+        if heading:
+            out.append(f"h{len(heading.group(1))}. {_inline(heading.group(2))}")
+        elif bullet:
+            depth = len(bullet.group(1).expandtabs(2)) // 2 + 1
+            out.append("*" * depth + " " + _inline(bullet.group(2)))
+        elif number:
+            depth = len(number.group(1).expandtabs(2)) // 2 + 1
+            out.append("#" * depth + " " + _inline(number.group(2)))
+        elif re.match(r"^\s*\|", line):
+            if re.match(r"^\s*\|[\s:|-]+\|\s*$", line):
+                if out and out[-1].lstrip().startswith("|"):  # the row above is the header row
+                    cells = [c.strip() for c in out[-1].strip().strip("|").split("|")]
+                    out[-1] = "||" + "||".join(cells) + "||"
+                continue  # Markdown table separator row
+            out.append(line)
+        else:
+            out.append(_inline(line))
+    if in_code:
+        out.append("{code}")
+    return "\n".join(out)
+
+
+def _text(args, required: bool = False) -> str | None:
+    text = None
+    if getattr(args, "body", None) is not None:
+        text = args.body
+    elif getattr(args, "body_file", None):
+        text = Path(args.body_file).read_text()
+    elif required and not sys.stdin.isatty():
+        text = sys.stdin.read()
+    if text is None:
+        if required:
+            sys.stderr.write("stedio-jira: no text (use --body, --body-file or stdin)\n")
+            sys.exit(1)
+        return None
+    if not getattr(args, "wiki", False):
+        text = markdown_to_wiki(text)
+    mentions = getattr(args, "mention", None) or []
+    if mentions:
+        text = " ".join(f"[~accountid:{a}]" for a in mentions) + "\n\n" + text
+    return text
+
+
+def _browse(key: str) -> str:
+    return f"{SITE}/browse/{key}"
+
+
+# ---------------------------------------------------------------- commands
+
+
+def cmd_whoami(_args):
+    me = _request("GET", "/rest/api/2/myself")
+    print(json.dumps({"displayName": me.get("displayName"), "accountId": me.get("accountId")}, indent=2))
+
+
+def cmd_get(args):
+    query = {"fields": args.fields} if args.fields else None
+    issue = _request("GET", f"/rest/api/2/issue/{args.key}", query=query)
+    result = {"key": issue["key"], "url": _browse(issue["key"]), "fields": issue.get("fields", {})}
+    if args.comments:
+        comments = _request("GET", f"/rest/api/2/issue/{args.key}/comment", query={"maxResults": 100})
+        result["comments"] = [
+            {"id": c["id"], "author": c.get("author", {}).get("displayName"), "created": c.get("created"),
+             "body": c.get("body")}
+            for c in comments.get("comments", [])
+        ]
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+def cmd_search(args):
+    issues: list[dict] = []
+    token = None
+    while len(issues) < args.limit:
+        body = {"jql": args.jql, "maxResults": min(100, args.limit - len(issues)),
+                "fields": args.fields.split(",")}
+        if token:
+            body["nextPageToken"] = token
+        page = _request("POST", "/rest/api/3/search/jql", body=body)
+        issues.extend(page.get("issues", []))
+        token = page.get("nextPageToken")
+        if not token or page.get("isLast"):
+            break
+    rows = []
+    for i in issues:
+        f = i.get("fields", {})
+        row = {"key": i["key"]}
+        for name in args.fields.split(","):
+            value = f.get(name)
+            if isinstance(value, dict):
+                value = value.get("name") or value.get("displayName") or value.get("key") or value
+            row[name] = value
+        rows.append(row)
+    print(json.dumps(rows, indent=2, ensure_ascii=False))
+
+
+def _account(value: str | None) -> str | None:
+    if value == "me":
+        return _request("GET", "/rest/api/2/myself")["accountId"]
+    return value
+
+
+def cmd_create(args):
+    fields: dict = {
+        "project": {"key": args.project},
+        "issuetype": {"name": args.type},
+        "summary": args.summary,
+    }
+    description = _text(args)
+    if description:
+        fields["description"] = description
+    if args.label:
+        fields["labels"] = args.label
+    if args.parent:
+        fields["parent"] = {"key": args.parent}
+    if args.assignee:
+        fields["assignee"] = {"accountId": _account(args.assignee)}
+    created = _request("POST", "/rest/api/2/issue", body={"fields": fields})
+    print(f"{created['key']} {_browse(created['key'])}")
+
+
+def cmd_comment(args):
+    body = _text(args, required=True)
+    comment = _request("POST", f"/rest/api/2/issue/{args.key}/comment", body={"body": body})
+    print(f"{args.key} comment {comment['id']} {_browse(args.key)}?focusedCommentId={comment['id']}")
+
+
+def cmd_edit(args):
+    body: dict = {"fields": {}, "update": {}}
+    if args.summary:
+        body["fields"]["summary"] = args.summary
+    description = _text(args)
+    if description is not None:
+        body["fields"]["description"] = description
+    labels = [{"add": x} for x in args.add_label or []] + [{"remove": x} for x in args.remove_label or []]
+    if labels:
+        body["update"]["labels"] = labels
+    if args.assignee:
+        body["fields"]["assignee"] = {"accountId": _account(args.assignee)}
+    if not body["fields"] and not body["update"]:
+        sys.stderr.write("stedio-jira: nothing to edit\n")
+        sys.exit(1)
+    _request("PUT", f"/rest/api/2/issue/{args.key}", body=body)
+    print(f"{args.key} edited {_browse(args.key)}")
+
+
+def cmd_transition(args):
+    available = _request("GET", f"/rest/api/2/issue/{args.key}/transitions")["transitions"]
+    if not args.name:
+        for t in available:
+            print(f"{t['id']}\t{t['name']}\t-> {t.get('to', {}).get('name')}")
+        return
+    wanted = args.name.casefold()
+    match = next((t for t in available if wanted in (t["name"].casefold(), t.get("to", {}).get("name", "").casefold())),
+                 None)
+    if not match:
+        names = ", ".join(t["name"] for t in available)
+        sys.stderr.write(f"stedio-jira: no transition '{args.name}' on {args.key} (available: {names})\n")
+        sys.exit(1)
+    _request("POST", f"/rest/api/2/issue/{args.key}/transitions", body={"transition": {"id": match["id"]}})
+    print(f"{args.key} -> {match.get('to', {}).get('name', match['name'])} {_browse(args.key)}")
+
+
+def cmd_link(args):
+    _request("POST", "/rest/api/2/issueLink", body={
+        "type": {"name": args.type},
+        "inwardIssue": {"key": args.inward},
+        "outwardIssue": {"key": args.outward},
+    })
+    print(f"{args.inward} <-{args.type}-> {args.outward}")
+
+
+def cmd_user(args):
+    users = _request("GET", "/rest/api/2/user/search", query={"query": args.query, "maxResults": 10})
+    for u in users:
+        if u.get("accountType") == "atlassian":
+            print(f"{u['accountId']}\t{u.get('displayName')}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="stedio-jira", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    def text_options(p, mention: bool = True):
+        group = p.add_mutually_exclusive_group()
+        group.add_argument("--body")
+        group.add_argument("--body-file")
+        p.add_argument("--wiki", action="store_true", help="text is already Jira wiki markup")
+        if mention:
+            p.add_argument("--mention", action="append", metavar="ACCOUNT_ID")
+
+    sub.add_parser("whoami").set_defaults(func=cmd_whoami)
+
+    p = sub.add_parser("get")
+    p.add_argument("key")
+    p.add_argument("--fields", default="summary,status,labels,assignee,parent")
+    p.add_argument("--comments", action="store_true")
+    p.set_defaults(func=cmd_get)
+
+    p = sub.add_parser("search")
+    p.add_argument("jql")
+    p.add_argument("--limit", type=int, default=50)
+    p.add_argument("--fields", default="summary,status")
+    p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("create")
+    p.add_argument("--project", default="PM")
+    p.add_argument("--type", default="Task")
+    p.add_argument("--summary", required=True)
+    p.add_argument("--label", action="append")
+    p.add_argument("--parent")
+    p.add_argument("--assignee")
+    text_options(p)
+    p.set_defaults(func=cmd_create)
+
+    p = sub.add_parser("comment")
+    p.add_argument("key")
+    text_options(p)
+    p.set_defaults(func=cmd_comment)
+
+    p = sub.add_parser("edit")
+    p.add_argument("key")
+    p.add_argument("--summary")
+    p.add_argument("--add-label", action="append")
+    p.add_argument("--remove-label", action="append")
+    p.add_argument("--assignee")
+    text_options(p)
+    p.set_defaults(func=cmd_edit)
+
+    p = sub.add_parser("transition")
+    p.add_argument("key")
+    p.add_argument("name", nargs="?")
+    p.set_defaults(func=cmd_transition)
+
+    p = sub.add_parser("link")
+    p.add_argument("inward")
+    p.add_argument("outward")
+    p.add_argument("--type", default="Relates")
+    p.set_defaults(func=cmd_link)
+
+    p = sub.add_parser("user")
+    p.add_argument("query")
+    p.set_defaults(func=cmd_user)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
