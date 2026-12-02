@@ -22,7 +22,8 @@ account).
 1. Open https://id.atlassian.com/manage-profile/security/api-tokens and choose **Create API token** (not "with
    scopes"). Name it "Stedio agents"; pick the longest expiry.
 2. Cloud sessions: Project settings > Environment > the gear beside the environment > Environment variables, add
-   `STEADY_JIRA_PM_EMAIL=...` and `STEADY_JIRA_PM_TOKEN=...`. New sessions pick them up.
+   `STEADY_JIRA_PM_EMAIL=...` and `STEADY_JIRA_PM_TOKEN=...`. New sessions pick them up. (Untested: a Network secret for
+   `stedio.atlassian.net` should also work, because the script then sends no credentials itself.)
 3. Mac (Remote Control thread): put the same two lines in `~/.config/stedio/jira.env`, then `chmod 600` it.
 4. Check: `scripts/jira/stedio-jira whoami` prints the account's display name.
 
