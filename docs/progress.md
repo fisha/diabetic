@@ -8,6 +8,22 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+2 Dec 2026 (Jira PM-749..PM-753, thread "Finish Hebrew push and alert tap fixes"): pushes reached Guy in English because
+a profile save from a client open in English overwrote `Profile.locale`, and a language change in Settings stayed on the
+phone. Merged (Guy's own session): api #364 (a website profile save keeps the locale; `PUT /profile/locale`, 204 / 404;
+the glucose look-back push carries `{glucose_alert, at}`, the reading's time, never its value) and app #367 (ProfileSync
+sends the app language when it differs, not while viewing and not on the web; tapping the look-back opens
+`/overview?show=glucose&at=...` on the 24 hours that hold the reading; parent `view_as` notices unchanged). This thread:
+`packages/contracts` regenerated for `PUT /profile/locale`. PM-750 (Guy: every push he taps opens the Overview): on a
+cold start the tap's navigation ran before the entry screen's redirect to the Overview, which then replaced it; taps
+now open their screen once the first screen is ready (`launch.settled()`, app #369), and a check-in tap reports
+`opened` at once. Also, taps did nothing while the phone viewed a followed person's data; now a tap goes back to the
+phone's own data first (app #368). PM-751: `test_logs` passes again (api #365).
+Decisions for Guy: PM-752 (let go of a night high check-in held by quiet hours) and PM-753 (open the graph with the
+notice's reading selected, mockups in project files `push-alert-tap-pm753/`, design gap below). NEXT: API deploy, then
+OTA; Guy checks on his phone that pushes come in Hebrew, that "above range" opens the Overview on the right window, and
+that any tapped push opens its own screen with the app closed.
+
 1 Dec 2026 (Jira PM-743 and PM-746, thread "Fix bread amount conflict in meal check"): Guy's meal check showed "How
 much bread was served?" answered "Two small rolls, about 150 g total" (41 g) while the amount said 1 piece of 75 g; it
 was one baguette roll cut into two slices, about 20 g. Built: one value for the amount (an answer to a question about

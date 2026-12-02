@@ -4423,6 +4423,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/profile/locale": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Locale
+         * @description The app's language, sent when the person changes it or when it differs from the stored one (2 Dec 2026). Pushes,
+         *     check-ins and messages from the server follow it. Only the person's own profile: a viewer gets view_only.
+         */
+        put: operations["put_locale_profile_locale_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/progress": {
         parameters: {
             query?: never;
@@ -9202,6 +9223,14 @@ export interface components {
             reading_at?: string | null;
             /** Say */
             say?: string | null;
+        };
+        /** LocaleIn */
+        LocaleIn: {
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "en" | "he";
         };
         /** Me */
         Me: {
@@ -21437,6 +21466,44 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ProfileChangeOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_locale_profile_locale_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LocaleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description no_profile */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
