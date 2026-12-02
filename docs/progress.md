@@ -15,7 +15,7 @@ counted it sent and skipped WhatsApp and the policy; and (2) the morning note fa
 and 2 Dec (`nothing_passed critic3`) because the critic read only the first 6,000 characters of the note's data.
 Merged api #366 (mentor check-ins, origin "app", are server-only: the device-scheduled report is not kept, `tick` sends
 them, `FollowUpOut.server_only`; critic reads 48,000 characters; runs record the critic's problem codes `c.nd` etc.)
-and app #370 (no local notification for them, already scheduled ones cancelled). NEXT: API deploy, then OTA; tomorrow
+and app #370 (no local notification for them, already scheduled ones cancelled). Later on 2 Dec the quiet alert fired (36 h since 1 Dec 10:04): a day with every meal logged had nothing else due, and that morning's note had already failed. api #368: an empty morning note is written once more from the start before the day goes without it. NEXT: API deploy, then OTA; tomorrow
 morning check that the morning note and check-ins reach Guy on WhatsApp (`quiet_mentor.py` shows the run's codes).
 
 2 Dec 2026 (Jira PM-749..PM-753, thread "Finish Hebrew push and alert tap fixes"): pushes reached Guy in English because
