@@ -4180,5 +4180,5 @@ next call. If still soft: native change to play WebRTC on the media stream, afte
 the Atlassian connector "Claude with Guy Fisher". New `scripts/jira/stedio-jira` writes through the REST API with a
 regular user's classic API token (`STEADY_JIRA_PM_EMAIL` / `STEADY_JIRA_PM_TOKEN`, set by Guy), and the rule is in
 `CLAUDE.md` and `docs/jira.md`: connector for reads, script for writes, no fallback. Tested: Markdown to wiki
-conversion and the missing-credentials stop; the live calls wait for the token. Next: Guy adds the token, then
-`stedio-jira whoami` and one comment on PM-764.
+conversion and the missing-credentials stop. Live test passed from a fresh session (whoami as Guy Fisher; comment
+10398 on PM-764 shows "Guy Fisher" only). Next: Guy merges #647.
