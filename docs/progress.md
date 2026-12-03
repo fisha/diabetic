@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+3 Dec 2026 (Jira PM-766, thread "Show mini chart in insight cards"): Guy asked that the open insight card on the
+Overview show the insight's chart small, only when it has one, and a "More info" entry to the full insight beside "Mark as
+read" and "Talk about this". Merged app #372 (`InsightMiniChart`: each day's median, else before/after, else compare,
+else the seen-count ring; "More info"/"עוד מידע"; the part-of-day card, the one in Guy's screenshot, links to the insight
+behind its words with the same side and the server's part of the day; the open card lies over the period picker on the
+web too) and api #372 (event `detail/home_more`, the companion's context names insights opened for more detail, insight
+events now go with the account export as `what_you_did_with_insights`). e2e `tools/e2e/insight-mini-chart.cjs`. NEXT:
+API deploy, then OTA; check the card on Guy's phone.
+
 3 Dec 2026 (Jira PM-765, thread "Warn when pump app stops uploading"): Guy's app did not sync for four hours. Read-only
 check on Fly: one worker, v290 healthy, CareLink polled every 5 minutes with no error; CareLink itself had nothing new
 because MiniMed Mobile was closed on his phone (Guy confirmed). Guy asked for a notice. Built: `link_watch` "stale"

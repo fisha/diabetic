@@ -7672,7 +7672,7 @@ export interface components {
              * Name
              * @enum {string}
              */
-            name: "why" | "records" | "left_out" | "reading" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log";
+            name: "why" | "records" | "left_out" | "reading" | "home_more" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log";
             /**
              * Type
              * @enum {string}

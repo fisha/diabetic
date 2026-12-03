@@ -38557,5 +38557,12 @@
       "translation"
     ],
     "note": "Save in-app photos to the phone's photo library, Settings > Privacy (PM-744, Guy 1 Dec 2026). Off unless turned on."
+  },
+  "now.more": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Button on an insight card under the companion (Guy, 3 Dec 2026, PM-766): opens the insight's full screen with all its details."
   }
 }
