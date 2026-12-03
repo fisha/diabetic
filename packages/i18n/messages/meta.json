@@ -22400,6 +22400,27 @@
       "translation"
     ]
   },
+  "com.conn_stale": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Phone app stopped uploading to the device service (PM-765, Guy 3 Dec 2026)."
+  },
+  "com.conn_stale_since": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Phone app stopped uploading to the device service (PM-765, Guy 3 Dec 2026)."
+  },
+  "com.conn_stale_app": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Phone app stopped uploading to the device service (PM-765, Guy 3 Dec 2026)."
+  },
   "per.t": {
     "board": "Onboarding",
     "review": [

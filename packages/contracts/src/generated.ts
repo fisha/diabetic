@@ -2901,7 +2901,8 @@ export interface paths {
         put?: never;
         /**
          * Device Scheduled
-         * @description The phone scheduled a local notification for this due time.
+         * @description The phone scheduled a local notification for this due time. Not kept for a check-in only the server sends
+         *     (PM-754): an app from before that change may still schedule one, and the server sends it all the same.
          */
         post: operations["device_scheduled_follow_ups__fid__device_scheduled_post"];
         delete?: never;
@@ -7042,6 +7043,8 @@ export interface components {
         };
         /** ConnectionOut */
         ConnectionOut: {
+            /** App */
+            app: string;
             /**
              * Kind
              * @enum {string}
@@ -7055,8 +7058,15 @@ export interface components {
             lost: boolean;
             /** Name */
             name: string;
+            /**
+             * Stale
+             * @default false
+             */
+            stale: boolean;
             /** Status */
             status: string;
+            /** Uploaded At */
+            uploaded_at?: string | null;
         };
         /** ConsentIn */
         ConsentIn: {
@@ -7991,6 +8001,11 @@ export interface components {
              * Format: uuid
              */
             series_id: string;
+            /**
+             * Server Only
+             * @default false
+             */
+            server_only: boolean;
             /**
              * Status
              * @enum {string}

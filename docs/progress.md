@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+3 Dec 2026 (Jira PM-765, thread "Warn when pump app stops uploading"): Guy's app did not sync for four hours. Read-only
+check on Fly: one worker, v290 healthy, CareLink polled every 5 minutes with no error; CareLink itself had nothing new
+because MiniMed Mobile was closed on his phone (Guy confirmed). Guy asked for a notice. Built: `link_watch` "stale"
+(fetch works, the service's own last upload is over 30 min old, Tandem 2 h; CareLink pump upload time, Tandem last
+upload, Dexcom/Libre newest reading outside a warm-up), `GET /devices/connections` `stale`/`uploaded_at`/`app`, one
+`link_stale` push per episode (no sound, quiet hours), the banner's second form in the app, and each ended gap kept on
+the link (`upload_gaps`, last 30) for the mentor's context and the account export (`phone_upload_gaps`). NEXT: API
+deploy, then OTA; next time the phone app stops, the banner and one push should say so.
+
 2 Dec 2026 (Jira PM-754, thread "Fix missing WhatsApp and check-in messages"): Guy got no WhatsApp message and no
 check-in. Prod metadata (`scripts/quiet_mentor.py`): send policy clear (0 of 3, no streak), WhatsApp link healthy, but
 (1) the only check-in, retimed to 08:00 by PM-724, was scheduled on the phone as a local notification, so the server
