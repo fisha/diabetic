@@ -3893,6 +3893,10 @@
       },
       "ConnectionOut": {
         "properties": {
+          "app": {
+            "title": "App",
+            "type": "string"
+          },
           "kind": {
             "enum": [
               "carelink",
@@ -3935,16 +3939,34 @@
             "title": "Name",
             "type": "string"
           },
+          "stale": {
+            "default": false,
+            "title": "Stale",
+            "type": "boolean"
+          },
           "status": {
             "title": "Status",
             "type": "string"
+          },
+          "uploaded_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded At"
           }
         },
         "required": [
           "kind",
           "name",
           "status",
-          "lost"
+          "lost",
+          "app"
         ],
         "title": "ConnectionOut",
         "type": "object"
@@ -6584,6 +6606,11 @@
             "format": "uuid",
             "title": "Series Id",
             "type": "string"
+          },
+          "server_only": {
+            "default": false,
+            "title": "Server Only",
+            "type": "boolean"
           },
           "status": {
             "enum": [
@@ -28256,7 +28283,7 @@
     },
     "/follow-ups/{fid}/device-scheduled": {
       "post": {
-        "description": "The phone scheduled a local notification for this due time.",
+        "description": "The phone scheduled a local notification for this due time. Not kept for a check-in only the server sends\n(PM-754): an app from before that change may still schedule one, and the server sends it all the same.",
         "operationId": "device_scheduled_follow_ups__fid__device_scheduled_post",
         "parameters": [
           {

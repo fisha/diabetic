@@ -2454,3 +2454,12 @@ reading. Not in the design: anything on the graph that says which moment the not
 the "time · value · source" line under the graph, exactly as when the person taps the graph), no new element; the
 person taps elsewhere to move it. Mockups: project files `push-alert-tap-pm753/` (en, he). The alternative, a
 permanent marker line on the graph, is new UI and is not proposed.
+
+## Phone app stopped uploading (PM-765, 3 Dec 2026)
+
+Asked by Guy (3 Dec 2026, after MiniMed Mobile was closed on his phone for four hours and Stedio showed only "not
+current"). Not in the design: a second form of the existing "Connection lost" banner (same `Banner`, warning tone, same
+place on the main screen and Overview) when Stedio's fetch works but the service has had nothing new from the person's
+phone for 30 minutes (Tandem 2 hours): title "No new data from {service}" / "אין נתונים חדשים מ-{service}", body naming
+the time and the phone app to check (MiniMed, Dexcom, Libre, Tandem), and no button, since nothing on the connection
+screen fixes it. One push per episode, no sound, after quiet hours, same as the lost push.
