@@ -66,12 +66,25 @@ const server = http.createServer((req, res) => {
       await page.goto(`${base}/overview`); await page.waitForTimeout(7000);
       await page.getByText(he ? 'אחר כך' : 'Later', { exact: true }).first().click({ timeout: 1500 }).catch(() => {});
       const pill = page.getByRole('button', { name: new RegExp(`^${L.ins}(: .*)?, \\d+$`) });
-      const count = (await pill.count()) ? Number((await pill.first().getAttribute('aria-label')).split(', ').pop()) : 0;
+      let count = (await pill.count()) ? Number((await pill.first().getAttribute('aria-label')).split(', ').pop()) : 0;
       ok(`${tag}: insights waiting`, count > 0, `count ${count}`);
       if (!count) { await page.screenshot({ path: path.join(out, `${lang}-${scheme}-${size}-none.png`) }); await ctx.close(); continue; }
       await pill.first().click(); await page.waitForTimeout(800);
-      // Step to the first card with a chart (a role=img inside the open card).
       const card = page.getByLabel(he ? 'תובנות לשעה הזאת' : 'Insights for this time of day', { exact: true }).first();
+      // Every card with details has More info (PM-771): the first, today so far, too. On the Overview it folds there
+      // and the card is read, so it leaves the slider.
+      const first = card.getByRole('button', { name: L.more, exact: true });
+      ok(`${tag}: the first card (today so far) has More info`, (await first.count()) === 1);
+      await page.screenshot({ path: path.join(out, `${lang}-${scheme}-${size}-00-today.png`) });
+      if (await first.count()) {
+        await first.click(); await page.waitForTimeout(1500);
+        ok(`${tag}: its More info stays on the Overview, folded`, page.url().includes('/overview') && (await card.count()) === 0, page.url());
+        const left = (await pill.count()) ? Number((await pill.first().getAttribute('aria-label')).split(', ').pop()) : 0;
+        ok(`${tag}: and it leaves the slider`, left === count - 1, `${count} -> ${left}`);
+        count = left;
+        await pill.first().click(); await page.waitForTimeout(800);
+      }
+      // Step to the first card with a chart (a role=img inside the open card).
       let found = false; let plain = false;
       for (let i = 0; i < count; i++) {
         const charts = await card.getByTestId('insight-mini-chart').locator('svg').count();
@@ -88,6 +101,10 @@ const server = http.createServer((req, res) => {
         await page.getByRole('button', { name: L.more, exact: true }).click(); await page.waitForTimeout(3000);
         ok(`${tag}: More info opens the insight`, page.url().includes('/insight/'), page.url());
         await page.screenshot({ path: path.join(out, `${lang}-${scheme}-${size}-02-detail.png`) });
+        // Opening its details is reading it (PM-771): back on the Overview the slider holds one card less.
+        await page.goto(`${base}/overview`); await page.waitForTimeout(5000);
+        const after = (await pill.count()) ? Number((await pill.first().getAttribute('aria-label')).split(', ').pop()) : 0;
+        ok(`${tag}: an insight opened through More info leaves the slider`, after < count, `${count} -> ${after}`);
       }
       await ctx.close();
     }

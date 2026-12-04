@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+4 Dec 2026 (Jira PM-771, same thread): Guy, viewing Yonatan: some cards ("Steady today") had no "More info", and More
+info must count as "Mark as read". App #376: More info on every card with a destination (viewers too); today's
+compliments and wins open today on the Overview, folding in place; More info marks the card read (not while viewing).
+OTA published to testers on 4 Dec (0.9.0-0.5.0) right after merge.
+
 4 Dec 2026 (Jira PM-770, same thread): Guy: the open insight card's actions must look like buttons, the title must be
 bold and larger, and the part-of-day card lacked "More info". Mockup approved with "All insights" on the same row. App
 #375: `CardButton` pills (accentSoft2 fill, outlined "All insights" at the row's end), headline title; a part card with
