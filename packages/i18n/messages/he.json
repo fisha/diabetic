@@ -38,6 +38,7 @@
   "alr.pump_lost": "החיבור למשאבה אבד",
   "alr.reminder": "תזכורת מהמשאבה",
   "alr.reservoir_low": "רזרבואר נמוך",
+  "alr.reservoir_changed": "המכל הוחלף",
   "alr.resumed": "הבזאלי חודש",
   "alr.rise_fast": "עולה מהר",
   "alr.sensor_change": "המשאבה ביקשה להחליף חיישן",
