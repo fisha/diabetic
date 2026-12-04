@@ -268,6 +268,13 @@
     ],
     "note": "Journal: name of a pump alert or message kind (the pump's own event, no advice)."
   },
+  "alr.reservoir_changed": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal: a new insulin reservoir was loaded on a MiniMed pump (seen from CareLink). Not an infusion set change by itself (PM-772)."
+  },
   "alr.resumed": {
     "board": "Journal",
     "review": [

@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+4 Dec 2026 (Jira PM-772, thread "Fix set change missing after pump update"): Guy did "new reservoir only" on his 780G
+on Thursday and "new reservoir and set" on Friday ~23:00 (pump software 6.4); Stedio showed a set change Thursday and
+none Friday. Read-only check: the live rule (reservoir rise after a stop) made Thursday's refill a set change; the pump's
+own `Agg1d.setChange` was right (NO on 3 Dec). API #374: a reservoir rise is `reservoir_change`; the set change comes from
+the day flag, at that day's reservoir change when seen; migration `f7a9c1e3b5d8` converts live set changes and rereads the
+history. App #378 + root strings name "Reservoir changed". Waiting on merge (auto mode asked Guy), then API deploy + OTA;
+Friday's set change appears once CareLink closes 4 Dec with YES.
+
 4 Dec 2026 (Jira PM-771, same thread): Guy, viewing Yonatan: some cards ("Steady today") had no "More info", and More
 info must count as "Mark as read". App #376: More info on every card with a destination (viewers too); today's
 compliments and wins open today on the Overview, folding in place; More info marks the card read (not while viewing). App #377: with the slider empty, the Live Activity carries no
