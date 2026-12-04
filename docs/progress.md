@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+4 Dec 2026 (Jira PM-768, same thread): Guy on his phone: the ring on the insight card was too small, and the part-of-day
+card said "14 of 15" beside a 15/15 ring borrowed from the linked insight (which counts a longer part of the day). App
+#374: 64 pt ring; the part card's ring is its own three-hour count (`partCount`); More info still opens the insight.
+NEXT: OTA.
+
 3 Dec 2026 (Jira PM-766, thread "Show mini chart in insight cards"): Guy asked that the open insight card on the
 Overview show the insight's chart small, only when it has one, and a "More info" entry to the full insight beside "Mark as
 read" and "Talk about this". Merged app #372 (`InsightMiniChart`: each day's median, else before/after, else compare,
