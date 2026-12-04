@@ -8,10 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+4 Dec 2026 (Jira PM-770, same thread): Guy: the open insight card's actions must look like buttons, the title must be
+bold and larger, and the part-of-day card lacked "More info". Mockup approved with "All insights" on the same row. App
+#375: `CardButton` pills (accentSoft2 fill, outlined "All insights" at the row's end), headline title; a part card with
+no matching insight opens the Overview's two-week averages by time of day. NEXT: OTA 0.9.0-0.5.0.
+
 4 Dec 2026 (Jira PM-768, same thread): Guy on his phone: the ring on the insight card was too small, and the part-of-day
 card said "14 of 15" beside a 15/15 ring borrowed from the linked insight (which counts a longer part of the day). App
 #374: 64 pt ring; the part card's ring is its own three-hour count (`partCount`); More info still opens the insight.
-NEXT: OTA.
+OTA done 4 Dec.
 
 3 Dec 2026 (Jira PM-766, thread "Show mini chart in insight cards"): Guy asked that the open insight card on the
 Overview show the insight's chart small, only when it has one, and a "More info" entry to the full insight beside "Mark as
