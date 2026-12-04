@@ -10,7 +10,8 @@ verified only against test stand-ins or not at all. See `docs/integration-status
 
 4 Dec 2026 (Jira PM-771, same thread): Guy, viewing Yonatan: some cards ("Steady today") had no "More info", and More
 info must count as "Mark as read". App #376: More info on every card with a destination (viewers too); today's
-compliments and wins open today on the Overview, folding in place; More info marks the card read (not while viewing).
+compliments and wins open today on the Overview, folding in place; More info marks the card read (not while viewing). App #377: with the slider empty, the Live Activity carries no
+insight words (reading only; no native build needed).
 OTA published to testers on 4 Dec (0.9.0-0.5.0) right after merge.
 
 4 Dec 2026 (Jira PM-770, same thread): Guy: the open insight card's actions must look like buttons, the title must be
