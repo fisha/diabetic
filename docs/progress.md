@@ -11,7 +11,7 @@ verified only against test stand-ins or not at all. See `docs/integration-status
 4 Dec 2026 (Jira PM-770, same thread): Guy: the open insight card's actions must look like buttons, the title must be
 bold and larger, and the part-of-day card lacked "More info". Mockup approved with "All insights" on the same row. App
 #375: `CardButton` pills (accentSoft2 fill, outlined "All insights" at the row's end), headline title; a part card with
-no matching insight opens the Overview's two-week averages by time of day. NEXT: OTA 0.9.0-0.5.0.
+no matching insight opens the Overview's two-week averages by time of day. OTA done 4 Dec.
 
 4 Dec 2026 (Jira PM-768, same thread): Guy on his phone: the ring on the insight card was too small, and the part-of-day
 card said "14 of 15" beside a 15/15 ring borrowed from the linked insight (which counts a longer part of the day). App
