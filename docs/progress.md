@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+5 Dec 2026 (Jira PM-773, thread "Speed up slow server and sync"): a read-only production check (4 Dec) found requests
+of 1-3.5 s, the insights worker step at 5 s a pass, DB queries waiting on disk (`SELECT DISTINCT glucose_records.user_id`
+over 14 and 30 days on every 20 s worker pass; a full table scan on `received_at` every 5 min) and a connection idle in a
+transaction. API #375: `active.glucose_users` asks one index step per person; index `(user_id, received_at)` built
+CONCURRENTLY (migration `9bd021bfbf78`, index only, no data change); `openers.write` commits before the AI calls;
+`/app/version` reads install/latest.json in the background. Locally 15-30x faster on 2 M synthetic readings. Waiting on
+merge, then API deploy; after it, check "worker cost over" and "slow request" lines on Fly.
+
 4 Dec 2026 (Jira PM-772, thread "Fix set change missing after pump update"): Guy did "new reservoir only" on his 780G
 on Thursday and "new reservoir and set" on Friday ~23:00 (pump software 6.4); Stedio showed a set change Thursday and
 none Friday. Read-only check: the live rule (reservoir rise after a stop) made Thursday's refill a set change; the pump's
