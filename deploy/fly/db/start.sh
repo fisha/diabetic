@@ -25,12 +25,13 @@ chmod 700 /data/backups
 ) &
 
 # The official entrypoint: initialises PGDATA on the first start, then runs the server (as the postgres user).
+# Sized for the 1 GB Machine (PM-777): a quarter for shared_buffers, the page cache counted in effective_cache_size.
 exec docker-entrypoint.sh postgres \
   -c listen_addresses='*' \
-  -c shared_buffers="${PG_SHARED_BUFFERS:-64MB}" \
+  -c shared_buffers="${PG_SHARED_BUFFERS:-256MB}" \
   -c max_connections="${PG_MAX_CONNECTIONS:-40}" \
   -c work_mem=4MB \
-  -c maintenance_work_mem=32MB \
-  -c effective_cache_size=128MB \
+  -c maintenance_work_mem=64MB \
+  -c effective_cache_size=640MB \
   -c wal_compression=on \
   -c log_min_duration_statement=2000
