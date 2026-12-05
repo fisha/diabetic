@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+5 Dec 2026 (Jira PM-774, thread "Count new challenges from start time"): Guy started a weekly challenge on Saturday and
+it showed "Running late" / "out of reach this week" at once (late was counted to the end of the Sunday-Saturday week).
+API #377: each weekly challenge runs 7 days from the day it is chosen (`users.young.challenges.start`), never late on its
+first day; sticker, mentor marks and habit coins keyed by that start; mentor sees `started_on`/`ends_on`. Root strings:
+out of reach says "Out of reach this time" / "לא יסתדר הפעם", the picker says each ends after seven days. Waiting on
+merge, then API deploy + OTA.
+
 5 Dec 2026 (Jira PM-773, thread "Speed up slow server and sync"): a read-only production check (4 Dec) found requests
 of 1-3.5 s, the insights worker step at 5 s a pass, DB queries waiting on disk (`SELECT DISTINCT glucose_records.user_id`
 over 14 and 30 days on every 20 s worker pass; a full table scan on `received_at` every 5 min) and a connection idle in a
