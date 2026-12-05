@@ -4,7 +4,7 @@
 app = 'stedio-db'
 # Frankfurt: Fly has no region in Israel or the Middle East; fra is the closest (Guy: as close to Israel as possible).
 primary_region = 'fra'
-# Swap so a burst (restore, vacuum) slows down instead of being killed at 256 MB.
+# Swap so a burst (restore, vacuum) slows down instead of being killed.
 swap_size_mb = 512
 
 [build]
@@ -36,6 +36,7 @@ swap_size_mb = 512
 [[restart]]
   policy = 'always'
 
+# 1 GB since 5 Dec 2026 (PM-777, Guy's decision card): the 477 MB database ran in 256 MB with a 76% cache hit ratio.
 [[vm]]
   size = 'shared-cpu-1x'
-  memory = '256mb'
+  memory = '1024mb'
