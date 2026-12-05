@@ -55,7 +55,7 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 | State | Pump title (EN) | Hebrew (proposed unless noted) | What the person does (device's guidance, paraphrased) | Signal | Value valid? | Class | Status |
 |---|---|---|---|---|---|---|---|
 | Warm-up | Warm up started / Sensor connected | החיישן בחימום | Wait for the pump's countdown | `sensorState` WARM_UP, `systemStatusTimeRemaining`, 797, 798 | No | W | Built |
-| Sensor updating | Sensor updating | החיישן מתעדכן | Keep sensor on; replace if > 3 h | 801 | No | U | Built |
+| Sensor updating | Sensor updating | עדכוני חיישן... | Keep sensor on; replace if > 3 h | 801; `sensorState` or 5-min entry state named *UPDAT* (PM-776) | No | U | Built |
 | Change sensor | Change sensor | **החלף חיישן** (confirmed) | Insert a new sensor | `sensorState` CHANGE_SENSOR, 777 | No | R `change` | Built |
 | Sensor expired | Sensor expired | פג תוקף החיישן | Insert a new sensor | `sensorState` SENSOR_END_OF_LIFE, 794 | No | R `expired` | Built |
 | Lost sensor signal | Lost sensor signal | אובדן אות חיישן | Move pump closer to sensor; wait up to 15 min | `sensorState` SENSOR_DISCONNECTED / SEARCHING_FOR_SENSOR_SIGNAL, 780, 795, 796; `conduitSensorInRange` false | No | R `lost` | Built |
