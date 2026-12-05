@@ -14,7 +14,10 @@ over 14 and 30 days on every 20 s worker pass; a full table scan on `received_at
 transaction. API #375: `active.glucose_users` asks one index step per person; index `(user_id, received_at)` built
 CONCURRENTLY (migration `9bd021bfbf78`, index only, no data change); `openers.write` commits before the AI calls;
 `/app/version` reads install/latest.json in the background. Locally 15-30x faster on 2 M synthetic readings. Waiting on
-merge, then API deploy; after it, check "worker cost over" and "slow request" lines on Fly.
+merge, then API deploy; after it, check "worker cost over" and "slow request" lines on Fly. Deployed 5 Dec 00:16Z
+(v296): 0 slow requests in the next hour (dozens before), insights 49.9 s -> 7 s per 10 min, no DISTINCT queries left.
+Rewards still 3-6 s per run: API #376 adds a partial index for person-entered glucose (`734ef1552d0b`, index only;
+1.3 s -> 7 ms per person locally). Open: the nightly demo reset takes ~2 min of worker time around 01:00Z.
 
 4 Dec 2026 (Jira PM-772, thread "Fix set change missing after pump update"): Guy did "new reservoir only" on his 780G
 on Thursday and "new reservoir and set" on Friday ~23:00 (pump software 6.4); Stedio showed a set change Thursday and
