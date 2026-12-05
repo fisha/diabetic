@@ -24,7 +24,8 @@ CONCURRENTLY (migration `9bd021bfbf78`, index only, no data change); `openers.wr
 merge, then API deploy; after it, check "worker cost over" and "slow request" lines on Fly. Deployed 5 Dec 00:16Z
 (v296): 0 slow requests in the next hour (dozens before), insights 49.9 s -> 7 s per 10 min, no DISTINCT queries left.
 Rewards still 3-6 s per run: API #376 adds a partial index for person-entered glucose (`734ef1552d0b`, index only;
-1.3 s -> 7 ms per person locally). Open: the nightly demo reset takes ~2 min of worker time around 01:00Z.
+1.3 s -> 7 ms per person locally). API #378 (PM-775): the demo reset and clinic demo top-up run on their own thread beside the worker loop, only when due,
+so syncs and safety notices no longer wait for it at night.
 
 4 Dec 2026 (Jira PM-772, thread "Fix set change missing after pump update"): Guy did "new reservoir only" on his 780G
 on Thursday and "new reservoir and set" on Friday ~23:00 (pump software 6.4); Stedio showed a set change Thursday and
