@@ -24,16 +24,16 @@ Basic scopes only, so no Google verification.
 - API: `STEADY_GOOGLE_CLIENT_IDS` holds old and new ids (Guy). Website and `/app`: new web id, deployed.
 - Research tool: new id and secret set on `stedio-research` (Guy). `services/api/.env` on the Mac may still hold the old
   pair: update it before the next `stedio-fly research-setup`, which would stage the old one.
-- Android: on the new project. OTA for runtimes 0.5.0 to 0.9.0 and APK 0.9.0 (16) ask for the new web client. Every
-  later OTA must come from app `73111a2` or newer: an older one asks Android for the old web client and breaks sign-in.
-- iPhone: `eas.json` has the new ids for the next local build, plus the old URL scheme
-  (`GOOGLE_IOS_CLIENT_ID_PREVIOUS`). The EAS preview environment (OTA) keeps the old iOS and web ids, and sets
-  Android's apart (`EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_ANDROID_WEB_CLIENT_ID`).
+- Android: on the new project (app updates, and APKs from 0.9.0 (16)).
+- iPhone: builds from 0.10.0 know only the new project. `google.ts` gives an older build the old ids, because Google's
+  library ends the app when the binary lacks the client's URL scheme.
+- The EAS preview environment holds only the new ids. **Publish app updates only from app `4e39733` or newer**: an older
+  commit would hand the new ids to older iPhone builds, and a tap on Google would end the app.
 
-## Left to do
+## Before deleting the old project (Guy wants to)
 
-1. A real Google sign-in on the website, Android and the research tool.
-2. The next local iOS build.
-3. Once no tester runs an older iPhone build: new iOS and web ids in the EAS preview environment, then drop
-   `GOOGLE_IOS_CLIENT_ID_PREVIOUS`.
-4. Last: remove the old ids from `STEADY_GOOGLE_CLIENT_IDS`.
+1. Every tester's iPhone runs 0.10.0 or newer. On an older build Google sign-in stops working when the project is
+   deleted; people who are signed in stay signed in, and Apple or email sign-in still works.
+2. A real Google sign-in has worked on the website, Android, iPhone and the research tool.
+
+After it: drop the old ids from `google.ts` and from `STEADY_GOOGLE_CLIENT_IDS`.
