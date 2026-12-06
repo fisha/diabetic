@@ -4261,3 +4261,7 @@ ship with the next local build; OTA env stays on the old ids until older binarie
 6 Dec 2026, later: Guy approved deleting the old project's Android client; the new project's was created. App #381 merged,
 OTA published for 0.5.0 to 0.9.0, APK 0.9.0 (16) built. OTAs must come from app `73111a2` or newer. Next: real sign-ins,
 then the next local iOS build (`docs/google-cloud-migration.md`).
+
+6 Dec 2026, evening: Guy wants to delete the old Google project. App 0.10.0 (#382) uses only the new one; older iPhone
+builds keep the old ids. App updates only from app `4e39733` or newer. Next: 0.10.0 builds out, testers update, then the
+old project can go (`docs/google-cloud-migration.md`).
