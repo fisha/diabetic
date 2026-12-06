@@ -4257,3 +4257,7 @@ old project until a cutover Guy approves. App PR moves iOS and web to the new id
 binaries and points Android at the old web client; the website build uses the new web id. Plan and ids:
 `docs/google-cloud-migration.md`. Next: Guy sets `STEADY_GOOGLE_CLIENT_IDS` (old + new), then deploy-web; native ids
 ship with the next local build; OTA env stays on the old ids until older binaries are gone.
+
+6 Dec 2026, later: Guy approved deleting the old project's Android client; the new project's was created. App #381 merged,
+OTA published for 0.5.0 to 0.9.0, APK 0.9.0 (16) built. OTAs must come from app `73111a2` or newer. Next: real sign-ins,
+then the next local iOS build (`docs/google-cloud-migration.md`).
