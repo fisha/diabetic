@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+6 Dec 2026 (Jira PM-779, thread "Speed up slow server and sync"): a WhatsApp "CareLink connection lost" notice came
+at 07:56 UTC; prod had no successful CareLink fetch 07:26-07:56 UTC and no deploy, but the logs with the error had
+expired. API #382: each device link keeps its runs of failed fetches (`device.fetch_fail` / `fetch_gaps`: last fetch
+that worked, tries, error kinds) for CareLink, Dexcom, Libre and Tandem; the mentor sees them and the export has a
+`service_fetch_failures` table. Next: deploy, then check `fetch_gaps` after the next lost notice.
+
 5 Dec 2026 (Jira PM-774, thread "Count new challenges from start time"): Guy started a weekly challenge on Saturday and
 it showed "Running late" / "out of reach this week" at once (late was counted to the end of the Sunday-Saturday week).
 API #377: each weekly challenge runs 7 days from the day it is chosen (`users.young.challenges.start`), never late on its
