@@ -10,7 +10,8 @@ primary_region = 'fra'
   [build.args]
     API_PUBLIC_URL = 'https://api.stedio.io'
     API_INTERNAL_URL = 'http://stedio-api.internal:8080'
-    GOOGLE_WEB_CLIENT_ID = '281551574433-16agcvukeaikpa1b88n5tfa9qcmqe4uu.apps.googleusercontent.com'
+    # Google Cloud project "Stedio" on the Stedio account (6 Dec 2026, docs/google-cloud-migration.md).
+    GOOGLE_WEB_CLIENT_ID = '679879594956-ips6jc0dpq5usa9aogfr0rp9ab9b4fu5.apps.googleusercontent.com'
     APPLE_SERVICES_ID = 'com.fisha.steady.web'
     EAS_PROJECT_ID = 'cf1df890-5cdd-44b7-8661-29475dd7ce60'
     APP_BUNDLE_ID = 'com.fisha.steady.dev'

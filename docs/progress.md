@@ -4249,3 +4249,11 @@ regular user's classic API token (`STEADY_JIRA_PM_EMAIL` / `STEADY_JIRA_PM_TOKEN
 `CLAUDE.md` and `docs/jira.md`: connector for reads, script for writes, no fallback. Tested: Markdown to wiki
 conversion and the missing-credentials stop. Live test passed from a fresh session (whoami as Guy Fisher; comment
 10398 on PM-764 shows "Guy Fisher" only). Next: Guy merges #647.
+
+6 Dec 2026 (thread "Move Google Sign-In to new Stedio project"): Google sign-in moves from Google Cloud project
+stedio-514511 (mixmaster account) to the new Stedio project. Created there: consent screen (In production), web, iOS and
+research clients. Android was refused (package + SHA-1 already registered in the old project), so Android stays on the
+old project until a cutover Guy approves. App PR moves iOS and web to the new ids, keeps the old iOS URL scheme in new
+binaries and points Android at the old web client; the website build uses the new web id. Plan and ids:
+`docs/google-cloud-migration.md`. Next: Guy sets `STEADY_GOOGLE_CLIENT_IDS` (old + new), then deploy-web; native ids
+ship with the next local build; OTA env stays on the old ids until older binaries are gone.
