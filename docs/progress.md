@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+7 Dec 2026 (Jira PM-781, thread "Make the morning WhatsApp summary real mentoring"): Guy's 08:00 WhatsApp was the bare
+insight push ("Something new in your insights") inside the insight template, and "Tell me more" answered a fixed "I'm
+here". Prod: the morning note was skipped 5 and 7 Dec ("nothing_passed c.vg1 cause1 critic1"), so the insight went
+alone. API #383 + #386 (merged): WhatsApp carries the insight's checked reading (`whatsapp/insight_text.py`), never the
+generic line; content-template messages join the conversation; "Tell me more" runs the mentor on the details
+(`conversation.WA_MORE`); the morning note's second draft is told why the first failed (`prepare.RETRY_FIX`);
+`stedio_insight_v3` (short opening) tried first. Next: API deploy, submit v3 (`templates content`), check tomorrow's
+morning note and insight on Guy's WhatsApp.
+
 6 Dec 2026 (Jira PM-779, thread "Speed up slow server and sync"): a WhatsApp "CareLink connection lost" notice came
 at 07:56 UTC; prod had no successful CareLink fetch 07:26-07:56 UTC and no deploy, but the logs with the error had
 expired. API #382: each device link keeps its runs of failed fetches (`device.fetch_fail` / `fetch_gaps`: last fetch
