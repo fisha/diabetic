@@ -282,6 +282,13 @@
     ],
     "note": "Journal: a new pump battery, seen from CareLink as the pump's battery level rising between two polls (PM-783). Ends the low battery badge."
   },
+  "alr.transmitter_charged": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal: the Guardian transmitter seen charged, from CareLink as its battery level rising between two polls (PM-783 parity). Ends the transmitter badge."
+  },
   "alr.resumed": {
     "board": "Journal",
     "review": [
@@ -2722,6 +2729,22 @@
       "regulatory"
     ],
     "note": "Orange badge beside the glucose value when the pump asks to replace its battery now while delivery goes on (CareLink 57, 58, 73, 81), until a battery change is seen (PM-783). The pump's own words. Hebrew is a proposal until checked on the pump."
+  },
+  "com.tx_charge": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Orange badge beside the glucose value while the pump's own 'Recharge transmitter' alert stands (CareLink 779, 870; Guardian transmitter), until the transmitter is seen charged or back on a sensor (PM-783 parity, Guy 7 Dec 2026). The pump's own words; status only. Hebrew is a proposal until checked on the pump."
+  },
+  "com.tx_low": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Orange badge beside the glucose value while a Tandem pump reports the Dexcom G6 transmitter battery low (t.at.19), for 12 hours with a fresh upload (PM-783 parity). The device's own words; status only."
   },
   "sup.cat": {
     "board": "Settings",

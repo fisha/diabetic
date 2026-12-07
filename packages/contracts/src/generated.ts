@@ -2629,7 +2629,8 @@ export interface paths {
          *     (read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and
          *     a parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin
          *     delivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know); the same for
-         *     the pump's battery low (PM-783).
+         *     the pump's battery low (PM-783). The sensor transmitter's battery is the sensor's state, shown with the glucose like
+         *     the sensor's own messages.
          */
         get: operations["sensor_warmup_devices_warmup_get"];
         put?: never;
@@ -3800,6 +3801,28 @@ export interface paths {
         post?: never;
         /** Unregister */
         delete: operations["unregister_live_activity_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/live-activity/relay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Relay
+         * @description The app's native side, with the app closed (PM-782): a card the server started reports its token, a card's token
+         *     changed, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash.
+         *     The same answer whether or not the key is known.
+         */
+        post: operations["relay_live_activity_relay_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -9222,6 +9245,10 @@ export interface components {
             band?: components["schemas"]["BandIn"] | null;
             /** Parts */
             parts?: components["schemas"]["PartIn"][];
+            /** Relay */
+            relay?: string | null;
+            /** Start Token */
+            start_token?: string | null;
             /** Token */
             token: string;
             /**
@@ -10830,6 +10857,23 @@ export interface components {
             /** Refresh Token */
             refresh_token: string;
         };
+        /**
+         * RelayIn
+         * @description What the app's native side reports with the install's relay key, without the session (the phone may be locked).
+         */
+        RelayIn: {
+            /**
+             * Event
+             * @enum {string}
+             */
+            event: "start" | "token" | "dismissed";
+            /** Key */
+            key: string;
+            /** Prev */
+            prev?: string | null;
+            /** Token */
+            token: string;
+        };
         /** RemovedOut */
         RemovedOut: {
             /** Removed */
@@ -11084,6 +11128,26 @@ export interface components {
              * @enum {string}
              */
             kind: "change" | "expired" | "lost" | "calibration" | "cal_wait" | "ended" | "bg";
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Source */
+            source: string;
+        };
+        /**
+         * SensorBatteryOut
+         * @description The sensor transmitter's battery low (PM-783 parity): "charge" (Guardian: recharge the transmitter) or "low"
+         *     (Dexcom G6 through Tandem: transmitter battery low), since the device's first alert, until it is seen charged or
+         *     back on a sensor. The same orange badge as the pump's battery. Display only.
+         */
+        SensorBatteryOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "charge" | "low";
             /**
              * Since
              * Format: date-time
@@ -12435,6 +12499,7 @@ export interface components {
             pump_battery?: components["schemas"]["PumpBatteryOut"] | null;
             pump_stopped?: components["schemas"]["PumpStoppedOut"] | null;
             sensor_alert?: components["schemas"]["SensorAlertOut"] | null;
+            sensor_battery?: components["schemas"]["SensorBatteryOut"] | null;
             updating?: components["schemas"]["UpdatingOut"] | null;
             warmup?: components["schemas"]["WarmupOut"] | null;
         };
@@ -12534,6 +12599,10 @@ export interface components {
             bn?: string | null;
             /** Bw */
             bw?: string | null;
+            /** Bx */
+            bx?: string | null;
+            /** By */
+            by?: string | null;
             /** In */
             in: string;
             /** Lc */
@@ -12552,6 +12621,10 @@ export interface components {
             pf?: string | null;
             /** Pz */
             pz?: string | null;
+            /** Ra */
+            ra?: string | null;
+            /** Rb */
+            rb?: string | null;
             /** Sb */
             sb?: string | null;
             /** Sc */
@@ -20245,6 +20318,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    relay_live_activity_relay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };

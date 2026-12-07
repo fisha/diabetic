@@ -105,6 +105,7 @@ export type UpdatingOut = S['UpdatingOut'];
 export type SensorAlertOut = S['SensorAlertOut'];
 export type PumpStoppedOut = S['PumpStoppedOut'];
 export type PumpBatteryOut = S['PumpBatteryOut'];
+export type SensorBatteryOut = S['SensorBatteryOut'];
 export type ConnectionOut = S['ConnectionOut'];
 export type PumpDayOut = S['PumpDayOut'];
 export type CareLinkNotification = S['CareLinkNotification'];

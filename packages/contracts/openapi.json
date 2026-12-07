@@ -10116,6 +10116,34 @@
             "title": "Parts",
             "type": "array"
           },
+          "relay": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 32,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relay"
+          },
+          "start_token": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "minLength": 16,
+                "pattern": "^[0-9a-fA-F]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Token"
+          },
           "token": {
             "maxLength": 400,
             "minLength": 16,
@@ -14593,6 +14621,56 @@
         "title": "RefreshIn",
         "type": "object"
       },
+      "RelayIn": {
+        "additionalProperties": false,
+        "description": "What the app's native side reports with the install's relay key, without the session (the phone may be locked).",
+        "properties": {
+          "event": {
+            "enum": [
+              "start",
+              "token",
+              "dismissed"
+            ],
+            "title": "Event",
+            "type": "string"
+          },
+          "key": {
+            "maxLength": 128,
+            "minLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Key",
+            "type": "string"
+          },
+          "prev": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "minLength": 16,
+                "pattern": "^[0-9a-fA-F]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prev"
+          },
+          "token": {
+            "maxLength": 400,
+            "minLength": 16,
+            "pattern": "^[0-9a-fA-F]+$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "event",
+          "token"
+        ],
+        "title": "RelayIn",
+        "type": "object"
+      },
       "RemovedOut": {
         "properties": {
           "removed": {
@@ -15297,6 +15375,35 @@
           "since"
         ],
         "title": "SensorAlertOut",
+        "type": "object"
+      },
+      "SensorBatteryOut": {
+        "description": "The sensor transmitter's battery low (PM-783 parity): \"charge\" (Guardian: recharge the transmitter) or \"low\"\n(Dexcom G6 through Tandem: transmitter battery low), since the device's first alert, until it is seen charged or\nback on a sensor. The same orange badge as the pump's battery. Display only.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "charge",
+              "low"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "kind",
+          "since"
+        ],
+        "title": "SensorBatteryOut",
         "type": "object"
       },
       "SensorDetailsOut": {
@@ -18999,6 +19106,16 @@
               }
             ]
           },
+          "sensor_battery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorBatteryOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "updating": {
             "anyOf": [
               {
@@ -19282,6 +19399,30 @@
             ],
             "title": "Bw"
           },
+          "bx": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bx"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          },
           "in": {
             "maxLength": 60,
             "title": "In",
@@ -19378,6 +19519,30 @@
               }
             ],
             "title": "Pz"
+          },
+          "ra": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ra"
+          },
+          "rb": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rb"
           },
           "sb": {
             "anyOf": [
@@ -27459,7 +27624,7 @@
     },
     "/devices/warmup": {
       "get": {
-        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no\nreading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and\na parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin\ndelivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know); the same for\nthe pump's battery low (PM-783).",
+        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no\nreading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and\na parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin\ndelivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know); the same for\nthe pump's battery low (PM-783). The sensor transmitter's battery is the sensor's state, shown with the glucose like\nthe sensor's own messages.",
         "operationId": "sensor_warmup_devices_warmup_get",
         "responses": {
           "200": {
@@ -30905,6 +31070,41 @@
           }
         ],
         "summary": "Register",
+        "tags": [
+          "live-activity"
+        ]
+      }
+    },
+    "/live-activity/relay": {
+      "post": {
+        "description": "The app's native side, with the app closed (PM-782): a card the server started reports its token, a card's token\nchanged, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash.\nThe same answer whether or not the key is known.",
+        "operationId": "relay_live_activity_relay_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Relay",
         "tags": [
           "live-activity"
         ]
