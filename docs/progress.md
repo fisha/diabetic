@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+7 Dec 2026 (Jira PM-782, thread "Keep Live Activity updating in background"): Guy's lock-screen card showed a reading
+from four hours earlier until he opened the app. iOS ends a card 8 hours after it starts and leaves it frozen up to 4
+more; only the app started a new one. API #384 (app #383, root patch): the server starts a fresh card with the push-to-start token before the 8
+hours (Guy chose any hour, also at night; iOS requires a silent alert on such a start) and ends the old one; a native
+relay in the patched expo-live-activity reports the new card's token with an install key while the phone is locked;
+priority 5/10 mix for the iOS budget. Next: API deploy, then the combined native build; check on Guy's iPhone overnight.
+
 7 Dec 2026 (Jira PM-783, thread "Show low pump battery badge until replaced"): Guy got a pump low battery alert and
 wants it on the measurement card as an orange badge until the battery is replaced. API #385: `device_status.pump_battery`
 from the pump's own alerts (CareLink 3/86/104 low, 57/58/73/81 replace now; Tandem t.at.2/t.at.3 for 12 h), kept after

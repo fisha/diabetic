@@ -1,5 +1,5 @@
 diff --git a/build/index.d.ts b/build/index.d.ts
-index 125311485a6581649d5f30c167bed86a986f955b..61e9bc8594be308ab2e596d8e51c6712a8a72b2a 100644
+index 1253114..37b6b77 100644
 --- a/build/index.d.ts
 +++ b/build/index.d.ts
 @@ -14,6 +14,8 @@ export type LiveActivityState = {
@@ -11,8 +11,47 @@ index 125311485a6581649d5f30c167bed86a986f955b..61e9bc8594be308ab2e596d8e51c6712
  };
  export type NativeLiveActivityState = {
      title: string;
+@@ -89,6 +91,8 @@ export declare function stopActivity(id: string, state: LiveActivityState): any;
+  */
+ export declare function updateActivity(id: string, state: LiveActivityState): any;
+ export declare function addActivityTokenListener(listener: (event: ActivityTokenReceivedEvent) => void): Voidable<EventSubscription>;
++/** Stedio patch (PM-782): the API base and this install's relay key for the native token relay; empty strings clear it. */
++export declare function setRelay(url: string, key: string): any;
+ export declare function addActivityPushToStartTokenListener(listener: (event: ActivityPushToStartTokenReceivedEvent) => void): Voidable<EventSubscription>;
+ export declare function addActivityUpdatesListener(listener: (event: ActivityUpdateEvent) => void): Voidable<EventSubscription>;
+ export {};
+diff --git a/build/index.js b/build/index.js
+index 4012ddc..102c8e6 100644
+--- a/build/index.js
++++ b/build/index.js
+@@ -78,6 +78,11 @@ export function addActivityTokenListener(listener) {
+     if (assertIOS('addActivityTokenListener'))
+         return ExpoLiveActivityModule.addListener('onTokenReceived', listener);
+ }
++/** Stedio patch (PM-782): the API base and this install's relay key for the native token relay; empty strings clear it. */
++export function setRelay(url, key) {
++    if (assertIOS('setRelay'))
++        return ExpoLiveActivityModule.setRelay(url, key);
++}
+ export function addActivityPushToStartTokenListener(listener) {
+     if (assertIOS('addActivityPushToStartTokenListener'))
+         return ExpoLiveActivityModule.addListener('onPushToStartTokenReceived', listener);
+diff --git a/expo-module.config.json b/expo-module.config.json
+index 02284dd..064541c 100644
+--- a/expo-module.config.json
++++ b/expo-module.config.json
+@@ -1,7 +1,8 @@
+ {
+   "platforms": ["apple", "android", "web"],
+   "apple": {
+-    "modules": ["ExpoLiveActivityModule"]
++    "modules": ["ExpoLiveActivityModule"],
++    "appDelegateSubscribers": ["StedioLiveRelay"]
+   },
+   "android": {
+     "modules": ["expo.modules.liveactivity.ExpoLiveActivityModule"]
 diff --git a/ios/ExpoLiveActivityModule.swift b/ios/ExpoLiveActivityModule.swift
-index 6fdf9f5d07e6178d968b7f5800d234855145038b..0857e1a23c23b51fc7540dcf5f30e2530355b755 100644
+index 6fdf9f5..5c9dee4 100644
 --- a/ios/ExpoLiveActivityModule.swift
 +++ b/ios/ExpoLiveActivityModule.swift
 @@ -12,6 +12,10 @@ public class ExpoLiveActivityModule: Module {
@@ -26,7 +65,28 @@ index 6fdf9f5d07e6178d968b7f5800d234855145038b..0857e1a23c23b51fc7540dcf5f30e253
      struct ProgressBar: Record {
        @Field
        var date: Double?
-@@ -252,16 +256,22 @@ public class ExpoLiveActivityModule: Module {
+@@ -205,6 +209,20 @@ public class ExpoLiveActivityModule: Module {
+ 
+     Events("onTokenReceived", "onPushToStartTokenReceived", "onStateChange")
+ 
++    // Stedio patch (PM-782): where and with which install key the native relay reports a card's token while the app is
++    // closed (StedioLiveRelay). Empty strings clear it (signing out).
++    Function("setRelay") { (url: String, key: String) in
++      let defaults = UserDefaults.standard
++      if url.isEmpty || key.isEmpty {
++        defaults.removeObject(forKey: StedioLiveRelay.urlKey)
++        defaults.removeObject(forKey: StedioLiveRelay.keyKey)
++      } else {
++        defaults.set(url, forKey: StedioLiveRelay.urlKey)
++        defaults.set(key, forKey: StedioLiveRelay.keyKey)
++        StedioLiveRelay.start()
++      }
++    }
++
+     Function("startActivity") {
+       (state: LiveActivityState, maybeConfig: LiveActivityConfig?) -> String in
+       guard #available(iOS 16.2, *) else { throw UnsupportedOSException("16.2") }
+@@ -252,16 +270,22 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
  
@@ -51,7 +111,7 @@ index 6fdf9f5d07e6178d968b7f5800d234855145038b..0857e1a23c23b51fc7540dcf5f30e253
          }
  
          return activity.id
-@@ -315,7 +325,7 @@ public class ExpoLiveActivityModule: Module {
+@@ -315,7 +339,7 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
          try await updateImages(state: state, newState: &newState)
@@ -60,8 +120,109 @@ index 6fdf9f5d07e6178d968b7f5800d234855145038b..0857e1a23c23b51fc7540dcf5f30e253
        }
      }
    }
+diff --git a/ios/StedioLiveRelay.swift b/ios/StedioLiveRelay.swift
+new file mode 100644
+index 0000000..de1ef10
+--- /dev/null
++++ b/ios/StedioLiveRelay.swift
+@@ -0,0 +1,95 @@
++import ActivityKit
++import ExpoModulesCore
++import Foundation
++
++/// Stedio patch (PM-782): keeps the lock-screen card updating while the app is closed and the phone is locked.
++/// When the server starts a new card with a push (iOS 17.2+), iOS wakes the app in the background and gives the card
++/// its update token; a card's token can also change while the app is closed. JavaScript may not run then, and the
++/// session is in the keychain (unreadable while the phone is locked), so this native observer sends the token straight
++/// to the API with the install's relay key (a random secret the app set with `setRelay`; the server keeps its hash).
++/// It also reports a card the person swiped away, so the server does not start it again. Only tokens and the event:
++/// no health data.
++public class StedioLiveRelay: ExpoAppDelegateSubscriber {
++  static let urlKey = "stedio.liveRelay.url"
++  static let keyKey = "stedio.liveRelay.key"
++  nonisolated(unsafe) private static var watching = Set<String>()
++  nonisolated(unsafe) private static var started = false
++  private static let lock = NSLock()
++
++  public func application(
++    _ application: UIApplication,
++    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
++  ) -> Bool {
++    StedioLiveRelay.start()
++    return true
++  }
++
++  static func start() {
++    guard #available(iOS 16.2, *) else { return }
++    lock.lock()
++    let first = !started
++    started = true
++    // Released before watch(), which takes the same (non-recursive) lock.
++    lock.unlock()
++    if !first { return }
++    for activity in Activity<LiveActivityAttributes>.activities {
++      watch(activity)
++    }
++    Task {
++      for await activity in Activity<LiveActivityAttributes>.activityUpdates {
++        watch(activity)
++      }
++    }
++  }
++
++  @available(iOS 16.2, *)
++  private static func watch(_ activity: Activity<LiveActivityAttributes>) {
++    lock.lock()
++    let isNew = watching.insert(activity.id).inserted
++    lock.unlock()
++    if !isNew { return }
++    Task {
++      var prev: String?
++      for await data in activity.pushTokenUpdates {
++        let token = data.reduce("") { $0 + String(format: "%02x", $1) }
++        // The first token of a card: the server takes it only for a card it started and waits for.
++        post(event: prev == nil ? "start" : "token", token: token, prev: prev)
++        prev = token
++      }
++    }
++    Task {
++      for await state in activity.activityStateUpdates {
++        if state == .dismissed, let data = activity.pushToken {
++          post(event: "dismissed", token: data.reduce("") { $0 + String(format: "%02x", $1) }, prev: nil)
++        }
++      }
++    }
++  }
++
++  private static func post(event: String, token: String, prev: String?) {
++    DispatchQueue.main.async { send(event: event, token: token, prev: prev) }
++  }
++
++  @MainActor
++  private static func send(event: String, token: String, prev: String?) {
++    let defaults = UserDefaults.standard
++    guard let base = defaults.string(forKey: urlKey), let key = defaults.string(forKey: keyKey),
++      let url = URL(string: base + "/live-activity/relay")
++    else { return }
++    var body: [String: Any] = ["key": key, "event": event, "token": token]
++    if let prev { body["prev"] = prev }
++    var request = URLRequest(url: url)
++    request.httpMethod = "POST"
++    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
++    request.httpBody = try? JSONSerialization.data(withJSONObject: body)
++    request.timeoutInterval = 20
++    // Finishes even if iOS suspends the app soon after waking it for the new card.
++    var task: UIBackgroundTaskIdentifier = .invalid
++    task = UIApplication.shared.beginBackgroundTask(withName: "stedio.liveRelay") {
++      UIApplication.shared.endBackgroundTask(task)
++    }
++    URLSession.shared.dataTask(with: request) { _, _, _ in
++      UIApplication.shared.endBackgroundTask(task)
++    }.resume()
++  }
++}
 diff --git a/src/index.ts b/src/index.ts
-index 675bc9e385fa608a16f727df22ea471c42e9f77c..a3923bcd53050d1ee998cfee086e6a9a58eb4ce3 100644
+index 675bc9e..f753130 100644
 --- a/src/index.ts
 +++ b/src/index.ts
 @@ -23,6 +23,8 @@ export type LiveActivityState = {
@@ -73,3 +234,15 @@ index 675bc9e385fa608a16f727df22ea471c42e9f77c..a3923bcd53050d1ee998cfee086e6a9a
  }
  
  export type NativeLiveActivityState = {
+@@ -187,6 +189,11 @@ export function addActivityTokenListener(
+   if (assertIOS('addActivityTokenListener')) return ExpoLiveActivityModule.addListener('onTokenReceived', listener)
+ }
+ 
++/** Stedio patch (PM-782): the API base and this install's relay key for the native token relay; empty strings clear it. */
++export function setRelay(url: string, key: string) {
++  if (assertIOS('setRelay')) return ExpoLiveActivityModule.setRelay(url, key)
++}
++
+ export function addActivityPushToStartTokenListener(
+   listener: (event: ActivityPushToStartTokenReceivedEvent) => void
+ ): Voidable<EventSubscription> {
