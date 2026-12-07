@@ -17,6 +17,7 @@ orange chip on the glucose tile (every state) and under the one-line reading; Sw
 CarPlay/Smart Stack, home widget, watch) and Kotlin widget for the next native build, not compiled here. e2e
 `tools/e2e/pump-battery.cjs` 9/9 (en/he, day/night). Omnipod: no source yet. Next: API deploy, then OTA; Hebrew pump
 words to check on Guy's 780G.
+
 7 Dec 2026 (Jira PM-781, thread "Make the morning WhatsApp summary real mentoring"): Guy's 08:00 WhatsApp was the bare
 insight push ("Something new in your insights") inside the insight template, and "Tell me more" answered a fixed "I'm
 here". Prod: the morning note was skipped 5 and 7 Dec ("nothing_passed c.vg1 cause1 critic1"), so the insight went
