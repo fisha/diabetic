@@ -68,6 +68,20 @@ below, which Guy and the lawyer can still change.
 | Consent to the external AI engine (PM-149) required for using Stedio, withdrawn only by deleting the account; whether an optional version (journal without the companion) is needed for consent to count as freely given | privacy | Lawyer (PM-99); texts `onb.c3`, `onb.c3b`, `ai.*`, `set.pv_ai*`; privacy policy "Who we share it with" names OpenAI |
 
 ## Queued for the next legal version
+- **Omnipod 5 through Glooko (PM-787, Guy 7 Dec 2026, testers only).** Not in any version yet; privacy 2026-12-01 was
+  already released, so its text is not changed. `STEADY_GLOOKO_ENABLED` stays off until the version with these lines is
+  live. Three places, en and he (`apps/web/src/legal/texts/privacy.*.ts`):
+  - Line 49 (connections), en: "...from Medtronic CareLink, Dexcom, FreeStyle Libre (LibreLinkUp), Tandem or Glooko
+    (for Omnipod 5)." he: "...מ־Medtronic CareLink, Dexcom, FreeStyle Libre (LibreLinkUp), Tandem או Glooko (עבור
+    Omnipod 5)."
+  - Line 81 (sources), en: "(Medtronic, Dexcom, Abbott, Tandem) and Glooko, when you connect them yourself." he:
+    "(Medtronic, Dexcom, Abbott, Tandem) ומ־Glooko, כשמחברים אותם בעצמך."
+  - Line 168 (devices), en: add after the existing sentence: "For Omnipod 5 we read your data from your own Glooko
+    account in the same way, the way Glooko's website shows it to you. Glooko does not offer or approve this connection,
+    so it can stop working at any time; we only read and never send anything to Glooko or your pod." he: "עבור Omnipod
+    5 אנחנו קוראים את הנתונים מחשבון ה־Glooko שלך באותה דרך, כפי שאתר Glooko מציג לך אותם. Glooko לא מציעה ולא
+    מאשרת את החיבור הזה, ולכן הוא יכול להפסיק לעבוד בכל עת; אנחנו רק קוראים ולעולם לא שולחים דבר ל־Glooko או לפוד."
+  - For the lawyer (PM-787): reading through an unofficial path against Glooko's terms, on the person's own account.
 - **In privacy 2026-12-01 (web #170, with PM-737) (PM-722, Guy 30 Nov 2026): what people asked the mentor for that it can't do yet.** Was not in any version
   before. Until it is released, the API keeps these asks as unlinked counts only; after the deploy set
   `STEADY_UNSUPPORTED_FOLLOW_UP=true` on stedio-api so asks are linked (memory on) and the one message goes when built.
