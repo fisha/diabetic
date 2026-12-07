@@ -68,7 +68,7 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 | Sensor failed to start / pair | Sensor failed to start / Sensor failed to pair | החיישן לא הופעל | Retry or change sensor | not seen in CareLink data yet | No | R `change` | Map when seen |
 | Sensor too hot / too cold | Sensor too hot / Sensor too cold | החיישן חם/קר מדי | Move to a moderate temperature | not seen yet (G4 guide escalation list) | No | R new kind `temp` | Map when seen |
 | Grace period starting / ending soon | Sensor grace period… | תקופת החסד של החיישן | Change the sensor soon (within 12 h) | 128, 3.221 | Yes | J (+ sensor-end reminder) | Built (journal) |
-| Transmitter low | Recharge transmitter (now / within 24 h) | טען את המשדר | Recharge the transmitter (Guardian only) | 779, 870, `gstBatteryLevel` | Yes | J (+ pump card %) | Built |
+| Transmitter low | Recharge transmitter (now / within 24 h) | טען את המשדר | Recharge the transmitter (Guardian only) | 779, 870, `gstBatteryLevel` | Yes | **O orange badge** "Charge transmitter" until the transmitter is seen charged (`tx_charged`: level up 25+), back on a sensor (797/798), level 75+ now, or 7 days; the pump's own battery wins the one badge (PM-783 parity) | Built |
 | Silenced sensor alert | Silenced sensor alert | התראת חיישן הושתקה | Check the pump's alarm history | 110, 88 | Yes | J | Built |
 
 ### SmartGuard and BG asks
@@ -126,7 +126,9 @@ mapping (names only).
 | Occlusion | Occlusion | — | Check cartridge, tubing, site; resume | `t.al.*` (id unverified) | Yes | **P variant** | **Needs approval + id check** |
 | Empty cartridge | Empty Cartridge | 8 | Change cartridge now | `t.al.8` | Yes | **P variant** | **Needs approval** |
 | Cartridge / mechanical alarms | Unintended Movement, Pressure Out of Range, Cannot Engage, Cartridge Removal, Altitude, Too Much Insulin, Delivery Request Fail | 1, 5, 19–20, 29–31, 25, 6/21/24, 9, 16 | Change or reload cartridge | `t.al.N` | Yes | J (P while suspended) | Built (journal, raw id) — **to build**: id → title map |
-| Low power | Low Power | 12A | Charge the pump now | `t.al.12` | Yes | J | **To build** (title map) |
+| Low power alert | Low Power | 2T / 3T | Charge the pump | `t.at.2`, `t.at.3` (LOW_POWER_ALERT / 2 in tconnectsync) | Yes | **O orange badge** "Low battery" for 12 h with a fresh upload (charging is not in the events read; daily event 81 has the charge but Tandem sends it only without an event filter) | Built (PM-783) |
+| Battery shutdown | Low Power / pump off | 12A | Charge the pump now | `t.al.12` (BATTERY_SHUTDOWN_ALARM) | Yes | J (a pump that is off uploads nothing, so no bar can be current) | Journal only |
+| Dexcom G6 transmitter low (through the pump) | Low Transmitter | 19T | Replace the G6 transmitter soon | `t.at.19` (LOW_TRANSMITTER_ALERT) | Yes | **O orange badge** "Transmitter battery low" for 12 h with a fresh upload; the pump's battery wins the one badge | Built (PM-783 parity) |
 | Low / very low insulin | Low Insulin / Very Low Insulin | 0T / 17T | Change cartridge soon | `t.at.0`, `t.at.17` | Yes | J | **To build** (title map) |
 | Basal limits | Min Basal / Max Basal | 26T / 56T | Review the temp rate | `t.at.26`, `t.at.56` | Yes | J | To build (title map) |
 | Control-IQ high / low / max insulin | Control-IQ High / Control-IQ Low / Max Insulin | 50 / 51 / 52 | Pump's own guidance | `t.at.50–52` (unverified) | Yes | J | To build (title map) |
@@ -181,6 +183,16 @@ value. Guy kept Share only (27 Nov 2026). With the delay it could not drive the 
 Journal and the mentor's history.
 
 Stelo: no Share follow is documented; not integrated.
+
+### Battery badge parity (PM-783, Guy 7 Dec 2026: "make sure it works on the other pumps and sensors")
+
+| Source | Pump battery | Sensor / transmitter battery |
+|---|---|---|
+| CareLink (780G, 770G, 670G, 630G) | 3, 86, 104 low; 57, 58, 73, 81 replace; ends at a level rise or 75+ (confirmed on Guy's 780G: 104) | Guardian 779 / 870 "Recharge transmitter"; ends at a level rise, 797/798, or 75+. Simplera has no transmitter |
+| Tandem (t:slim X2, Mobi) | `t.at.2` / `t.at.3`, 12 h | Dexcom G6 `t.at.19`; G7 and Libre 2 Plus through the pump carry the battery in the sensor (no alert) |
+| LibreLinkUp, Dexcom Share | — (sensors only) | none: the battery is inside the disposable sensor and neither service reports it |
+| Apple Health / Health Connect | none | none |
+| Omnipod 5 | no integration (the Pod's battery is inside the Pod) | — |
 
 ## 5. Not integrated
 

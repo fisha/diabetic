@@ -15,6 +15,14 @@ hours (Guy chose any hour, also at night; iOS requires a silent alert on such a 
 relay in the patched expo-live-activity reports the new card's token with an install key while the phone is locked;
 priority 5/10 mix for the iOS budget. Next: API deploy, then the combined native build; check on Guy's iPhone overnight.
 
+7 Dec 2026 (Jira PM-783 parity, same thread): Guy asked that the change work on every pump and sensor we support. Live
+since API v306 / OTA 55ecbfe; Guy's own 780G alert (CareLink 104) confirmed by a read-only prod check. Added the sensor
+transmitter's battery to the same orange badge (`device_status.sensor_battery`, `/devices/warmup` `sensor_battery`,
+Live Activity words `bx`/`by`): Guardian "Recharge transmitter" (CareLink 779/870) until a `tx_charged` level rise, the
+transmitter back on a sensor (797/798) or 75 %+; Dexcom G6 low transmitter through Tandem (`t.at.19`, 12 h). The pump's
+battery wins the one badge. The journal now names `battery_changed` and `transmitter_charged` (they fell back to "Pump
+message"). Libre, Dexcom Share, Apple Health and Omnipod report no battery (table in `docs/device-states.md`).
+
 7 Dec 2026 (Jira PM-783, thread "Show low pump battery badge until replaced"): Guy got a pump low battery alert and
 wants it on the measurement card as an orange badge until the battery is replaced. API #385: `device_status.pump_battery`
 from the pump's own alerts (CareLink 3/86/104 low, 57/58/73/81 replace now; Tandem t.at.2/t.at.3 for 12 h), kept after
