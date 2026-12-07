@@ -275,6 +275,13 @@
     ],
     "note": "Journal: a new insulin reservoir was loaded on a MiniMed pump (seen from CareLink). Not an infusion set change by itself (PM-772)."
   },
+  "alr.battery_changed": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal: a new pump battery, seen from CareLink as the pump's battery level rising between two polls (PM-783). Ends the low battery badge."
+  },
   "alr.resumed": {
     "board": "Journal",
     "review": [
@@ -2699,6 +2706,22 @@
       "regulatory"
     ],
     "note": "Red bar title when the pump names its reason for stopping delivery (CareLink 5, 6, 11, 55, 84), instead of 'Pump suspended' (PM-748, approved by Guy 1 Dec 2026). The pump's own title; Hebrew is a proposal until checked on the pump."
+  },
+  "com.pb_low": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Orange badge beside the glucose value while the pump's own low battery alert (CareLink 3, 86, 104; Tandem low power) stands, until a battery change is seen (PM-783, Guy 7 Dec 2026). The pump's own words; status only, no instruction of the app's own. Hebrew is a proposal until checked on the pump."
+  },
+  "com.pb_replace": {
+    "board": "Companion",
+    "review": [
+      "translation",
+      "regulatory"
+    ],
+    "note": "Orange badge beside the glucose value when the pump asks to replace its battery now while delivery goes on (CareLink 57, 58, 73, 81), until a battery change is seen (PM-783). The pump's own words. Hebrew is a proposal until checked on the pump."
   },
   "sup.cat": {
     "board": "Settings",
