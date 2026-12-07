@@ -68,9 +68,8 @@ below, which Guy and the lawyer can still change.
 | Consent to the external AI engine (PM-149) required for using Stedio, withdrawn only by deleting the account; whether an optional version (journal without the companion) is needed for consent to count as freely given | privacy | Lawyer (PM-99); texts `onb.c3`, `onb.c3b`, `ai.*`, `set.pv_ai*`; privacy policy "Who we share it with" names OpenAI |
 
 ## Queued for the next legal version
-- **Omnipod 5 through Glooko (PM-787, Guy 7 Dec 2026, testers only).** Not in any version yet; privacy 2026-12-01 was
-  already released, so its text is not changed. `STEADY_GLOOKO_ENABLED` stays off until the version with these lines is
-  live. Three places, en and he (`apps/web/src/legal/texts/privacy.*.ts`):
+- **(In privacy 2026-12-07T19:00:00Z, web #172, API #393.) Omnipod 5 through Glooko (PM-787, Guy 7 Dec 2026: "turn it
+  on", testers only).** `STEADY_GLOOKO_ENABLED='true'` in `deploy/fly/api/fly.toml` with the same deploy. Three places, en and he (`apps/web/src/legal/texts/privacy.*.ts`):
   - Line 49 (connections), en: "...from Medtronic CareLink, Dexcom, FreeStyle Libre (LibreLinkUp), Tandem or Glooko
     (for Omnipod 5)." he: "...מ־Medtronic CareLink, Dexcom, FreeStyle Libre (LibreLinkUp), Tandem או Glooko (עבור
     Omnipod 5)."
