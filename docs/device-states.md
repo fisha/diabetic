@@ -54,7 +54,7 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 
 | State | Pump title (EN) | Hebrew (proposed unless noted) | What the person does (device's guidance, paraphrased) | Signal | Value valid? | Class | Status |
 |---|---|---|---|---|---|---|---|
-| Warm-up | Warm up started / Sensor connected | החיישן בחימום | Wait for the pump's countdown | `sensorState` WARM_UP, `systemStatusTimeRemaining`, 797, 798 | No | W | Built |
+| Warm-up | Warm up started / Sensor connected | החיישן בחימום | Wait for the pump's countdown | `sensorState` WARM_UP or WAITING_WARM_UP (seen 6 Dec 2026, read as WARM_UP), `systemStatusTimeRemaining`, 797, 798 | No | W | Built |
 | Sensor updating | Sensor updating | עדכוני חיישן... | Keep sensor on; replace if > 3 h | 801; `sensorState` or 5-min entry state named *UPDAT* (PM-776) | No | U | Built |
 | Change sensor | Change sensor | **החלף חיישן** (confirmed) | Insert a new sensor | `sensorState` CHANGE_SENSOR, 777 | No | R `change` | Built |
 | Sensor expired | Sensor expired | פג תוקף החיישן | Insert a new sensor | `sensorState` SENSOR_END_OF_LIFE, 794 | No | R `expired` | Built |
@@ -64,12 +64,17 @@ FAQ). Sensor life: Guardian 4 up to 7 days; Simplera up to 6 days + 24 h grace (
 | No SG for 30 min | No SG values | אין ערכי חיישן | Pump tells the person readings stopped | 1.205 | No | R `lost` | Built (api #362; no longer ends a run) |
 | Calibration required / Enter BG to calibrate | Calibration required / Enter BG now | נדרש כיול | Enter a meter BG | `sensorState` CALIBRATION_REQUIRED, 775, 832 | No | R `calibration` | Built |
 | SG unavailable until BG accepted | Check BG with meter | בדוק סוכר במד | Enter a meter BG | 2.209 | No | R `calibration` | Built (PM-747) |
-| Calibration not accepted | Calibration not accepted | הכיול לא התקבל | Wait 15 min, wash hands, test again | 776, 838 (sensor info unavailable up to 2 h), 2.210 | No | R `cal_wait` (LA word `sw`) | Built (api #362, app #365) |
+| Calibration not accepted | Calibration not accepted | הכיול לא התקבל | Wait 15 min, wash hands, test again | 776, 838 (sensor info unavailable up to 2 h), 2.210; `sensorState` DO_NOT_CALIBRATE (seen 6 Dec 2026; shown only with no sensor reading for 15 min) | No | R `cal_wait` (LA word `sw`) | Built (api #362, app #365; state PM-776 log) |
 | Sensor failed to start / pair | Sensor failed to start / Sensor failed to pair | החיישן לא הופעל | Retry or change sensor | not seen in CareLink data yet | No | R `change` | Map when seen |
 | Sensor too hot / too cold | Sensor too hot / Sensor too cold | החיישן חם/קר מדי | Move to a moderate temperature | not seen yet (G4 guide escalation list) | No | R new kind `temp` | Map when seen |
 | Grace period starting / ending soon | Sensor grace period… | תקופת החסד של החיישן | Change the sensor soon (within 12 h) | 128, 3.221 | Yes | J (+ sensor-end reminder) | Built (journal) |
 | Transmitter low | Recharge transmitter (now / within 24 h) | טען את המשדר | Recharge the transmitter (Guardian only) | 779, 870, `gstBatteryLevel` | Yes | **O orange badge** "Charge transmitter" until the transmitter is seen charged (`tx_charged`: level up 25+), back on a sensor (797/798), level 75+ now, or 7 days; the pump's own battery wins the one badge (PM-783 parity) | Built |
 | Silenced sensor alert | Silenced sensor alert | התראת חיישן הושתקה | Check the pump's alarm history | 110, 88 | Yes | J | Built |
+
+Unmapped on purpose (from the log lines `carelink sensor state not mapped` and `carelink message id without a text`,
+read 7 Dec 2026): `sensorState` UNKNOWN (no state to show; the last reading's own age shows), and message 836 (no text
+in the message table or any public source; 11 events 22 Nov to 5 Dec 2026, none with another code near it). Logged
+only until its meaning is known.
 
 ### SmartGuard and BG asks
 
