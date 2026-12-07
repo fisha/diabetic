@@ -18,7 +18,8 @@ testers-only Omnipod 5 connection through Glooko (PM-787), built the same day: `
 person's own Glooko account as its web dashboard does (read-only), every 30 min reads sensor glucose, delivered boluses
 with their carbs, the Automated/Limited/Manual time shares and the last upload, all hours old (never "now", never a low
 alert); app row "Omnipod 5 · Glooko" in Settings > Devices only while the server offers it. Off until
-`STEADY_GLOOKO_ENABLED=true`; the privacy policy must name Glooko before it is turned on. Next: API deploy (migration
+`STEADY_GLOOKO_ENABLED`. Guy then said "turn it on": privacy 2026-12-07T19:00:00Z names Glooko (API #393, web #172,
+everyone re-accepts) and fly.toml sets the flag; deploy API and web together. Next: API deploy (migration
 c3d785a1e9f2) before the OTA; confirm the apps' source ids and Glooko's point shapes on testers' accounts.
 
 7 Dec 2026 (Jira PM-782, thread "Keep Live Activity updating in background"): Guy's lock-screen card showed a reading
