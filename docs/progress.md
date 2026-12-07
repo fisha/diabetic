@@ -55,6 +55,13 @@ generic line; content-template messages join the conversation; "Tell me more" ru
 `stedio_insight_v3` (short opening) tried first. Next: API deploy, submit v3 (`templates content`), check tomorrow's
 morning note and insight on Guy's WhatsApp.
 
+7 Dec 2026 (Jira PM-788, PM-789, thread "Speed up slow server and sync"): the 6 Dec "CareLink connection lost" push
+came from one HTTP 500 at 07:31 UTC and a 30-minute retry wait. API #392: CareLink retries after 1/2/5/10/20 then
+30 min (sign-in runs at least 10), and one failed fetch is not "lost" while its retry is due. /insights miss about
+1.0 s to 0.3 s on the perf DB (familiarization counts reading days in SQL, A1c kept 30 min); partial index
+ix_records_user_person_entered (concurrent migration 5695491ed9e7) for /young check-in days; /app/version never waits
+for latest.json. Next: deploy, then compare PM-777 slow-request lines.
+
 6 Dec 2026 (Jira PM-779, thread "Speed up slow server and sync"): a WhatsApp "CareLink connection lost" notice came
 at 07:56 UTC; prod had no successful CareLink fetch 07:26-07:56 UTC and no deploy, but the logs with the error had
 expired. API #382: each device link keeps its runs of failed fetches (`device.fetch_fail` / `fetch_gaps`: last fetch
