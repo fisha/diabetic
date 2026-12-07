@@ -15,6 +15,25 @@ hours (Guy chose any hour, also at night; iOS requires a silent alert on such a 
 relay in the patched expo-live-activity reports the new card's token with an install key while the phone is locked;
 priority 5/10 mix for the iOS budget. Next: API deploy, then the combined native build; check on Guy's iPhone overnight.
 
+7 Dec 2026 (Jira PM-783, thread "Show low pump battery badge until replaced"): Guy got a pump low battery alert and
+wants it on the measurement card as an orange badge until the battery is replaced. API #385: `device_status.pump_battery`
+from the pump's own alerts (CareLink 3/86/104 low, 57/58/73/81 replace now; Tandem t.at.2/t.at.3 for 12 h), kept after
+acknowledgement until a `battery_change` event (CareLink battery level up 25+ points between polls) or a live level of
+75 %+; `/devices/warmup` `pump_battery`; Live Activity `bt`/`bk` (words `bw`/`bn`); mentor app-data line. App #384:
+orange chip on the glucose tile (every state) and under the one-line reading; Swift (lock screen, Dynamic Island,
+CarPlay/Smart Stack, home widget, watch) and Kotlin widget for the next native build, not compiled here. e2e
+`tools/e2e/pump-battery.cjs` 9/9 (en/he, day/night). Omnipod: no source yet. Next: API deploy, then OTA; Hebrew pump
+words to check on Guy's 780G.
+
+7 Dec 2026 (Jira PM-781, thread "Make the morning WhatsApp summary real mentoring"): Guy's 08:00 WhatsApp was the bare
+insight push ("Something new in your insights") inside the insight template, and "Tell me more" answered a fixed "I'm
+here". Prod: the morning note was skipped 5 and 7 Dec ("nothing_passed c.vg1 cause1 critic1"), so the insight went
+alone. API #383 + #386 (merged): WhatsApp carries the insight's checked reading (`whatsapp/insight_text.py`), never the
+generic line; content-template messages join the conversation; "Tell me more" runs the mentor on the details
+(`conversation.WA_MORE`); the morning note's second draft is told why the first failed (`prepare.RETRY_FIX`);
+`stedio_insight_v3` (short opening) tried first. Next: API deploy, submit v3 (`templates content`), check tomorrow's
+morning note and insight on Guy's WhatsApp.
+
 6 Dec 2026 (Jira PM-779, thread "Speed up slow server and sync"): a WhatsApp "CareLink connection lost" notice came
 at 07:56 UTC; prod had no successful CareLink fetch 07:26-07:56 UTC and no deploy, but the logs with the error had
 expired. API #382: each device link keeps its runs of failed fetches (`device.fetch_fail` / `fetch_gaps`: last fetch
