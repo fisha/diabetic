@@ -13,7 +13,8 @@ deploy once Meta approves.
   are joined with " · ".
 - A variable is at most 700 characters. A longer message gets its start in the template, and the whole message waits
   behind the button.
-- When the whole message fits in the template, the button opens the conversation with one line ("I'm here...").
+- When the whole message fits in the template, it joins the conversation at once. The button of an insight or the
+  morning note gets the mentor's details (PM-781); the others open the conversation with one line ("I'm here...").
 
 ## Status (27 Nov 2026)
 
@@ -51,6 +52,22 @@ For every template:
 | Body | A summary of your recent Stedio records:<br><br>{{1}}<br><br>Reply here with any question about this summary. | סיכום של הרשומות האחרונות שלך בסטדיו:<br><br>{{1}}<br><br>אפשר לענות כאן עם כל שאלה על הסיכום הזה. |
 | Button | Tell me more | עוד פרטים |
 | Sample {{1}} | Mornings this week: 6 of 7 within your set range | בקרים השבוע: 6 מתוך 7 בתוך הטווח שהגדרת |
+
+### stedio_insight_v3 (insight with a short opening, PM-781)
+
+Guy, 7 Dec 2026: "A summary of your recent Stedio records:" promised a summary before one line. The insight now
+carries the mentor's checked reading of it, so the opening is short. The API tries v3 first and sends v2 while Meta
+reviews it (`proactive.CONTENT_FIRST`). Submit with
+`fly ssh console -a stedio-api -C "python -m steady_api.whatsapp.templates content"`.
+
+| | English (en) | Hebrew (he) |
+|---|---|---|
+| Body | From your Stedio records:<br><br>{{1}}<br><br>Reply here to talk it through. | מהנתונים שלך בסטדיו:<br><br>{{1}}<br><br>אפשר להשיב כאן ולדבר על זה. |
+| Button | Tell me more | עוד פרטים |
+| Sample {{1}} | Evenings were above your set range on 4 of the last 7 days, mostly after dinners logged after 21:00. | הערבים היו מעל הטווח שהגדרת ב-4 מתוך 7 הימים האחרונים, בעיקר אחרי ארוחות ערב שנרשמו אחרי 21:00. |
+
+A tap on "Tell me more" (insight) or "Let's talk" (morning note) runs the mentor's turn on the details behind the
+message; check-ins, meals and reminders keep the fixed line.
 
 ### stedio_checkin_v2 (check-ins, including the after-a-low-or-high check-in)
 
