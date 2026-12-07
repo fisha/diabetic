@@ -15258,6 +15258,38 @@
       "translation"
     ]
   },
+  "set.cg_gk_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "set.cg_gk_upload": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "When the Omnipod 5 app last uploaded to Glooko (PM-787, testers only)."
+  },
+  "set.cg_glooko_how": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Unofficial Glooko connection for Omnipod 5, testers only (PM-787)."
+  },
+  "set.cg_glooko_sub": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "set.cg_glooko_title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
   "set.cg_tandem_how": {
     "board": "Settings",
     "review": [

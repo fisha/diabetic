@@ -45,6 +45,34 @@ Dexcom's official API (developer.dexcom.com v3: `/devices`, `/events`, `/alerts`
 in the US (23 Nov), the official API could add sensor start (warm-up, sensor end, reminders) and alert history for Dexcom
 users. Guy, 27 Nov 2026: no change, Dexcom stays on Share only.
 
+## Device apps through the phone's health store (PM-785)
+
+Guy, 7 Dec 2026. Some US devices have no connection of ours but write to Apple Health / Health Connect. The phone sends
+each sample's source app; the API keeps a short device key (`steady_api/health_devices.py`) and the app names the device.
+
+| Device | What its app writes (maker / store listing) | Stedio |
+|---|---|---|
+| Dexcom Stelo | glucose, Apple Health and Health Connect, **3 hours late** | labelled "Stelo"; mentor told it is 3 h late; never "now", never a low alert |
+| Eversense 365 | glucose to Apple Health (iOS); Health Connect not written (user report) | labelled "Eversense" |
+| twiist | "Apple Health integration" (types to confirm) | glucose labelled "twiist"; its insulin in the mentor's context |
+| InPen | insulin doses to Apple Health (iOS only) | doses in the mentor's context, named InPen |
+
+No device states (warm-up, sensor end, alerts, battery) come through the health store. Omnipod 5 writes nothing found
+there; see PM-786 (partnerships) and PM-787 (testers-only Glooko connection).
+
+## Omnipod 5 through Glooko (PM-787, testers only)
+
+Guy, 7 Dec 2026 (decision card: "yes, testers only"). Unofficial: Glooko neither offers nor approves it. Off until
+`STEADY_GLOOKO_ENABLED=true`; the app shows the row only while the server answers for it.
+
+| What | Through Glooko | Stedio |
+|---|---|---|
+| Sensor glucose | yes, 1 to 4 hours late (the Omnipod 5 app uploads every few hours) | stored as `glooko`; never "now", never a low alert |
+| Boluses and carbs entered | yes (`deliveredBolus`) | pump records, linked to meals like CareLink and Tandem |
+| Automated / Limited / Manual time share | yes (statistics) | mentor told the shares as the pump reports them |
+| Last upload | yes (devices) | shown on the connection screen; "lost" after 6 h without one |
+| Alarms, pod status, reservoir, battery | no | none |
+
 ## Order of deploys
 
 The new Libre range source and the Control-IQ off mode need the strings `set.tg_src_libre`, `mode.loop_off` and

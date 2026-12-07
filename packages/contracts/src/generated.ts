@@ -2430,6 +2430,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/devices/glooko": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Glooko Status */
+        get: operations["glooko_status_devices_glooko_get"];
+        /**
+         * Glooko Connect
+         * @description Signs in now. Only a sign-in that worked is kept; a refused one is answered and forgotten.
+         */
+        put: operations["glooko_connect_devices_glooko_put"];
+        post?: never;
+        /**
+         * Glooko Disconnect
+         * @description Forgets the sign-in. With remove_readings, the readings that came from this source are deleted too.
+         */
+        delete: operations["glooko_disconnect_devices_glooko_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/devices/glooko/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Glooko Sync */
+        post: operations["glooko_sync_devices_glooko_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices/libre": {
         parameters: {
             query?: never;
@@ -6682,11 +6724,13 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "dexcom" | "libre" | "tandem";
+            kind: "dexcom" | "libre" | "tandem" | "glooko";
             /** Last Reading At */
             last_reading_at?: string | null;
             /** Last Sync At */
             last_sync_at?: string | null;
+            /** Last Upload At */
+            last_upload_at?: string | null;
             pump?: components["schemas"]["TandemPumpOut"] | null;
             /** Region */
             region?: string | null;
@@ -7073,7 +7117,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "carelink" | "dexcom" | "libre" | "tandem";
+            kind: "carelink" | "dexcom" | "libre" | "tandem" | "glooko";
             /** Last Reading At */
             last_reading_at?: string | null;
             /** Last Sync At */
@@ -8373,6 +8417,8 @@ export interface components {
         };
         /** GlucoseOut */
         GlucoseOut: {
+            /** Device */
+            device?: string | null;
             /**
              * Entered At
              * Format: date-time
@@ -8647,6 +8693,11 @@ export interface components {
              * @enum {string}
              */
             method: "meter" | "sensor";
+            /**
+             * Origin
+             * @default
+             */
+            origin: string;
             /** Sample Id */
             sample_id: string;
             /**
@@ -11195,7 +11246,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "carelink" | "dexcom" | "libre" | "tandem";
+            source: "carelink" | "dexcom" | "libre" | "tandem" | "glooko";
             /** Started At */
             started_at?: string | null;
             /** Status At */
@@ -17561,6 +17612,129 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    glooko_status_devices_glooko_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
+                };
+            };
+        };
+    };
+    glooko_connect_devices_glooko_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CgmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
+                };
+            };
+            /** @description needs_verification */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description wrong_credentials */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description locked */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    glooko_disconnect_devices_glooko_delete: {
+        parameters: {
+            query?: {
+                remove_readings?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RemovedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    glooko_sync_devices_glooko_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
                 };
             };
         };
