@@ -13790,6 +13790,35 @@
         "title": "ProvenanceOut",
         "type": "object"
       },
+      "PumpBatteryOut": {
+        "description": "The pump's battery low (PM-783): the pump's own alert, \"low\" or \"replace\" (replace the battery now), since its\nfirst alert, until a battery change is seen. Shown as an orange badge beside the value. Display only.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "low",
+              "replace"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "kind",
+          "since"
+        ],
+        "title": "PumpBatteryOut",
+        "type": "object"
+      },
       "PumpDayOut": {
         "description": "One finished day as the pump's 30-day history reports it.",
         "properties": {
@@ -18940,6 +18969,16 @@
       },
       "WarmupStateOut": {
         "properties": {
+          "pump_battery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PumpBatteryOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "pump_stopped": {
             "anyOf": [
               {
@@ -19218,6 +19257,30 @@
             "maxLength": 60,
             "title": "Below",
             "type": "string"
+          },
+          "bn": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bn"
+          },
+          "bw": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bw"
           },
           "in": {
             "maxLength": 60,
@@ -27396,7 +27459,7 @@
     },
     "/devices/warmup": {
       "get": {
-        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no\nreading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and\na parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin\ndelivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know).",
+        "description": "Whether a new sensor is warming up, or the sensor is updating (PM-320), or the device says the sensor gives no\nreading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services\n(read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and\na parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin\ndelivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know); the same for\nthe pump's battery low (PM-783).",
         "operationId": "sensor_warmup_devices_warmup_get",
         "responses": {
           "200": {
@@ -35807,7 +35870,7 @@
     },
     "/young/challenges": {
       "put": {
-        "description": "This week's challenges: none, one or several (PM-371, Guy 21 Nov 2026).",
+        "description": "The weekly challenges: none, one or several (PM-371, Guy 21 Nov 2026); a new one runs seven days from now (PM-774).",
         "operationId": "set_challenges_young_challenges_put",
         "requestBody": {
           "content": {

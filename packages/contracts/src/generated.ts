@@ -2628,7 +2628,8 @@ export interface paths {
          *     reading (PM-742), and whether the pump has stopped delivery (PM-742), now, from the connected device services
          *     (read only). A follower may read it with the glucose (deps.SCOPE_PATHS): it is why no current reading is shown, and
          *     a parent following a child needs to see that the pump stopped as much as the reading. The pump's state is insulin
-         *     delivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know).
+         *     delivery, so a follower sees it only when the journal (with the insulin) is shared too (need-to-know); the same for
+         *     the pump's battery low (PM-783).
          */
         get: operations["sensor_warmup_devices_warmup_get"];
         put?: never;
@@ -5485,7 +5486,7 @@ export interface paths {
         get?: never;
         /**
          * Set Challenges
-         * @description This week's challenges: none, one or several (PM-371, Guy 21 Nov 2026).
+         * @description The weekly challenges: none, one or several (PM-371, Guy 21 Nov 2026); a new one runs seven days from now (PM-774).
          */
         put: operations["set_challenges_young_challenges_put"];
         post?: never;
@@ -10546,6 +10547,25 @@ export interface components {
             sources: string[];
         };
         /**
+         * PumpBatteryOut
+         * @description The pump's battery low (PM-783): the pump's own alert, "low" or "replace" (replace the battery now), since its
+         *     first alert, until a battery change is seen. Shown as an orange badge beside the value. Display only.
+         */
+        PumpBatteryOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "low" | "replace";
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Source */
+            source: string;
+        };
+        /**
          * PumpDayOut
          * @description One finished day as the pump's 30-day history reports it.
          */
@@ -12412,6 +12432,7 @@ export interface components {
         };
         /** WarmupStateOut */
         WarmupStateOut: {
+            pump_battery?: components["schemas"]["PumpBatteryOut"] | null;
             pump_stopped?: components["schemas"]["PumpStoppedOut"] | null;
             sensor_alert?: components["schemas"]["SensorAlertOut"] | null;
             updating?: components["schemas"]["UpdatingOut"] | null;
@@ -12509,6 +12530,10 @@ export interface components {
             ago: string;
             /** Below */
             below: string;
+            /** Bn */
+            bn?: string | null;
+            /** Bw */
+            bw?: string | null;
             /** In */
             in: string;
             /** Lc */

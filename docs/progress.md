@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+7 Dec 2026 (Jira PM-783, thread "Show low pump battery badge until replaced"): Guy got a pump low battery alert and
+wants it on the measurement card as an orange badge until the battery is replaced. API #385: `device_status.pump_battery`
+from the pump's own alerts (CareLink 3/86/104 low, 57/58/73/81 replace now; Tandem t.at.2/t.at.3 for 12 h), kept after
+acknowledgement until a `battery_change` event (CareLink battery level up 25+ points between polls) or a live level of
+75 %+; `/devices/warmup` `pump_battery`; Live Activity `bt`/`bk` (words `bw`/`bn`); mentor app-data line. App #384:
+orange chip on the glucose tile (every state) and under the one-line reading; Swift (lock screen, Dynamic Island,
+CarPlay/Smart Stack, home widget, watch) and Kotlin widget for the next native build, not compiled here. e2e
+`tools/e2e/pump-battery.cjs` 9/9 (en/he, day/night). Omnipod: no source yet. Next: API deploy, then OTA; Hebrew pump
+words to check on Guy's 780G.
+
 7 Dec 2026 (Jira PM-781, thread "Make the morning WhatsApp summary real mentoring"): Guy's 08:00 WhatsApp was the bare
 insight push ("Something new in your insights") inside the insight template, and "Tell me more" answered a fixed "I'm
 here". Prod: the morning note was skipped 5 and 7 Dec ("nothing_passed c.vg1 cause1 critic1"), so the insight went
