@@ -122,10 +122,10 @@ index 6fdf9f5..5c9dee4 100644
    }
 diff --git a/ios/StedioLiveRelay.swift b/ios/StedioLiveRelay.swift
 new file mode 100644
-index 0000000..60a7b2f
+index 0000000..de1ef10
 --- /dev/null
 +++ b/ios/StedioLiveRelay.swift
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,95 @@
 +import ActivityKit
 +import ExpoModulesCore
 +import Foundation
@@ -155,9 +155,11 @@ index 0000000..60a7b2f
 +  static func start() {
 +    guard #available(iOS 16.2, *) else { return }
 +    lock.lock()
-+    defer { lock.unlock() }
-+    if started { return }
++    let first = !started
 +    started = true
++    // Released before watch(), which takes the same (non-recursive) lock.
++    lock.unlock()
++    if !first { return }
 +    for activity in Activity<LiveActivityAttributes>.activities {
 +      watch(activity)
 +    }
