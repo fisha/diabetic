@@ -8,6 +8,19 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+7 Dec 2026 (Jira PM-784..787, thread "Research connecting more US pumps and sensors"): research of the US devices we
+do not read (report https://claude.ai/artifact/EJ6Co9Ks1FF2oG8UTXJteD). Built PM-785: readings that Dexcom Stelo,
+Eversense 365 or twiist write to Apple Health / Health Connect carry a device key (`glucose_records.device`, raw app id
+not kept), shown as "Stelo" / "Stelo · Apple Health" where the store's name was; the mentor is told the device and that
+Stelo arrives about 3 hours late (never "now", never a low alert: both need a reading from the last 15 min); InPen and
+twiist insulin from the health store goes into the mentor's context. Guy chose (decision card) to build an unofficial,
+testers-only Omnipod 5 connection through Glooko (PM-787), built the same day: `steady_api/glooko.py` signs in to the
+person's own Glooko account as its web dashboard does (read-only), every 30 min reads sensor glucose, delivered boluses
+with their carbs, the Automated/Limited/Manual time shares and the last upload, all hours old (never "now", never a low
+alert); app row "Omnipod 5 · Glooko" in Settings > Devices only while the server offers it. Off until
+`STEADY_GLOOKO_ENABLED=true`; the privacy policy must name Glooko before it is turned on. Next: API deploy (migration
+c3d785a1e9f2) before the OTA; confirm the apps' source ids and Glooko's point shapes on testers' accounts.
+
 7 Dec 2026 (Jira PM-782, thread "Keep Live Activity updating in background"): Guy's lock-screen card showed a reading
 from four hours earlier until he opened the app. iOS ends a card 8 hours after it starts and leaves it frozen up to 4
 more; only the app started a new one. API #384 (app #383, root patch): the server starts a fresh card with the push-to-start token before the 8

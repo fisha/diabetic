@@ -2888,7 +2888,8 @@
             "enum": [
               "dexcom",
               "libre",
-              "tandem"
+              "tandem",
+              "glooko"
             ],
             "title": "Kind",
             "type": "string"
@@ -2916,6 +2917,18 @@
               }
             ],
             "title": "Last Sync At"
+          },
+          "last_upload_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Upload At"
           },
           "pump": {
             "anyOf": [
@@ -3902,7 +3915,8 @@
               "carelink",
               "dexcom",
               "libre",
-              "tandem"
+              "tandem",
+              "glooko"
             ],
             "title": "Kind",
             "type": "string"
@@ -7687,6 +7701,17 @@
       },
       "GlucoseOut": {
         "properties": {
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
           "entered_at": {
             "format": "date-time",
             "title": "Entered At",
@@ -8422,6 +8447,12 @@
               "sensor"
             ],
             "title": "Method",
+            "type": "string"
+          },
+          "origin": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Origin",
             "type": "string"
           },
           "sample_id": {
@@ -15527,7 +15558,8 @@
               "carelink",
               "dexcom",
               "libre",
-              "tandem"
+              "tandem",
+              "glooko"
             ],
             "title": "Source",
             "type": "string"
@@ -27084,6 +27116,152 @@
           }
         ],
         "summary": "Device Events",
+        "tags": [
+          "devices"
+        ]
+      }
+    },
+    "/devices/glooko": {
+      "delete": {
+        "description": "Forgets the sign-in. With remove_readings, the readings that came from this source are deleted too.",
+        "operationId": "glooko_disconnect_devices_glooko_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "remove_readings",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Remove Readings",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemovedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Glooko Disconnect",
+        "tags": [
+          "devices"
+        ]
+      },
+      "get": {
+        "operationId": "glooko_status_devices_glooko_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CgmOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Glooko Status",
+        "tags": [
+          "devices"
+        ]
+      },
+      "put": {
+        "description": "Signs in now. Only a sign-in that worked is kept; a refused one is answered and forgotten.",
+        "operationId": "glooko_connect_devices_glooko_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CgmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CgmOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "needs_verification"
+          },
+          "422": {
+            "description": "wrong_credentials"
+          },
+          "429": {
+            "description": "locked"
+          },
+          "502": {
+            "description": "failed"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Glooko Connect",
+        "tags": [
+          "devices"
+        ]
+      }
+    },
+    "/devices/glooko/sync": {
+      "post": {
+        "operationId": "glooko_sync_devices_glooko_sync_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CgmOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Glooko Sync",
         "tags": [
           "devices"
         ]
