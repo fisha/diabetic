@@ -5,7 +5,7 @@ description: Design high-quality mobile app UI/UX screens, flows, and components
 
 # Mobile App UI/UX Design Skill
 
-> **Stedio local note (PM-797).** Vendored from github.com/ceorkm/mobile-app-ui-design (MIT per its README; the repo has no
+> **Stedio local note (PM-794).** Vendored from github.com/ceorkm/mobile-app-ui-design (MIT per its README; the repo has no
 > LICENSE file). The "Store Screenshots" section, which tells agents to suggest installing another skill, is removed.
 > Project rules win: the Sundial design and Guy's decisions decide the look (no emoji, glow, sparkles or celebratory
 > effects unless Guy asks; our fonts, colours and spacing; no Tailwind/Lucide/Recharts in the app). Use this skill for
