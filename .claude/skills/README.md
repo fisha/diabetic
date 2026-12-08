@@ -18,6 +18,8 @@ their own.
 | `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `write-swift` | github.com/emilkowalski/skills | 64eb3de (15 Nov 2026) | MIT | none |
 | `interface-design` (+ `.claude/commands/interface-design/design-review.md`, `design-deslop.md`) | github.com/Dammyjay93/interface-design | 2f9be32 (20 Jun 2026) | MIT | `agents/openai.yaml` left out (Codex metadata). |
 | `web-design-guidelines` | github.com/vercel-labs/agent-skills | 1a2c79d (27 Oct 2026) | MIT | The skill fetched its rules from GitHub on every run. A pinned copy is vendored as `guidelines.md` (github.com/vercel-labs/web-interface-guidelines `command.md`, 434b7f9, 5 Oct 2026) and SKILL.md reads that file instead. |
+| `mobile-app-ui-design` | github.com/ceorkm/mobile-app-ui-design | 0ad61f0 (8 Dec 2026) | MIT (per README; no LICENSE file upstream) | Only `SKILL.md` and `references/`. Removed the "Store Screenshots" section (it tells agents to suggest `npx skills add ceorkm/aso-shots`). A note at the top says the project look wins over its generic advice (emoji, glow, sparkles, Tailwind/Lucide/Recharts). Added 8 Dec 2026, PM-794. |
+| `improve-ui` | github.com/ibelick/skills (`skills/improve-ui`) | aa3806d (8 Dec 2026) | MIT | `agents/openai.yaml` left out (Codex metadata). Read-only audit; it writes plans only under `design-plans/`. Added 8 Dec 2026, PM-794. |
 
 Not vendored:
 
@@ -26,7 +28,7 @@ Not vendored:
   `npx shadcn@latest` to add components, which would bring in a new UI library the design does not use.
 
 Overlaps to keep in mind: `animate-expo` overlaps the app repo's `expo-animation`; `ui-ux-pro-max` and `taste-skill`
-are both style engines (the article recommends using one). For app screens prefer `interface-design`,
+are both style engines (the article recommends using one). `react-native-best-practices` (Callstack) is vendored in the app repo (`apps/mobile/.claude/skills`), already at the latest upstream commit. For app screens prefer `interface-design`, `improve-ui`, `mobile-app-ui-design`,
 `ui-ux-pro-max`, `impeccable` (critique, audit.native, ios, android), `apple-design` and `emil-design-eng`.
 
 Updating: clone the source at a new commit, read the diff, re-apply the local changes above, and update this table.
