@@ -29,3 +29,9 @@ def test_vendor_candidates_are_not_faked():
     for name in ("logmeal", "passio"):
         with pytest.raises(NotConfigured):
             analyzer(name)
+
+
+def test_gemma_is_configured_from_the_environment_only(monkeypatch):
+    monkeypatch.delenv("GEMMA_BASE_URL", raising=False)
+    with pytest.raises(NotConfigured):
+        analyzer("gemma")
