@@ -4,6 +4,7 @@ before and after portion correction. Food-name recognition alone is not measured
 
 Providers:
 - `openai-vision`: the production adapter, imported read-only from services/api (`OpenAIFoodAnalyzer`).
+- `gemma`: Gemma 4 through an OpenAI-compatible endpoint (`second_opinion.py`, PM-792), same instructions and guardrails.
 - `logmeal`, `passio`: candidates named in the brief. Not implemented: their current APIs, plans and portion
   capabilities must be read from their documentation and tried with a trial key first (brief: "verify current API
   access, plans, endpoint costs and portion-estimation capabilities before committing"). Selecting them raises
@@ -95,6 +96,19 @@ def analyzer(name: str):
             raise NotConfigured("Set OPENAI_API_KEY in the environment.")
         model = os.environ.get("STEADY_FOOD_MODEL", "gpt-5-mini")  # production uses openai_model (default gpt-5-mini)
         return OpenAIFoodAnalyzer(key, model, 120)
+    if name == "gemma":
+        # PM-792: Gemma 4 through an OpenAI-compatible endpoint, with the production rules. Weighed meals are people's
+        # photos: they go only to this machine or a cleared host (second_opinion.CLEARED_HOSTS).
+        import importlib
+
+        from . import production  # noqa: F401
+        from .second_opinion import NotConfigured as GemmaNotConfigured
+        from .second_opinion import gemma_from_env
+
+        try:
+            return gemma_from_env(importlib.import_module("steady_api.ai.food"))
+        except GemmaNotConfigured as exc:
+            raise NotConfigured(str(exc)) from exc
     if name in ("logmeal", "passio"):
         raise NotConfigured(f"{name}: adapter not written until its API documentation and a trial key are checked.")
     raise NotConfigured(f"unknown provider {name}")
@@ -191,7 +205,7 @@ if __name__ == "__main__":
     from datetime import UTC, datetime
 
     p = argparse.ArgumentParser(description="Meal-photo carbohydrate evaluation on weighed meals")
-    p.add_argument("--provider", default="openai-vision", choices=["openai-vision", "logmeal", "passio"])
+    p.add_argument("--provider", default="openai-vision", choices=["openai-vision", "gemma", "logmeal", "passio"])
     p.add_argument("--mapping", type=Path, help="JSON {meal_id: {provider_item_index: reference_item_index}} written by a person")
     a = p.parse_args()
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")

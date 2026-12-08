@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+8 Dec 2026 (Jira PM-792, thread "Improve meal photo carbs with Gemma 4"): Guy asked whether a model from Google's
+catalog could improve the meal-photo carb estimate; agreed to benchmark Gemma 4 26B A4B IT (serverless) as a SECOND
+OPINION beside our analyzer, not a swap. Built, no runtime change: API `steady_api/brain/food_labels.py` (our labeled
+photo meals: weighed / edited / pump-entered; adults with the training consent only;
+`python -m steady_api.brain.food_labels stats` prints aggregates only) with `tests/test_food_labels.py`; root
+`evals/steady_evals/second_opinion.py` (OpenAI-compatible reader with the production rules, disagreement -> amount
+question simulation, token cost) and a `gemma` provider for the weighed-meal eval. A person's photo goes only to this
+machine or a host in `CLEARED_HOSTS` (empty until a BAA and a privacy line). Next: Guy's GCP project + access for
+text cases, or Gemma on the Mac for photo cases; run `food_labels stats` on the API machine after deploy.
+
 7 Dec 2026 (Jira PM-784..787, thread "Research connecting more US pumps and sensors"): research of the US devices we
 do not read (report https://claude.ai/artifact/EJ6Co9Ks1FF2oG8UTXJteD). Built PM-785: readings that Dexcom Stelo,
 Eversense 365 or twiist write to Apple Health / Health Connect carry a device key (`glucose_records.device`, raw app id
