@@ -32,18 +32,22 @@ One image (`services/api/Dockerfile`) serves api, worker, migrate and trainer; `
 excluded from its spend, so the alerts show real usage while the credits pay for it. Created in the console on
 9 Dec 2026; `stedio-gcp budget` creates the same one if it is missing.
 
-## Order of setup (Phase 3: idle production)
+## Order of setup (idle production, then the switch)
 
-1. Guy, in the console: billing account upgraded if the startup credits need it, BAA accepted (IAM & Admin >
-   Privacy & Security, shown only where the account offers it), Cloud Data Processing Addendum accepted.
+Guy, 9 Dec 2026: testers only, so no rehearsal and no night window. Build everything on Google Cloud first; when it
+works, Guy stops the Fly API, the database is copied once, and Fly is shut down after the rollback period. The BAA is
+skipped for now (Guy's call); the privacy text naming Google Cloud still goes out before the data moves.
+
+1. `gcloud auth login guy@stedio.io` and `gcloud config set project project-dcda8c81-b0b2-4d2f-b88` on the Mac.
 2. `stedio-gcp setup`, then `stedio-gcp db` (about 10 minutes).
-3. `stedio-gcp secrets`: adds any API secret missing in Secret Manager from `services/api/.env`. The APNs key goes in
-   as secret `STEADY_APNS_KEY_P8` (file content) and is mounted at `/secrets/apns/key.p8`.
-4. `stedio-gcp deploy-api --trial`: API, migrations and trainer, no worker. Rehearse the data copy twice
-   (`stedio-gcp copy-data` into a fresh database), compare row counts and `alembic current`, time it, then drop the
-   rehearsal data (Guy's OK, it is a delete).
-5. `stedio-gcp deploy-web` and `stedio-gcp deploy-research` (its `STEADY_RESEARCH_DATABASE_URL` uses the same private
-   address, `...@<private IP>:5432/steady?sslmode=require`, with the read-only login); check them on their `run.app` addresses.
+3. `stedio-gcp secrets --from-fly`: copies every API secret from the running Fly API into Secret Manager without
+   printing it (Fly's JWT secret and sealing key are the ones that unlock the copied data). The APNs key becomes
+   secret `STEADY_APNS_KEY_P8`, mounted at `/secrets/apns/key.p8`.
+4. `stedio-gcp deploy-api --trial`: API service, migrations and the trainer job on an empty database, no worker.
+   Check `<run.app URL>/health`.
+5. `stedio-gcp deploy-web`: check the website on its `run.app` address (it still calls `api.stedio.io`, i.e. Fly).
+6. Before the switch, deploy the API to Fly from the same commit (`stedio-fly deploy-api`), so both run the same
+   migrations head; the copy replaces the trial schema (`pg_dump --clean`).
 
 ## Cutover
 
@@ -56,14 +60,16 @@ Before the window:
 Phase 4, web first: in Cloudflare, point `stedio.io`, `www`, `app.stedio.io` and the research host at the Cloud Run
 services (custom domain mapping or a load balancer), proxied. Rollback: point them back at Fly.
 
-Phase 5, API, database and worker (about 15 minutes, quietest hour):
+Phase 5, API, database and worker (about 15 minutes; testers only, so any hour Guy picks):
 1. No open voice call (`stedio-fly status`); never restart the API during one.
 2. Fly: worker off, then API machines stopped. From here there are no syncs and no glucose alerts, lows included, so
    keep the window short.
 3. `stedio-gcp copy-data`: final dump from Fly straight into the backups bucket, imported into Cloud SQL. Compare row
    counts per table.
 4. `stedio-gcp deploy-api` (without `--trial`): the worker starts, takes the advisory lock and catches up on missed
-   readings. Check its first pass in the logs.
+   readings. Check its first pass in the logs. Then the research tool: a read-only login like
+   `deploy/fly/research/role.sql`, its secrets, `stedio-gcp deploy-research` (`STEADY_RESEARCH_DATABASE_URL` uses
+   `...@<private IP>:5432/steady?sslmode=require`).
 5. Cloudflare: `api.stedio.io` to Cloud Run (proxied records switch in seconds).
 6. Smoke test: sign-in, Overview, a mentor turn, a voice session, a push, CareLink/Dexcom/Libre syncs, a WhatsApp
    message, an export download.
