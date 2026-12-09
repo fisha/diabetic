@@ -85,7 +85,7 @@ Phase 5, API, database and worker (about 15 minutes; testers only, so any hour G
 ## Rollback
 
 Fly stays intact for 14 days (worker off, data frozen at cutover). In the first hours: stop `stedio-worker`
-(`gcloud beta run worker-pools update stedio-worker --scaling 0`), dump Cloud SQL, restore into Fly, point Cloudflare
+(`gcloud run worker-pools update stedio-worker --instances 0`), dump Cloud SQL, restore into Fly, point Cloudflare
 back, start the Fly worker. After the first day only roll forward. After 14 quiet days, with Guy's OK: final Fly dump
 into the backups bucket, destroy the Fly apps and volumes, and drop Fly from the policy at the next privacy version.
 
