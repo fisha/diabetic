@@ -57,6 +57,7 @@ gestures, choreography and finding animation opportunities on the real app.
 | dangerText | err (on sky, day: #AD1F1F) | #C62828 | #FF8A80 |
 | (new) nite / above | nite | #2B2E63 | #6E9CF0 |
 | (new) below | below | #B86200 | #F79009 |
+| (new) belowOn | belowOn | #000000 | #1F1300 |
 | (new) band | band | #DCEDEA | #16312F |
 | (new) inrT | inrT | #07514D | #6FD6CD |
 | warnFill (exists) | warning | #F79009 / text #1F1300 | same |
@@ -82,7 +83,7 @@ Measurements are in points at a 390-wide screen. Exact numbers are in `tokens.js
 | Card | card, radius 22, padding 14/16. On the sky: island gradient + 1 px inset border + 0 1 2 shadow | |
 | Insight card (Overview) | radius 24; top line = page dots (Insight N of 3) + "More info ›"; sentence heading 20 (4th line → 17); chart only if the insight has one (180/70 band, walk vs other days) | whole card opens the insight (opening = read); grows out of the card (380 ms) |
 | Island | card / island gradient, radius 16, padding 8/10/7, value Karantina 30 + unit label 11, label small ink2 | low battery: an orange badge REPLACES the label so the island never grows onto the dial |
-| Range badge | radius 7, padding 0/8 (0/6 for Above and Below), label 11/500. In: inrS / inrT. Above: above / bg. Below: below / #1F1300 | label only |
+| Range badge | radius 7, padding 0/8 (0/6 for Above and Below), label 11/500. In: inrS / inrT. Above: above / bg. Below: below / belowOn (day #000000, 4.8:1; night #1F1300) | label only |
 | Segmented dots (period, filters) | text 15, active ink 500 + 6 px acc dot under it, others ink2 | |
 | Tab bar | h 88, frosted (bg 72% + blur 18), 4 tabs (icon 22 + label 12) + the round + button 54 (acc) at the end; active = ink + 5 px acc dot | labels capped at 1.3× in large text, long press shows the large label |
 | Top reading pill | card, radius 16, mini dial 20 + value Karantina 26 + "mg/dL" + "at 16:40" | |
