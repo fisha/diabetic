@@ -218,12 +218,20 @@ cmd_secrets_from_fly() {
   # Production values come from Fly, not from the Mac's .env (development values). STEADY_JWT_SECRET and
   # STEADY_SEALING_KEY must be Fly's: they unlock sealed data (device sign-ins, photos, exports) after the copy.
   command -v fly >/dev/null || die "flyctl is needed to read Fly's secrets"
-  local name value added=0 a
+  # A failed SSH (sign-in, network) must not look like "not set on Fly": check the way in once, and require the keys
+  # without which the copied data cannot be read.
+  fly ssh console -a stedio-api -q -C "true" >/dev/null 2>&1 || die "cannot reach the Fly API over SSH (fly auth login?)"
+  # STEADY_SEALING_KEY may be unset: then sealing derives from STEADY_JWT_SECRET, as on Fly.
+  local required=(STEADY_JWT_SECRET STEADY_OPENAI_API_KEY)
+  local name value added=0
   for name in "${API_SECRETS[@]}"; do
     [ "$name" = STEADY_DATABASE_URL ] && continue  # Cloud SQL's own login (stedio-gcp db)
     if has_secret "$name"; then echo "OK     $name (left as is)"; continue; fi
     value="$(fly_env "$name" || true)"
-    if [ -z "$value" ]; then echo "SKIP   $name (not set on Fly)"; continue; fi
+    if [ -z "$value" ]; then
+      case " ${required[*]} " in *" $name "*) die "$name came back empty from Fly; nothing more copied" ;; esac
+      echo "SKIP   $name (not set on Fly)"; continue
+    fi
     printf '%s' "$value" | g secrets create "$name" --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
     echo "ADDED  $name"; added=$((added + 1))
   done
