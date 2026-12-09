@@ -337,7 +337,9 @@ cmd_deploy_api() {
   run_common api
   g run deploy "$API" "${RUN_FLAGS[@]}" --service-account "$(sa sa-api)" \
     --cpu 1 --memory 1Gi --no-cpu-throttling --min-instances 1 --max-instances 3 --concurrency 80 --timeout 3600 \
-    --cpu-boost --ingress all --allow-unauthenticated --port 8080
+    --cpu-boost --ingress all --no-invoker-iam-check --port 8080
+  # Public without allUsers: the stedio.io organization's domain-restricted-sharing policy refuses allUsers, so the
+  # API and the website skip Cloud Run's invoker check instead (Guy, 9 Dec 2026). The policy stays for everything else.
   if [ -n "$trial" ]; then
     say "trial: no worker (Fly keeps syncing and pushing)"
   else
@@ -379,7 +381,7 @@ cmd_deploy_web() {
   g builds submit "$REPO" --region "$REGION" --config "$REPO/deploy/gcp/web.cloudbuild.yaml" \
     --substitutions "_IMAGE=$image"
   g run deploy "$WEB" --region "$REGION" --image "$image" --service-account "$(sa sa-web)" \
-    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --allow-unauthenticated
+    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --no-invoker-iam-check
   check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
   check_install_closed "$stage"
 }
@@ -401,7 +403,7 @@ cmd_deploy_research() {
   g run deploy "$RESEARCH" --region "$REGION" --image "$image" --service-account "$(sa sa-research)" \
     --network default --subnet default --vpc-egress private-ranges-only \
     --set-secrets "${rs[*]}" --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
-    --session-affinity --timeout 3600 --ingress all --allow-unauthenticated
+    --session-affinity --timeout 3600 --ingress all --no-invoker-iam-check  # Google sign-in in the tool itself
 }
 
 cmd_copy_data() {
