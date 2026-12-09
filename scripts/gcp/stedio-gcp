@@ -25,6 +25,9 @@
 # Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
 
 set -euo pipefail
+# gcloud's gRPC calls (worker pools) use their own DNS resolver (c-ares), which fails on this Mac with "DNS query
+# cancelled"; the system resolver works.
+export GRPC_DNS_RESOLVER="${GRPC_DNS_RESOLVER:-native}"
 
 REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../.." && pwd)"
 PROJECT="${STEDIO_GCP_PROJECT:-project-dcda8c81-b0b2-4d2f-b88}"
@@ -262,9 +265,18 @@ cmd_secrets_from_fly() {
   say "$added secret(s) copied from Fly. To change one later: gcloud secrets versions add NAME --data-file=- (Guy, in Terminal)"
 }
 
+ensure_apns_b64() { # STEADY_APNS_KEY_P8_B64 from STEADY_APNS_KEY_P8, straight from one secret into the other
+  has_secret STEADY_APNS_KEY_P8_B64 && return
+  g secrets versions access latest --secret STEADY_APNS_KEY_P8 | base64 | tr -d '\n' |
+    g secrets create STEADY_APNS_KEY_P8_B64 --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
+  g secrets add-iam-policy-binding STEADY_APNS_KEY_P8_B64 --member "serviceAccount:$(sa sa-worker)" \
+    --role roles/secretmanager.secretAccessor >/dev/null
+  echo "ADDED  STEADY_APNS_KEY_P8_B64 (the APNs key for the worker, which cannot mount secret files)"
+}
+
 grant_secrets() { # each service reads only its own secrets
   local name a
-  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8; do
+  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8 STEADY_APNS_KEY_P8_B64; do
     has_secret "$name" || continue
     for a in sa-api sa-worker sa-jobs; do
       g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa $a)" --role roles/secretmanager.secretAccessor >/dev/null
@@ -313,8 +325,13 @@ run_common() { # <role>: sets RUN_FLAGS, the flags every API-image service and j
   # one --set-secrets each: gcloud refuses to mix them with --update-env-vars or --update-secrets. An array, so values
   # holding spaces or brackets reach gcloud untouched.
   local secrets; secrets="$(secret_flags)"
-  if [ "$1" = api ] || [ "$1" = worker ]; then
+  if [ "$1" = api ]; then
     has_secret STEADY_APNS_KEY_P8 && secrets="${secrets:+$secrets,}/secrets/apns/key.p8=STEADY_APNS_KEY_P8:latest"
+  elif [ "$1" = worker ] && has_secret STEADY_APNS_KEY_P8; then
+    # Worker pools refuse secret volumes, so the worker gets the key base64-encoded in an environment variable, as on
+    # Fly; deploy/start.sh writes it to /tmp/apns.p8 and points STEADY_APNS_KEY_PATH there.
+    ensure_apns_b64
+    secrets="${secrets:+$secrets,}STEADY_APNS_KEY_P8_B64=STEADY_APNS_KEY_P8_B64:latest"
   fi
   RUN_FLAGS=(--region "$REGION" --image "$IMAGE"
     --network default --subnet default --vpc-egress private-ranges-only
@@ -348,8 +365,8 @@ cmd_deploy_api() {
   else
     say "worker $WORKER (one instance; worker_lock keeps any second copy on standby)"
     run_common worker
-    g beta run worker-pools deploy "$WORKER" "${RUN_FLAGS[@]}" --service-account "$(sa sa-worker)" \
-      --cpu 1 --memory 1Gi --scaling 1
+    g run worker-pools deploy "$WORKER" "${RUN_FLAGS[@]}" --service-account "$(sa sa-worker)" \
+      --cpu 1 --memory 1Gi --instances 1
   fi
   say "trainer job $TRAINER"
   run_common trainer
@@ -555,7 +572,7 @@ cmd_edge_status() {
 
 cmd_status() {
   g run services list --region "$REGION"
-  g beta run worker-pools list --region "$REGION" 2>/dev/null || true
+  g run worker-pools list --region "$REGION" 2>/dev/null || true
   g run jobs list --region "$REGION"
   g sql instances describe "$SQL" --format 'table(name,state,settings.tier,settings.availabilityType,settings.backupConfiguration.pointInTimeRecoveryEnabled)'
   g sql backups list --instance "$SQL" --limit 3
