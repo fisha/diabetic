@@ -57,15 +57,23 @@ Before the window:
 - The WhatsApp webhook points at `https://api.stedio.io/...`, not `stedio-api.fly.dev`.
 - Testers are told about a short night window.
 
-Phase 4, web first: in Cloudflare, point `stedio.io`, `www`, `app.stedio.io` and the research host at the Cloud Run
-services (custom domain mapping or a load balancer), proxied. Rollback: point them back at Fly.
+Entrance (before the window, no traffic moves): `stedio-gcp edge` builds one global HTTPS load balancer (about $18 a
+month) in front of the API and the website, with a Google-managed certificate for `stedio.io`, `www`, `app` and `api`.
+Add the four DNS-only `_acme-challenge_<id>` CNAME records that `stedio-gcp edge-status` prints to Cloudflare (they
+do not clash with Fly's `_acme-challenge` records) and wait for the certificate to be ACTIVE. Cloud Run domain
+mapping was not used: it is in preview, and its certificate cannot be issued while Cloudflare proxies the host.
+
+Switch (Guy, 9 Dec 2026: one window for everything, testers get errors meanwhile): the A records of the four hosts
+point at the load balancer's address, proxied (SSL Full strict), and their AAAA records (Fly's IPv6) are deleted.
+Rollback: Fly's addresses back (A `66.51.122.47` / AAAA `2a09:8280:1::209:cb42:2` for the site hosts, A `37.16.25.77` /
+AAAA `2a09:8280:1::209:cb3c:1` for `api`).
 
 Phase 5, API, database and worker (about 15 minutes; testers only, so any hour Guy picks):
 1. No open voice call (`stedio-fly status`); never restart the API during one.
 2. Fly: worker off, then API machines stopped. From here there are no syncs and no glucose alerts, lows included, so
    keep the window short.
-3. `stedio-gcp copy-data`: final dump from Fly straight into the backups bucket, imported into Cloud SQL. Compare row
-   counts per table.
+3. `stedio-gcp copy-data`: Fly's row counts, a dump straight into the backups bucket, a backup and an empty schema
+   here, the import, and the same row counts here; it stops if any table differs.
 4. `stedio-gcp deploy-api` (without `--trial`): the worker starts, takes the advisory lock and catches up on missed
    readings. Check its first pass in the logs. Then the research tool: a read-only login like
    `deploy/fly/research/role.sql`, its secrets, `stedio-gcp deploy-research` (`STEADY_RESEARCH_DATABASE_URL` uses
@@ -76,8 +84,10 @@ Phase 5, API, database and worker (about 15 minutes; testers only, so any hour G
 
 ## Rollback
 
+Research tool: `stedio-gcp research-setup` (its settings from Fly, a new read-only login) then `stedio-gcp deploy-research`; add `<run.app URL>/oauth2callback` to its Google client's redirect URIs.
+
 Fly stays intact for 14 days (worker off, data frozen at cutover). In the first hours: stop `stedio-worker`
-(`gcloud beta run worker-pools update stedio-worker --scaling 0`), dump Cloud SQL, restore into Fly, point Cloudflare
+(`gcloud run worker-pools update stedio-worker --instances 0`), dump Cloud SQL, restore into Fly, point Cloudflare
 back, start the Fly worker. After the first day only roll forward. After 14 quiet days, with Guy's OK: final Fly dump
 into the backups bucket, destroy the Fly apps and volumes, and drop Fly from the policy at the next privacy version.
 
