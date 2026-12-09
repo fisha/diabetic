@@ -5839,5 +5839,11 @@
   "set.pv_gallery": "Also save photos to my phone",
   "set.pv_gallery_b": "Photos you take in Stedio (meals, lab reports) are also saved to your phone's photos. Stedio can't delete those copies; you can delete them in your photos app.",
   "set.pv_gallery_denied": "Saving photos wasn't allowed. You can allow it in the phone's settings.",
-  "now.more": "More info"
+  "now.more": "More info",
+  "sd.graph_title": "Glucose, {unit}",
+  "sd.graph_hint": "Tap the line, a meal or insulin to see the details.",
+  "sd.g": "{g} g",
+  "sd.u": "{u} U",
+  "sd.tip_meal": "{meal} ≈ {g} g at {time}",
+  "sd.tip_bolus": "Bolus {u} U at {time}"
 }

@@ -38644,5 +38644,47 @@
       "translation"
     ],
     "note": "Button on an insight card under the companion (Guy, 3 Dec 2026, PM-766): opens the insight's full screen with all its details."
+  },
+  "sd.graph_title": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Sundial period card title over the day graph (PM-799)."
+  },
+  "sd.graph_hint": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Sundial day graph hint before a tap (PM-799)."
+  },
+  "sd.g": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Carbs beside a meal on the Sundial day graph (PM-799)."
+  },
+  "sd.u": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin units beside a bolus on the Sundial day graph (PM-799)."
+  },
+  "sd.tip_meal": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The meal before a tapped point on the Sundial day graph (PM-799)."
+  },
+  "sd.tip_bolus": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The bolus before a tapped point on the Sundial day graph (PM-799). Recorded data, never advice."
   }
 }
