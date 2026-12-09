@@ -65,6 +65,13 @@ most of the OpenAI bill. Near the end of a day with many companion changes (prom
 suggest one run to Guy (`scripts/fly/stedio-fly evals`). A PR that changes the companion says the set was not run for
 it; it is never reported as passed.
 
+## App look: Sundial (PM-780)
+
+Guy approved the Sundial design on 10 Dec 2026. Before designing or building any app screen, read
+`docs/design/sundial/SUNDIAL.md` (rules and the "never" list), `docs/design/sundial/tokens.json` (exact values) and
+`docs/design/sundial/handoff.md` (mockup to code, screen map). The mockup wins over these files when they disagree; fix
+the file in the same PR. Until the Sundial build (step 3) lands, the app still runs on Duet.
+
 ## Repository layout
 
 `fisha/diabetic` is the main repository. Three parts are separate repositories, linked as git submodules:
