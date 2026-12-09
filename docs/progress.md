@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+9 Dec 2026 (Jira PM-797, lawyer PM-798, thread "Update privacy policy for Google Cloud hosting"): after the cutover
+to Google Cloud us-east1, privacy version `2026-12-09T22:00:00Z` (web #174, API #397, merged): hosting processor Google
+LLC (Google Cloud, US, us-east1 South Carolina) under the Cloud Data Processing Addendum, data and backups in the US,
+Fly.io named only as the previous host whose switched-off copy is deleted no later than 30 days after the move,
+backups up to 35 days, website cookie list location updated. The app asks everyone to accept again. Web tests 31/31,
+API `test_legal` 7/7 in a full checkout. Next: deploy web + API together (`stedio-gcp deploy-api` / `deploy-web`), and
+drop Fly from the policy at the next version after the Fly copy is deleted.
+
 9 Dec 2026 (Jira PM-796, plan PM-790, thread "Plan move from Fly to Google Cloud"): Guy said "start building" the
 move to Google Cloud. Decided: region us-east1, Cloud SQL zonal (HA at public launch), ONE environment (production,
 project "Stedio" `project-dcda8c81-b0b2-4d2f-b88`, no staging). Console (with Guy's OK): budget "Stedio production
