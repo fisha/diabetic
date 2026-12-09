@@ -20002,8 +20002,10 @@
   "web.a3": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
-    ]
+    ],
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W12, no provider jargon"
   },
   "web.a4": {
     "board": "Website",
@@ -20091,20 +20093,6 @@
     ],
     "note": "Scroll-motion home page (Guy, 18 Nov 2026, PM-236)"
   },
-  "web.m_photo_t": {
-    "board": "Website",
-    "review": [
-      "translation"
-    ],
-    "note": "Website How it works chapter: meal photo (PM-575)"
-  },
-  "web.m_photo_b": {
-    "board": "Website",
-    "review": [
-      "translation"
-    ],
-    "note": "Website How it works chapter body: meal photo (PM-575)"
-  },
   "web.m_scr_photo": {
     "board": "Website",
     "review": [
@@ -20148,13 +20136,6 @@
     "note": "Scroll-motion home page (Guy, 18 Nov 2026, PM-236)"
   },
   "web.m_scr_talk": {
-    "board": "Website",
-    "review": [
-      "translation"
-    ],
-    "note": "Scroll-motion home page (Guy, 18 Nov 2026, PM-236)"
-  },
-  "web.m_scr_log": {
     "board": "Website",
     "review": [
       "translation"
@@ -20234,16 +20215,18 @@
   "web.c_s1": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
     ],
-    "note": "Calmer home page (Guy, 15 Nov 2026)"
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W3, one meal chapter"
   },
   "web.c_s2": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
     ],
-    "note": "Calmer home page (Guy, 15 Nov 2026)"
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W4, says what it remembers, no monitoring claim"
   },
   "web.c_s3": {
     "board": "Website",
@@ -20270,9 +20253,10 @@
   "web.c_sub": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
     ],
-    "note": "Calmer home page (Guy, 15 Nov 2026)"
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W2, the mentor that learns leads; no medical claim"
   },
   "web.can1": {
     "board": "Website",
@@ -20439,6 +20423,14 @@
       "translation"
     ]
   },
+  "web.home_title": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W12, home page tab title after \"Stedio ·\""
+  },
   "web.foot_co": {
     "board": "Website",
     "review": [
@@ -20479,6 +20471,14 @@
       "translation"
     ],
     "note": "Website hero line under the store buttons"
+  },
+  "web.join_short": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W5, small Join button in the top bar after the hero"
   },
   "web.free_tag": {
     "board": "Website",
@@ -20923,9 +20923,10 @@
   "web.dm_title": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
     ],
-    "note": "Demo page title (PM-233)"
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W12, page title \"Demo · Stedio\""
   },
   "web.dm_req_h": {
     "board": "Website",
@@ -20963,6 +20964,14 @@
       "translation"
     ],
     "note": "Select label; the options follow"
+  },
+  "web.dm_aud_choose": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W6, placeholder of the I'm with select"
   },
   "web.dm_aud_investor": {
     "board": "Website",
@@ -21047,8 +21056,10 @@
   "web.dm_err": {
     "board": "Website",
     "review": [
+      "copy",
       "translation"
-    ]
+    ],
+    "note": "Website UX review (PM-795, Guy 9 Dec 2026): W7, the error is ours, not the person's details"
   },
   "web.dm_busy": {
     "board": "Website",
@@ -26875,22 +26886,6 @@
     "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
   },
   "web.why_4_b": {
-    "board": "Website",
-    "review": [
-      "translation",
-      "copy"
-    ],
-    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
-  },
-  "web.why_5_t": {
-    "board": "Website",
-    "review": [
-      "translation",
-      "copy"
-    ],
-    "note": "Why Stedio section on the home page (PM-661, Guy 29 Nov 2026): benefits only, never methods, model names or predictions"
-  },
-  "web.why_5_b": {
     "board": "Website",
     "review": [
       "translation",
