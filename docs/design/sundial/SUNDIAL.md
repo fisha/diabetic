@@ -1,0 +1,178 @@
+# Sundial: the Stedio app's design rules
+
+Status: approved by Guy on 10 Dec 2026 (PM-780). The source of truth is the clickable mockup
+(https://claude.ai/artifact/2Kq7zeedzw1x468LEEZqC4, round 27). Its exact values are in `tokens.json` and the
+mockup-to-code spec is in `handoff.md`.
+
+This file is for every thread that touches the app's look. Read it before designing or building any app screen. When
+the mockup and this file disagree, the mockup wins. Fix this file in the same PR.
+
+**Scope:** the mobile app only. The website and the clinic portal keep their own look; a website round comes after the
+app ships (W13).
+
+The app is not built in Sundial yet. Step 3 of the plan builds it. Until then the app runs on Duet
+(`packages/tokens/src/duet.ts`).
+
+## 1. What makes it Sundial
+
+**The 24-hour dial is the signature.**
+- The Overview shows a person's day as a clock face: midnight at the bottom, noon at the top.
+- Glucose is a single ink line, and the person's own range is a green band.
+- Sleep and walks from Apple Health / Health Connect sit on an outer ring.
+- Meals are dots on the inside.
+
+**Floating islands around the dial.** Four corner values sit on their own small cards and never overlap the dial:
+- pump insulin
+- pump battery
+- time in range
+- sensor days left
+
+If a device is missing, the islands show what the person's own sources report instead (see `handoff.md`, device
+states).
+
+**Sky.** Behind every base screen, a time-of-day sky dissolves into a warm veil.
+- The dial is a raised frosted glass plate that shows the same sky.
+- The theme (day or night) picks the colours, and the clock picks the sky.
+- Day theme after sunset uses a light dusk sky, never the dark night image under dark text.
+
+**Numerals.**
+- Karantina regular is used ONLY on the dial centre, the four islands, and numbers of 44 pt or more.
+- Every other number is Barlow Condensed 500 with tabular figures.
+- Text is Heebo.
+
+**Our green.** One brand green: day `#0B7A75`, night `#14958D`. It is used for primary buttons, the + button, the
+walk arc, the "now" marker and the active tab dot.
+- Orange means a warning (low battery, no connection).
+- Red means a stop (pump stopped, no reading).
+- Indigo is used for sleep and above-range.
+- Amber is used for below-range.
+- No other accent colours.
+
+## 2. Never (the drift list)
+
+These are the "Claude default" signatures Guy rejected (6 Dec). If a screen starts to look like any of these, stop:
+- muted teal as a theme colour
+- pill-shaped buttons (buttons and fields have a 14 radius; chips and badges 7)
+- eyebrow tags over two-tone headlines
+- Inter or system-only type
+- cream plus serif plus clay
+
+Also never:
+- **Large page titles.** Guy dislikes them. The screen name in the header is enough, also for accessibility.
+- **A decorative dot** on round icons or on the + button.
+- **Side edges on mentor bubbles.** The user's bubble is green.
+- **Text, links or badges crossing the dial's inner circle.** Everything in the centre stays within 78 of 158 viewBox
+  units. Long explanations go to the line under the dial.
+- **Source names in the legend.** Write "Sleep", not "Sleep · Apple Health". Tooltips keep the source name.
+- **Middle-dot strings** such as "A · B · C". Write a short sentence instead: "Bolus 6.5 U at 12:38, from the pump".
+- **Content scrolling under a bottom bar.** Lists end above the bar, and bars are solid or frosted, never see-through
+  buttons.
+- **Banners or centre badges for alerts.** Red and orange alerts are a floating card (rounded, shadow, icon circle,
+  chevron).
+- **Anything predictive, any dose, any app-set threshold.** The range is always the person's own.
+- **Hand-drawn logos for Apple or Google.** Use the brands' own buttons and rules.
+
+## 3. Colour
+
+Exact day and night values are in `tokens.json` under `color.day` and `color.night`, with a role for each key. The
+rules:
+- **In-range bars** use the soft green `inrS`. Full green `inr` is used only when a bar is tapped.
+- **Switches.** On is ink. Off is an outline.
+- **On the sky (day),** secondary text is `#4D5049` and red text `#AD1F1F`, so that AA holds on every sky.
+- **Islands and cards on the sky** get the island gradient (day `#FFFFFF` to `#F2F0E9`, night `#2A2C48` to `#1E2038`)
+  with a 1 px inset border.
+- **Contrast.** Every text passes WCAG 2.1 AA (4.5:1, or 3:1 for large text) on every sky (dawn, noon, golden, dusk,
+  night). Check it with the contrast scan before merging any colour change.
+
+## 4. Type
+
+The scale has six steps, and nothing else is used:
+
+| Step | Size / weight | Use |
+|---|---|---|
+| label | 11 / 500 | badges, tab labels, units |
+| small | 13 / 400 | secondary lines, captions |
+| body | 16 / 400 | rows, body |
+| lead | 17 / 500 | emphasised lines |
+| heading | 20 / 500 | insight sentence, sheet and screen titles |
+| title | 32 / 500 | the rare big title |
+
+Numbers and units:
+- Dial centre: 68 Karantina.
+- Islands: 30 Karantina.
+- Big number entry: 60 Karantina.
+- Units are always small, next to their number, and never split from it.
+
+Insight sentence length:
+- 1 to 3 lines at 20.
+- A 4th line drops the sentence to 17.
+- Anything longer is cut with "More info".
+
+## 5. Shape, space, depth
+
+- **Radius:** chip 7, field and button 14, island 16, tile 18, group and card 22, insight card 24, sheet 30.
+- **Space:**
+  - Cards sit 16 from the screen edge, and text 20.
+  - Card padding is 14/16.
+  - Rows are 11 top and bottom, with a 12 gap.
+  - Stacks use a 10 gap.
+  - Buttons and fields are 50 high.
+- **Hit areas:** every control is at least 44 × 44 pt, even when it looks smaller.
+- **Depth:**
+  - The dial has a real shadow so it floats above the sky: day `0 14 34 rgba(60,45,25,.16)`, night stronger.
+  - The tab bar and bottom bars are frosted.
+  - A sheet pushes the screen behind it back (scale .92, dimmed).
+
+## 6. Motion
+
+Exact values are in `tokens.json` under `motion`.
+- **Press:** pressing scales a control to .96 on touch-down, and rows tint.
+- **Sheets** move in 300 ms on the iOS sheet curve.
+- **Insights** open by growing out of their card and close back into it.
+- **Tooltips** pop from the mark.
+- **Snackbars** slide up and carry Undo.
+- **The trace** draws itself in only on first open and after the first meal is saved.
+- **Reduced motion** replaces all of this with short cross-fades.
+
+## 7. The dial, exactly
+
+- **Size:** viewBox 316 (centre 158), drawn at 272.
+- **Glucose ring:** radius 84 to 131.
+- **Outer elements:** sleep and walk arcs at radius 138 (stroke 7), the "now" marker at 146, hour labels at 152.
+- **Glucose scale:** piecewise.
+
+  | Glucose (mg/dL) | Share of the ring |
+  |---|---|
+  | 40 to 70 | 22% |
+  | 70 to 180 (range) | 56% |
+  | 180 to 250 | 11% |
+  | 250 to 400 | 11% |
+
+  The band follows the person's own range in the app.
+- **Out of range:** parts outside the range are filled indigo (above) or amber (below) between the line and the band.
+- **Centre:**
+  - The trend arrow.
+  - The value: on multi-day periods, the day's average or the typical-day median, never "now".
+  - The label.
+  - The range badge (In range, Below range, Above range), from the person's own range. It is a label only, with no
+    sound.
+- **Taps:** every mark is a button and shows a tooltip.
+- **Short phones:** on an 812 pt screen the dial is 244. On an SE (667) it is 212, and the insight shows no chart.
+
+## 8. Where this applies
+
+- **Every app screen in the mockup's 12 groups, plus "Outside the app":**
+  - Live Activity
+  - Dynamic Island
+  - CarPlay
+  - Apple Watch
+  - home widgets
+  - and the Android counterparts: Live Update, status-bar chip, widgets, Wear OS
+- **Unchanged from today's app:**
+  - Structure, features and layouts.
+  - The Settings Simple/Advanced switch, the Games layout, the Body/Food stat cards, journal entry details, My Stedio
+    accessories.
+
+  Only the look changes.
+- **Behaviour the mockup cannot show** (large text, text fit, screen-reader order) is in
+  `/mnt/project-files/design-pm780/build-notes.md` and repeated in `handoff.md`.
