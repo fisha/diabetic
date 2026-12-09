@@ -35,7 +35,7 @@ have a privacy lawyer review the whole text. None of this is legal advice.
   `integration-status.md` "Transactional email"); OpenAI may keep API requests up to 30 days for abuse detection;
   backups up to 30 days (Fly snapshots 30 days, nightly dumps 14 days), server logs up to 30 days; unapproved
   waiting-list requests until the end of testing; minimum age 18 (matches the app's adult-only onboarding,
-  `onb.mi_b`); billing terms to be added before billing opens. Versions: privacy `2026-11-18T13:15:00Z`, terms
+  `onb.mi_b`); billing terms to be added before billing opens. (Hosting and backups changed on 9 Dec 2026, see below.) Versions: privacy `2026-11-18T13:15:00Z`, terms
   `2026-11-18`, accessibility `2026-11-18`. Lawyer points are in PM-230.
 - Governing law set to the laws of the State of Israel and the competent courts in Tel Aviv, following the company's
   seat. Change it in the four `terms.*.ts` files if the lawyer advises otherwise.
@@ -52,7 +52,7 @@ below, which Guy and the lawyer can still change.
 | Data protection officer and EU representative (GDPR Article 27) before a wider launch | privacy | Lawyer (PM-230). Removed from the page for the closed Israeli testing stage |
 | Delete unapproved waiting-list requests when testing ends, as the policy now says | privacy | PM-234 follow-up; the API keeps them with no limit today |
 | Data processing agreement with OpenAI; the policy says it may keep requests up to 30 days for abuse detection | privacy | The API sends `store=false`; lower it if zero data retention is agreed |
-| Transfer mechanism per processor (SCCs or Data Privacy Framework) | privacy | OpenAI, Fly.io, Expo, Apple, Google (PM-230); Cloudflare R2 for meal photos (PM-671): bucket location hint Eastern Europe, default jurisdiction (not the EU jurisdiction, which would need a new bucket) |
+| Transfer mechanism per processor (SCCs or Data Privacy Framework) | privacy | OpenAI, Google Cloud (hosting since 9 Dec 2026, us-east1; Cloud Data Processing Addendum accepted, HIPAA BAA not signed, PM-791), Fly.io (previous host, frozen rollback copy until deleted), Expo, Apple, Google (PM-230); Cloudflare R2 for meal photos (PM-671): bucket location hint Eastern Europe, default jurisdiction (not the EU jurisdiction, which would need a new bucket) |
 | Accessibility coordinator's name and phone (the page gives email only) | accessibility | Lawyer (PM-230): Israeli accessibility regulations may require them |
 | Under 18 with a parent following (PM-248, 18 Nov 2026): the parent's in-app confirmation as parental consent, one parent or both, a lower age limit, self-declared age, minors and the external AI engine, turning 18, the parent's delete right, the contracting party | privacy, terms | Lawyer (PM-249, `needs-lawyer`). Built defaults: any age under 18 with one confirmed parent (18+), no profile, device or AI before that, minors never train models |
 | Parental permissions (PM-386, 21 Nov 2026): a parent can turn off meal photo reading, WhatsApp, lab reading and weather for a minor, pick quiet hours' times, and require their OK before a new follower sees the minor's data; whether a teen's privacy rights limit what a parent may control (for example approving who the teen shares with) | privacy | Lawyer (PM-386, `needs-lawyer`). Built defaults: everything on until a parent turns it off, the minor sees every change and who made it, the parent never sees conversations or changes treatment settings, followers approval only for new followers |
@@ -241,3 +241,12 @@ mentor calls them by to their Mixpanel usage profile, so usage and masked record
 of a diabetes app (consumer health data under MHMDA; GDPR art. 9; Israeli PPL). Opt-out removes name and email; account
 deletion deletes the profile, while earlier events stay under the random id. Lawyer to confirm the consent wording, that
 the separate checkbox is a valid MHMDA consent, and that the remaining pseudonymous events may stay for 2 years.
+
+- 9 Dec 2026 (PM-790/PM-796, thread "Update privacy policy for Google Cloud hosting"): production moved from Fly.io
+  Frankfurt to Google Cloud us-east1 (South Carolina, United States). Privacy version `2026-12-09T22:00:00Z` (en and
+  he): hosting processor Google LLC (Google Cloud, Cloud Data Processing Addendum), data and backups stored in the
+  United States; Fly.io listed as the previous host holding a switched-off copy of the data as of 9 Dec, deleted no
+  later than 30 days after the move (runbook `deploy/gcp/README.md`, rollback section); backups up to 35 days (Cloud
+  SQL 30 daily backups + 7-day PITR, dumps in the backups bucket 35 days); website consent list "Stedio website"
+  location Google Cloud us-east1. Open for the lawyer: the GCP HIPAA BAA (skipped for testers by Guy), EU/UK and Israeli
+  transfer basis to the US host, and dropping Fly from the policy at the next version after the Fly copy is deleted.

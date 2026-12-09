@@ -36,7 +36,8 @@ Guy's rule (16 Nov 2026): every piece of development is checked against this ski
   the privacy policy and `docs/legal-open-items.md` (DPA and transfer mechanism to confirm).
 - Send the minimum. OpenAI calls use `store=false`. Never send a person's email or name to a provider unless the
   feature needs it.
-- Production data and all user data live on Fly.io (org `stedio`, region fra). Never copy user data elsewhere. The one
+- Production data and all user data live on Google Cloud (project Stedio, region us-east1) since 9 Dec 2026; Fly.io
+  (org `stedio`, fra) keeps only a stopped rollback copy until it is deleted. Never copy user data elsewhere. The one
   exception (Guy, 29 Nov 2026, PM-671): meal photos live in the private Cloudflare R2 bucket `stedio-meals` (location
   Eastern Europe), sealed by the API before upload, with only the internal user id and the analysis as metadata, read
   only by the API through a token scoped to that bucket. Nothing account-wide or bucket-wide may be changed there (the
@@ -53,7 +54,7 @@ Guy's rule (16 Nov 2026): every piece of development is checked against this ski
   (`tests/test_logs.py` checks log call shapes; keep it passing).
 - Inspections of logs or the database report aggregates and metadata only, never personal values, and nothing from
   them is saved to the repo, Jira or Confluence.
-- Secrets live in Fly secrets and the Mac's `.env`, never in code, chat, docs, Jira or Confluence.
+- Secrets live in Google Secret Manager (Fly secrets until Fly is shut down) and the Mac's `.env`, never in code, chat, docs, Jira or Confluence.
 - Sealed fields (device sign-ins, photos, exports) stay sealed; new credentials use `steady_api/sealing.py`.
 
 ### Rights and retention
