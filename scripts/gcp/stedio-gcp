@@ -13,6 +13,7 @@
 #   stedio-gcp deploy-api [--trial]   Build the API image, back up the database, run migrations (job), then deploy the
 #                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
+#   stedio-gcp research-setup    The research tool's settings from Fly and its read-only database login (new password)
 #   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
 #   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket, import it into a
 #                             fresh database here and compare every table's row count with Fly
@@ -406,24 +407,106 @@ cmd_deploy_web() {
   check_install_closed "$stage"
 }
 
+# The research tool on Cloud Run (Guy, 16 Nov 2026 on Fly; moved with the cutover, 9 Dec 2026). Its own read-only
+# database login (deploy/fly/research/role.sql), its own secrets, never the sealing key or the API's JWT secret.
+# Secret Manager name -> the tool's variable.
+RESEARCH_SECRETS=(
+  STEADY_RESEARCH_DATABASE_URL:STEADY_DATABASE_URL
+  STEADY_RESEARCH_ML_SUBJECT_KEY:STEADY_ML_SUBJECT_KEY
+  STEADY_RESEARCH_JWT_SECRET:STEADY_JWT_SECRET
+  STEADY_RESEARCH_TOKEN:STEADY_RESEARCH_TOKEN
+  STEADY_RESEARCH_EMAILS:STEADY_RESEARCH_EMAILS
+  STEADY_RESEARCH_COOKIE_SECRET:STEADY_RESEARCH_COOKIE_SECRET
+  STEADY_RESEARCH_GOOGLE_CLIENT_ID:STEADY_RESEARCH_GOOGLE_CLIENT_ID
+  STEADY_RESEARCH_GOOGLE_CLIENT_SECRET:STEADY_RESEARCH_GOOGLE_CLIENT_SECRET
+  STEADY_RESEARCH_ADMIN_EMAILS:STEADY_ADMIN_EMAILS
+  STEADY_RESEARCH_RANKER_MODE:STEADY_RANKER_MODE
+  STEADY_RESEARCH_RANKER_TESTERS:STEADY_RANKER_TESTERS
+)
+
+research_url() {
+  printf 'https://%s-%s.%s.run.app' "$RESEARCH" "$(g projects describe "$PROJECT" --format 'value(projectNumber)')" "$REGION"
+}
+
+put_secret() { # <name>: stdin becomes the newest version (created if missing); never printed
+  if has_secret "$1"; then g secrets versions add "$1" --data-file - >/dev/null
+  else g secrets create "$1" --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null; fi
+}
+
+cmd_research_setup() {
+  command -v fly >/dev/null || die "flyctl is needed to read the research tool's settings on Fly"
+  # 1. The tool's own settings, read from its Fly Machine (started for the read, stopped after), never printed.
+  local m pair name var value
+  m="$(fly machine list -a stedio-research --json | python3 -c 'import json, sys; print(json.load(sys.stdin)[0]["id"])')"
+  fly machine start "$m" -a stedio-research >/dev/null 2>&1 || true
+  sleep 10
+  for pair in "${RESEARCH_SECRETS[@]}"; do
+    name="${pair%%:*}"; var="${pair#*:}"
+    [ "$name" = STEADY_RESEARCH_DATABASE_URL ] && continue
+    has_secret "$name" && { echo "KEEP   $name"; continue; }
+    value="$(fly ssh console -a stedio-research -q -C "printenv $var" 2>/dev/null | tr -d '\r' || true)"
+    if [ -n "$value" ]; then printf '%s' "$value" | put_secret "$name"; echo "ADDED  $name"; else echo "SKIP   $name (not set on Fly)"; fi
+  done
+  unset value
+  fly machine stop "$m" -a stedio-research >/dev/null 2>&1 || true
+  # 2. A new password every run, straight into Secret Manager; the migrate job reads it there and sets the login.
+  local pw ip
+  ip="$(db_private_ip)"; pw="$(openssl rand -hex 24)"
+  printf 'postgresql+psycopg://stedio_research:%s@%s:5432/steady?sslmode=require' "$pw" "$ip" | put_secret STEADY_RESEARCH_DATABASE_URL
+  unset pw
+  g secrets add-iam-policy-binding STEADY_RESEARCH_DATABASE_URL --member "serviceAccount:$(sa sa-jobs)" \
+    --role roles/secretmanager.secretAccessor >/dev/null
+  # role.sql without its psql-only parts (the login itself is made below) and the attributes only a superuser may
+  # set, which a new role has off anyway.
+  local grants
+  grants="$(grep -v -e '^--' -e '\\' -e 'format(' -e 'NOSUPERUSER' "$REPO/deploy/fly/research/role.sql" | tr '\n' ' ')"
+  say "creating or updating the stedio_research login (read-only, need-to-know tables)"
+  db_job "import base64, json, os, urllib.request
+from urllib.parse import unquote, urlsplit
+import sqlalchemy as sa
+meta = urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', headers={'Metadata-Flavor': 'Google'})
+token = json.load(urllib.request.urlopen(meta))['access_token']
+url = 'https://secretmanager.googleapis.com/v1/projects/' + os.environ['GCP_PROJECT'] + '/secrets/STEADY_RESEARCH_DATABASE_URL/versions/latest:access'
+data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})))
+pw = unquote(urlsplit(base64.b64decode(data['payload']['data']).decode()).password)
+assert pw.isalnum()
+with sa.create_engine(os.environ['STEADY_DATABASE_URL']).begin() as c:
+    exists = c.execute(sa.text(\"SELECT 1 FROM pg_roles WHERE rolname = 'stedio_research'\")).first()
+    c.execute(sa.text(('ALTER' if exists else 'CREATE') + \" ROLE stedio_research LOGIN PASSWORD '\" + pw + \"' CONNECTION LIMIT 5\"))
+    c.execute(sa.text('GRANT CONNECT ON DATABASE steady TO stedio_research'))
+    for stmt in os.environ['ROLE_SQL'].split(';'):
+        if stmt.strip():
+            c.execute(sa.text(stmt))
+print('research login ready', flush=True)" "GCP_PROJECT=$PROJECT" "ROLE_SQL=$grants"
+  say "now: scripts/gcp/stedio-gcp deploy-research"
+}
+
 cmd_deploy_research() {
   local tag image
   tag="$(git -C "$REPO/services/api" rev-parse --short HEAD)"; image="$AR/research:$tag"
   g artifacts docker images describe "$image" >/dev/null 2>&1 ||
     g builds submit "$REPO/services/api" --region "$REGION" --config "$REPO/deploy/gcp/research.cloudbuild.yaml" --substitutions "_IMAGE=$image"
-  # Its own read-only login and secrets (STEADY_RESEARCH_*), never the sealing key or the API's JWT secret.
-  local rs=() s
-  for s in STEADY_RESEARCH_DATABASE_URL STEADY_ML_SUBJECT_KEY STEADY_RESEARCH_TOKEN STEADY_RESEARCH_EMAILS \
-           STEADY_RESEARCH_COOKIE_SECRET STEADY_RESEARCH_GOOGLE_CLIENT_ID STEADY_RESEARCH_GOOGLE_CLIENT_SECRET; do
-    has_secret "$s" || continue
-    g secrets add-iam-policy-binding "$s" --member "serviceAccount:$(sa sa-research)" --role roles/secretmanager.secretAccessor >/dev/null
-    if [ "$s" = STEADY_RESEARCH_DATABASE_URL ]; then rs+=("STEADY_DATABASE_URL=$s:latest"); else rs+=("$s=$s:latest"); fi
+  local rs=() pair name url
+  for pair in "${RESEARCH_SECRETS[@]}"; do
+    name="${pair%%:*}"
+    has_secret "$name" || continue
+    g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa sa-research)" --role roles/secretmanager.secretAccessor >/dev/null
+    rs+=("${pair#*:}=$name:latest")
   done
+  url="$(research_url)"
   local IFS=','
+  # Google's redirect after sign-in is <STEADY_RESEARCH_URL>/oauth2callback: that address must be an authorized
+  # redirect URI of the Google client. libpq looks for a client certificate in a home folder it cannot read
+  # (PGSSLCERT/PGSSLKEY point it at nothing, as for the API).
   g run deploy "$RESEARCH" --region "$REGION" --image "$image" --service-account "$(sa sa-research)" \
     --network default --subnet default --vpc-egress private-ranges-only \
-    --set-secrets "${rs[*]}" --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
+    --set-secrets "${rs[*]}" --set-env-vars "^@^STEADY_RESEARCH_URL=$url@PGSSLCERT=/tmp/no-client-cert.crt@PGSSLKEY=/tmp/no-client-cert.key" \
+    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
     --session-affinity --timeout 3600 --ingress all --no-invoker-iam-check  # Google sign-in in the tool itself
+  unset IFS
+  curl -fsS -m 60 --retry 8 --retry-delay 5 --retry-all-errors -o /dev/null "$url/_stcore/health"
+  curl -fsS -m 30 -D - -o /dev/null "$url/" | grep -i '^x-robots-tag: noindex' >/dev/null || die "the noindex header is missing"
+  say "up at $url. Google sign-in needs $url/oauth2callback as an authorized redirect URI of its client"
 }
 
 # Exact rows per table, one "table count" line each; the same query on Fly and here (copy-data compares them).
@@ -439,9 +522,11 @@ fly_counts() {
     tr -d '\r' | grep -E '^[a-z_0-9]+ [0-9]+$' | sort
 }
 
-db_job() { # <python code>: run it once in the migrate job's image, with its database login (private address only)
+db_job() { # <python code> [NAME=VALUE...]: run it once in the migrate job's image, with its database login
+  local env="COUNT_SQL=$COUNT_SQL" kv
+  for kv in "${@:2}"; do env+="@$kv"; done
   g run jobs execute "$MIGRATE" --region "$REGION" --wait --args "^@^python3@-c@$1" \
-    --update-env-vars "^@^COUNT_SQL=$COUNT_SQL" >/dev/null
+    --update-env-vars "^@^$env" >/dev/null
 }
 
 gcp_counts() {
@@ -589,6 +674,7 @@ case "${1:-help}" in
   secrets) if [ "${2:-}" = --from-fly ]; then cmd_secrets_from_fly; else cmd_secrets; fi ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
+  research-setup) cmd_research_setup ;;
   deploy-research) cmd_deploy_research ;;
   copy-data) cmd_copy_data ;;
   edge) cmd_edge ;;
@@ -596,5 +682,5 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
-  *) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

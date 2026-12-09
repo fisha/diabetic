@@ -84,6 +84,8 @@ Phase 5, API, database and worker (about 15 minutes; testers only, so any hour G
 
 ## Rollback
 
+Research tool: `stedio-gcp research-setup` (its settings from Fly, a new read-only login) then `stedio-gcp deploy-research`; add `<run.app URL>/oauth2callback` to its Google client's redirect URIs.
+
 Fly stays intact for 14 days (worker off, data frozen at cutover). In the first hours: stop `stedio-worker`
 (`gcloud run worker-pools update stedio-worker --instances 0`), dump Cloud SQL, restore into Fly, point Cloudflare
 back, start the Fly worker. After the first day only roll forward. After 14 quiet days, with Guy's OK: final Fly dump
