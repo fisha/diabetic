@@ -1,0 +1,385 @@
+#!/usr/bin/env bash
+# Stedio on Google Cloud (PM-790 plan, PM-796 build; Guy, 9 Dec 2026: one environment, production, region us-east1).
+# Run on Guy's Mac from the repository clone, signed in with `gcloud auth login guy@stedio.io`. Never prints a secret
+# value. Runbook and cutover: deploy/gcp/README.md. Every command is safe to run again (it skips what exists).
+#
+#   stedio-gcp setup          Turn on the APIs, the image registry, the service accounts, the network peering for
+#                             Cloud SQL's private IP, and the exports and backups buckets (with their lifecycle rules)
+#   stedio-gcp budget [amount]   Monthly budget in the account's currency (default ₪825, about $250), e-mails at 50/90/100%
+#   stedio-gcp db             Create Cloud SQL (PostgreSQL 16, private IP only, PITR, deletion protection), the steady
+#                             database and login; the connection string goes straight into Secret Manager
+#   stedio-gcp secrets        Add API secrets missing in Secret Manager from services/api/.env (never overwrites one)
+#   stedio-gcp deploy-api [--trial]   Build the API image, back up the database, run migrations (job), then deploy the
+#                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
+#   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
+#   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
+#   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket and import it here
+#   stedio-gcp backup         Cloud SQL on-demand backup + a plain dump into the locked backups bucket
+#   stedio-gcp trainer [--start]   (Re)create the hourly trainer schedule; --start runs one training now
+#   stedio-gcp status         Services, worker, jobs, database and last backups
+#
+# Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
+
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../.." && pwd)"
+PROJECT="${STEDIO_GCP_PROJECT:-project-dcda8c81-b0b2-4d2f-b88}"
+REGION="us-east1"
+AR="$REGION-docker.pkg.dev/$PROJECT/stedio"
+SQL="stedio-db"
+EXPORTS_BUCKET="$PROJECT-exports"
+BACKUPS_BUCKET="$PROJECT-backups"
+API="stedio-api"; WORKER="stedio-worker"; WEB="stedio-web"; RESEARCH="stedio-research"
+MIGRATE="stedio-migrate"; TRAINER="stedio-trainer"
+WEB_URL="https://stedio.io"
+API_URL="https://api.stedio.io"
+API_ENV="$REPO/services/api/.env"
+BUILDS_INSTALL="${STEDIO_INSTALL_DIR:-/Volumes/Studio SSD/Workspace/steady-builds/install}"
+OLD_WEB_HOST="stedio.ngrok.dev"
+ALERT_EMAIL="${STEDIO_ALERT_EMAIL:-guy@stedio.io}"
+
+say() { printf '==> %s\n' "$*"; }
+die() { printf 'stedio-gcp: %s\n' "$*" >&2; exit 1; }
+command -v gcloud >/dev/null || die "gcloud is not installed (brew install --cask google-cloud-sdk)"
+# shellcheck source=../lib/stedio-web-stage.sh
+source "$REPO/scripts/lib/stedio-web-stage.sh"
+
+g() { gcloud --project "$PROJECT" --quiet "$@"; }
+sa() { printf '%s@%s.iam.gserviceaccount.com' "$1" "$PROJECT"; }
+has_secret() { g secrets describe "$1" >/dev/null 2>&1; }
+
+# Settings that are not secrets (the same as deploy/fly/api/fly.toml [env], plus what Google Cloud needs).
+api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STEADY_ROLE)
+  local e=(
+    "STEADY_ROLE=$1"
+    # The worker runs in its own service/pool, never inside the API (worker_lock also keeps a second copy on standby).
+    "STEADY_RUN_WORKER=false"
+    "STEADY_CORS_ORIGINS=[\"https://stedio.io\",\"https://www.stedio.io\",\"https://app.stedio.io\",\"http://localhost:8081\",\"http://localhost:3000\"]"
+    "STEADY_APNS_BUNDLE_ID=com.fisha.steady.dev"
+    "STEADY_APNS_TEAM_ID=S6L7799Q36"
+    "STEADY_APNS_KEY_PATH=/secrets/apns/key.p8"
+    "STEADY_QUALITY_SAMPLE_SHARE=0.05"
+    "STEADY_APP_LATEST_BUILD_URL=https://stedio.io/install/latest.json"
+    "STEADY_FORECAST_TRAIN_REMOTE=true"
+    "STEADY_R2_ENDPOINT=https://a1ab04bbd1e99c8813546d00114c85d2.r2.cloudflarestorage.com"
+    "STEADY_R2_BUCKET=stedio-meals"
+    "STEADY_CARELINK_SETTINGS_REPORT=true"
+    "STEADY_GLOOKO_ENABLED=true"
+    "STEADY_EXPORTS_BUCKET=$EXPORTS_BUCKET"
+    # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
+    "STEADY_DB_POOL_SIZE=10"
+    "STEADY_DB_MAX_OVERFLOW=5"
+  )
+  local IFS='@'; printf '^@^%s' "${e[*]}"  # gcloud's custom delimiter: values may hold commas
+}
+
+# Every API secret: Secret Manager name = environment variable name.
+API_SECRETS=(STEADY_DATABASE_URL STEADY_JWT_SECRET STEADY_SEALING_KEY STEADY_OPENAI_API_KEY STEADY_USDA_API_KEY
+  STEADY_ADMIN_EMAILS STEADY_GOOGLE_CLIENT_IDS STEADY_APPLE_AUDIENCES STEADY_SMTP_HOST STEADY_SMTP_PORT STEADY_SMTP_USER
+  STEADY_SMTP_PASSWORD STEADY_SMTP_FROM STEADY_APP_LATEST_BUILD STEADY_APNS_KEY_ID STEADY_APNS_SANDBOX STEADY_OPENAI_MODEL
+  STEADY_OPENAI_REASONING_EFFORT STEADY_RANKER_MODE STEADY_RANKER_TESTERS STEADY_REQUIRE_APPROVAL STEADY_ALLOW_EMAIL_SIGN_UP
+  STEADY_REQUIRE_EMAIL_VERIFICATION STEADY_R2_ACCESS_KEY_ID STEADY_R2_SECRET_ACCESS_KEY STEADY_WHATSAPP_ACCESS_TOKEN
+  STEADY_WHATSAPP_APP_SECRET STEADY_WHATSAPP_VERIFY_TOKEN STEADY_WHATSAPP_PHONE_NUMBER_ID STEADY_WHATSAPP_BUSINESS_ACCOUNT_ID
+  STEADY_WHATSAPP_NUMBER STEADY_WHATSAPP_ENABLED STEADY_JIRA_EMAIL STEADY_JIRA_API_TOKEN STEADY_ML_SUBJECT_KEY)
+
+secret_flags() { # only the secrets that exist, each as NAME=NAME:latest
+  local s out=()
+  for s in "${API_SECRETS[@]}"; do has_secret "$s" && out+=("$s=$s:latest"); done
+  local IFS=','; printf '%s' "${out[*]}"
+}
+
+dotenv_get() { # <key>: the value from services/api/.env, unquoted; fails when unset or empty
+  local line val
+  [ -f "$API_ENV" ] || return 1
+  line="$(grep -E "^[[:space:]]*$1=" "$API_ENV" | tail -n 1 || true)"
+  [ -n "$line" ] || return 1
+  val="${line#*=}"
+  val="${val#"${val%%[![:space:]]*}"}"; val="${val%"${val##*[![:space:]]}"}"
+  if [ "${#val}" -ge 2 ]; then case "$val" in \"*\") val="${val:1:${#val}-2}" ;; \'*\') val="${val:1:${#val}-2}" ;; esac; fi
+  [ -n "$val" ] || return 1
+  printf '%s' "$val"
+}
+
+cmd_setup() {
+  say "turning on the APIs (free until used)"
+  g services enable run.googleapis.com sqladmin.googleapis.com secretmanager.googleapis.com \
+    artifactregistry.googleapis.com cloudbuild.googleapis.com cloudscheduler.googleapis.com \
+    servicenetworking.googleapis.com compute.googleapis.com storage.googleapis.com billingbudgets.googleapis.com \
+    logging.googleapis.com monitoring.googleapis.com
+  g artifacts repositories describe stedio --location "$REGION" >/dev/null 2>&1 ||
+    g artifacts repositories create stedio --location "$REGION" --repository-format docker \
+      --description "Stedio images"
+  # Keep the newest 10 images of each name; older ones are deleted by the registry.
+  g artifacts repositories set-cleanup-policies stedio --location "$REGION" --policy /dev/stdin <<'JSON' >/dev/null
+[{"name":"keep-10","action":{"type":"Keep"},"mostRecentVersions":{"keepCount":10}},
+ {"name":"delete-rest","action":{"type":"Delete"},"condition":{"tagState":"any"}}]
+JSON
+  # One identity per piece, each allowed only what it needs (need-to-know).
+  local a
+  for a in sa-api sa-worker sa-web sa-research sa-jobs sa-scheduler; do
+    g iam service-accounts describe "$(sa $a)" >/dev/null 2>&1 || g iam service-accounts create "$a" --display-name "Stedio $a"
+  done
+  # No roles/cloudsql.client: services reach the database's private IP with a password login, not the connector.
+  g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa sa-scheduler)" --role roles/run.invoker --condition None >/dev/null
+  # Cloud SQL private IP: a reserved range peered with Google's service network (once per project).
+  g compute addresses describe google-services --global >/dev/null 2>&1 ||
+    g compute addresses create google-services --global --purpose VPC_PEERING --prefix-length 20 --network default
+  g services vpc-peerings connect --service servicenetworking.googleapis.com --ranges google-services --network default 2>/dev/null ||
+    say "network peering already in place"
+  # Buckets: private, uniform access, no public access ever, in the same region.
+  for b in "$EXPORTS_BUCKET" "$BACKUPS_BUCKET"; do
+    g storage buckets describe "gs://$b" >/dev/null 2>&1 ||
+      g storage buckets create "gs://$b" --location "$REGION" --uniform-bucket-level-access --public-access-prevention
+  done
+  # Exports live 7 days (followups); the bucket removes anything left after 8 (export_store's backstop).
+  g storage buckets update "gs://$EXPORTS_BUCKET" --lifecycle-file /dev/stdin <<'JSON'
+{"rule":[{"action":{"type":"Delete"},"condition":{"age":8}}]}
+JSON
+  g storage buckets add-iam-policy-binding "gs://$EXPORTS_BUCKET" --member "serviceAccount:$(sa sa-api)" --role roles/storage.objectAdmin >/dev/null
+  g storage buckets add-iam-policy-binding "gs://$EXPORTS_BUCKET" --member "serviceAccount:$(sa sa-worker)" --role roles/storage.objectAdmin >/dev/null
+  # Backups: dumps kept 35 days, and nobody can delete one younger than 14 days (retention policy).
+  g storage buckets update "gs://$BACKUPS_BUCKET" --lifecycle-file /dev/stdin <<'JSON'
+{"rule":[{"action":{"type":"Delete"},"condition":{"age":35}}]}
+JSON
+  g storage buckets update "gs://$BACKUPS_BUCKET" --retention-period 14d
+  say "setup done"
+}
+
+cmd_budget() { # [amount]: monthly, in the billing account's currency (ILS: ₪825 is about $250)
+  local amount="${1:-825}" billing currency name="Stedio production monthly"
+  billing="$(g billing projects describe "$PROJECT" --format 'value(billingAccountName)' | sed 's#billingAccounts/##')"
+  [ -n "$billing" ] || die "no billing account linked to $PROJECT"
+  currency="$(gcloud billing accounts describe "$billing" --format 'value(currencyCode)' 2>/dev/null || echo ILS)"
+  if gcloud billing budgets list --billing-account "$billing" --format 'value(displayName)' 2>/dev/null | grep -x "$name" >/dev/null; then
+    say "budget \"$name\" exists (left as is)"; return
+  fi
+  # Alerts go to the billing account's admins (Guy) by e-mail. Credits are left out of the budget's spend, so the
+  # alerts show real usage while the credits still pay for it (with credits counted, spend would read 0).
+  gcloud billing budgets create --billing-account "$billing" --display-name "$name" \
+    --budget-amount "${amount}${currency}" --filter-projects "projects/$PROJECT" --calendar-period month \
+    --credit-types-treatment exclude-all-credits \
+    --threshold-rule percent=0.5 --threshold-rule percent=0.9 --threshold-rule percent=1.0 \
+    --threshold-rule percent=1.0,basis=forecasted-spend
+  say "budget ${amount} ${currency} a month with e-mails at 50%, 90%, 100% and a forecast of 100%"
+}
+
+db_private_ip() {
+  local ip
+  ip="$(g sql instances describe "$SQL" --format json | python3 -c \
+    'import json,sys; print(next((a["ipAddress"] for a in json.load(sys.stdin).get("ipAddresses", []) if a["type"] == "PRIVATE"), ""))')"
+  [ -n "$ip" ] || die "$SQL has no private IP"
+  printf '%s' "$ip"
+}
+
+cmd_db() {
+  if g sql instances describe "$SQL" >/dev/null 2>&1; then
+    say "$SQL exists"
+  else
+    say "creating $SQL (takes about 10 minutes)"
+    # Guy, 9 Dec 2026: zonal now, HA at the public launch (`gcloud sql instances patch $SQL --availability-type REGIONAL`).
+    g sql instances create "$SQL" --region "$REGION" --database-version POSTGRES_16 --edition ENTERPRISE \
+      --tier db-custom-1-3840 --availability-type ZONAL --storage-type SSD --storage-size 20 --storage-auto-increase \
+      --network default --no-assign-ip --ssl-mode ENCRYPTED_ONLY \
+      --backup-start-time 06:00 --retained-backups-count 30 --enable-point-in-time-recovery --retained-transaction-log-days 7 \
+      --maintenance-window-day SUN --maintenance-window-hour 8 --deletion-protection --retain-backups-on-delete \
+      --database-flags cloudsql.iam_authentication=on,log_min_duration_statement=1000,idle_in_transaction_session_timeout=120000 \
+      --insights-config-query-insights-enabled
+  fi
+  g sql databases describe steady --instance "$SQL" >/dev/null 2>&1 || g sql databases create steady --instance "$SQL"
+  # Cloud SQL reads and writes dump files under its own identity: import (copy-data) needs read, export (backup) write.
+  # Create and read only; the bucket's retention policy and lifecycle handle deletion.
+  local sql_sa; sql_sa="$(g sql instances describe "$SQL" --format 'value(serviceAccountEmailAddress)')"
+  for role in roles/storage.objectCreator roles/storage.objectViewer; do
+    g storage buckets add-iam-policy-binding "gs://$BACKUPS_BUCKET" --member "serviceAccount:$sql_sa" --role "$role" >/dev/null
+  done
+  if has_secret STEADY_DATABASE_URL; then
+    say "database login already in Secret Manager (left as is)"
+  else
+    local pw ip
+    ip="$(db_private_ip)"
+    pw="$(openssl rand -hex 24)"
+    g sql users create steady --instance "$SQL" --password "$pw" >/dev/null
+    # The instance has a private IP only. Cloud Run's built-in Cloud SQL connection (/cloudsql socket) takes the
+    # public path, so services reach the private address directly through Direct VPC egress, over TLS (the instance
+    # accepts encrypted connections only).
+    printf 'postgresql+psycopg://steady:%s@%s:5432/steady?sslmode=require' "$pw" "$ip" |
+      g secrets create STEADY_DATABASE_URL --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
+    unset pw
+    say "login steady created; its connection string is in Secret Manager only"
+  fi
+}
+
+cmd_secrets() {
+  [ -f "$API_ENV" ] || die "no $API_ENV"
+  local name value a added=0
+  # STEADY_JWT_SECRET and STEADY_SEALING_KEY must be the ones Fly uses: they unlock sealed data (CareLink sign-ins,
+  # photos, exports). Copy them from Fly's values if .env differs.
+  for name in "${API_SECRETS[@]}"; do
+    [ "$name" = STEADY_DATABASE_URL ] && continue
+    if has_secret "$name"; then echo "OK     $name (left as is)"; continue; fi
+    value="$(dotenv_get "$name" || true)"
+    [ -n "$value" ] || continue
+    printf '%s' "$value" | g secrets create "$name" --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
+    echo "ADDED  $name"; added=$((added + 1))
+  done
+  unset value
+  if ! has_secret STEADY_APNS_KEY_P8; then
+    local keypath; keypath="$(dotenv_get STEADY_APNS_KEY_PATH || true)"
+    case "$keypath" in /*) ;; ?*) keypath="$REPO/services/api/$keypath" ;; esac
+    if [ -n "$keypath" ] && [ -f "$keypath" ]; then
+      g secrets create STEADY_APNS_KEY_P8 --replication-policy user-managed --locations "$REGION" --data-file "$keypath" >/dev/null
+      echo "ADDED  STEADY_APNS_KEY_P8 (the APNs key file, mounted at /secrets/apns/key.p8)"
+    else
+      echo "WARN   no APNs key file: Live Activity pushes stay off"
+    fi
+  fi
+  # Each service reads only its own secrets.
+  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8; do
+    has_secret "$name" || continue
+    for a in sa-api sa-worker sa-jobs; do
+      g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa $a)" --role roles/secretmanager.secretAccessor >/dev/null
+    done
+  done
+  say "$added secret(s) added. To change one later: gcloud secrets versions add NAME --data-file=- (Guy, in Terminal)"
+}
+
+build_api() {
+  local tag; tag="$(git -C "$REPO/services/api" rev-parse --short HEAD)"
+  [ -z "$(git -C "$REPO/services/api" status --porcelain)" ] || die "services/api has uncommitted changes"
+  IMAGE="$AR/api:$tag"
+  if g artifacts docker images describe "$IMAGE" >/dev/null 2>&1; then say "image $IMAGE exists"; return; fi
+  say "building $IMAGE (Cloud Build)"
+  g builds submit "$REPO/services/api" --region "$REGION" --tag "$IMAGE"
+}
+
+run_common() { # <role>: sets RUN_FLAGS, the flags every API-image service and job shares. One --set-env-vars and
+  # one --set-secrets each: gcloud refuses to mix them with --update-env-vars or --update-secrets. An array, so values
+  # holding spaces or brackets reach gcloud untouched.
+  local secrets; secrets="$(secret_flags)"
+  if [ "$1" = api ] || [ "$1" = worker ]; then
+    has_secret STEADY_APNS_KEY_P8 && secrets="${secrets:+$secrets,}/secrets/apns/key.p8=STEADY_APNS_KEY_P8:latest"
+  fi
+  RUN_FLAGS=(--region "$REGION" --image "$IMAGE"
+    --network default --subnet default --vpc-egress private-ranges-only
+    --set-env-vars "$(api_env "$1")" --set-secrets "$secrets")
+}
+
+cmd_backup() {
+  say "Cloud SQL on-demand backup"
+  g sql backups create --instance "$SQL" --description "stedio-gcp $(date -u +%Y%m%dT%H%MZ)"
+  say "plain dump into gs://$BACKUPS_BUCKET/dumps/ (none deletable for 14 days)"
+  g sql export sql "$SQL" "gs://$BACKUPS_BUCKET/dumps/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" --database steady --offload
+}
+
+cmd_deploy_api() {
+  local trial=""; [ "${1:-}" = --trial ] && trial=1
+  build_api
+  g sql backups create --instance "$SQL" --description "before deploy $IMAGE" >/dev/null
+  say "migrations (job $MIGRATE)"
+  run_common migrate
+  g run jobs deploy "$MIGRATE" "${RUN_FLAGS[@]}" --service-account "$(sa sa-jobs)" \
+    --tasks 1 --max-retries 0 --task-timeout 15m --memory 1Gi --cpu 1 --execute-now --wait
+  say "API service $API"
+  run_common api
+  g run deploy "$API" "${RUN_FLAGS[@]}" --service-account "$(sa sa-api)" \
+    --cpu 1 --memory 1Gi --no-cpu-throttling --min-instances 1 --max-instances 3 --concurrency 80 --timeout 3600 \
+    --cpu-boost --ingress all --allow-unauthenticated --port 8080
+  if [ -n "$trial" ]; then
+    say "trial: no worker (Fly keeps syncing and pushing)"
+  else
+    say "worker $WORKER (one instance; worker_lock keeps any second copy on standby)"
+    run_common worker
+    g beta run worker-pools deploy "$WORKER" "${RUN_FLAGS[@]}" --service-account "$(sa sa-worker)" \
+      --cpu 1 --memory 1Gi --scaling 1
+  fi
+  say "trainer job $TRAINER"
+  run_common trainer
+  g run jobs deploy "$TRAINER" "${RUN_FLAGS[@]}" --service-account "$(sa sa-jobs)" \
+    --tasks 1 --max-retries 1 --task-timeout 45m \
+    --memory 2Gi --cpu 1
+  ensure_trainer_schedule
+  g run services describe "$API" --region "$REGION" --format 'value(status.url)'
+}
+
+ensure_trainer_schedule() {
+  local uri="https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/$TRAINER:run"
+  if g scheduler jobs describe "$TRAINER-hourly" --location "$REGION" >/dev/null 2>&1; then
+    g scheduler jobs update http "$TRAINER-hourly" --location "$REGION" --schedule "7 * * * *" --uri "$uri" >/dev/null
+  else
+    g scheduler jobs create http "$TRAINER-hourly" --location "$REGION" --schedule "7 * * * *" --time-zone UTC \
+      --uri "$uri" --http-method POST --oauth-service-account-email "$(sa sa-scheduler)"
+  fi
+  say "trainer runs hourly at :07 UTC"
+}
+
+cmd_trainer() {
+  ensure_trainer_schedule
+  [ "${1:-}" = --start ] && g run jobs execute "$TRAINER" --region "$REGION" --wait
+}
+
+cmd_deploy_web() {
+  local stage="$REPO/deploy/fly/web/.install" tag image
+  stage_install "$stage"
+  tag="$(git -C "$REPO" rev-parse --short HEAD)"; image="$AR/web:$tag-$(date -u +%H%M%S)"
+  say "building $image (Cloud Build)"
+  g builds submit "$REPO" --region "$REGION" --config "$REPO/deploy/gcp/web.cloudbuild.yaml" \
+    --substitutions "_IMAGE=$image"
+  g run deploy "$WEB" --region "$REGION" --image "$image" --service-account "$(sa sa-web)" \
+    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --allow-unauthenticated
+  check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
+  check_install_closed "$stage"
+}
+
+cmd_deploy_research() {
+  local tag image
+  tag="$(git -C "$REPO/services/api" rev-parse --short HEAD)"; image="$AR/research:$tag"
+  g artifacts docker images describe "$image" >/dev/null 2>&1 ||
+    g builds submit "$REPO/services/api" --region "$REGION" --config "$REPO/deploy/gcp/research.cloudbuild.yaml" --substitutions "_IMAGE=$image"
+  # Its own read-only login and secrets (STEADY_RESEARCH_*), never the sealing key or the API's JWT secret.
+  local rs=() s
+  for s in STEADY_RESEARCH_DATABASE_URL STEADY_ML_SUBJECT_KEY STEADY_RESEARCH_TOKEN STEADY_RESEARCH_EMAILS \
+           STEADY_RESEARCH_COOKIE_SECRET STEADY_RESEARCH_GOOGLE_CLIENT_ID STEADY_RESEARCH_GOOGLE_CLIENT_SECRET; do
+    has_secret "$s" || continue
+    g secrets add-iam-policy-binding "$s" --member "serviceAccount:$(sa sa-research)" --role roles/secretmanager.secretAccessor >/dev/null
+    if [ "$s" = STEADY_RESEARCH_DATABASE_URL ]; then rs+=("STEADY_DATABASE_URL=$s:latest"); else rs+=("$s=$s:latest"); fi
+  done
+  local IFS=','
+  g run deploy "$RESEARCH" --region "$REGION" --image "$image" --service-account "$(sa sa-research)" \
+    --network default --subnet default --vpc-egress private-ranges-only \
+    --set-secrets "${rs[*]}" --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
+    --session-affinity --timeout 3600 --ingress all --allow-unauthenticated
+}
+
+cmd_copy_data() {
+  command -v fly >/dev/null || die "flyctl is needed to read Fly's database"
+  local obj="gs://$BACKUPS_BUCKET/cutover/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz"
+  say "dumping Fly's database straight into $obj (nothing is written on this Mac)"
+  fly ssh console -a stedio-db -C "sh -c 'pg_dump -U steady -h /var/run/postgresql --no-owner --no-acl --format plain steady | gzip -c'" -q |
+    g storage cp - "$obj"
+  say "importing into $SQL (the database must be empty: a fresh 'steady')"
+  g sql import sql "$SQL" "$obj" --database steady --user steady
+  say "imported. Compare row counts before switching Cloudflare (deploy/gcp/README.md, cutover step 4)"
+}
+
+cmd_status() {
+  g run services list --region "$REGION"
+  g beta run worker-pools list --region "$REGION" 2>/dev/null || true
+  g run jobs list --region "$REGION"
+  g sql instances describe "$SQL" --format 'table(name,state,settings.tier,settings.availabilityType,settings.backupConfiguration.pointInTimeRecoveryEnabled)'
+  g sql backups list --instance "$SQL" --limit 3
+}
+
+case "${1:-help}" in
+  setup) cmd_setup ;;
+  budget) shift; cmd_budget "$@" ;;
+  db) cmd_db ;;
+  secrets) cmd_secrets ;;
+  deploy-api) shift; cmd_deploy_api "$@" ;;
+  deploy-web) cmd_deploy_web ;;
+  deploy-research) cmd_deploy_research ;;
+  copy-data) cmd_copy_data ;;
+  backup) cmd_backup ;;
+  trainer) shift; cmd_trainer "$@" ;;
+  status) cmd_status ;;
+  *) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

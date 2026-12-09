@@ -1,0 +1,13 @@
+# Cloud Build for the research tool (services/api/steady_research, Streamlit) on Google Cloud. Used by
+# `scripts/gcp/stedio-gcp deploy-research`; the build context is services/api, as on Fly. BuildKit picks up
+# steady_research/Dockerfile.dockerignore.
+substitutions:
+  _IMAGE: ''
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ['DOCKER_BUILDKIT=1']
+    args: [build, --file=steady_research/Dockerfile, --tag=${_IMAGE}, .]
+images: ['${_IMAGE}']
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s
