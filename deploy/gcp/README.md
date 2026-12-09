@@ -17,7 +17,7 @@ run again. Fly stays the production host until the cutover below; until then not
 | Forecast trainer | Cloud Run job `stedio-trainer` + Scheduler `stedio-trainer-hourly` (:07 UTC) | shadow only, nothing shown (PM-413) |
 | Website | Cloud Run service `stedio-web`, scale to zero | `deploy/gcp/web.cloudbuild.yaml`, same Dockerfile as Fly |
 | Research tool | Cloud Run service `stedio-research`, scale to zero | read-only DB login, own secrets |
-| Database | Cloud SQL PostgreSQL 16 `stedio-db`, `db-custom-1-3840`, zonal | private IP only, PITR 7 days, 30 backups, deletion protection |
+| Database | Cloud SQL PostgreSQL 16 `stedio-db`, `db-custom-1-3840`, zonal | private IP only, reached over TLS through Direct VPC egress (no Cloud SQL connector, which takes the public path); PITR 7 days, 30 backups, deletion protection. Its service account may create and read dumps in the backups bucket |
 | Exports | bucket `<project>-exports` | sealed (Fernet) objects, deleted after 8 days by lifecycle; the API deletes them after 7 |
 | Backups | bucket `<project>-backups` | plain dumps kept 35 days; a retention policy blocks deleting one younger than 14 days |
 | Secrets | Secret Manager, one per env var | Guy enters values (`stedio-gcp secrets` reads `services/api/.env`); never in chat |
@@ -42,7 +42,8 @@ excluded from its spend, so the alerts show real usage while the credits pay for
 4. `stedio-gcp deploy-api --trial`: API, migrations and trainer, no worker. Rehearse the data copy twice
    (`stedio-gcp copy-data` into a fresh database), compare row counts and `alembic current`, time it, then drop the
    rehearsal data (Guy's OK, it is a delete).
-5. `stedio-gcp deploy-web` and `stedio-gcp deploy-research`; check them on their `run.app` addresses.
+5. `stedio-gcp deploy-web` and `stedio-gcp deploy-research` (its `STEADY_RESEARCH_DATABASE_URL` uses the same private
+   address, `...@<private IP>:5432/steady?sslmode=require`, with the read-only login); check them on their `run.app` addresses.
 
 ## Cutover
 

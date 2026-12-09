@@ -27,7 +27,6 @@ PROJECT="${STEDIO_GCP_PROJECT:-project-dcda8c81-b0b2-4d2f-b88}"
 REGION="us-east1"
 AR="$REGION-docker.pkg.dev/$PROJECT/stedio"
 SQL="stedio-db"
-SQL_CONN="$PROJECT:$REGION:$SQL"
 EXPORTS_BUCKET="$PROJECT-exports"
 BACKUPS_BUCKET="$PROJECT-backups"
 API="stedio-api"; WORKER="stedio-worker"; WEB="stedio-web"; RESEARCH="stedio-research"
@@ -120,9 +119,7 @@ JSON
   for a in sa-api sa-worker sa-web sa-research sa-jobs sa-scheduler; do
     g iam service-accounts describe "$(sa $a)" >/dev/null 2>&1 || g iam service-accounts create "$a" --display-name "Stedio $a"
   done
-  for a in sa-api sa-worker sa-research sa-jobs; do
-    g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa $a)" --role roles/cloudsql.client --condition None >/dev/null
-  done
+  # No roles/cloudsql.client: services reach the database's private IP with a password login, not the connector.
   g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa sa-scheduler)" --role roles/run.invoker --condition None >/dev/null
   # Cloud SQL private IP: a reserved range peered with Google's service network (once per project).
   g compute addresses describe google-services --global >/dev/null 2>&1 ||
@@ -166,6 +163,14 @@ cmd_budget() { # [amount]: monthly, in the billing account's currency (ILS: ₪8
   say "budget ${amount} ${currency} a month with e-mails at 50%, 90%, 100% and a forecast of 100%"
 }
 
+db_private_ip() {
+  local ip
+  ip="$(g sql instances describe "$SQL" --format json | python3 -c \
+    'import json,sys; print(next((a["ipAddress"] for a in json.load(sys.stdin).get("ipAddresses", []) if a["type"] == "PRIVATE"), ""))')"
+  [ -n "$ip" ] || die "$SQL has no private IP"
+  printf '%s' "$ip"
+}
+
 cmd_db() {
   if g sql instances describe "$SQL" >/dev/null 2>&1; then
     say "$SQL exists"
@@ -181,13 +186,23 @@ cmd_db() {
       --insights-config-query-insights-enabled
   fi
   g sql databases describe steady --instance "$SQL" >/dev/null 2>&1 || g sql databases create steady --instance "$SQL"
+  # Cloud SQL reads and writes dump files under its own identity: import (copy-data) needs read, export (backup) write.
+  # Create and read only; the bucket's retention policy and lifecycle handle deletion.
+  local sql_sa; sql_sa="$(g sql instances describe "$SQL" --format 'value(serviceAccountEmailAddress)')"
+  for role in roles/storage.objectCreator roles/storage.objectViewer; do
+    g storage buckets add-iam-policy-binding "gs://$BACKUPS_BUCKET" --member "serviceAccount:$sql_sa" --role "$role" >/dev/null
+  done
   if has_secret STEADY_DATABASE_URL; then
     say "database login already in Secret Manager (left as is)"
   else
-    local pw; pw="$(openssl rand -hex 24)"
+    local pw ip
+    ip="$(db_private_ip)"
+    pw="$(openssl rand -hex 24)"
     g sql users create steady --instance "$SQL" --password "$pw" >/dev/null
-    # Cloud Run reaches the database through the Cloud SQL connector's socket (/cloudsql/<connection name>).
-    printf 'postgresql+psycopg://steady:%s@/steady?host=/cloudsql/%s' "$pw" "$SQL_CONN" |
+    # The instance has a private IP only. Cloud Run's built-in Cloud SQL connection (/cloudsql socket) takes the
+    # public path, so services reach the private address directly through Direct VPC egress, over TLS (the instance
+    # accepts encrypted connections only).
+    printf 'postgresql+psycopg://steady:%s@%s:5432/steady?sslmode=require' "$pw" "$ip" |
       g secrets create STEADY_DATABASE_URL --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
     unset pw
     say "login steady created; its connection string is in Secret Manager only"
@@ -244,7 +259,7 @@ run_common() { # <role>: sets RUN_FLAGS, the flags every API-image service and j
   if [ "$1" = api ] || [ "$1" = worker ]; then
     has_secret STEADY_APNS_KEY_P8 && secrets="${secrets:+$secrets,}/secrets/apns/key.p8=STEADY_APNS_KEY_P8:latest"
   fi
-  RUN_FLAGS=(--region "$REGION" --image "$IMAGE" --set-cloudsql-instances "$SQL_CONN"
+  RUN_FLAGS=(--region "$REGION" --image "$IMAGE"
     --network default --subnet default --vpc-egress private-ranges-only
     --set-env-vars "$(api_env "$1")" --set-secrets "$secrets")
 }
@@ -330,7 +345,7 @@ cmd_deploy_research() {
   done
   local IFS=','
   g run deploy "$RESEARCH" --region "$REGION" --image "$image" --service-account "$(sa sa-research)" \
-    --set-cloudsql-instances "$SQL_CONN" --network default --subnet default --vpc-egress private-ranges-only \
+    --network default --subnet default --vpc-egress private-ranges-only \
     --set-secrets "${rs[*]}" --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
     --session-affinity --timeout 3600 --ingress all --allow-unauthenticated
 }
