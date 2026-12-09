@@ -70,6 +70,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"
     "STEADY_DB_MAX_OVERFLOW=5"
+    # sslmode=require makes libpq look for a client certificate in ~/.postgresql; the image's user cannot read /root,
+    # and "Permission denied" there fails the connection. Point it at a path that does not exist (no client cert).
+    "PGSSLCERT=/tmp/no-client-cert.crt"
+    "PGSSLKEY=/tmp/no-client-cert.key"
   )
   local IFS='@'; printf '^@^%s' "${e[*]}"  # gcloud's custom delimiter: values may hold commas
 }
@@ -122,6 +126,11 @@ JSON
   done
   # No roles/cloudsql.client: services reach the database's private IP with a password login, not the connector.
   g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa sa-scheduler)" --role roles/run.invoker --condition None >/dev/null
+  # Cloud Build in a new project builds as the Compute Engine default account, which starts with no roles: it needs
+  # to read the uploaded source, push to the registry and write build logs (roles/cloudbuild.builds.builder).
+  local number; number="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
+  g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$number-compute@developer.gserviceaccount.com" \
+    --role roles/cloudbuild.builds.builder --condition None >/dev/null
   # Cloud SQL private IP: a reserved range peered with Google's service network (once per project).
   g compute addresses describe google-services --global >/dev/null 2>&1 ||
     g compute addresses create google-services --global --purpose VPC_PEERING --prefix-length 20 --network default
