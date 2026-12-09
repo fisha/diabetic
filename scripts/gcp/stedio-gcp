@@ -8,7 +8,8 @@
 #   stedio-gcp budget [amount]   Monthly budget in the account's currency (default ₪825, about $250), e-mails at 50/90/100%
 #   stedio-gcp db             Create Cloud SQL (PostgreSQL 16, private IP only, PITR, deletion protection), the steady
 #                             database and login; the connection string goes straight into Secret Manager
-#   stedio-gcp secrets        Add API secrets missing in Secret Manager from services/api/.env (never overwrites one)
+#   stedio-gcp secrets [--from-fly]   Add API secrets missing in Secret Manager (never overwrites one): production
+#                             values read from the running Fly API with --from-fly, else from services/api/.env
 #   stedio-gcp deploy-api [--trial]   Build the API image, back up the database, run migrations (job), then deploy the
 #                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
@@ -209,6 +210,48 @@ cmd_db() {
   fi
 }
 
+fly_env() { # <name>: one secret's value from the running Fly API Machine, straight into a variable (never printed)
+  fly ssh console -a stedio-api -q -C "printenv $1" 2>/dev/null | tr -d '\r'
+}
+
+cmd_secrets_from_fly() {
+  # Production values come from Fly, not from the Mac's .env (development values). STEADY_JWT_SECRET and
+  # STEADY_SEALING_KEY must be Fly's: they unlock sealed data (device sign-ins, photos, exports) after the copy.
+  command -v fly >/dev/null || die "flyctl is needed to read Fly's secrets"
+  local name value added=0 a
+  for name in "${API_SECRETS[@]}"; do
+    [ "$name" = STEADY_DATABASE_URL ] && continue  # Cloud SQL's own login (stedio-gcp db)
+    if has_secret "$name"; then echo "OK     $name (left as is)"; continue; fi
+    value="$(fly_env "$name" || true)"
+    if [ -z "$value" ]; then echo "SKIP   $name (not set on Fly)"; continue; fi
+    printf '%s' "$value" | g secrets create "$name" --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
+    echo "ADDED  $name"; added=$((added + 1))
+  done
+  if ! has_secret STEADY_APNS_KEY_P8; then
+    value="$(fly_env STEADY_APNS_KEY_P8_B64 || true)"
+    if [ -n "$value" ]; then
+      printf '%s' "$value" | base64 --decode |
+        g secrets create STEADY_APNS_KEY_P8 --replication-policy user-managed --locations "$REGION" --data-file - >/dev/null
+      echo "ADDED  STEADY_APNS_KEY_P8 (Fly's APNs key, mounted at /secrets/apns/key.p8)"
+    else
+      echo "SKIP   STEADY_APNS_KEY_P8 (no APNs key on Fly)"
+    fi
+  fi
+  unset value
+  grant_secrets
+  say "$added secret(s) copied from Fly. To change one later: gcloud secrets versions add NAME --data-file=- (Guy, in Terminal)"
+}
+
+grant_secrets() { # each service reads only its own secrets
+  local name a
+  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8; do
+    has_secret "$name" || continue
+    for a in sa-api sa-worker sa-jobs; do
+      g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa $a)" --role roles/secretmanager.secretAccessor >/dev/null
+    done
+  done
+}
+
 cmd_secrets() {
   [ -f "$API_ENV" ] || die "no $API_ENV"
   local name value a added=0
@@ -233,13 +276,7 @@ cmd_secrets() {
       echo "WARN   no APNs key file: Live Activity pushes stay off"
     fi
   fi
-  # Each service reads only its own secrets.
-  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8; do
-    has_secret "$name" || continue
-    for a in sa-api sa-worker sa-jobs; do
-      g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa $a)" --role roles/secretmanager.secretAccessor >/dev/null
-    done
-  done
+  grant_secrets
   say "$added secret(s) added. To change one later: gcloud secrets versions add NAME --data-file=- (Guy, in Terminal)"
 }
 
@@ -354,9 +391,11 @@ cmd_copy_data() {
   command -v fly >/dev/null || die "flyctl is needed to read Fly's database"
   local obj="gs://$BACKUPS_BUCKET/cutover/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz"
   say "dumping Fly's database straight into $obj (nothing is written on this Mac)"
-  fly ssh console -a stedio-db -C "sh -c 'pg_dump -U steady -h /var/run/postgresql --no-owner --no-acl --format plain steady | gzip -c'" -q |
+  fly ssh console -a stedio-db -C "sh -c 'pg_dump -U steady -h /var/run/postgresql --no-owner --no-acl --clean --if-exists --format plain steady | gzip -c'" -q |
     g storage cp - "$obj"
-  say "importing into $SQL (the database must be empty: a fresh 'steady')"
+  # The dump drops and recreates every object it holds (--clean), so it replaces the empty schema that the trial's
+  # migrations created. Fly must run the same migrations head as this image (deploy the API to Fly first).
+  say "importing into $SQL"
   g sql import sql "$SQL" "$obj" --database steady --user steady
   say "imported. Compare row counts before switching Cloudflare (deploy/gcp/README.md, cutover step 4)"
 }
@@ -373,7 +412,7 @@ case "${1:-help}" in
   setup) cmd_setup ;;
   budget) shift; cmd_budget "$@" ;;
   db) cmd_db ;;
-  secrets) cmd_secrets ;;
+  secrets) if [ "${2:-}" = --from-fly ]; then cmd_secrets_from_fly; else cmd_secrets; fi ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
   deploy-research) cmd_deploy_research ;;
