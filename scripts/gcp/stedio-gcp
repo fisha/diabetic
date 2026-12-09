@@ -70,6 +70,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"
     "STEADY_DB_MAX_OVERFLOW=5"
+    # sslmode=require makes libpq look for a client certificate in ~/.postgresql; the image's user cannot read /root,
+    # and "Permission denied" there fails the connection. Point it at a path that does not exist (no client cert).
+    "PGSSLCERT=/tmp/no-client-cert.crt"
+    "PGSSLKEY=/tmp/no-client-cert.key"
   )
   local IFS='@'; printf '^@^%s' "${e[*]}"  # gcloud's custom delimiter: values may hold commas
 }
@@ -122,6 +126,11 @@ JSON
   done
   # No roles/cloudsql.client: services reach the database's private IP with a password login, not the connector.
   g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa sa-scheduler)" --role roles/run.invoker --condition None >/dev/null
+  # Cloud Build in a new project builds as the Compute Engine default account, which starts with no roles: it needs
+  # to read the uploaded source, push to the registry and write build logs (roles/cloudbuild.builds.builder).
+  local number; number="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
+  g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$number-compute@developer.gserviceaccount.com" \
+    --role roles/cloudbuild.builds.builder --condition None >/dev/null
   # Cloud SQL private IP: a reserved range peered with Google's service network (once per project).
   g compute addresses describe google-services --global >/dev/null 2>&1 ||
     g compute addresses create google-services --global --purpose VPC_PEERING --prefix-length 20 --network default
@@ -328,7 +337,9 @@ cmd_deploy_api() {
   run_common api
   g run deploy "$API" "${RUN_FLAGS[@]}" --service-account "$(sa sa-api)" \
     --cpu 1 --memory 1Gi --no-cpu-throttling --min-instances 1 --max-instances 3 --concurrency 80 --timeout 3600 \
-    --cpu-boost --ingress all --allow-unauthenticated --port 8080
+    --cpu-boost --ingress all --no-invoker-iam-check --port 8080
+  # Public without allUsers: the stedio.io organization's domain-restricted-sharing policy refuses allUsers, so the
+  # API and the website skip Cloud Run's invoker check instead (Guy, 9 Dec 2026). The policy stays for everything else.
   if [ -n "$trial" ]; then
     say "trial: no worker (Fly keeps syncing and pushing)"
   else
@@ -370,7 +381,7 @@ cmd_deploy_web() {
   g builds submit "$REPO" --region "$REGION" --config "$REPO/deploy/gcp/web.cloudbuild.yaml" \
     --substitutions "_IMAGE=$image"
   g run deploy "$WEB" --region "$REGION" --image "$image" --service-account "$(sa sa-web)" \
-    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --allow-unauthenticated
+    --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --no-invoker-iam-check
   check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
   check_install_closed "$stage"
 }
@@ -392,7 +403,7 @@ cmd_deploy_research() {
   g run deploy "$RESEARCH" --region "$REGION" --image "$image" --service-account "$(sa sa-research)" \
     --network default --subnet default --vpc-egress private-ranges-only \
     --set-secrets "${rs[*]}" --cpu 1 --memory 512Mi --min-instances 0 --max-instances 1 --port 8080 \
-    --session-affinity --timeout 3600 --ingress all --allow-unauthenticated
+    --session-affinity --timeout 3600 --ingress all --no-invoker-iam-check  # Google sign-in in the tool itself
 }
 
 cmd_copy_data() {
