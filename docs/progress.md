@@ -8,6 +8,18 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+9 Dec 2026 (Jira PM-796, plan PM-790, thread "Plan move from Fly to Google Cloud"): Guy said "start building" the
+move to Google Cloud. Decided: region us-east1, Cloud SQL zonal (HA at public launch), ONE environment (production,
+project "Stedio" `project-dcda8c81-b0b2-4d2f-b88`, no staging). Console (with Guy's OK): budget "Stedio production
+monthly" ₪825/month, alerts 50/90/100%, credits excluded; Guy upgraded billing off the free trial and accepted the Cloud
+Data Processing Addendum; the GCP HIPAA BAA option has not appeared yet. Built: API (diabetic-api #396) worker advisory
+lock (`worker_lock.py`), exports in a Cloud Storage bucket when `STEADY_EXPORTS_BUCKET` is set (`export_store.py`),
+`STEADY_ROLE` entry points in `deploy/start.sh`; full API suite 1644 pass. Root: `scripts/gcp/stedio-gcp`
+(setup, budget, db, secrets, deploy-api/web/research, copy-data, backup, trainer, status), `deploy/gcp/` Cloud Build
+files and runbook (`deploy/gcp/README.md`), install staging shared with stedio-fly (`scripts/lib/stedio-web-stage.sh`).
+Nothing created in GCP besides the budget; Fly still serves everything. Next: BAA, privacy version naming Google Cloud
+(US) with re-accept, then `stedio-gcp setup` / `db` / `secrets` / `deploy-api --trial` from the Mac.
+
 8 Dec 2026 (Jira PM-792, thread "Improve meal photo carbs with Gemma 4"): Guy asked whether a model from Google's
 catalog could improve the meal-photo carb estimate; agreed to benchmark Gemma 4 26B A4B IT (serverless) as a SECOND
 OPINION beside our analyzer, not a swap. Built, no runtime change: API `steady_api/brain/food_labels.py` (our labeled

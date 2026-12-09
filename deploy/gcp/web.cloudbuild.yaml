@@ -1,0 +1,27 @@
+# Cloud Build for the website (apps/web + the app's web build at /app) on Google Cloud. Used by
+# `scripts/gcp/stedio-gcp deploy-web`, which stages the tester install files first. Same Dockerfile as Fly
+# (deploy/fly/web/Dockerfile); the source upload is filtered by /.gcloudignore, which keeps deploy/fly/web/.install.
+# Public addresses and client ids only (they ship to every browser); no secrets here.
+substitutions:
+  _IMAGE: ''
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ['DOCKER_BUILDKIT=1']
+    args:
+      - build
+      - --file=deploy/fly/web/Dockerfile
+      - --build-arg=API_PUBLIC_URL=https://api.stedio.io
+      # Cloud Run has no private network name like Fly's stedio-api.internal: the /api/steady rewrite goes to the
+      # public API address (same TLS endpoint the app uses).
+      - --build-arg=API_INTERNAL_URL=https://api.stedio.io
+      - --build-arg=GOOGLE_WEB_CLIENT_ID=679879594956-ips6jc0dpq5usa9aogfr0rp9ab9b4fu5.apps.googleusercontent.com
+      - --build-arg=APPLE_SERVICES_ID=com.fisha.steady.web
+      - --build-arg=EAS_PROJECT_ID=cf1df890-5cdd-44b7-8661-29475dd7ce60
+      - --build-arg=APP_BUNDLE_ID=com.fisha.steady.dev
+      - --tag=${_IMAGE}
+      - .
+images: ['${_IMAGE}']
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s
