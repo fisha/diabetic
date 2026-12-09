@@ -5878,5 +5878,8 @@
   "sd.act_log": "רישום מדידה",
   "sd.act_devices": "חיבור מכשיר",
   "sd.act_sensor": "פרטי החיישן",
-  "sd.fresh": "{device}, עודכן {ago}"
+  "sd.fresh": "{device}, עודכן {ago}",
+  "sd.avg_range": "הטווח שלך {low}–{high}",
+  "sd.avg_hint": "הקישו על שעה ביום כדי לראות את הממוצע שלה.",
+  "sd.avg_of": "ממוצע"
 }

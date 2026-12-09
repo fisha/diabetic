@@ -5878,5 +5878,8 @@
   "sd.act_log": "Log a reading",
   "sd.act_devices": "Connect a device",
   "sd.act_sensor": "Sensor details",
-  "sd.fresh": "{device}, updated {ago}"
+  "sd.fresh": "{device}, updated {ago}",
+  "sd.avg_range": "Your range {low}–{high}",
+  "sd.avg_hint": "Tap a time of day to see its average.",
+  "sd.avg_of": "average"
 }

@@ -38917,5 +38917,26 @@
       "translation"
     ],
     "note": "Line under the dial legend: where the reading came from and how fresh it is (PM-799)."
+  },
+  "sd.avg_range": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Right of the averages chart title: the person's own range (PM-799)."
+  },
+  "sd.avg_hint": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Hint under the averages chart (PM-799)."
+  },
+  "sd.avg_of": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Between the chosen time span and its average value under the averages chart (PM-799)."
   }
 }
