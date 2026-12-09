@@ -498,6 +498,10 @@ cmd_copy_data() {
 # _acme-challenge_<id> names never clash with Fly's _acme-challenge records.
 EDGE_HOSTS=(stedio.io www.stedio.io app.stedio.io api.stedio.io)
 
+# The certificate the load balancer serves. "-2": the first one (9 Dec 2026) made its only authorization attempt before
+# the DNS records existed and was never retried, so it was replaced and deleted.
+EDGE_CERT="stedio-edge-cert-2"
+
 cmd_edge() {
   g services enable certificatemanager.googleapis.com compute.googleapis.com
   g compute addresses describe stedio-edge-ip --global >/dev/null 2>&1 ||
@@ -525,16 +529,16 @@ cmd_edge() {
       g certificate-manager dns-authorizations create "auth-${h//./-}" --domain "$h" --type PER_PROJECT_RECORD
     auths+=("auth-${h//./-}")
   done
-  if ! g certificate-manager certificates describe stedio-edge-cert >/dev/null 2>&1; then
+  if ! g certificate-manager certificates describe "$EDGE_CERT" >/dev/null 2>&1; then
     local IFS=','
-    g certificate-manager certificates create stedio-edge-cert --domains "${EDGE_HOSTS[*]}" --dns-authorizations "${auths[*]}"
+    g certificate-manager certificates create "$EDGE_CERT" --domains "${EDGE_HOSTS[*]}" --dns-authorizations "${auths[*]}"
     unset IFS
   fi
   g certificate-manager maps describe stedio-edge-map >/dev/null 2>&1 || g certificate-manager maps create stedio-edge-map
   for h in "${EDGE_HOSTS[@]}"; do
     g certificate-manager maps entries describe "entry-${h//./-}" --map stedio-edge-map >/dev/null 2>&1 ||
       g certificate-manager maps entries create "entry-${h//./-}" --map stedio-edge-map --hostname "$h" \
-        --certificates stedio-edge-cert
+        --certificates "$EDGE_CERT"
   done
   g compute target-https-proxies describe stedio-edge-https --global >/dev/null 2>&1 ||
     g compute target-https-proxies create stedio-edge-https --global --url-map stedio-edge --certificate-map stedio-edge-map
@@ -566,8 +570,8 @@ cmd_edge_status() {
     g certificate-manager dns-authorizations describe "auth-${h//./-}" \
       --format 'value(dnsResourceRecord.name,dnsResourceRecord.data)'
   done
-  say "certificate: $(g certificate-manager certificates describe stedio-edge-cert --format 'value(managed.state)')"
-  g certificate-manager certificates describe stedio-edge-cert --format 'table(managed.authorizationAttemptInfo[].domain,managed.authorizationAttemptInfo[].state)'
+  say "certificate: $(g certificate-manager certificates describe "$EDGE_CERT" --format 'value(managed.state)')"
+  g certificate-manager certificates describe "$EDGE_CERT" --format 'table(managed.authorizationAttemptInfo[].domain,managed.authorizationAttemptInfo[].state)'
 }
 
 cmd_status() {
