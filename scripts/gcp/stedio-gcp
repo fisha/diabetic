@@ -14,7 +14,10 @@
 #                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
 #   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
-#   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket and import it here
+#   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket, import it into a
+#                             fresh database here and compare every table's row count with Fly
+#   stedio-gcp edge           Load balancer in front of the API and website, with the certificate for the four hosts
+#   stedio-gcp edge-status    Its address, the certificate's DNS records and its state
 #   stedio-gcp backup         Cloud SQL on-demand backup + a plain dump into the locked backups bucket
 #   stedio-gcp trainer [--start]   (Re)create the hourly trainer schedule; --start runs one training now
 #   stedio-gcp status         Services, worker, jobs, database and last backups
@@ -406,17 +409,148 @@ cmd_deploy_research() {
     --session-affinity --timeout 3600 --ingress all --no-invoker-iam-check  # Google sign-in in the tool itself
 }
 
+# Exact rows per table, one "table count" line each; the same query on Fly and here (copy-data compares them).
+COUNT_SQL="SELECT table_name || ' ' || (xpath('/row/c/text()', query_to_xml(format('SELECT count(*) AS c FROM public.%I', table_name), false, true, '')))[1]::text FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY 1"
+
+fly_db() { # <command>: run as postgres on stedio-db (its socket login works for postgres only, as in backup.sh)
+  fly ssh console -a stedio-db -q -C "su postgres -s /bin/sh -c \"$1\""
+}
+
+fly_counts() {
+  local b64; b64="$(printf '%s' "$COUNT_SQL" | base64 | tr -d '\n')"
+  fly ssh console -a stedio-db -q -C "sh -c 'echo $b64 | base64 -d > /tmp/counts.sql && chown postgres /tmp/counts.sql && su postgres -s /bin/sh -c \"psql -h /var/run/postgresql -U steady -d steady -At -f /tmp/counts.sql\"; rm -f /tmp/counts.sql'" |
+    tr -d '\r' | grep -E '^[a-z_0-9]+ [0-9]+$' | sort
+}
+
+db_job() { # <python code>: run it once in the migrate job's image, with its database login (private address only)
+  g run jobs execute "$MIGRATE" --region "$REGION" --wait --args "^@^python3@-c@$1" \
+    --update-env-vars "^@^COUNT_SQL=$COUNT_SQL" >/dev/null
+}
+
+gcp_counts() {
+  local since; since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  db_job "import os
+import sqlalchemy as sa
+with sa.create_engine(os.environ['STEADY_DATABASE_URL']).connect() as c:
+    for row in c.execute(sa.text(os.environ['COUNT_SQL'])):
+        print('rowcount ' + row[0], flush=True)"
+  sleep 30  # log delivery
+  g logging read "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"$MIGRATE\" AND textPayload:\"rowcount \" AND timestamp>=\"$since\"" \
+    --limit 1000 --format 'value(textPayload)' | sed 's/^rowcount //' | sort
+}
+
+gcp_wipe() { # drop the trial's schema (tables, triggers, functions) and start an empty one
+  db_job "import os
+import sqlalchemy as sa
+with sa.create_engine(os.environ['STEADY_DATABASE_URL']).begin() as c:
+    c.execute(sa.text('DROP SCHEMA public CASCADE'))
+    c.execute(sa.text('CREATE SCHEMA public'))
+print('wiped', flush=True)"
+}
+
 cmd_copy_data() {
   command -v fly >/dev/null || die "flyctl is needed to read Fly's database"
-  local obj="gs://$BACKUPS_BUCKET/cutover/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz"
+  local obj="gs://$BACKUPS_BUCKET/cutover/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" dir
+  dir="$(mktemp -d)"; trap 'rm -rf "$dir"' RETURN
+  say "row counts on Fly (the API there must already be stopped)"
+  fly_counts > "$dir/fly"
+  [ -s "$dir/fly" ] || die "could not read Fly's row counts"
   say "dumping Fly's database straight into $obj (nothing is written on this Mac)"
-  fly ssh console -a stedio-db -C "sh -c 'pg_dump -U steady -h /var/run/postgresql --no-owner --no-acl --clean --if-exists --format plain steady | gzip -c'" -q |
+  fly_db "pg_dump -h /var/run/postgresql -U steady -d steady --no-owner --no-acl --format plain | gzip -c" |
     g storage cp - "$obj"
-  # The dump drops and recreates every object it holds (--clean), so it replaces the empty schema that the trial's
-  # migrations created. Fly must run the same migrations head as this image (deploy the API to Fly first).
+  # An empty schema first: the trial's migrations may be newer than Fly's, and leftover tables would break the next
+  # migration. The dump brings Fly's schema and alembic head; deploy-api then migrates it to this image's head.
+  say "backup, then an empty schema on $SQL"
+  g sql backups create --instance "$SQL" --description "before copy-data" >/dev/null
+  gcp_wipe
   say "importing into $SQL"
   g sql import sql "$SQL" "$obj" --database steady --user steady
-  say "imported. Compare row counts before switching Cloudflare (deploy/gcp/README.md, cutover step 4)"
+  say "row counts here"
+  gcp_counts > "$dir/gcp"
+  if diff "$dir/fly" "$dir/gcp" >/dev/null; then
+    say "copied: $(wc -l < "$dir/fly" | tr -d ' ') tables, every row count matches Fly"
+  else
+    diff "$dir/fly" "$dir/gcp" || true
+    die "row counts differ (above): do not switch Cloudflare"
+  fi
+}
+
+# The public entrance (Guy, 9 Dec 2026): one global HTTPS load balancer in front of the API and the website, with a
+# Google-managed certificate for the four hosts. Cloudflare stays in front (proxied, Full strict) and points the hosts
+# at its address. DNS authorization (per-project records) issues the certificate before any traffic moves, and its
+# _acme-challenge_<id> names never clash with Fly's _acme-challenge records.
+EDGE_HOSTS=(stedio.io www.stedio.io app.stedio.io api.stedio.io)
+
+cmd_edge() {
+  g services enable certificatemanager.googleapis.com compute.googleapis.com
+  g compute addresses describe stedio-edge-ip --global >/dev/null 2>&1 ||
+    g compute addresses create stedio-edge-ip --global --ip-version IPV4
+  local svc
+  for svc in "$API" "$WEB"; do
+    g compute network-endpoint-groups describe "$svc-neg" --region "$REGION" >/dev/null 2>&1 ||
+      g compute network-endpoint-groups create "$svc-neg" --region "$REGION" \
+        --network-endpoint-type serverless --cloud-run-service "$svc"
+    if ! g compute backend-services describe "$svc-backend" --global >/dev/null 2>&1; then
+      g compute backend-services create "$svc-backend" --global --load-balancing-scheme EXTERNAL_MANAGED
+      g compute backend-services add-backend "$svc-backend" --global \
+        --network-endpoint-group "$svc-neg" --network-endpoint-group-region "$REGION"
+    fi
+  done
+  # api.stedio.io goes to the API; stedio.io, www and app to the website (web src/lib/hosts.ts sorts site and app).
+  g compute url-maps describe stedio-edge --global >/dev/null 2>&1 ||
+    g compute url-maps create stedio-edge --global --default-service "$WEB-backend"
+  g compute url-maps describe stedio-edge --global --format 'value(hostRules[].hosts)' | grep -q api.stedio.io ||
+    g compute url-maps add-path-matcher stedio-edge --global --path-matcher-name api \
+      --default-service "$API-backend" --new-hosts api.stedio.io
+  local h auths=()
+  for h in "${EDGE_HOSTS[@]}"; do
+    g certificate-manager dns-authorizations describe "auth-${h//./-}" >/dev/null 2>&1 ||
+      g certificate-manager dns-authorizations create "auth-${h//./-}" --domain "$h" --type PER_PROJECT_RECORD
+    auths+=("auth-${h//./-}")
+  done
+  if ! g certificate-manager certificates describe stedio-edge-cert >/dev/null 2>&1; then
+    local IFS=','
+    g certificate-manager certificates create stedio-edge-cert --domains "${EDGE_HOSTS[*]}" --dns-authorizations "${auths[*]}"
+    unset IFS
+  fi
+  g certificate-manager maps describe stedio-edge-map >/dev/null 2>&1 || g certificate-manager maps create stedio-edge-map
+  for h in "${EDGE_HOSTS[@]}"; do
+    g certificate-manager maps entries describe "entry-${h//./-}" --map stedio-edge-map >/dev/null 2>&1 ||
+      g certificate-manager maps entries create "entry-${h//./-}" --map stedio-edge-map --hostname "$h" \
+        --certificates stedio-edge-cert
+  done
+  g compute target-https-proxies describe stedio-edge-https --global >/dev/null 2>&1 ||
+    g compute target-https-proxies create stedio-edge-https --global --url-map stedio-edge --certificate-map stedio-edge-map
+  g compute forwarding-rules describe stedio-edge-https --global >/dev/null 2>&1 ||
+    g compute forwarding-rules create stedio-edge-https --global --load-balancing-scheme EXTERNAL_MANAGED \
+      --address stedio-edge-ip --target-https-proxy stedio-edge-https --ports 443
+  # Port 80 only redirects to HTTPS (as Fly's force_https did).
+  if ! g compute url-maps describe stedio-edge-redirect --global >/dev/null 2>&1; then
+    g compute url-maps import stedio-edge-redirect --global --source /dev/stdin <<'YAML'
+name: stedio-edge-redirect
+defaultUrlRedirect:
+  httpsRedirect: true
+  redirectResponseCode: MOVED_PERMANENTLY_DEFAULT
+YAML
+  fi
+  g compute target-http-proxies describe stedio-edge-http --global >/dev/null 2>&1 ||
+    g compute target-http-proxies create stedio-edge-http --global --url-map stedio-edge-redirect
+  g compute forwarding-rules describe stedio-edge-http --global >/dev/null 2>&1 ||
+    g compute forwarding-rules create stedio-edge-http --global --load-balancing-scheme EXTERNAL_MANAGED \
+      --address stedio-edge-ip --target-http-proxy stedio-edge-http --ports 80
+  cmd_edge_status
+}
+
+cmd_edge_status() {
+  say "address for the Cloudflare A records: $(g compute addresses describe stedio-edge-ip --global --format 'value(address)')"
+  say "DNS-only CNAME records the certificate needs (Cloudflare, proxy off):"
+  local h
+  for h in "${EDGE_HOSTS[@]}"; do
+    g certificate-manager dns-authorizations describe "auth-${h//./-}" \
+      --format 'value(dnsResourceRecord.name,dnsResourceRecord.data)'
+  done
+  say "certificate: $(g certificate-manager certificates describe stedio-edge-cert --format 'value(managed.state)')"
+  g certificate-manager certificates describe stedio-edge-cert --format 'table(managed.authorizationAttemptInfo[].domain,managed.authorizationAttemptInfo[].state)'
 }
 
 cmd_status() {
@@ -436,8 +570,10 @@ case "${1:-help}" in
   deploy-web) cmd_deploy_web ;;
   deploy-research) cmd_deploy_research ;;
   copy-data) cmd_copy_data ;;
+  edge) cmd_edge ;;
+  edge-status) cmd_edge_status ;;
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
-  *) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
