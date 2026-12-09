@@ -27,9 +27,11 @@ gestures, choreography and finding animation opportunities on the real app.
 4. **Sky** (section 4).
    - Draw the image with React Native's own `Image`, and the veil, island gradients and dial frost as
      `react-native-svg` gradients (already in the app). This needs no new native code.
-   - The app has no `expo-blur` today. The frosted tab bar and bottom bars need it, as a new native module.
-   - Ask Guy before adding it; it would ship in the next combined local build. Until then the bars use the solid
+   - The frosted tab bar and bottom bars use `expo-blur`, a new native module. Guy approved it on 10 Dec 2026; it
+     ships in the next combined local build. Until a build carrying it is installed, the bars use the solid
      fallback (bg at 94%), which already passes contrast.
+   - The five sky images are in `docs/design/sundial/sky/` (dawn, noon, golden, dusk, night). Copy them into the
+     app's assets.
 5. **Keep today's structure.** Do not add, remove or move features. Only the look changes.
    - Missing states go to `docs/design-gaps.md`.
    - Every PR runs `regulatory-check` and `privacy-compliance`, and says what the mentor learns. For a pure restyle
@@ -160,7 +162,8 @@ On every base screen (not on sheets, not on Outside-the-app surfaces):
   - Bottom bars are frosted (bg .86 + blur 16).
 - **Check:** contrast passes AA on all five skies. The mockup's scan is `acall.js` + `acx.py`. Re-run an equivalent on
   device screenshots before shipping.
-- **Licence:** confirm the origin and licence of the sky images before they ship, or re-make them.
+- **Source:** the sky images were made for Stedio by Claude during PM-780 (no third-party licence). Files in
+  `docs/design/sundial/sky/`.
 
 ## 5. Motion (for step 3; step 4 refines gestures)
 
