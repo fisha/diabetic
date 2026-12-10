@@ -39148,5 +39148,12 @@
       "translation"
     ],
     "note": "Empty tab card title with picked dates (Sundial). (PM-799)"
+  },
+  "sd.v_talk_q": {
+    "board": "Sharing",
+    "review": [
+      "translation"
+    ],
+    "note": "Greeting card on Talk while viewing someone's shared data, after the day-part greeting (Sundial). (PM-799)"
   }
 }

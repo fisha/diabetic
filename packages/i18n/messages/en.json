@@ -5911,5 +5911,6 @@
   "sd.je_alert_b": "Pump and sensor alerts show up here.",
   "sd.je_all": "Show everything",
   "sd.je_f_t": "Nothing here in the last 7 days",
-  "sd.je_f_range": "Nothing here on these dates"
+  "sd.je_f_range": "Nothing here on these dates",
+  "sd.v_talk_q": "Want to talk about {name}'s day?"
 }
