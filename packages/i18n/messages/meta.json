@@ -39092,5 +39092,61 @@
       "translation"
     ],
     "note": "Note at the top of the Journal hold menu on a device record. (PM-799)"
+  },
+  "sd.mc_start": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meal curve line under the half dial: the glucose at the meal, followed by its value. (PM-799)"
+  },
+  "sd.mc_high": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meal curve line under the half dial: the highest reading after the meal and its clock time. (PM-799)"
+  },
+  "sd.je_none_t": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Journal card title (Sundial). (PM-799)"
+  },
+  "sd.je_none_b": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Journal card line (Sundial). (PM-799)"
+  },
+  "sd.je_alert_b": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Alerts tab card line (Sundial, mockup journal_alerts). (PM-799)"
+  },
+  "sd.je_all": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card button: back to the All tab (Sundial). (PM-799)"
+  },
+  "sd.je_f_t": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card title (Sundial). (PM-799)"
+  },
+  "sd.je_f_range": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card title with picked dates (Sundial). (PM-799)"
   }
 }

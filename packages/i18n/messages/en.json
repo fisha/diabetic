@@ -5903,5 +5903,13 @@
   "sd.jh_delete": "Delete",
   "sd.jh_hide": "Hide",
   "sd.jh_show": "Show again",
-  "sd.jh_device": "From a device. Device records can be hidden, not deleted."
+  "sd.jh_device": "From a device. Device records can be hidden, not deleted.",
+  "sd.mc_start": "Start",
+  "sd.mc_high": "Highest {v} at {time}",
+  "sd.je_none_t": "Nothing in your journal yet",
+  "sd.je_none_b": "Anything you log by voice, text, photo or the + button shows up here in time order.",
+  "sd.je_alert_b": "Pump and sensor alerts show up here.",
+  "sd.je_all": "Show everything",
+  "sd.je_f_t": "Nothing here in the last 7 days",
+  "sd.je_f_range": "Nothing here on these dates"
 }
