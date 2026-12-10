@@ -39253,5 +39253,12 @@
       "translation"
     ],
     "note": "Delete account: note that opens Export (Sundial s_delete, PM-799)."
+  },
+  "sd.dial_now": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial: the word across the inner end of the now hand, so hand and word form a T (Guy, 10 Dec 2026, PM-800). Keep it one short word."
   }
 }

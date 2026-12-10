@@ -5926,5 +5926,6 @@
   "sd.tour_done": "Done",
   "sd.tour_row": "How to read the dial",
   "sd.tour_row_s": "A short tour, three cards",
-  "set.del_note": "Export your data first if you want to keep a copy."
+  "set.del_note": "Export your data first if you want to keep a copy.",
+  "sd.dial_now": "now"
 }

@@ -192,6 +192,9 @@ export const sundialDial = {
   minorTicks: { hours: [3, 9, 15, 21], from: 146, to: 153, stroke: 1.2 },
   /** A sun above the disc over "12" and a moon below it under "00", outside the disc (screen px, ink2). */
   glyphs: { size: 26, gap: 4 },
+  /** "now" across the hand's inner end, a T (PM-800): baseline at r 74, Heebo 12 semibold, accentText; turned half a
+   *  turn where it would read upside down, its baseline then `height` further in, so it stays inside the inner circle. */
+  nowWord: { r: 74, height: 9, size: 12 },
   arcR: 138,
   arcStroke: 7,
   nowR: 146,
