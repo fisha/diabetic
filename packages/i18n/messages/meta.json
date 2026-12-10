@@ -38827,13 +38827,6 @@
     ],
     "note": "Dial legend, typical day (PM-799)."
   },
-  "sd.now": {
-    "board": "Overview",
-    "review": [
-      "translation"
-    ],
-    "note": "Dial centre under the live reading (PM-799)."
-  },
   "sd.rg_in": {
     "board": "Overview",
     "review": [
