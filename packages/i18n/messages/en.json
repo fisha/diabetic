@@ -5881,5 +5881,6 @@
   "sd.fresh": "{device}, updated {ago}",
   "sd.avg_range": "Your range {low}–{high}",
   "sd.avg_hint": "Tap a time of day to see its average.",
-  "sd.avg_of": "average"
+  "sd.avg_of": "average",
+  "sd.steps_today": "Steps today"
 }

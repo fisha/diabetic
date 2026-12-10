@@ -38938,5 +38938,12 @@
       "translation"
     ],
     "note": "Between the chosen time span and its average value under the averages chart (PM-799)."
+  },
+  "sd.steps_today": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Top-right island on the Overview dial without a pump: today's steps from the health store (PM-799)."
   }
 }
