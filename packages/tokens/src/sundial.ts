@@ -53,7 +53,7 @@ export const sundialNight = {
   onAccent: '#04201E',
   accent: '#14958D',
   accentText: '#6FD6CD',
-  accentPressed: '#0E7C75',
+  accentPressed: '#13938B', // a shade under accent: the dark label keeps 4.5:1 when pressed
   accentSoft: '#10302E',
   accentSoft2: '#1E5A55',
   below: '#F79009',
