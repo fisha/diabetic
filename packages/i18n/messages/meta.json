@@ -32264,6 +32264,198 @@
     ],
     "note": "Link to the Jira Service Management customer portal in the home page's Support section (Guy, 26 Nov 2026, PM-574)."
   },
+  "web.sd_h": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_s": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_card": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_ex": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_now": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_l1": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_l2": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_l3": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_l4": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_dh": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_db": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_dp1": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_dp2": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_dp3": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_dex": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_sleep": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_walk": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_meals": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_oor": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_today": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_sh": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_sb": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_alt": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
+  "web.sd_menu_close": {
+    "board": "Website",
+    "review": [
+      "translation",
+      "copy"
+    ],
+    "note": "Sundial website (PM-800, Guy approved the mockup 10 Dec 2026): marketing copy, no methods or predictions"
+  },
   "clc.last_visit": {
     "board": "ClinicPortal",
     "review": [
