@@ -31705,6 +31705,118 @@
     ],
     "note": "Height, weight and period history, medicines as rows (Guy, 24 Nov 2026, PM-501..503)."
   },
+  "hb.row": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.smoking": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.alcohol": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.cannabis": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_never": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_past": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_sometimes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_weekly": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_daily": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.f_preferNot": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.other": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.add": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.add_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
+  "hb.note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802)."
+  },
   "nut.kcal": {
     "board": "Overview",
     "review": [

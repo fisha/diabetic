@@ -250,3 +250,13 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   SQL 30 daily backups + 7-day PITR, dumps in the backups bucket 35 days); website consent list "Stedio website"
   location Google Cloud us-east1. Open for the lawyer: the GCP HIPAA BAA (skipped for testers by Guy), EU/UK and Israeli
   transfer basis to the US host, and dropping Fly from the policy at the next version after the Fly copy is deleted.
+
+- 10 Dec 2026 (PM-802, lawyer PM-803, thread "Add lifestyle habits to diabetes profile"): privacy version
+  `2026-12-10T22:00:00Z` (en and he) adds the optional lifestyle habits in Settings > Diabetes profile > Habits (how
+  often the person smokes or vapes, drinks alcohol or uses cannabis, or "prefer not to say"; other habits in their
+  words) and the habit moments they mention to the mentor (event_notes, memory on only, 90 days). Owner only: stripped
+  from a follower's /profile and their mentor, never to a clinic or an insight reading; in every export
+  (lifestyle_habits, what_was_behind_events); deleted with the account, moments also with memory off. Training
+  snapshot s3 keeps only the answer ids and a daily count (training consent only). Open for the lawyer: whether this
+  sensitive data (cannabis may be illegal in some places) needs its own explicit consent beyond the policy, and whether
+  a confirmed parent of a minor must be able to see it.
