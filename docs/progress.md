@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+10 Dec 2026 (Jira PM-801, thread "Fix morning WhatsApp summary format"): the 08:00 WhatsApp morning message came as
+one paragraph under "Your account summary for yesterday". Cause: Guy's 24-hour window was closed, so it went in the
+one-variable content template `stedio_daily_v2` (no line breaks allowed in a variable), not a GCP difference. API #398:
+templates `stedio_daily_v3` / `stedio_daily_win_v3` with fixed headings and one variable per section, v2 as fallback
+(headings inline, no "- " marks). Root: `stedio-gcp wa-templates [kind...]` submits content templates from the migrate
+job. Next: merge + deploy API, then `scripts/gcp/stedio-gcp wa-templates daily_v3 daily_win_v3` and wait for Meta.
+
 9 Dec 2026 (Jira PM-797, lawyer PM-798, thread "Update privacy policy for Google Cloud hosting"): after the cutover
 to Google Cloud us-east1, privacy version `2026-12-09T22:00:00Z` (web #174, API #397, merged): hosting processor Google
 LLC (Google Cloud, US, us-east1 South Carolina) under the Cloud Data Processing Addendum, data and backups in the US,
