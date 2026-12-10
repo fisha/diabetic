@@ -39026,6 +39026,13 @@
     ],
     "note": "The span of a sleep or walk in a Sundial dial tooltip (PM-799)."
   },
+  "sd.me": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The person pill at the top of Overview: oneself, beside each person who shares with this account (Guy, 10 Dec 2026)."
+  },
   "sd.pump_ins": {
     "board": "Overview",
     "review": [
