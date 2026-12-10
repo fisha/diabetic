@@ -22,6 +22,9 @@
 #   stedio-gcp backup         Cloud SQL on-demand backup + a plain dump into the locked backups bucket
 #   stedio-gcp trainer [--start]   (Re)create the hourly trainer schedule; --start runs one training now
 #   stedio-gcp status         Services, worker, jobs, database and last backups
+#   stedio-gcp wa-templates [kind...]   Submit the WhatsApp content templates to Meta for review (all, or e.g.
+#                             daily_v3 daily_win_v3) from the migrate job, which holds the WhatsApp secrets; prints
+#                             each template's review status
 #
 # Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
 
@@ -659,6 +662,17 @@ cmd_edge_status() {
   g certificate-manager certificates describe "$EDGE_CERT" --format 'table(managed.authorizationAttemptInfo[].domain,managed.authorizationAttemptInfo[].state)'
 }
 
+cmd_wa_templates() { # [kind...]: steady_api.whatsapp.templates content, in the deployed API image (PM-801)
+  local since args="^@^python3@-m@steady_api.whatsapp.templates@content" k
+  for k in "$@"; do args+="@$k"; done
+  since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  say "submitting WhatsApp content templates (job $MIGRATE)"
+  g run jobs execute "$MIGRATE" --region "$REGION" --wait --args "$args" >/dev/null || say "the job reported a failure: see the lines below"
+  sleep 30  # log delivery
+  g logging read "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"$MIGRATE\" AND textPayload:\"stedio_\" AND timestamp>=\"$since\"" \
+    --limit 50 --format 'value(textPayload)' | sort
+}
+
 cmd_status() {
   g run services list --region "$REGION"
   g run worker-pools list --region "$REGION" 2>/dev/null || true
@@ -682,5 +696,6 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
+  wa-templates) shift; cmd_wa_templates "$@" ;;
   *) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
