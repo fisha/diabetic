@@ -5913,5 +5913,17 @@
   "sd.je_all": "Show everything",
   "sd.je_f_t": "Nothing here in the last 7 days",
   "sd.je_f_range": "Nothing here on these dates",
-  "sd.v_talk_q": "Want to talk about {name}'s day?"
+  "sd.v_talk_q": "Want to talk about {name}'s day?",
+  "sd.tour_n": "{n} of {total}",
+  "sd.tour1_t": "Your day is a circle",
+  "sd.tour1_b": "Midnight is at the bottom, noon at the top. The line is your glucose and the green band is your range. Sleep and walks from {store} sit on the outer ring.",
+  "sd.tour2_t": "Four numbers around it",
+  "sd.tour2_b": "Insulin and battery from your pump, time in range, and days left on your sensor. Tap any of them for details.",
+  "sd.tour3_t": "What your mentor noticed",
+  "sd.tour3_b": "Patterns from your own days show up here. Open one to see what it is based on.",
+  "sd.tour_skip": "Skip",
+  "sd.tour_next": "Next",
+  "sd.tour_done": "Done",
+  "sd.tour_row": "How to read the dial",
+  "sd.tour_row_s": "A short tour, three cards"
 }

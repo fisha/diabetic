@@ -39162,5 +39162,89 @@
       "translation"
     ],
     "note": "Greeting card on Talk while viewing someone's shared data, after the day-part greeting (Sundial). (PM-799)"
+  },
+  "sd.tour_n": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour card: step counter (PM-799)."
+  },
+  "sd.tour1_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 1 title (PM-799, mockup ov_tour1)."
+  },
+  "sd.tour1_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 1; {store} is Apple Health or Health Connect (PM-799)."
+  },
+  "sd.tour2_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 2 title (PM-799)."
+  },
+  "sd.tour2_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 2 (PM-799)."
+  },
+  "sd.tour3_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 3 title (PM-799)."
+  },
+  "sd.tour3_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 3 (PM-799)."
+  },
+  "sd.tour_skip": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: close the tour (PM-799)."
+  },
+  "sd.tour_next": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: next card (PM-799)."
+  },
+  "sd.tour_done": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: last card's button (PM-799)."
+  },
+  "sd.tour_row": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Help: row that replays the dial tour (PM-799, mockup s_help)."
+  },
+  "sd.tour_row_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Help: sub line of the dial tour row (PM-799)."
   }
 }
