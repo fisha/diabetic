@@ -4357,3 +4357,9 @@ then the next local iOS build (`docs/google-cloud-migration.md`).
 6 Dec 2026, evening: Guy wants to delete the old Google project. App 0.10.0 (#382) uses only the new one; older iPhone
 builds keep the old ids. App updates only from app `4e39733` or newer. Next: 0.10.0 builds out, testers update, then the
 old project can go (`docs/google-cloud-migration.md`).
+
+10 Dec 2026, evening: Guy approved the Sundial build on the Mac simulator (PM-799, PM-800) and asked to release it to
+testers. App #388 (version 0.11.0, native changes: new icon and splash, fonts, Live Activity, widgets, Android Live
+Update) and API #399 (Live Activity dial, insight curves) merged. Next: deploy the API with `stedio-gcp`, then local
+iOS + APK 0.11.0 builds and the install page; no OTA of this app to runtimes before 0.11.0. Then the website
+screenshots (PM-800 site).

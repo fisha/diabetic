@@ -139,6 +139,16 @@ Exact values are in `tokens.json` under `motion`.
 - **Size:** viewBox 316 (centre 158), drawn at 272.
 - **Glucose ring:** radius 84 to 131.
 - **Outer elements:** sleep and walk arcs at radius 138 (stroke 7), the "now" marker at 146, hour labels at 152.
+- **Orientation:** noon at the top, midnight at the bottom, like the sun, in the app and on the website. The dial never
+  mirrors in right-to-left languages (Guy, 10 Dec 2026, PM-800).
+- **Readability marks:** outside the disc, a sun centred above it over "12" and a crescent moon centred below it under
+  "00", both 26 px, ink2, 4 px from the disc edge (decorative, hidden from screen readers). Inside, the "12" and "00"
+  labels stay, with short minor ticks at 03, 09, 15 and 21 from radius 146 to 153, stroke 1.2, ink2, round caps. In the
+  app the caption row and the legend move down by the moon's size (26 px) so nothing touches it.
+- **The "now" word:** "now" (Hebrew "עכשיו"), Heebo 12 semibold in accentText (#0A6560 by day), at the inner end of the
+  now hand. Its line is at a right angle to the hand and its baseline faces the hand, so hand and word form a T. Where
+  that would read upside down the word turns half a turn and its baseline moves in by its height (r 74 to r 65), so it
+  always reads upright and stays inside the inner circle (r 78) (Guy, 10 Dec 2026, PM-800).
 - **Glucose scale:** piecewise.
 
   | Glucose (mg/dL) | Share of the ring |

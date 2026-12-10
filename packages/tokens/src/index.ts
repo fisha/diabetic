@@ -12,9 +12,31 @@ export type AppearancePreference = 'system' | ThemeName;
 export const palettes: Readonly<Record<ThemeName, Palette>> = { day, night };
 
 export { duetDay, duetNight, duetType, duetRadius, RUBIK } from './duet.ts';
+export {
+  sundialDay,
+  sundialNight,
+  sundialExtras,
+  sundialType,
+  sundialRadius,
+  sundialSpacing,
+  sundialMotion,
+  sundialDial,
+  sundialSky,
+  SUNDIAL_FONTS,
+  type SundialExtra,
+} from './sundial.ts';
 import { duetDay, duetNight } from './duet.ts';
-/** The mobile app's palettes (Duet, PM-335). The website keeps `palettes` through tokens.css. */
-export const appPalettes: Readonly<Record<ThemeName, Palette>> = { day: duetDay, night: duetNight };
+import { sundialDay, sundialNight } from './sundial.ts';
+
+/**
+ * The app's design language. One switch (PM-799): 'sundial' is the approved Sundial look (PM-780), 'duet' the look
+ * before it (PM-335). Only the mobile app reads this; the website keeps tokens.css.
+ */
+export const APP_DESIGN: 'duet' | 'sundial' = 'sundial';
+
+/** The mobile app's palettes. The website keeps `palettes` through tokens.css. */
+export const appPalettes: Readonly<Record<ThemeName, Palette>> =
+  APP_DESIGN === 'sundial' ? { day: sundialDay, night: sundialNight } : { day: duetDay, night: duetNight };
 
 export type TypeStyle = keyof typeof type;
 

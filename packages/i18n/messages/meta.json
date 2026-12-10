@@ -19809,6 +19809,13 @@
       "translation"
     ]
   },
+  "wdg.la_last": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Under 'Not current' on the lock-screen card when the reading is old; {t} is the reading's clock time (Sundial). (PM-799)"
+  },
   "wdg.mixed": {
     "board": "WIDGET",
     "review": [
@@ -38644,5 +38651,607 @@
       "translation"
     ],
     "note": "Button on an insight card under the companion (Guy, 3 Dec 2026, PM-766): opens the insight's full screen with all its details."
+  },
+  "sd.graph_title": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Sundial period card title over the day graph (PM-799)."
+  },
+  "sd.graph_hint": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Sundial day graph hint before a tap (PM-799)."
+  },
+  "sd.g": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Carbs beside a meal on the Sundial day graph (PM-799)."
+  },
+  "sd.u": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin units beside a bolus on the Sundial day graph (PM-799)."
+  },
+  "sd.tip_meal": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The meal before a tapped point on the Sundial day graph (PM-799)."
+  },
+  "sd.tip_bolus": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The bolus before a tapped point on the Sundial day graph (PM-799). Recorded data, never advice."
+  },
+  "sd.pump_ins": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island: units left in the pump's reservoir, as the pump reported (PM-799)."
+  },
+  "sd.pump_bat": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island: the pump's battery as the pump reported (PM-799)."
+  },
+  "sd.tir": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island under the dial (PM-799)."
+  },
+  "sd.days_left": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island: the sensor's days left, as the device reported (PM-799)."
+  },
+  "sd.hours_left": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island: the sensor's last day, in hours (PM-799)."
+  },
+  "sd.avg_today": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island without a pump (PM-799)."
+  },
+  "sd.meals_today": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island without a pump (PM-799)."
+  },
+  "sd.chk_avg": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island without a sensor (PM-799)."
+  },
+  "sd.chk_n": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island without a sensor (PM-799)."
+  },
+  "sd.chk_last": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre without a sensor: the last meter check (PM-799)."
+  },
+  "sd.avg": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Island for a week or longer (PM-799)."
+  },
+  "sd.cap_typical": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial caption for a week or longer (PM-799)."
+  },
+  "sd.sleep": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend (PM-799)."
+  },
+  "sd.walk": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend when the activities are walks (PM-799)."
+  },
+  "sd.activity": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend for other activities (PM-799)."
+  },
+  "sd.meals": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend (PM-799)."
+  },
+  "sd.oor": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend (PM-799)."
+  },
+  "sd.mid": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend, typical day (PM-799)."
+  },
+  "sd.median": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend, typical day (PM-799)."
+  },
+  "sd.rg_in": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge under the live reading: the person's own range (PM-799)."
+  },
+  "sd.rg_hi": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge under the live reading: the person's own range (PM-799)."
+  },
+  "sd.rg_lo": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge under the live reading: the person's own range (PM-799)."
+  },
+  "sd.c_avg": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre for a past day (PM-799)."
+  },
+  "sd.c_med": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre for a week or longer (PM-799)."
+  },
+  "sd.wu": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre during a new sensor's warm-up (PM-799)."
+  },
+  "sd.wu_ready": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre during warm-up: the device's own ready time (PM-799)."
+  },
+  "sd.nod": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre when the last reading is old (PM-799)."
+  },
+  "sd.first": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial centre with nothing kept yet (PM-799)."
+  },
+  "sd.act_log": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Link in the dial (PM-799)."
+  },
+  "sd.act_devices": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Link in the dial (PM-799)."
+  },
+  "sd.act_sensor": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Link in the dial (PM-799)."
+  },
+  "sd.fresh": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Line under the dial legend: where the reading came from and how fresh it is (PM-799)."
+  },
+  "sd.avg_range": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Right of the averages chart title: the person's own range (PM-799)."
+  },
+  "sd.avg_hint": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Hint under the averages chart (PM-799)."
+  },
+  "sd.avg_of": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Between the chosen time span and its average value under the averages chart (PM-799)."
+  },
+  "sd.steps_today": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Top-right island on the Overview dial without a pump: today's steps from the health store (PM-799)."
+  },
+  "sd.jr_high": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal row detail: the day's highest sensor reading, kept when the others fold away. (PM-799)"
+  },
+  "sd.jr_low": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal row detail: the day's lowest sensor reading. (PM-799)"
+  },
+  "sd.jr_high_day": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "As sd.jr_high, on an earlier day. (PM-799)"
+  },
+  "sd.jr_low_day": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "As sd.jr_low, on an earlier day. (PM-799)"
+  },
+  "sd.jr_cnt_g": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose filter line under a day: how many readings the folded list shows; the Overview dial has every one. (PM-799)"
+  },
+  "sd.jr_cnt_m": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meals filter line under a day: meals and their carbs added up. (PM-799)"
+  },
+  "sd.jr_cnt_m0": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meals filter line under a day when no meal has carbs. (PM-799)"
+  },
+  "sd.jr_cnt_i": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin filter line under a day. (PM-799)"
+  },
+  "sd.jr_cnt_i_pump": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin filter line under a day when every entry came from the pump. (PM-799)"
+  },
+  "sd.jr_cnt_a": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Activity filter line under a day. (PM-799)"
+  },
+  "sd.jh_actions": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Screen-reader action on a Journal row that opens its actions menu. (PM-799)"
+  },
+  "sd.jh_details": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: open the entry. (PM-799)"
+  },
+  "sd.jh_edit_meal": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a meal. (PM-799)"
+  },
+  "sd.jh_talk_meal": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: opens the mentor chat with the meal named in the message box. (PM-799)"
+  },
+  "sd.jh_talk": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: opens the mentor chat with the entry named in the message box. (PM-799)"
+  },
+  "sd.jh_about": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Draft put in the mentor's message box from the Journal hold menu; the person finishes and sends it. (PM-799)"
+  },
+  "sd.jh_again": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a meal with foods: log the same meal again. (PM-799)"
+  },
+  "sd.jh_delete": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: soft delete, after a confirm. (PM-799)"
+  },
+  "sd.jh_hide": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a device record: hide it from summaries (device records are never deleted). (PM-799)"
+  },
+  "sd.jh_show": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a hidden device record. (PM-799)"
+  },
+  "sd.jh_device": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Note at the top of the Journal hold menu on a device record. (PM-799)"
+  },
+  "sd.mc_start": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meal curve line under the half dial: the glucose at the meal, followed by its value. (PM-799)"
+  },
+  "sd.mc_high": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meal curve line under the half dial: the highest reading after the meal and its clock time. (PM-799)"
+  },
+  "sd.je_none_t": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Journal card title (Sundial). (PM-799)"
+  },
+  "sd.je_none_b": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Journal card line (Sundial). (PM-799)"
+  },
+  "sd.je_alert_b": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty Alerts tab card line (Sundial, mockup journal_alerts). (PM-799)"
+  },
+  "sd.je_all": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card button: back to the All tab (Sundial). (PM-799)"
+  },
+  "sd.je_f_t": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card title (Sundial). (PM-799)"
+  },
+  "sd.je_f_range": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Empty tab card title with picked dates (Sundial). (PM-799)"
+  },
+  "sd.v_talk_q": {
+    "board": "Sharing",
+    "review": [
+      "translation"
+    ],
+    "note": "Greeting card on Talk while viewing someone's shared data, after the day-part greeting (Sundial). (PM-799)"
+  },
+  "sd.tour_n": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour card: step counter (PM-799)."
+  },
+  "sd.tour1_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 1 title (PM-799, mockup ov_tour1)."
+  },
+  "sd.tour1_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 1; {store} is Apple Health or Health Connect (PM-799)."
+  },
+  "sd.tour2_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 2 title (PM-799)."
+  },
+  "sd.tour2_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 2 (PM-799)."
+  },
+  "sd.tour3_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 3 title (PM-799)."
+  },
+  "sd.tour3_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour step 3 (PM-799)."
+  },
+  "sd.tour_skip": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: close the tour (PM-799)."
+  },
+  "sd.tour_next": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: next card (PM-799)."
+  },
+  "sd.tour_done": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour: last card's button (PM-799)."
+  },
+  "sd.tour_row": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Help: row that replays the dial tour (PM-799, mockup s_help)."
+  },
+  "sd.tour_row_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Help: sub line of the dial tour row (PM-799)."
+  },
+  "set.del_note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete account: note that opens Export (Sundial s_delete, PM-799)."
+  },
+  "sd.dial_now": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial: the word across the inner end of the now hand, so hand and word form a T (Guy, 10 Dec 2026, PM-800). Keep it one short word."
   }
 }

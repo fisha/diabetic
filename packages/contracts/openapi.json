@@ -6019,6 +6019,26 @@
             "title": "Count",
             "type": "integer"
           },
+          "curves": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Curves"
+          },
           "daily_steps": {
             "anyOf": [
               {

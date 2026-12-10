@@ -7889,6 +7889,10 @@ export interface components {
             below_low?: number | null;
             /** Count */
             count: number;
+            /** Curves */
+            curves?: {
+                [key: string]: number[][];
+            } | null;
             /** Daily Steps */
             daily_steps?: number | null;
             /** Days */
