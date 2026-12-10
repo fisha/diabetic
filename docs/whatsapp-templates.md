@@ -58,7 +58,7 @@ For every template:
 Guy, 7 Dec 2026: "A summary of your recent Stedio records:" promised a summary before one line. The insight now
 carries the mentor's checked reading of it, so the opening is short. The API tries v3 first and sends v2 while Meta
 reviews it (`proactive.CONTENT_FIRST`). Submit with
-`fly ssh console -a stedio-api -C "python -m steady_api.whatsapp.templates content"`.
+`scripts/gcp/stedio-gcp wa-templates insight_v3` (on Fly it was `python -m steady_api.whatsapp.templates content`).
 
 | | English (en) | Hebrew (he) |
 |---|---|---|
@@ -68,6 +68,25 @@ reviews it (`proactive.CONTENT_FIRST`). Submit with
 
 A tap on "Tell me more" (insight) or "Let's talk" (morning note) runs the mentor's turn on the details behind the
 message; check-ins, meals and reminders keep the fixed line.
+
+### stedio_daily_v3 and stedio_daily_win_v3 (morning message in its own shape, PM-801)
+
+Guy, 10 Dec 2026: outside the 24-hour window the morning message came in `stedio_daily_v2` as one paragraph (" · - "
+between the lines) under "Your account summary for yesterday", which he did not understand. Meta takes no line breaks
+inside a variable, so these templates carry the headings as fixed text and one variable per section. The API sends
+`stedio_daily_win_v3` when the note has a "Went well" section, `stedio_daily_v3` otherwise, and falls back to
+`stedio_daily_v2` while Meta reviews them or when the note has another shape (`proactive.daily_parts`). There is no
+greeting word in the fixed text (Meta's classifier reads greetings as Marketing): the person's own greeting is {{1}}.
+Submit with `scripts/gcp/stedio-gcp wa-templates daily_v3 daily_win_v3`. The texts live in `templates.CONTENT`.
+
+| | English (en) | Hebrew (he) |
+|---|---|---|
+| Body (v3) | ☀️ {{1}}<br><br>\*Yesterday, looking back\*<br>{{2}}<br><br>\*Today\*<br>{{3}}<br><br>{{4}}<br><br>Reply here with any question about it. | ☀️ {{1}}<br><br>\*מבט על אתמול\*<br>{{2}}<br><br>\*היום\*<br>{{3}}<br><br>{{4}}<br><br>אפשר לענות כאן עם כל שאלה. |
+| Body (win_v3) | as v3, with \*Went well\*<br>{{3}} before Today (Today {{4}}, question {{5}}) | as v3, with \*מה הלך טוב\*<br>{{3}} before היום (היום {{4}}, השאלה {{5}}) |
+| Button | Let's talk | נדבר |
+| Samples | Good morning, Dana / Your evening ran above your set range from 20:00 to 22:10, after the 18:30 pasta. / No time below your set range. / Your sensor ends tonight at about 21:00. / Was the pasta your usual portion? | בוקר טוב, דנה / הערב היה מעל הטווח שהגדרת מ-20:00 עד 22:10, אחרי הפסטה של 18:30. / לא היה זמן מתחת לטווח שהגדרת. / החיישן שלך מסתיים הלילה בסביבות 21:00. / הפסטה הייתה בכמות הרגילה שלך? |
+
+The v2 fallback now puts each heading in front of its lines ("\*Today\*: ...") and drops the "- " list marks.
 
 ### stedio_checkin_v2 (check-ins, including the after-a-low-or-high check-in)
 
