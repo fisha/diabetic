@@ -1103,6 +1103,13 @@
     ],
     "note": "Screen reader text for the glucose graph: values of the readings shown (PM-572, Guy 26 Nov 2026)."
   },
+  "cmp.graph.in_band@v": {
+    "board": "Components",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "cmp.graph.title": {
     "board": "Components",
     "review": [
@@ -5538,6 +5545,13 @@
     "review": [
       "translation"
     ]
+  },
+  "ins.f_meal_gap_b@v": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "ins.f_meal_gap_meal": {
     "board": "Insights",
@@ -18256,6 +18270,13 @@
       "translation"
     ]
   },
+  "sum.w_in@v": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "sum.w_none": {
     "board": "Overview",
     "review": [
@@ -19737,12 +19758,26 @@
     ],
     "note": "Lock-screen widget (G-40). No glucose values on the lock screen."
   },
+  "wdg.above@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "wdg.below": {
     "board": "WIDGET",
     "review": [
       "translation"
     ],
     "note": "Lock-screen widget (G-40). No glucose values on the lock screen."
+  },
+  "wdg.below@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "wdg.empty": {
     "board": "WIDGET",
@@ -19788,6 +19823,13 @@
       "translation"
     ],
     "note": "Lock-screen widget (G-40). No glucose values on the lock screen."
+  },
+  "wdg.inside@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "wdg.la_ago": {
     "board": "WIDGET",
@@ -19924,12 +19966,26 @@
     ],
     "note": "Live Activity: this 3-hour part of the day over the last 14 days. Words only, no advice."
   },
+  "wdg.pt_above@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "wdg.pt_below": {
     "board": "WIDGET",
     "review": [
       "translation"
     ],
     "note": "Live Activity: this 3-hour part of the day over the last 14 days. Words only, no advice."
+  },
+  "wdg.pt_below@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "wdg.pt_few": {
     "board": "WIDGET",
@@ -19944,6 +20000,13 @@
       "translation"
     ],
     "note": "Live Activity: this 3-hour part of the day over the last 14 days. Words only, no advice."
+  },
+  "wdg.pt_inside@v": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "wdg.pt_mixed": {
     "board": "WIDGET",
@@ -38473,6 +38536,13 @@
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
   },
+  "chart.glucose_by_day@v": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "chart.glucose_day": {
     "board": "Companion",
     "review": [
@@ -38507,6 +38577,13 @@
       "translation"
     ],
     "note": "More mentor chart kinds (PM-730, Guy 30 Nov 2026: build everything you found). Generic bars."
+  },
+  "chart.lows_by_day@v": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "chart.days": {
     "board": "Companion",
@@ -38564,6 +38641,13 @@
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
   },
+  "chart.range@v": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
+  },
   "chart.below": {
     "board": "Companion",
     "review": [
@@ -38577,6 +38661,13 @@
       "translation"
     ],
     "note": "Mentor charts and reports in the chat (PM-718, Guy 29 Nov 2026). Mockups approved: https://claude.ai/artifact/FxPqhAd7oT3gEUrPoJhGC3"
+  },
+  "chart.in@v": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "chart.above": {
     "board": "Companion",
@@ -39291,6 +39382,13 @@
       "translation"
     ],
     "note": "Right of the averages chart title: the person's own range (PM-799)."
+  },
+  "sd.avg_range@v": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): the same text while viewing someone's shared data, naming them (Mac simulator check, 10 Dec 2026)."
   },
   "sd.avg_hint": {
     "board": "Overview",
