@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+10 Dec 2026 (Jira PM-802, lawyer PM-803, thread "Add lifestyle habits to diabetes profile"): Guy asked for habits such as
+smoking, alcohol, marijuana and other in Settings > Diabetes profile, fed into the whole learning loop and the mentor.
+Built: app `HabitsStep` (optional; smoking or vaping, alcohol, cannabis: never / in the past / sometimes / every week /
+every day / prefer not to say; other habits as rows) as a row after Medicines (app #392); API `habits` in the profile
+answers, owner only (stripped from a follower's /profile and the viewer's mentor, never to insight readings, agents or
+clinics), mentor line + non-judgemental rule, knowledge smoking/cannabis, habit moments via `note_event_cause` (event
+`habit`), `brain.dots` signals alcohol/cannabis/smoking the evening before on harder days, snapshot s3, export sheet;
+privacy version `2026-12-10T22:00:00Z` (web #176). Checks: API `tests/test_habits.py` 7/7 and related suites, app
+typecheck + 381 tests, i18n 20/20, web tests, e2e `tools/e2e/habits.cjs` 16/16 (en/he, day/night). Next: merge, deploy
+API + web together, bump pointers, OTA to 0.11.0.
+
 10 Dec 2026 (Jira PM-800, thread "Build the new Sundial website"): the approved website mockup is built as the
 real site (diabetic-web #175): new home page (hero with message card, learning-loop card, example dial with "now" T,
 how-it-works rows, scroll-told mentor story, photo mosaic as a swipe row on phones, privacy, clinics, join, help),
