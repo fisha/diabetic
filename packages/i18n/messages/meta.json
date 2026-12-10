@@ -39033,6 +39033,34 @@
     ],
     "note": "The person pill at the top of Overview: oneself, beside each person who shares with this account (Guy, 10 Dec 2026)."
   },
+  "sd.bd_steps": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Under the step total in the centre of the Body today dial, lower case (mockup body)."
+  },
+  "sd.steps_hour": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Legend of the Body today dial: each tick is the steps of one hour (mockup body)."
+  },
+  "sd.sleep_span": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Legend of the Body today dial: last night's sleep arc with its times, e.g. Sleep 23:10–06:40 (mockup body)."
+  },
+  "sd.body_dial": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Screen reader label of the Body today dial (mockup body)."
+  },
   "sd.pump_ins": {
     "board": "Overview",
     "review": [
