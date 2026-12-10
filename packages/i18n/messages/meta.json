@@ -39246,5 +39246,12 @@
       "translation"
     ],
     "note": "Help: sub line of the dial tour row (PM-799)."
+  },
+  "set.del_note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete account: note that opens Export (Sundial s_delete, PM-799)."
   }
 }
