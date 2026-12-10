@@ -38886,6 +38886,34 @@
     ],
     "note": "The bolus before a tapped point on the Sundial day graph (PM-799). Recorded data, never advice."
   },
+  "sd.tip_title": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Title of a tooltip on the Sundial dial: what was tapped (a meal slot, sleep, walk) and when or how long (PM-799)."
+  },
+  "sd.tip_carbs": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "A meal's logged carbs in a Sundial dial tooltip (PM-799). Recorded data."
+  },
+  "sd.tip_carbs_bolus": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "A meal's logged carbs and the recorded bolus before it, in a Sundial dial tooltip (PM-799). Recorded data, never advice."
+  },
+  "sd.tip_span": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "The span of a sleep or walk in a Sundial dial tooltip (PM-799)."
+  },
   "sd.pump_ins": {
     "board": "Overview",
     "review": [
