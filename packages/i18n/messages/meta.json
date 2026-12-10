@@ -19809,6 +19809,13 @@
       "translation"
     ]
   },
+  "wdg.la_last": {
+    "board": "WIDGET",
+    "review": [
+      "translation"
+    ],
+    "note": "Under 'Not current' on the lock-screen card when the reading is old; {t} is the reading's clock time (Sundial). (PM-799)"
+  },
   "wdg.mixed": {
     "board": "WIDGET",
     "review": [
