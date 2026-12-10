@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+10 Dec 2026 (Jira PM-800, thread "Build the new Sundial website"): the approved website mockup is built as the
+real site (diabetic-web #175): new home page (hero with message card, learning-loop card, example dial with "now" T,
+how-it-works rows, scroll-told mentor story, photo mosaic as a swipe row on phones, privacy, clinics, join, help),
+new shared header and footer on every public page, sign-in/sign-up/legal pages on the same chrome, logo and favicon
+option B, Heebo/Karantina/Barlow Condensed self-hosted, light only outside the signed-in dashboard and clinic. New
+Sundial app screens (synthetic accounts; the child area shows a parent viewing "Jonatan"/"יונתן") are in the four
+screen slots and inside the phones of nine people photos. Root: 24 `web.sd_*` strings and new alt texts. Checks: tsc,
+eslint, web tests 31/31, i18n 20/20, next build, axe WCAG 2.2 AA 0 violations on 22 views, no overflow at 1440/1024/390,
+/get and /install still noindex. Next: merge, bump `apps/web`, deploy web with `stedio-gcp deploy-web`.
+
 10 Dec 2026 (Jira PM-801, thread "Fix morning WhatsApp summary format"): the 08:00 WhatsApp morning message came as
 one paragraph under "Your account summary for yesterday". Cause: Guy's 24-hour window was closed, so it went in the
 one-variable content template `stedio_daily_v2` (no line breaks allowed in a variable), not a GCP difference. API #398:
