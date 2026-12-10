@@ -188,6 +188,10 @@ export const sundialDial = {
   rInner: 84,
   rOuter: 131,
   hourLabelsR: 152,
+  /** Readability marks (Guy, 10 Dec 2026, PM-800): short ticks at 03, 09, 15, 21 inside the disc. */
+  minorTicks: { hours: [3, 9, 15, 21], from: 146, to: 153, stroke: 1.2 },
+  /** A sun above the disc over "12" and a moon below it under "00", outside the disc (screen px, ink2). */
+  glyphs: { size: 26, gap: 4 },
   arcR: 138,
   arcStroke: 7,
   nowR: 146,
