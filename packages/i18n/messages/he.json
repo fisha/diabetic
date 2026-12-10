@@ -5882,5 +5882,15 @@
   "sd.avg_range": "הטווח שלך {low}–{high}",
   "sd.avg_hint": "הקישו על שעה ביום כדי לראות את הממוצע שלה.",
   "sd.avg_of": "ממוצע",
-  "sd.steps_today": "צעדים היום"
+  "sd.steps_today": "צעדים היום",
+  "sd.jr_high": "הגבוה היום",
+  "sd.jr_low": "הנמוך היום",
+  "sd.jr_high_day": "הגבוה באותו יום",
+  "sd.jr_low_day": "הנמוך באותו יום",
+  "sd.jr_cnt_g": "{count, plural, one {מדידה אחת מוצגת} other {# מדידות מוצגות}} · כל המדידות במחוג",
+  "sd.jr_cnt_m": "{count, plural, one {ארוחה אחת} other {# ארוחות}} · {grams} ג׳ פחמימות",
+  "sd.jr_cnt_m0": "{count, plural, one {ארוחה אחת} other {# ארוחות}}",
+  "sd.jr_cnt_i": "{count, plural, one {רשומה אחת} other {# רשומות}}",
+  "sd.jr_cnt_i_pump": "{count, plural, one {רשומה אחת} other {# רשומות}} · מהמשאבה",
+  "sd.jr_cnt_a": "{count, plural, one {פעילות אחת} other {# פעילויות}}"
 }

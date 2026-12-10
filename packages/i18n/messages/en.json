@@ -5882,5 +5882,15 @@
   "sd.avg_range": "Your range {low}–{high}",
   "sd.avg_hint": "Tap a time of day to see its average.",
   "sd.avg_of": "average",
-  "sd.steps_today": "Steps today"
+  "sd.steps_today": "Steps today",
+  "sd.jr_high": "highest today",
+  "sd.jr_low": "lowest today",
+  "sd.jr_high_day": "highest that day",
+  "sd.jr_low_day": "lowest that day",
+  "sd.jr_cnt_g": "{count, plural, one {# reading shown} other {# readings shown}} · the dial has all of them",
+  "sd.jr_cnt_m": "{count, plural, one {# meal} other {# meals}} · {grams} g carbs",
+  "sd.jr_cnt_m0": "{count, plural, one {# meal} other {# meals}}",
+  "sd.jr_cnt_i": "{count, plural, one {# entry} other {# entries}}",
+  "sd.jr_cnt_i_pump": "{count, plural, one {# entry} other {# entries}} · from the pump",
+  "sd.jr_cnt_a": "{count, plural, one {# activity} other {# activities}}"
 }

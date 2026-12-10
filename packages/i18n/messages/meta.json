@@ -38945,5 +38945,75 @@
       "translation"
     ],
     "note": "Top-right island on the Overview dial without a pump: today's steps from the health store (PM-799)."
+  },
+  "sd.jr_high": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal row detail: the day's highest sensor reading, kept when the others fold away. (PM-799)"
+  },
+  "sd.jr_low": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal row detail: the day's lowest sensor reading. (PM-799)"
+  },
+  "sd.jr_high_day": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "As sd.jr_high, on an earlier day. (PM-799)"
+  },
+  "sd.jr_low_day": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "As sd.jr_low, on an earlier day. (PM-799)"
+  },
+  "sd.jr_cnt_g": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose filter line under a day: how many readings the folded list shows; the Overview dial has every one. (PM-799)"
+  },
+  "sd.jr_cnt_m": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meals filter line under a day: meals and their carbs added up. (PM-799)"
+  },
+  "sd.jr_cnt_m0": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Meals filter line under a day when no meal has carbs. (PM-799)"
+  },
+  "sd.jr_cnt_i": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin filter line under a day. (PM-799)"
+  },
+  "sd.jr_cnt_i_pump": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin filter line under a day when every entry came from the pump. (PM-799)"
+  },
+  "sd.jr_cnt_a": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Activity filter line under a day. (PM-799)"
   }
 }
