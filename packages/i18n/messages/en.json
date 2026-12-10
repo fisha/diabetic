@@ -5875,6 +5875,7 @@
   "sd.tip_carbs": "≈ {g} g carbs",
   "sd.tip_carbs_bolus": "≈ {g} g carbs, bolus {u} U at {time}",
   "sd.tip_span": "{from}–{to}",
+  "sd.me": "Me",
   "sd.pump_ins": "Pump insulin",
   "sd.pump_bat": "Pump battery",
   "sd.tir": "Time in range",
