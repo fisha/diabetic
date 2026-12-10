@@ -5892,5 +5892,16 @@
   "sd.jr_cnt_m0": "{count, plural, one {# meal} other {# meals}}",
   "sd.jr_cnt_i": "{count, plural, one {# entry} other {# entries}}",
   "sd.jr_cnt_i_pump": "{count, plural, one {# entry} other {# entries}} · from the pump",
-  "sd.jr_cnt_a": "{count, plural, one {# activity} other {# activities}}"
+  "sd.jr_cnt_a": "{count, plural, one {# activity} other {# activities}}",
+  "sd.jh_actions": "Actions",
+  "sd.jh_details": "Details",
+  "sd.jh_edit_meal": "Edit meal",
+  "sd.jh_talk_meal": "Talk about this meal",
+  "sd.jh_talk": "Talk about this",
+  "sd.jh_about": "About my journal entry at {time}, {title}: ",
+  "sd.jh_again": "Log it again",
+  "sd.jh_delete": "Delete",
+  "sd.jh_hide": "Hide",
+  "sd.jh_show": "Show again",
+  "sd.jh_device": "From a device. Device records can be hidden, not deleted."
 }

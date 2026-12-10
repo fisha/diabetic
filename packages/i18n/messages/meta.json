@@ -39015,5 +39015,82 @@
       "translation"
     ],
     "note": "Activity filter line under a day. (PM-799)"
+  },
+  "sd.jh_actions": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Screen-reader action on a Journal row that opens its actions menu. (PM-799)"
+  },
+  "sd.jh_details": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: open the entry. (PM-799)"
+  },
+  "sd.jh_edit_meal": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a meal. (PM-799)"
+  },
+  "sd.jh_talk_meal": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: opens the mentor chat with the meal named in the message box. (PM-799)"
+  },
+  "sd.jh_talk": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: opens the mentor chat with the entry named in the message box. (PM-799)"
+  },
+  "sd.jh_about": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Draft put in the mentor's message box from the Journal hold menu; the person finishes and sends it. (PM-799)"
+  },
+  "sd.jh_again": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a meal with foods: log the same meal again. (PM-799)"
+  },
+  "sd.jh_delete": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu: soft delete, after a confirm. (PM-799)"
+  },
+  "sd.jh_hide": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a device record: hide it from summaries (device records are never deleted). (PM-799)"
+  },
+  "sd.jh_show": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Journal hold menu on a hidden device record. (PM-799)"
+  },
+  "sd.jh_device": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Note at the top of the Journal hold menu on a device record. (PM-799)"
   }
 }

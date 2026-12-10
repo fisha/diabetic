@@ -5892,5 +5892,16 @@
   "sd.jr_cnt_m0": "{count, plural, one {ארוחה אחת} other {# ארוחות}}",
   "sd.jr_cnt_i": "{count, plural, one {רשומה אחת} other {# רשומות}}",
   "sd.jr_cnt_i_pump": "{count, plural, one {רשומה אחת} other {# רשומות}} · מהמשאבה",
-  "sd.jr_cnt_a": "{count, plural, one {פעילות אחת} other {# פעילויות}}"
+  "sd.jr_cnt_a": "{count, plural, one {פעילות אחת} other {# פעילויות}}",
+  "sd.jh_actions": "פעולות",
+  "sd.jh_details": "פרטים",
+  "sd.jh_edit_meal": "עריכת הארוחה",
+  "sd.jh_talk_meal": "לדבר על הארוחה הזאת",
+  "sd.jh_talk": "לדבר על זה",
+  "sd.jh_about": "לגבי הרישום ביומן ב-{time}, {title}: ",
+  "sd.jh_again": "לרשום שוב",
+  "sd.jh_delete": "מחיקה",
+  "sd.jh_hide": "הסתרה",
+  "sd.jh_show": "להציג שוב",
+  "sd.jh_device": "ממכשיר. רשומות ממכשיר אפשר להסתיר, לא למחוק."
 }
