@@ -20,7 +20,8 @@ run again. Fly stays the production host until the cutover below; until then not
 | Database | Cloud SQL PostgreSQL 16 `stedio-db`, `db-custom-1-3840`, zonal | private IP only, reached over TLS through Direct VPC egress (no Cloud SQL connector, which takes the public path); PITR 7 days, 30 backups, deletion protection. Its service account may create and read dumps in the backups bucket |
 | Exports | bucket `<project>-exports` | sealed (Fernet) objects, deleted after 8 days by lifecycle; the API deletes them after 7 |
 | Backups | bucket `<project>-backups` | plain dumps kept 35 days; a retention policy blocks deleting one younger than 14 days |
-| Secrets | Secret Manager, one per env var | Guy enters values (`stedio-gcp secrets` reads `services/api/.env`); never in chat |
+| Secrets | Secret Manager, one per env var | Guy enters values (`stedio-gcp secrets` reads `services/api/.env`, `stedio-gcp secret-set NAME` stores one); never in chat. Every `deploy-api` replaces all of the service's variables and secrets: a setting lives in `api_env`, `API_SECRETS` or `OPTIONAL_SECRETS` in `scripts/gcp/stedio-gcp`, never only in the console |
+| Voice mentor | direct WebRTC, phone <-> OpenAI | `STEADY_LIVE_RTC_ENABLED=true` in `api_env` (PM-827): the API only mints the session; audio never passes through Cloud Run. Without it phones fall back to the relay through us-east1, which sounds choppy. Hebrew Israeli voices: optional secret `STEADY_LIVE_VOICES` |
 | Meal photos | Cloudflare R2 `stedio-meals` (unchanged) | |
 
 One image (`services/api/Dockerfile`) serves api, worker, migrate and trainer; `deploy/start.sh` picks the role from
