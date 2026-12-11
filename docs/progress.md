@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-826, thread "Add \"no diabetes\" option to the app"): Guy approved an "I don't have diabetes"
+answer on the diabetes-type question, for people who come for health and nutrition only (the website says Stedio fits
+them, PM-817). App: type `none` (en "I don't have diabetes", he "אין לי סוכרת") with a note; it skips treatment,
+insulin, pump and ratios (sensor and connect stay optional); goals hide range/highs/lows; Settings > Diabetes profile
+and the website profile editor can change it. Sign-up "For myself" subtitle now also says "or I'm here for my health and
+food" so they are not stuck at the persona step. API: `diabetesType` accepts `none`; mentor prompt `NO_DIABETES` lines
+(no diabetes, insulin, device or target assumptions, no diagnosis or risk talk, join meals/activity/sleep/habits),
+playbook `none`, guidance cards limited to `NONE_CARDS`. No privacy text change. Checks: API `tests/test_no_diabetes.py`
+4/4 + full suite, app typecheck + tests, root `pnpm check`. Next: deploy API, then OTA (old API refuses `none`).
+
 11 Dec 2026 (Jira epic PM-807, thread "Plan ML use cases from Yoni's review"): built the six use cases from Yoni's
 review of the synthetic dataset, all hidden or mentor-context only (diabetic-api #406). PM-813 stores the pump's
 automatic basal (`pump_basal`, CareLink micro-boluses and Tandem commanded rate; export + cascade delete) and the
