@@ -16212,6 +16212,11 @@
           "timezone": {
             "title": "Timezone",
             "type": "string"
+          },
+          "weekly_email": {
+            "default": true,
+            "title": "Weekly Email",
+            "type": "boolean"
           }
         },
         "required": [
@@ -16487,6 +16492,17 @@
               }
             ],
             "title": "Timezone"
+          },
+          "weekly_email": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekly Email"
           }
         },
         "title": "SettingsPatch",
@@ -18234,6 +18250,49 @@
         "title": "UpdatingOut",
         "type": "object"
       },
+      "UseIn": {
+        "properties": {
+          "via": {
+            "default": "web",
+            "enum": [
+              "app",
+              "web"
+            ],
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "title": "UseIn",
+        "type": "object"
+      },
+      "UseOut": {
+        "properties": {
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "title": "UseOut",
+        "type": "object"
+      },
       "UsualMealIn": {
         "additionalProperties": false,
         "description": "The foods as a saved meal stores them, for the whole served amount. A usual meal is the person's own, so it keeps\nno estimate range or confidence: the app logs it again with its values as they were saved. `photo_id`: the meal's\nfirst photo, when it had one (PM-425).",
@@ -19301,6 +19360,242 @@
           "last_week_kept"
         ],
         "title": "WeekOut",
+        "type": "object"
+      },
+      "WeeklyClickOut": {
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "via": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via"
+          }
+        },
+        "title": "WeeklyClickOut",
+        "type": "object"
+      },
+      "WeeklyEmailAdminOut": {
+        "properties": {
+          "clicked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clicked At"
+          },
+          "clicks": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyClickOut"
+            },
+            "title": "Clicks",
+            "type": "array"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "more": {
+            "items": {
+              "type": "string"
+            },
+            "title": "More",
+            "type": "array"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "opens": {
+            "title": "Opens",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "sections": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "sent_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "test": {
+            "title": "Test",
+            "type": "boolean"
+          },
+          "variant": {
+            "title": "Variant",
+            "type": "string"
+          },
+          "week": {
+            "title": "Week",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week",
+          "status",
+          "lang",
+          "variant",
+          "opens",
+          "clicks",
+          "sections",
+          "more",
+          "test"
+        ],
+        "title": "WeeklyEmailAdminOut",
+        "type": "object"
+      },
+      "WeeklyEmailUserOut": {
+        "properties": {
+          "emails": {
+            "items": {
+              "$ref": "#/components/schemas/WeeklyEmailAdminOut"
+            },
+            "title": "Emails",
+            "type": "array"
+          },
+          "more": {
+            "items": {
+              "type": "string"
+            },
+            "title": "More",
+            "type": "array"
+          },
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "more",
+          "emails"
+        ],
+        "title": "WeeklyEmailUserOut",
+        "type": "object"
+      },
+      "WeeklyWeekOut": {
+        "properties": {
+          "clicked": {
+            "title": "Clicked",
+            "type": "integer"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "no": {
+            "title": "No",
+            "type": "integer"
+          },
+          "opened": {
+            "title": "Opened",
+            "type": "integer"
+          },
+          "sent": {
+            "title": "Sent",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "week": {
+            "title": "Week",
+            "type": "string"
+          },
+          "yes": {
+            "title": "Yes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week",
+          "sent",
+          "opened",
+          "clicked",
+          "skipped",
+          "failed",
+          "yes",
+          "no"
+        ],
+        "title": "WeeklyWeekOut",
         "type": "object"
       },
       "WhatsAppOut": {
@@ -22347,6 +22642,55 @@
         ]
       }
     },
+    "/admin/users/{user_id}/weekly-emails": {
+      "get": {
+        "description": "The person's weekly emails (PM-828): sent or why not, opened, the links used and the answers. No health values.",
+        "operationId": "admin_user_admin_users__user_id__weekly_emails_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyEmailUserOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin User",
+        "tags": [
+          "weekly-email"
+        ]
+      }
+    },
     "/admin/users/{user_id}/whatsapp-number": {
       "post": {
         "description": "The full WhatsApp number of a linked account, for WhatsApp support (Guy, 27 Nov 2026, PM-632). Admins only, one\naccount at a time and only on request (a POST, so nothing caches it); the log says that a number was shown, never\nthe number or whose it is.",
@@ -22396,6 +22740,37 @@
         "summary": "Whatsapp Number",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/admin/weekly-emails": {
+      "get": {
+        "description": "Per week, all accounts: sent, opened, a link used, skipped, failed, and the look-back answers.",
+        "operationId": "admin_weeks_admin_weekly_emails_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WeeklyWeekOut"
+                  },
+                  "title": "Response Admin Weeks Admin Weekly Emails Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Weeks",
+        "tags": [
+          "weekly-email"
         ]
       }
     },
@@ -32789,6 +33164,59 @@
         "summary": "Food Summary",
         "tags": [
           "daily"
+        ]
+      }
+    },
+    "/o/{t}/use": {
+      "post": {
+        "description": "A link from the weekly email was used: where the app goes (a screen, or WhatsApp for the conversation).",
+        "operationId": "use_o__t__use_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "t",
+            "required": true,
+            "schema": {
+              "title": "T",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UseOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Use",
+        "tags": [
+          "weekly-email"
         ]
       }
     },

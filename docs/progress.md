@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
+the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
+measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API
+(`weekly_email.py`, `routers/weekly_email.py`, `week_recap` note, `weekly_emails` table), the app (Settings >
+Notifications switch, `o/[token]` route, universal/app links: native build) and the website (admin profile card and
+Analytics per week; privacy `2026-12-12T22:00:00Z`, which also names the pump's automatic basal, PM-820). Israel gets it
+on Saturday 21:00 local, everyone else Sunday 18:00 local. Off until `STEADY_WEEKLY_EMAIL=true`; only to people who
+accepted the new privacy version. Next: deploy API + web together, test email to Guy's own account
+(`python -m steady_api.weekly_email test <email>`), set `STEADY_GA_WEB_SECRET` and `STEADY_MIXPANEL_TOKEN` on GCP,
+then the flag. Not built yet: the parent's version for a teen.
+
 11 Dec 2026 (Jira PM-827, thread "Fix choppy voice mentor since GCP move"): Guy heard the voice mentor choppy again
 since the Google Cloud cutover. Cause: the direct WebRTC path (phone <-> OpenAI) is switched on only by
 `STEADY_LIVE_RTC_ENABLED=true`, a Fly secret that `scripts/gcp/stedio-gcp` never carried over, so `GET /voice` said

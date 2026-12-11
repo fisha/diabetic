@@ -39922,5 +39922,376 @@
       "translation"
     ],
     "note": "Screen reader hint on the reading island."
+  },
+  "set.n7": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "set.n7_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_t": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_fail": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_on": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_off": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_more": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_none": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_none_all": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_week": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_test": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_sent": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_s_skipped": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_s_failed": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_s_other": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_opened": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_not_opened": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_links": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_no_links": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_via_app": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_via_web": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_ans_yes": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_ans_no": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_p_opened": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_p_sent": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_p_skipped": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_p_failed": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_p_other": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_note": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_open": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_week": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_body": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_meals": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_challenge": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_talk": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_why": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_settings": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_yes": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_no": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_off": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_l_more": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_m_glucose": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_m_food": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_m_sleep": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_m_activity": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_m_challenges": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_week": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_sent": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_opened": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_clicked": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_skipped": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_answers": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "wd.we_c_answers_v": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
   }
 }

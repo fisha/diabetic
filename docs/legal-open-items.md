@@ -269,3 +269,8 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   Then `2026-12-11T23:00:00Z`: one entry per provider by company and purpose (Cloudflare covers network and meal photo
   storage in Europe; Google Cloud "United States" without region; no product names such as R2, WhatsApp Cloud API or
   Jira Service Management). Lawyer to confirm the country-level location is enough.
+  Then `2026-12-12T22:00:00Z` (PM-828, PM-834, lawyer PM-830): the weekly summary email (contents, on by default with
+  an easy off, lawful basis contract; opens through a 1x1 image and link uses through Stedio's own links, lawful basis
+  legitimate interest, kept 12 months, admin-visible, in the export; GA counts with no id, Mixpanel only under an
+  opted-in usage id), Resend's purpose list, and the pump's automatic basal under insulin (PM-820). Lawyer to confirm
+  default-on and the open image (GDPR/ePrivacy, Israeli law, CAN-SPAM, Israeli Communications Law 30A).
