@@ -6005,5 +6005,8 @@
   "lrn.how_s": "Day 1, routine and examples",
   "lrn.cal_prev": "Previous month",
   "lrn.cal_next": "Next month",
-  "lrn.row_age": "Day {day} · {stage}"
+  "lrn.row_age": "Day {day} · {stage}",
+  "gn.title": "Glucose now",
+  "gn.around": "Around now",
+  "gn.open": "Opens Glucose now"
 }
