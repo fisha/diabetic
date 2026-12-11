@@ -631,6 +631,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/users/{user_id}/weekly-emails": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin User
+         * @description The person's weekly emails (PM-828): sent or why not, opened, the links used and the answers. No health values.
+         */
+        get: operations["admin_user_admin_users__user_id__weekly_emails_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/users/{user_id}/whatsapp-number": {
         parameters: {
             query?: never;
@@ -647,6 +667,26 @@ export interface paths {
          *     the number or whose it is.
          */
         post: operations["whatsapp_number_admin_users__user_id__whatsapp_number_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/weekly-emails": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin Weeks
+         * @description Per week, all accounts: sent, opened, a link used, skipped, failed, and the look-back answers.
+         */
+        get: operations["admin_weeks_admin_weekly_emails_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4289,6 +4329,26 @@ export interface paths {
         get: operations["food_summary_nutrition_summary_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/o/{t}/use": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Use
+         * @description A link from the weekly email was used: where the app goes (a screen, or WhatsApp for the conversation).
+         */
+        post: operations["use_o__t__use_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11467,6 +11527,11 @@ export interface components {
             set_end_reminder: (72 | 24 | 5)[];
             /** Timezone */
             timezone: string;
+            /**
+             * Weekly Email
+             * @default true
+             */
+            weekly_email: boolean;
         };
         /** SettingsPatch */
         SettingsPatch: {
@@ -11501,6 +11566,8 @@ export interface components {
             set_end_reminder?: (72 | 24 | 5)[] | null;
             /** Timezone */
             timezone?: string | null;
+            /** Weekly Email */
+            weekly_email?: boolean | null;
         };
         /** SharingOut */
         SharingOut: {
@@ -12188,6 +12255,22 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** UseIn */
+        UseIn: {
+            /**
+             * Via
+             * @default web
+             * @enum {string}
+             */
+            via: "app" | "web";
+        };
+        /** UseOut */
+        UseOut: {
+            /** Path */
+            path?: string | null;
+            /** Url */
+            url?: string | null;
+        };
         /**
          * UsualMealIn
          * @description The foods as a saved meal stores them, for the whole served amount. A usual meal is the person's own, so it keeps
@@ -12581,6 +12664,74 @@ export interface components {
             days: (boolean | null)[];
             /** Last Week Kept */
             last_week_kept: boolean;
+        };
+        /** WeeklyClickOut */
+        WeeklyClickOut: {
+            /** At */
+            at?: string | null;
+            /** Link */
+            link?: string | null;
+            /** Via */
+            via?: string | null;
+        };
+        /** WeeklyEmailAdminOut */
+        WeeklyEmailAdminOut: {
+            /** Clicked At */
+            clicked_at?: string | null;
+            /** Clicks */
+            clicks: components["schemas"]["WeeklyClickOut"][];
+            /** Feedback */
+            feedback?: string | null;
+            /** Lang */
+            lang: string;
+            /** More */
+            more: string[];
+            /** Opened At */
+            opened_at?: string | null;
+            /** Opens */
+            opens: number;
+            /** Reason */
+            reason?: string | null;
+            /** Sections */
+            sections: string[];
+            /** Sent At */
+            sent_at?: string | null;
+            /** Status */
+            status: string;
+            /** Test */
+            test: boolean;
+            /** Variant */
+            variant: string;
+            /** Week */
+            week: string;
+        };
+        /** WeeklyEmailUserOut */
+        WeeklyEmailUserOut: {
+            /** Emails */
+            emails: components["schemas"]["WeeklyEmailAdminOut"][];
+            /** More */
+            more: string[];
+            /** On */
+            on: boolean;
+        };
+        /** WeeklyWeekOut */
+        WeeklyWeekOut: {
+            /** Clicked */
+            clicked: number;
+            /** Failed */
+            failed: number;
+            /** No */
+            no: number;
+            /** Opened */
+            opened: number;
+            /** Sent */
+            sent: number;
+            /** Skipped */
+            skipped: number;
+            /** Week */
+            week: string;
+            /** Yes */
+            yes: number;
         };
         /** WhatsAppOut */
         WhatsAppOut: {
@@ -14210,6 +14361,37 @@ export interface operations {
             };
         };
     };
+    admin_user_admin_users__user_id__weekly_emails_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyEmailUserOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     whatsapp_number_admin_users__user_id__whatsapp_number_post: {
         parameters: {
             query?: never;
@@ -14244,6 +14426,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_weeks_admin_weekly_emails_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyWeekOut"][];
                 };
             };
         };
@@ -21440,6 +21642,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FoodSummaryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    use_o__t__use_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                t: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UseOut"];
                 };
             };
             /** @description Validation Error */

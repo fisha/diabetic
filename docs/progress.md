@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
+the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
+measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API
+(`weekly_email.py`, `routers/weekly_email.py`, `week_recap` note, `weekly_emails` table), the app (Settings >
+Notifications switch, `o/[token]` route, universal/app links: native build) and the website (admin profile card and
+Analytics per week; privacy `2026-12-12T22:00:00Z`, which also names the pump's automatic basal, PM-820). Israel gets it
+on Saturday 21:00 local, everyone else Sunday 18:00 local. Off until `STEADY_WEEKLY_EMAIL=true`; only to people who
+accepted the new privacy version. Next: deploy API + web together, test email to Guy's own account
+(`python -m steady_api.weekly_email test <email>`), set `STEADY_GA_WEB_SECRET` and `STEADY_MIXPANEL_TOKEN` on GCP,
+then the flag. Not built yet: the parent's version for a teen.
 11 Dec 2026 (Jira PM-831, thread "Build an integrations landing page on the website"): first website landing page,
 "Works with" (`/en/works-with`, `/he/works-with`), and a reusable landing pattern in diabetic-web `src/landing/`
 (`pages.ts` registry with a per-page `indexable` flag, `seo.ts` metadata + canonical + hreflang + JSON-LD WebPage /

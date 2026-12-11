@@ -178,3 +178,7 @@ export type AdminConsentOut = S['AdminConsentOut'];
 export type AdminProofOut = S['AdminProofOut'];
 export type PasswordResetOut = S['PasswordResetOut'];
 export type TargetOut = S['TargetOut'];
+// The weekly summary email on the admin pages (PM-828).
+export type WeeklyEmailUserOut = S['WeeklyEmailUserOut'];
+export type WeeklyEmailAdminOut = S['WeeklyEmailAdminOut'];
+export type WeeklyWeekOut = S['WeeklyWeekOut'];
