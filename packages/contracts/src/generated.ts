@@ -8579,6 +8579,22 @@ export interface components {
              */
             unit: string | null;
         };
+        /**
+         * HabitsIn
+         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,
+         *     and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
+         *     follower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).
+         */
+        HabitsIn: {
+            /** Alcohol */
+            alcohol?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
+            /** Cannabis */
+            cannabis?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
+            /** Other */
+            other?: string[];
+            /** Smoking */
+            smoking?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
+        };
         /** HandoverIn */
         HandoverIn: {
             /** Keep */
@@ -9971,7 +9987,7 @@ export interface components {
              * Diabetestype
              * @enum {string}
              */
-            diabetesType: "type1" | "type2" | "prediabetes" | "other" | "notSure";
+            diabetesType: "type1" | "type2" | "prediabetes" | "other" | "notSure" | "none";
             /** Diagnosed */
             diagnosed?: string | null;
             /** Diagnosedon */
@@ -9987,6 +10003,7 @@ export interface components {
                 [key: string]: unknown;
             } | null;
             goals?: components["schemas"]["GoalsIn"] | null;
+            habits?: components["schemas"]["HabitsIn"] | null;
             /** History */
             history: {
                 [key: string]: unknown;
@@ -12662,6 +12679,8 @@ export interface components {
             in: string;
             /** Lc */
             lc?: ("en" | "he") | null;
+            /** Lr */
+            lr?: string | null;
             /** Mf */
             mf?: string | null;
             /** Mu */

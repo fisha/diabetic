@@ -8112,6 +8112,80 @@
         "title": "HabitData",
         "type": "object"
       },
+      "HabitsIn": {
+        "additionalProperties": false,
+        "description": "Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,\nand other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a\nfollower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).",
+        "properties": {
+          "alcohol": {
+            "anyOf": [
+              {
+                "enum": [
+                  "never",
+                  "past",
+                  "sometimes",
+                  "weekly",
+                  "daily",
+                  "preferNot"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alcohol"
+          },
+          "cannabis": {
+            "anyOf": [
+              {
+                "enum": [
+                  "never",
+                  "past",
+                  "sometimes",
+                  "weekly",
+                  "daily",
+                  "preferNot"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cannabis"
+          },
+          "other": {
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Other",
+            "type": "array"
+          },
+          "smoking": {
+            "anyOf": [
+              {
+                "enum": [
+                  "never",
+                  "past",
+                  "sometimes",
+                  "weekly",
+                  "daily",
+                  "preferNot"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Smoking"
+          }
+        },
+        "title": "HabitsIn",
+        "type": "object"
+      },
       "HandoverIn": {
         "additionalProperties": false,
         "properties": {
@@ -10147,7 +10221,6 @@
         "type": "object"
       },
       "LiveActivityIn": {
-        "additionalProperties": false,
         "properties": {
           "band": {
             "anyOf": [
@@ -11993,7 +12066,8 @@
               "type2",
               "prediabetes",
               "other",
-              "notSure"
+              "notSure",
+              "none"
             ],
             "title": "Diabetestype",
             "type": "string"
@@ -12063,6 +12137,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/GoalsIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "habits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HabitsIn"
               },
               {
                 "type": "null"
@@ -12708,7 +12792,6 @@
         "type": "object"
       },
       "PartIn": {
-        "additionalProperties": false,
         "description": "A three-hour part of the day as the card shows it, in ms since 1970.",
         "properties": {
           "from": {
@@ -19409,7 +19492,6 @@
         "type": "object"
       },
       "WordsIn": {
-        "additionalProperties": false,
         "description": "The card's words in the app's language: range labels, \"not live \u00b7 {t}\" and \"not current\".",
         "properties": {
           "above": {
@@ -19494,6 +19576,18 @@
               }
             ],
             "title": "Lc"
+          },
+          "lr": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lr"
           },
           "mf": {
             "anyOf": [
