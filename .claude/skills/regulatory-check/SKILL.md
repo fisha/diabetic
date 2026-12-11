@@ -70,6 +70,31 @@ diagnose, give dosing advice or provide treatment.
   safety filter stays on every reply; never in a follower's conversation; nothing calculated from these values. Any
   widening fails.
 
+- Lifestyle recommendations approved by Guy (11 Dec 2026, PM-836, thread "Make the mentor a nurse and dietitian";
+  lawyer review PM-838): the mentor (app text, voice, WhatsApp, pushes) and its notes may actively
+  recommend food types to add or swap, kinds of exercise and daily habits, with the knowledge of a certified diabetes
+  nurse and a registered dietitian, whenever it helps the person's health, longevity and diabetes balance. This is
+  general wellness advice (healthy eating and activity), not treatment. Guy's regulatory table (11 Dec 2026, green
+  and yellow rows only) sets the scope: allowed are food recognition from a photo, calorie and nutrient calculation,
+  general healthy-eating advice, recipes by personal preference, a menu by weight and goals (adults who ask; the care
+  team's targets come first) and showing links between food and CGM data as look-backs. Check that it stays this narrow:
+  - **Fail (orange and red rows, excluded):** a personal food recommendation drawn from the person's glucose responses
+    (a look-back may show how a meal went, never "eat X because it went better"); a nutrition recommendation drawn from
+    their lab results; real-time hypoglycaemia treatment beyond the existing 15 g rule (PM-205); any medicine, insulin
+    or supplement dose, or carbs to match a dose.
+  - **Fail:** food or activity told in answer to a reading right now beyond the existing walk-and-water line; a promise
+    of what a food or habit will do to the person's glucose or A1c; the app or mentor called a nurse, dietitian or
+    licensed professional ("certified", "registered", "your dietitian") in any language; the app UI suggesting or
+    grading a nutrition target (Settings targets stay typed by the person, PM-506).
+  - **Fail for minors, pregnancy or a mentioned eating disorder:** calorie amounts, weight-loss menus or dieting talk
+    (kcal, sugar and sodium stay hidden from teens, all nutrients from children).
+  - **At risk:** a detailed individual meal plan (medical nutrition therapy, which some US states license); a big diet
+    change (very low carb, fasting) without "plan it with your care team first".
+  - **Pass:** "add lentils or chickpeas a few times a week", "water instead of the cola", "strength training twice a
+    week, the ADA suggests", "an earlier dinner", "a daily foot check", each with its general reason and source.
+  - The shared view is `steady_api/brain/food_quality.py` (food groups from their own meals, never a grade); its
+    cut-offs pick ideas from food habits only, never from a glucose value, and are never shown.
+
 ### 2. Alerts and notifications (fail if broken)
 
 - No real-time high/low alarm that competes with the sensor's or pump's own alarms: no sound, no time-sensitive or
@@ -116,7 +141,8 @@ diagnose, give dosing advice or provide treatment.
 - Prefer: "reduce daily friction", "organise your routine", "notice patterns in your own data", "less to carry".
 - Insights say they are patterns in the person's records, not causes and not treatment advice.
 - Goals and onboarding options describe understanding, not outcomes ("Understand my lows", not "Fewer lows").
-- The companion is a routine and reflection companion, not a mentor for treatment success.
+- The companion is a routine and reflection companion, not a mentor for treatment success. Its lifestyle
+  recommendations (PM-836, rule 1) are not described in copy as care by a nurse or dietitian.
 - The "not a medical device" notice stays visible: website footer, onboarding, Settings/FAQ, terms.
 - Check both app languages (en, he), not only English. Arabic and Russian left the app on 17 Nov 2026 (PM-194).
 

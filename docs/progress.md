@@ -8,6 +8,39 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
+option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
+`watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own
+Keychain key (Now + Today pages, wrist-down hides the value, offline line), new Wear OS module `wear/` (Now/Today, Tile,
+complications; signs with the phone app's key), the phone pairs via `hasWatch`/`sendKey`/`needsKey`. Wear OS checked on
+the Mac simulator; Apple Watch screens not yet (waits for Guy's Allow on the Mac's simulator-control prompt). Native:
+needs the combined local build (iOS + APK + Wear APK). Next: SW-2/3 Settings list and switch, SW-4 WidgetKit push.
+
+11 Dec 2026 (Jira PM-836, lawyer PM-838, thread "Make the mentor a nurse and dietitian"): Guy asked the mentor to act
+as a certified nurse and dietitian and recommend food types, exercise and daily habits, never medication or insulin.
+Scope set by Guy's regulatory table (green and yellow rows: general healthy eating, recipes, menus by weight and goals
+for adults, food-CGM look-backs; not recommendations from glucose responses or lab results). Built in the API (api #423:
+`brain/food_quality.py` shared food and activity view, tool `my_food_and_activity`, prompt rules, 9 guidance cards,
+critic, judge rubric 2026.12.11a, morning note, safety filter for "ratio on the plate"); regulatory-check skill rule and
+7 eval cases here. Eval set not run for it. Next: deploy API; the weekly email can reuse `food_quality.view`.
+11 Dec 2026 (Jira PM-837, thread "Update all emails to the new logo and design"): Guy asked every email to carry the
+new logo and design language. `mail_layout.py` (every API email) now uses the weekly summary's Sundial look: sky header,
+new logo on the left in both languages, warm page, white cards; words unchanged. Fonts are served by the API
+(`/email/font-*.ttf`) instead of Google Fonts in every email, the weekly one included. `/email/logo.png` serves the
+new logo for emails already sent. Guy approved the preview gallery (https://claude.ai/artifact/EU5dL6AiN2VWK2bts9VkJ2);
+API #422/#424 merged. Test copies: `python -m steady_api.mail_samples <email>`. Next: deploy API, send Guy test copies.
+11 Dec 2026 (Jira PM-835, thread "Remind before reservoir or sensor runs out"): Guy asked the mentor to make sure the
+person noticed a pump reservoir under 30 U or a sensor ending within 5 hours, especially before the night or a whole
+day, and to help plan the change. Built in the API (`brain/change_ahead.py`, worker step `change_ahead`, push kind
+`change_ahead` on the app or the WhatsApp check-in template): CareLink units, Tandem/CareLink low-insulin alert,
+`sensor_end.ends` for the sensor; evening widens to "ends before morning", morning to "ends before tonight"; once plus
+one before-night/before-day follow-up, never after a reply or a change; a logistics kind outside the 3-a-day budget;
+learns the person's usual change time and keeps per-notice outcomes for the mentor. Also (Guy's screenshot): the
+WhatsApp "sensor ending" and "connection lost" notices now carry their details in one content message (api #421).
+11 Dec 2026 (Jira PM-839, lawyer PM-840, thread "Add AI disclaimer to terms of use"): Guy's AI disclaimer clause added
+to the Terms of Use (en verbatim, he translation), section "Your acknowledgement and waiver of claims"; terms version
+`2026-12-12T22:00:00Z`, the same as the pending privacy version, so one re-accept screen. Web #187, API #420. Next:
+deploy API + web together with the weekly email privacy version.
 11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
 the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
 measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API
