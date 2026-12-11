@@ -40293,5 +40293,341 @@
       "translation"
     ],
     "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "web.ww_nav": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_title": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_desc": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_pic": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_w_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_w_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_r_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_r_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_h_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_h_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_d_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_d_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_list": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_dots_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_dots_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_pv": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_faq_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_q6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_a6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_more": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_crumb": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.lp_crumbs": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Landing pages breadcrumb label (PM-831)."
+  },
+  "web.ww_img_phone": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_img_aw": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_img_wear": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_cap": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_soon_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_soon_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s1_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s2_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s3_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s4_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
   }
 }

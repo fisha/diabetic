@@ -18,6 +18,16 @@ on Saturday 21:00 local, everyone else Sunday 18:00 local. Off until `STEADY_WEE
 accepted the new privacy version. Next: deploy API + web together, test email to Guy's own account
 (`python -m steady_api.weekly_email test <email>`), set `STEADY_GA_WEB_SECRET` and `STEADY_MIXPANEL_TOKEN` on GCP,
 then the flag. Not built yet: the parent's version for a teen.
+11 Dec 2026 (Jira PM-831, thread "Build an integrations landing page on the website"): first website landing page,
+"Works with" (`/en/works-with`, `/he/works-with`), and a reusable landing pattern in diabetic-web `src/landing/`
+(`pages.ts` registry with a per-page `indexable` flag, `seo.ts` metadata + canonical + hreflang + JSON-LD WebPage /
+BreadcrumbList / FAQPage from the visible strings, `Landing.tsx` frame with breadcrumb, FAQ and waiting list). Content:
+Apple Watch and Wear OS (watch pictures from the approved watch design, "Example data"), fitness trackers through Apple
+Health / Health Connect, the two health stores with their icons, MiniMed, Tandem, Dexcom, FreeStyle Libre; links in the
+top nav, footer and the home devices card. Guy: no Oura, no "coming soon" labels, site stays noindex (card, 17:15Z).
+Also fixed footer column titles that showed at 44px on the home page. Note: web PR #75 (PM-462 SEO readiness) was never
+merged. Next: when Guy opens indexing, flip `indexable`, add sitemap + llms.txt, drop the site-wide noindex for opened
+pages only (/get and /install never).
 
 11 Dec 2026 (Jira PM-827, thread "Fix choppy voice mentor since GCP move"): Guy heard the voice mentor choppy again
 since the Google Cloud cutover. Cause: the direct WebRTC path (phone <-> OpenAI) is switched on only by
