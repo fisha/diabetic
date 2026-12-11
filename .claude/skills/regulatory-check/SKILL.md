@@ -44,13 +44,6 @@ diagnose, give dosing advice or provide treatment.
 - No instruction triggered by a glucose value ("you are at X, do Y"). Prompting reflection is fine ("Do you know what
   happened? Checking the carb count is a good start"), and so is referring to the person's own care plan.
 - Logging what the person says they already took is fine, with their confirmation. Never from a question.
-- Lifestyle advice is allowed (Guy, 11 Dec 2026, cmsg_018HsXCkCexGeurDmNqMhAV4Mb5iMj3CGZ1NztGCgSmjFo and
-  cmsg_018HsXCkCexGeurDmNqMhAV4TQyS1v4M1nECn82jg6JuU4): the mentor, insights and the weekly email may recommend kinds of
-  food, what to add to the menu toward the person's own goals, kinds of exercise and daily habits, as a certified nurse
-  and dietitian would. Pass when it is about kinds of food, activity or habits; fail when it names a dose or amount of
-  insulin or medication, a carb amount to eat for a dose, a change to a ratio or pump setting, or anything worded to
-  change insulin (for example "eat X carbs before your bolus", "skip insulin if you walk"). Under 18: no dieting,
-  weight or calorie advice (food types stay fine). The shared food reading is `steady_api/brain/food_mix.py` (PM-834).
 - Exception approved by Guy (28 Nov 2026, PM-654, decision card in thread "Learn missed carbs from post-meal
   glucose"; lawyer review PM-655): the meal glucose carb check (`steady_api/brain/meal_glucose_carbs.py`). It reads the
   person's own carb ratio and correction factor (Tandem settings or as typed) with their logged insulin and the glucose
