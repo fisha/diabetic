@@ -18,6 +18,13 @@ before the slow reads; httpx/httpcore held at WARNING in every process, so vendo
 the logs. Checks: API Tandem/CGM/Glooko/CareLink/worker/log tests 120 pass, full API suite run. Next: deploy the API
 (worker) with `stedio-gcp`, then confirm in the logs that a third renewal within an hour is made.
 
+11 Dec 2026 (Jira PM-820, lawyer PM-821, thread "Remove Fly and model names from privacy policy"): Guy asked to drop
+Fly.io from the privacy policy and not to name AI models. Privacy version `2026-12-11T22:00:00Z` (en and he; web #181,
+API #403) removes the Fly.io processor line and the frozen-copy paragraph; Guy confirmed the Fly stedio data is already
+deleted. No user-facing text names an AI model or version: AI providers are named by company and purpose only (OpenAI
+as the "external AI engine", PM-149); keep it that way. Checks: web `test/legal.test.ts` 4/4, API `tests/test_legal.py`
+6 passed 1 skipped. Next: deploy API + web together via stedio-gcp.
+
 10 Dec 2026 (Jira PM-802, lawyer PM-803, thread "Add lifestyle habits to diabetes profile"): Guy asked for habits such as
 smoking, alcohol, marijuana and other in Settings > Diabetes profile, fed into the whole learning loop and the mentor.
 Built: app `HabitsStep` (optional; smoking or vaping, alcohol, cannabis: never / in the past / sometimes / every week /

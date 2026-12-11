@@ -39705,5 +39705,125 @@
       "translation"
     ],
     "note": "Dial: the word across the inner end of the now hand, so hand and word form a T (Guy, 10 Dec 2026, PM-800). Keep it one short word."
+  },
+  "lrn.age_l": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "After week one: under the account's age in days, the big number (PM-822)."
+  },
+  "lrn.age_since": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Under the age: the date of day 1, with the year."
+  },
+  "lrn.knows": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Section heading after week one: first impressions and examples the server counted."
+  },
+  "lrn.knows@v": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
+  },
+  "lrn.k_first": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Under a meal time: the day it first became a first impression."
+  },
+  "lrn.k_examples": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Row: the examples the order of insights learns from."
+  },
+  "lrn.k_examples_s": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.k_examples_s@v": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
+  },
+  "lrn.k_none": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.tot": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Heading over the four totals."
+  },
+  "lrn.tot_entries": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.tot_readings": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.tot_meals": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.tot_insulin": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ]
+  },
+  "lrn.how_s": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Row under How days are counted; opens the explanation."
+  },
+  "lrn.cal_prev": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Day by day calendar arrow (screen reader)."
+  },
+  "lrn.cal_next": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Day by day calendar arrow (screen reader)."
+  },
+  "lrn.row_age": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Overview row Learning your patterns, after week one."
   }
 }
