@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-818, thread "Fix Tandem sync failing after deploy"): Tandem sync failed for 15-30 minutes several
+times a day ("sign-in again held back"). Production logs (via the Mac thread, names and counts only) showed it was not
+the 10:28Z worker restart: Tandem Source EU gives a ~30-minute token and no refresh token, so the API signs in every ~26
+minutes, and the 2-per-hour loop guard held back every third renewal in an hour. Fixed in diabetic-api #402: planned
+renewals (session reached its own end) are kept apart from sign-ins after a refusal (still 2 an hour); no renewal
+within 10 minutes of the last sign-in, at most 4 sign-ins of any kind per link per hour; a new session is committed
+before the slow reads; httpx/httpcore held at WARNING in every process, so vendor URLs with pump ids no longer reach
+the logs. Checks: API Tandem/CGM/Glooko/CareLink/worker/log tests 120 pass, full API suite run. Next: deploy the API
+(worker) with `stedio-gcp`, then confirm in the logs that a third renewal within an hour is made.
+
 10 Dec 2026 (Jira PM-802, lawyer PM-803, thread "Add lifestyle habits to diabetes profile"): Guy asked for habits such as
 smoking, alcohol, marijuana and other in Settings > Diabetes profile, fed into the whole learning loop and the mentor.
 Built: app `HabitsStep` (optional; smoking or vaping, alcohol, cannabis: never / in the past / sometimes / every week /
