@@ -8,6 +8,10 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-839, lawyer PM-840, thread "Add AI disclaimer to terms of use"): Guy's AI disclaimer clause added
+to the Terms of Use (en verbatim, he translation), section "Your acknowledgement and waiver of claims"; terms version
+`2026-12-12T22:00:00Z`, the same as the pending privacy version, so one re-accept screen. Web #187, API #420. Next:
+deploy API + web together with the weekly email privacy version.
 11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
 the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
 measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API

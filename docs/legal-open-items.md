@@ -274,3 +274,8 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   legitimate interest, kept 12 months, admin-visible, in the export; GA counts with no id, Mixpanel only under an
   opted-in usage id), Resend's purpose list, and the pump's automatic basal under insulin (PM-820). Lawyer to confirm
   default-on and the open image (GDPR/ePrivacy, Israeli law, CAN-SPAM, Israeli Communications Law 30A).
+- 11 Dec 2026 (Guy, PM-839, lawyer PM-840): terms `2026-12-12T22:00:00Z` (en and he) add Guy's AI disclaimer as its own
+  paragraph in "Your acknowledgement and waiver of claims" ("I understand that Stedio uses artificial intelligence and
+  may provide inaccurate or incomplete information..."; English verbatim, Hebrew translation). Same version as the
+  privacy policy above, so one re-accept screen. Lawyer to confirm the first-person clickwrap wording, that "verifying
+  recommendations ... before making treatment decisions" does not suggest treatment recommendations, and the Hebrew.
