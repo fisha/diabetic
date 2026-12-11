@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-836, lawyer PM-838, thread "Make the mentor a nurse and dietitian"): Guy asked the mentor to act
+as a certified nurse and dietitian and recommend food types, exercise and daily habits, never medication or insulin.
+Scope set by Guy's regulatory table (green and yellow rows: general healthy eating, recipes, menus by weight and goals
+for adults, food-CGM look-backs; not recommendations from glucose responses or lab results). Built in the API (api #423:
+`brain/food_quality.py` shared food and activity view, tool `my_food_and_activity`, prompt rules, 9 guidance cards,
+critic, judge rubric 2026.12.11a, morning note, safety filter for "ratio on the plate"); regulatory-check skill rule and
+7 eval cases here. Eval set not run for it. Next: deploy API; the weekly email can reuse `food_quality.view`.
 11 Dec 2026 (Jira PM-835, thread "Remind before reservoir or sensor runs out"): Guy asked the mentor to make sure the
 person noticed a pump reservoir under 30 U or a sensor ending within 5 hours, especially before the night or a whole
 day, and to help plan the change. Built in the API (`brain/change_ahead.py`, worker step `change_ahead`, push kind
