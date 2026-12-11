@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-827, thread "Fix choppy voice mentor since GCP move"): Guy heard the voice mentor choppy again
+since the Google Cloud cutover. Cause: the direct WebRTC path (phone <-> OpenAI) is switched on only by
+`STEADY_LIVE_RTC_ENABLED=true`, a Fly secret that `scripts/gcp/stedio-gcp` never carried over, so `GET /voice` said
+`rtc: false` and every call went through the server relay in us-east1. `STEADY_LIVE_VOICES` (Hebrew Israeli voices) and
+other Fly-only settings were dropped the same way. Fixed in the deploy script: the switch is in `api_env`, the Fly-era
+optional settings are `OPTIONAL_SECRETS` (wired when present), and `stedio-gcp secret-set NAME` stores one. Next: API
+deploy, check `GET /voice` reports `rtc`, recover or remake the Hebrew voice ids, and Guy sets `STEADY_LIVE_VOICES`.
+
 11 Dec 2026 (Jira epic PM-807, thread "Plan ML use cases from Yoni's review"): built the six use cases from Yoni's
 review of the synthetic dataset, all hidden or mentor-context only (diabetic-api #406). PM-813 stores the pump's
 automatic basal (`pump_basal`, CareLink micro-boluses and Tandem commanded rate; export + cascade delete) and the

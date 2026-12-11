@@ -10,6 +10,8 @@
 #                             database and login; the connection string goes straight into Secret Manager
 #   stedio-gcp secrets [--from-fly]   Add API secrets missing in Secret Manager (never overwrites one): production
 #                             values read from the running Fly API with --from-fly, else from services/api/.env
+#   stedio-gcp secret-set NAME   Store one API secret (an optional one such as STEADY_LIVE_VOICES too) as its newest
+#                             version, typed without echo or piped on stdin; never printed. Takes effect at deploy-api
 #   stedio-gcp deploy-api [--trial]   Build the API image, back up the database, run migrations (job), then deploy the
 #                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
@@ -80,6 +82,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     "STEADY_R2_BUCKET=stedio-meals"
     "STEADY_CARELINK_SETTINGS_REPORT=true"
     "STEADY_GLOOKO_ENABLED=true"
+    # The voice mentor over the phone's own WebRTC connection to OpenAI (/voice/live/rtc): audio never passes through
+    # our server. On Fly this was a secret and it was not carried over, so from the 9 Dec 2026 cutover every call went
+    # phone -> Cloudflare -> us-east1 -> OpenAI through the relay and sounded choppy (PM-827). Rollback: 'false'.
+    "STEADY_LIVE_RTC_ENABLED=true"
     "STEADY_EXPORTS_BUCKET=$EXPORTS_BUCKET"
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"
@@ -101,9 +107,18 @@ API_SECRETS=(STEADY_DATABASE_URL STEADY_JWT_SECRET STEADY_SEALING_KEY STEADY_OPE
   STEADY_WHATSAPP_APP_SECRET STEADY_WHATSAPP_VERIFY_TOKEN STEADY_WHATSAPP_PHONE_NUMBER_ID STEADY_WHATSAPP_BUSINESS_ACCOUNT_ID
   STEADY_WHATSAPP_NUMBER STEADY_WHATSAPP_ENABLED STEADY_JIRA_EMAIL STEADY_JIRA_API_TOKEN STEADY_ML_SUBJECT_KEY)
 
+# Settings that were Fly secrets and are wired only once someone adds them to Secret Manager (Guy, in Terminal:
+# `stedio-gcp secret-set NAME`, then `stedio-gcp deploy-api`). Never read from the
+# Mac's .env (development values: its voice ids belong to another OpenAI project). Every deploy replaces all of the
+# service's variables and secrets, so a value set by hand in the console is lost; it must be in one of these lists.
+#   STEADY_LIVE_VOICES: the Hebrew Israeli voices, JSON {"he:marin":"voice_...","he:cedar":"voice_...","he":...}; ids
+#     belong to the OpenAI project of STEADY_OPENAI_API_KEY (`python -m steady_api.ai.voice_design`, PM-516).
+OPTIONAL_SECRETS=(STEADY_LIVE_VOICES STEADY_MIXPANEL_TOKEN STEADY_GA_APP_SECRET STEADY_GA_WEB_SECRET STEADY_OPENAI_PRICES
+  STEADY_EXPO_TOKEN STEADY_APP_ANDROID_LATEST_BUILD)
+
 secret_flags() { # only the secrets that exist, each as NAME=NAME:latest
   local s out=()
-  for s in "${API_SECRETS[@]}"; do has_secret "$s" && out+=("$s=$s:latest"); done
+  for s in "${API_SECRETS[@]}" "${OPTIONAL_SECRETS[@]}"; do has_secret "$s" && out+=("$s=$s:latest"); done
   local IFS=','; printf '%s' "${out[*]}"
 }
 
@@ -282,9 +297,10 @@ ensure_apns_b64() { # STEADY_APNS_KEY_P8_B64 from STEADY_APNS_KEY_P8, straight f
   echo "ADDED  STEADY_APNS_KEY_P8_B64 (the APNs key for the worker, which cannot mount secret files)"
 }
 
-grant_secrets() { # each service reads only its own secrets
-  local name a
-  for name in "${API_SECRETS[@]}" STEADY_APNS_KEY_P8 STEADY_APNS_KEY_P8_B64; do
+grant_secrets() { # [names...] (default: every API secret): each service reads only its own secrets
+  local name a names=("$@")
+  [ ${#names[@]} -gt 0 ] || names=("${API_SECRETS[@]}" "${OPTIONAL_SECRETS[@]}" STEADY_APNS_KEY_P8 STEADY_APNS_KEY_P8_B64)
+  for name in "${names[@]}"; do
     has_secret "$name" || continue
     for a in sa-api sa-worker sa-jobs; do
       g secrets add-iam-policy-binding "$name" --member "serviceAccount:$(sa $a)" --role roles/secretmanager.secretAccessor >/dev/null
@@ -353,9 +369,21 @@ cmd_backup() {
   g sql export sql "$SQL" "gs://$BACKUPS_BUCKET/dumps/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" --database steady --offload
 }
 
+cmd_secret_set() { # <name>: stdin (or a prompt without echo) becomes the secret's newest version
+  local name="${1:-}" value known="" s
+  for s in "${API_SECRETS[@]}" "${OPTIONAL_SECRETS[@]}"; do [ "$s" = "$name" ] && known=1; done
+  [ -n "$known" ] || die "usage: stedio-gcp secret-set NAME (one of API_SECRETS or OPTIONAL_SECRETS)"
+  if [ -t 0 ]; then read -rs -p "$name: " value; echo; else value="$(cat)"; fi
+  [ -n "$value" ] || die "empty value, nothing stored"
+  printf '%s' "$value" | put_secret "$name"
+  grant_secrets "$name"
+  say "$name stored (newest version). It reaches the API at the next: stedio-gcp deploy-api"
+}
+
 cmd_deploy_api() {
   local trial=""; [ "${1:-}" = --trial ] && trial=1
   build_api
+  grant_secrets "${OPTIONAL_SECRETS[@]}"  # one added by hand since the last deploy is readable before it is wired
   g sql backups create --instance "$SQL" --description "before deploy $IMAGE" >/dev/null
   say "migrations (job $MIGRATE)"
   run_common migrate
@@ -727,6 +755,7 @@ case "${1:-help}" in
   budget) shift; cmd_budget "$@" ;;
   db) cmd_db ;;
   secrets) if [ "${2:-}" = --from-fly ]; then cmd_secrets_from_fly; else cmd_secrets; fi ;;
+  secret-set) shift; cmd_secret_set "$@" ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
   research-setup) cmd_research_setup ;;
