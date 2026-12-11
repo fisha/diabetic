@@ -13,8 +13,8 @@ since the Google Cloud cutover. Cause: the direct WebRTC path (phone <-> OpenAI)
 `STEADY_LIVE_RTC_ENABLED=true`, a Fly secret that `scripts/gcp/stedio-gcp` never carried over, so `GET /voice` said
 `rtc: false` and every call went through the server relay in us-east1. `STEADY_LIVE_VOICES` (Hebrew Israeli voices) and
 other Fly-only settings were dropped the same way. Fixed in the deploy script: the switch is in `api_env`, the Fly-era
-optional settings are `OPTIONAL_SECRETS` (wired when present), and `stedio-gcp secret-set NAME` stores one. Next: API
-deploy, check `GET /voice` reports `rtc`, recover or remake the Hebrew voice ids, and Guy sets `STEADY_LIVE_VOICES`.
+optional settings are `OPTIONAL_SECRETS` (wired when present), and `stedio-gcp secret-set NAME` stores one. Done: Guy set
+`STEADY_LIVE_VOICES`, API deployed, his Hebrew call (16:32Z) ran on direct WebRTC and sounded right.
 
 11 Dec 2026 (Jira PM-826, thread "Add \"no diabetes\" option to the app"): Guy approved an "I don't have diabetes"
 answer on the diabetes-type question, for people who come for health and nutrition only (the website says Stedio fits
