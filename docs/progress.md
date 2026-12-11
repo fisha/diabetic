@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
+option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
+`watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own
+Keychain key (Now + Today pages, wrist-down hides the value, offline line), new Wear OS module `wear/` (Now/Today, Tile,
+complications; signs with the phone app's key), the phone pairs via `hasWatch`/`sendKey`/`needsKey`. Wear OS checked on
+the Mac simulator; Apple Watch screens not yet (waits for Guy's Allow on the Mac's simulator-control prompt). Native:
+needs the combined local build (iOS + APK + Wear APK). Next: SW-2/3 Settings list and switch, SW-4 WidgetKit push.
+
 11 Dec 2026 (Jira PM-836, lawyer PM-838, thread "Make the mentor a nurse and dietitian"): Guy asked the mentor to act
 as a certified nurse and dietitian and recommend food types, exercise and daily habits, never medication or insulin.
 Scope set by Guy's regulatory table (green and yellow rows: general healthy eating, recipes, menus by weight and goals
