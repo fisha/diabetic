@@ -38,7 +38,7 @@ states).
 **Numerals.**
 - Karantina regular is used ONLY on the dial centre, the four islands, and numbers of 44 pt or more.
 - Every other number is Barlow Condensed 500 with tabular figures.
-- Text is Heebo.
+- Text is Heebo. On iPhone, a text with no Hebrew letters uses the system font (San Francisco) at the same weight; any text with Hebrew stays Heebo; Android is Heebo everywhere (Guy, 11 Dec 2026). Numbers keep Karantina and Barlow Condensed.
 
 **Our green.** One brand green: day `#0B7A75`, night `#14958D`. It is used for primary buttons, the + button, the
 walk arc, the "now" marker and the active tab dot.
@@ -54,7 +54,7 @@ These are the "Claude default" signatures Guy rejected (6 Dec). If a screen star
 - muted teal as a theme colour
 - pill-shaped buttons (buttons and fields have a 14 radius; chips and badges 7)
 - eyebrow tags over two-tone headlines
-- Inter or system-only type
+- Inter as the text face, or the system font for Hebrew or for numbers
 - cream plus serif plus clay
 
 Also never:
