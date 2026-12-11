@@ -40174,5 +40174,103 @@
       "translation"
     ],
     "note": "Landing pages breadcrumb label (PM-831)."
+  },
+  "web.ww_img_phone": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_img_aw": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_img_wear": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_cap": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_soon_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_soon_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s1_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s2_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s3_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.ww_s4_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
   }
 }

@@ -6054,5 +6054,19 @@
   "web.ww_a6": "No. Stedio works fine without a device too: talk to your mentor, snap a meal or tell it how your day went.",
   "web.ww_more": "See everything Stedio works with",
   "web.ww_crumb": "Home",
-  "web.lp_crumbs": "Breadcrumb"
+  "web.lp_crumbs": "Breadcrumb",
+  "web.ww_img_phone": "The Stedio app on a phone: a typical day on the 24-hour dial",
+  "web.ww_img_aw": "Stedio on Apple Watch: the latest reading on the 24-hour dial",
+  "web.ww_img_wear": "Stedio on a Wear OS watch: the latest reading on the 24-hour dial",
+  "web.ww_cap": "Watch screens show the Stedio watch app that is coming soon. Example data.",
+  "web.ww_soon_h": "Coming to your wrist",
+  "web.ww_soon_b": "Ask your mentor, answer what it noticed and log in two taps, on Apple Watch and Wear OS.",
+  "web.ww_s1": "Ask your mentor",
+  "web.ww_s2": "Answer what it noticed",
+  "web.ww_s3": "Log in two taps",
+  "web.ww_s4": "On Wear OS too",
+  "web.ww_s1_alt": "Apple Watch: asking the mentor how the night was, and its short answer",
+  "web.ww_s2_alt": "Apple Watch: the mentor shares something it noticed, with a button to say it fits",
+  "web.ww_s3_alt": "Apple Watch: log a meal, water, a walk or how you feel",
+  "web.ww_s4_alt": "Wear OS watch: something the mentor noticed, with buttons to answer"
 }
