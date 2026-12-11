@@ -23,7 +23,11 @@ Fly.io from the privacy policy and not to name AI models. Privacy version `2026-
 API #403) removes the Fly.io processor line and the frozen-copy paragraph; Guy confirmed the Fly stedio data is already
 deleted. No user-facing text names an AI model or version: AI providers are named by company and purpose only (OpenAI
 as the "external AI engine", PM-149); keep it that way. Checks: web `test/legal.test.ts` 4/4, API `tests/test_legal.py`
-6 passed 1 skipped. Next: deploy API + web together via stedio-gcp.
+6 passed 1 skipped. Same day Guy asked to name each provider once, by company and purpose, without product names or
+architecture: version `2026-12-11T23:00:00Z` (web #182, API #405) folds Cloudflare R2 into the Cloudflare entry (meal
+photos stored in Europe), drops the us-east1 region, "WhatsApp Cloud API", "Jira Service Management", the push service
+name and the OpenAI request-storage setting, also in the cookie list, cookie policy and accessibility statement. Next:
+deploy API + web together via stedio-gcp.
 
 10 Dec 2026 (Jira PM-802, lawyer PM-803, thread "Add lifestyle habits to diabetes profile"): Guy asked for habits such as
 smoking, alcohol, marijuana and other in Settings > Diabetes profile, fed into the whole learning loop and the mentor.

@@ -266,3 +266,6 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   after Guy confirmed its copy was deleted. AI processors stay named by company and purpose only, never by model or
   version (Guy: do not expose internals). Open for the lawyer: whether any note on the former EU hosting is still
   needed, and that company-level naming meets GDPR Art. 13/14, CCPA/MHMDA and App Review 5.1.2(i).
+  Then `2026-12-11T23:00:00Z`: one entry per provider by company and purpose (Cloudflare covers network and meal photo
+  storage in Europe; Google Cloud "United States" without region; no product names such as R2, WhatsApp Cloud API or
+  Jira Service Management). Lawyer to confirm the country-level location is enough.
