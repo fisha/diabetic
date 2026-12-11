@@ -34,7 +34,8 @@ Guy's rule (16 Nov 2026): every piece of development is checked against this ski
 ### Processors and transfers
 - A new outside service that receives user data (AI model, email, push, hosting, analytics) is a processor: add it to
   the privacy policy and `docs/legal-open-items.md` (DPA and transfer mechanism to confirm).
-- Name processors by company and purpose, never by AI model or version (Guy, 11 Dec 2026, PM-820).
+- Name each processor once, by company, purpose, data categories, country and retention: never an AI model, version,
+  product name (R2, Cloud API, Jira Service Management) or region/architecture detail (Guy, 11 Dec 2026, PM-820).
 - Send the minimum. OpenAI calls use `store=false`. Never send a person's email or name to a provider unless the
   feature needs it.
 - Production data and all user data live on Google Cloud (project Stedio, region us-east1) since 9 Dec 2026 (Fly.io
