@@ -9264,19 +9264,6 @@
       "translation"
     ]
   },
-  "now.alert_b": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.alert_b@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
-  },
   "now.checkin_t": {
     "board": "Companion",
     "review": [

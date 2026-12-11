@@ -1038,8 +1038,6 @@
   "meal.weighed": "שקלתי",
   "meal.what": "מה אכלתם?",
   "meal.what_ph": "לדוגמה: שתי פרוסות טוסט עם חמאה ובננה",
-  "now.alert_b": "מהמכשיר שלך ב-{time}",
-  "now.alert_b@v": "מהמכשיר של {person} ב-{time}",
   "now.checkin_t": "שאלה מהמנטור · {time}",
   "now.high_t": "מעל הטווח שלך עכשיו",
   "now.high_t@v": "מעל הטווח של {person} עכשיו",
