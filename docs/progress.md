@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira PM-837, thread "Update all emails to the new logo and design"): Guy asked every email to carry the
+new logo and design language. `mail_layout.py` (every API email) now uses the weekly summary's Sundial look: sky header,
+new logo on the left in both languages, warm page, white cards; words unchanged. Fonts are served by the API
+(`/email/font-*.ttf`) instead of Google Fonts in every email, the weekly one included. `/email/logo.png` serves the
+new logo for emails already sent. Guy approved the preview gallery (https://claude.ai/artifact/EU5dL6AiN2VWK2bts9VkJ2);
+API #422/#424 merged. Test copies: `python -m steady_api.mail_samples <email>`. Next: deploy API, send Guy test copies.
 11 Dec 2026 (Jira PM-835, thread "Remind before reservoir or sensor runs out"): Guy asked the mentor to make sure the
 person noticed a pump reservoir under 30 U or a sensor ending within 5 hours, especially before the night or a whole
 day, and to help plan the change. Built in the API (`brain/change_ahead.py`, worker step `change_ahead`, push kind
