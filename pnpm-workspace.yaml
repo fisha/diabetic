@@ -6,3 +6,4 @@ nodeLinker: hoisted
 
 patchedDependencies:
   expo-live-activity@0.4.2: patches/expo-live-activity@0.4.2.patch
+  expo-modules-autolinking@58.0.17: patches/expo-modules-autolinking@58.0.17.patch
