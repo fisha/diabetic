@@ -16,6 +16,10 @@ day, and to help plan the change. Built in the API (`brain/change_ahead.py`, wor
 one before-night/before-day follow-up, never after a reply or a change; a logistics kind outside the 3-a-day budget;
 learns the person's usual change time and keeps per-notice outcomes for the mentor. Also (Guy's screenshot): the
 WhatsApp "sensor ending" and "connection lost" notices now carry their details in one content message (api #421).
+11 Dec 2026 (Jira PM-839, lawyer PM-840, thread "Add AI disclaimer to terms of use"): Guy's AI disclaimer clause added
+to the Terms of Use (en verbatim, he translation), section "Your acknowledgement and waiver of claims"; terms version
+`2026-12-12T22:00:00Z`, the same as the pending privacy version, so one re-accept screen. Web #187, API #420. Next:
+deploy API + web together with the weekly email privacy version.
 11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
 the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
 measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API
