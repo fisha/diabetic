@@ -28,7 +28,7 @@
 #   stedio-gcp testset OUT.zip   One-off de-identified test set for the outside ML reviewer (PM-823): reads the people
 #                             (one email or account id per line, optional "minor-ok") from stdin into a secret, runs a
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
-#                             from a private bucket, then deletes the object, the secret and the job
+#                             from a private bucket, then deletes the object, the bucket, the secret and the job
 #
 # Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
 
@@ -705,8 +705,9 @@ cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args 
   g run jobs execute "$job" --region "$REGION" --wait \
     --args "^@^python3@-m@steady_ml.testset_export@--people-env@$secret@--out@gs://$bucket/testset.zip" || ok=0
   [ "$ok" = 1 ] && g storage cp "gs://$bucket/testset.zip" "$out"
-  say "cleaning up: object, secret, job"
+  say "cleaning up: object, bucket, secret, job"
   g storage rm "gs://$bucket/testset.zip" >/dev/null 2>&1 || true
+  g storage buckets delete "gs://$bucket" >/dev/null 2>&1 || true
   g secrets delete "$secret" >/dev/null 2>&1 || true
   g run jobs delete "$job" --region "$REGION" >/dev/null 2>&1 || true
   [ "$ok" = 1 ] || die "the job failed: its log (counts only) is in Cloud Logging under $job"
