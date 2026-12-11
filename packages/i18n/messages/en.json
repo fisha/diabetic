@@ -1038,8 +1038,6 @@
   "meal.weighed": "I weighed it",
   "meal.what": "What did you eat?",
   "meal.what_ph": "For example: two slices of toast with butter and a banana",
-  "now.alert_b": "From your device at {time}",
-  "now.alert_b@v": "From {person}'s device at {time}",
   "now.checkin_t": "Check-in · {time}",
   "now.high_t": "Above your range now",
   "now.high_t@v": "Above {person}'s range now",
