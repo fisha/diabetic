@@ -108,6 +108,12 @@ hours (Guy chose any hour, also at night; iOS requires a silent alert on such a 
 relay in the patched expo-live-activity reports the new card's token with an install key while the phone is locked;
 priority 5/10 mix for the iOS budget. Next: API deploy, then the combined native build; check on Guy's iPhone overnight.
 
+11 Dec 2026 (Jira PM-819, same thread): on 0.11.0 the card updated only with the app open. The app's new word `lr` made
+PUT /live-activity answer 422 from 10 Dec 20:00Z to 11 Dec 09:54Z, so the server had no card (API #401, live 10:33Z).
+Guy asked for an automatic check: API #404 adds `live_watch`, which mails the admins when live cards stay 15 minutes
+behind the newest reading, when APNs pushes keep failing, or when /live-activity requests are refused (4xx, not 401)
+3 times in 15 minutes. Counts only. Next: API deploy; check the card on Guy's iPhone overnight.
+
 7 Dec 2026 (Jira PM-783 parity, same thread): Guy asked that the change work on every pump and sensor we support. Live
 since API v306 / OTA 55ecbfe; Guy's own 780G alert (CareLink 104) confirmed by a read-only prod check. Added the sensor
 transmitter's battery to the same orange badge (`device_status.sensor_battery`, `/devices/warmup` `sensor_battery`,
