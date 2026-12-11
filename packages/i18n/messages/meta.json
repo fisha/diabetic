@@ -39825,5 +39825,26 @@
       "translation"
     ],
     "note": "Overview row Learning your patterns, after week one."
+  },
+  "gn.title": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Title of the full-screen dial opened from the reading island (PM-822)."
+  },
+  "gn.around": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Heading over the last journal entries on Glucose now (own data only)."
+  },
+  "gn.open": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Screen reader hint on the reading island."
   }
 }

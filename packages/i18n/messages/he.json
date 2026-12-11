@@ -6005,5 +6005,8 @@
   "lrn.how_s": "יום 1, השגרה והדוגמאות",
   "lrn.cal_prev": "החודש הקודם",
   "lrn.cal_next": "החודש הבא",
-  "lrn.row_age": "יום {day} · {stage}"
+  "lrn.row_age": "יום {day} · {stage}",
+  "gn.title": "הסוכר עכשיו",
+  "gn.around": "סביב עכשיו",
+  "gn.open": "פותח את הסוכר עכשיו"
 }
