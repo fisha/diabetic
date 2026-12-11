@@ -5967,7 +5967,7 @@
   "sd.jh_edit_meal": "עריכת הארוחה",
   "sd.jh_talk_meal": "לדבר על הארוחה הזאת",
   "sd.jh_talk": "לדבר על זה",
-  "sd.jh_about": "לגבי הרישום ביומן ב-{time}, {title}: ",
+  "sd.jh_about": "אשמח לדבר על הרישום ביומן ב-{time}: {title}",
   "sd.jh_again": "לרשום שוב",
   "sd.jh_delete": "מחיקה",
   "sd.jh_hide": "הסתרה",

@@ -5967,7 +5967,7 @@
   "sd.jh_edit_meal": "Edit meal",
   "sd.jh_talk_meal": "Talk about this meal",
   "sd.jh_talk": "Talk about this",
-  "sd.jh_about": "About my journal entry at {time}, {title}: ",
+  "sd.jh_about": "I'd like to talk about my journal entry at {time}: {title}",
   "sd.jh_again": "Log it again",
   "sd.jh_delete": "Delete",
   "sd.jh_hide": "Hide",
