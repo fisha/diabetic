@@ -38,6 +38,8 @@ FIXTURE_ONLY = {
     "glucose_history",
     "show_support",
     "show_booking_help",
+    "my_food_and_activity",
+    "diabetes_guidance",
 }
 KNOWN = SIMULATED | FIXTURE_ONLY
 MAX_MEMORIES = prod_tools.MAX_MEMORIES
