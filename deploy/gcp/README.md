@@ -96,3 +96,15 @@ into the backups bucket, destroy the Fly apps and volumes, and drop Fly from the
 - OAuth origins and the research redirect URI, `STEADY_CORS_ORIGINS` without `*.fly.dev`.
 - Cloud SQL to HA at public launch (`gcloud sql instances patch stedio-db --availability-type REGIONAL`).
 - `docs/progress.md`, `docs/integration-status.md`, project memory.
+
+## One-off test set for the outside ML reviewer (PM-823)
+
+`printf '%s\n' email1 email2 'email3 minor-ok' | scripts/gcp/stedio-gcp testset ~/stedio-testset.zip`
+
+The database is private-IP only and the research login cannot read health tables, so the export
+(`steady_ml.testset_export`, de-identified, one READ ONLY transaction) runs as a short-lived Cloud Run job
+`stedio-testset` with the app's own login. Who is in it goes through stdin into the secret `STEADY_TESTSET_PEOPLE`,
+never on a command line (job arguments land in job history and audit logs). The zip goes to the private bucket
+`<project>-testset` (objects deleted after a day), is downloaded, and then the object, the secret and the job are
+deleted. The job log holds counts per userN only. Accounts under 18 need `minor-ok` (the confirmed parent's decision,
+PM-824). Needs Guy's OK each time: it reads other people's health data.

@@ -25,6 +25,10 @@
 #   stedio-gcp wa-templates [kind...]   Submit the WhatsApp content templates to Meta for review (all, or e.g.
 #                             daily_v3 daily_win_v3) from the migrate job, which holds the WhatsApp secrets; prints
 #                             each template's review status
+#   stedio-gcp testset OUT.zip   One-off de-identified test set for the outside ML reviewer (PM-823): reads the people
+#                             (one email or account id per line, optional "minor-ok") from stdin into a secret, runs a
+#                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
+#                             from a private bucket, then deletes the object, the secret and the job
 #
 # Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
 
@@ -673,6 +677,42 @@ cmd_wa_templates() { # [kind...]: steady_api.whatsapp.templates content, in the 
     --limit 50 --format 'value(textPayload)' | sort
 }
 
+cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args land in job history and audit logs)
+  local out="${1:-}" job="stedio-testset" secret="STEADY_TESTSET_PEOPLE" bucket="$PROJECT-testset"
+  [ -n "$out" ] || die "usage: stedio-gcp testset OUT.zip < people.txt"
+  [ ! -t 0 ] || die "pipe the people in (one email or account id per line, optional minor-ok)"
+  build_api
+  if ! g storage buckets describe "gs://$bucket" >/dev/null 2>&1; then
+    say "private bucket gs://$bucket (objects deleted after 1 day)"
+    g storage buckets create "gs://$bucket" --location "$REGION" --uniform-bucket-level-access --public-access-prevention
+    printf '{"rule":[{"action":{"type":"Delete"},"condition":{"age":1}}]}' > /tmp/stedio-testset-lifecycle.json
+    g storage buckets update "gs://$bucket" --lifecycle-file /tmp/stedio-testset-lifecycle.json
+    rm -f /tmp/stedio-testset-lifecycle.json
+  fi
+  g storage buckets add-iam-policy-binding "gs://$bucket" --member "serviceAccount:$(sa sa-jobs)" \
+    --role roles/storage.objectAdmin >/dev/null
+  say "people -> secret $secret (never printed)"
+  put_secret "$secret"
+  g secrets add-iam-policy-binding "$secret" --member "serviceAccount:$(sa sa-jobs)" \
+    --role roles/secretmanager.secretAccessor >/dev/null
+  say "job $job"
+  g run jobs deploy "$job" --region "$REGION" --image "$IMAGE" \
+    --network default --subnet default --vpc-egress private-ranges-only \
+    --set-env-vars "$(api_env migrate)" \
+    --set-secrets "$(secret_flags),$secret=$secret:latest" \
+    --service-account "$(sa sa-jobs)" --tasks 1 --max-retries 0 --task-timeout 20m --memory 2Gi --cpu 1
+  local ok=1
+  g run jobs execute "$job" --region "$REGION" --wait \
+    --args "^@^python3@-m@steady_ml.testset_export@--people-env@$secret@--out@gs://$bucket/testset.zip" || ok=0
+  [ "$ok" = 1 ] && g storage cp "gs://$bucket/testset.zip" "$out"
+  say "cleaning up: object, secret, job"
+  g storage rm "gs://$bucket/testset.zip" >/dev/null 2>&1 || true
+  g secrets delete "$secret" >/dev/null 2>&1 || true
+  g run jobs delete "$job" --region "$REGION" >/dev/null 2>&1 || true
+  [ "$ok" = 1 ] || die "the job failed: its log (counts only) is in Cloud Logging under $job"
+  say "written $out (the job log holds counts per userN only)"
+}
+
 cmd_status() {
   g run services list --region "$REGION"
   g run worker-pools list --region "$REGION" 2>/dev/null || true
@@ -696,6 +736,7 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
+  testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   *) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
