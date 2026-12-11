@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+11 Dec 2026 (Jira epic PM-807, thread "Plan ML use cases from Yoni's review"): built the six use cases from Yoni's
+review of the synthetic dataset, all hidden or mentor-context only (diabetic-api #406). PM-813 stores the pump's
+automatic basal (`pump_basal`, CareLink micro-boluses and Tandem commanded rate; export + cascade delete) and the
+synthetic dataset v2 ships `pump_basal.csv`. PM-808 forecast fc-v3: basal features, split-conformal 5/25/75/95% spread,
+calibration in backtest and live scoring, `python -m steady_api.ml_report`. PM-809 shadow event models (direction in
+15/30 min, night low at bedtime under the person's own low bound). PM-811 patterns v2 incl. late / no bolus (Guy chose
+"the mentor says it too", lawyer PM-816), exercise by kind, day shape. PM-812 coverage + possible unlogged rises.
+PM-810 benchmark runner `steady_ml.bench_synthetic`. Training child cap 450 MB. Checks: full API suite 1673 passed.
+Next: deploy the API with `stedio-gcp` (migration `a7d3e1f9c2b4`; updates the trainer job, every model retrains as
+fc-v3), PM-814 confirm the GCP trainer runs, next privacy version names automatic basal.
+
 11 Dec 2026 (Jira PM-818, thread "Fix Tandem sync failing after deploy"): Tandem sync failed for 15-30 minutes several
 times a day ("sign-in again held back"). Production logs (via the Mac thread, names and counts only) showed it was not
 the 10:28Z worker restart: Tandem Source EU gives a ~30-minute token and no refresh token, so the API signs in every ~26
