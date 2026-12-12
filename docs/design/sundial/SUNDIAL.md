@@ -143,6 +143,8 @@ Exact values are in `tokens.json` under `motion`.
 - **Orientation:** midnight at the top, noon at the bottom, like a 24-hour clock, in the app, on the watch, in the
   widgets and on the website (Guy, 12 Dec 2026, PM-862). The dial never mirrors in right-to-left languages (Guy, 10 Dec
   2026, PM-800).
+- **Centre (PM-862):** always the reading now (or the device state now), whatever period the dial shows; a past day
+  or a week changes the drawing, never the centre number (Guy, 12 Dec 2026).
 - **Touch a time (PM-862):** a touch or drag on the ring shows what was recorded at that time in the centre: the value,
   the unit, and the badge holding the reading's clock time (ink fill, like the tooltips). A thin ink hand at 55% marks
   the time and a ring dot sits on the trace; the "now" hand dims to 35% and loses its word. It stays 3 seconds after the
