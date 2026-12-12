@@ -6119,5 +6119,7 @@
   "web.ww_s1_alt": "Apple Watch: asking the mentor how the night was, and its short answer",
   "web.ww_s2_alt": "Apple Watch: the mentor shares something it noticed, with a button to say it fits",
   "web.ww_s3_alt": "Apple Watch: log a meal, water, a walk or how you feel",
-  "web.ww_s4_alt": "Wear OS watch: something the mentor noticed, with buttons to answer"
+  "web.ww_s4_alt": "Wear OS watch: something the mentor noticed, with buttons to answer",
+  "set.sound": "Sound",
+  "set.sound_b": "Mentor messages, check-ins and reminders play your phone's sound. Insights, app updates and cheers stay quiet. The below-range notice always keeps its own sound."
 }

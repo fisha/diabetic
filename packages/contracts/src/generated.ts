@@ -11490,6 +11490,11 @@ export interface components {
              */
             product_updates: boolean;
             /**
+             * Push Sound
+             * @default true
+             */
+            push_sound: boolean;
+            /**
              * Sensor End Options
              * @default {}
              */
@@ -11558,6 +11563,8 @@ export interface components {
             photo_retention?: ("afterAnalysis" | "days90" | "untilDeleted") | null;
             /** Product Updates */
             product_updates?: boolean | null;
+            /** Push Sound */
+            push_sound?: boolean | null;
             /** Sensor End Reminder */
             sensor_end_reminder?: {
                 [key: string]: (168 | 72 | 24 | 5)[] | (168 | 72 | 24 | 5) | null;

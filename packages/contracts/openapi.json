@@ -16106,6 +16106,11 @@
             "title": "Product Updates",
             "type": "boolean"
           },
+          "push_sound": {
+            "default": true,
+            "title": "Push Sound",
+            "type": "boolean"
+          },
           "sensor_end_options": {
             "additionalProperties": {
               "items": {
@@ -16414,6 +16419,17 @@
               }
             ],
             "title": "Product Updates"
+          },
+          "push_sound": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Push Sound"
           },
           "sensor_end_reminder": {
             "anyOf": [

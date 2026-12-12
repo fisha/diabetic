@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
+without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
+sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
+channel `personal`, or channel `quiet`), Settings `push_sound`; the glucose-stretch check-in (PM-611) and relayed device
+low/high alarms stay quiet (regulatory rule 2); app channels `personal`/`quiet` and a Sound row in Settings >
+Notifications (OTA). api #451, app #463. Next: deploy API, then OTA; Guy checks a check-in rings on his iPhone.
 11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
 the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
 measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API

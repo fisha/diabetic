@@ -40629,5 +40629,19 @@
       "translation"
     ],
     "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "set.sound": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Push sound switch (PM-871, Guy 12 Dec 2026)"
+  },
+  "set.sound_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Push sound switch (PM-871, Guy 12 Dec 2026)"
   }
 }
