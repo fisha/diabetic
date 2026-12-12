@@ -20553,7 +20553,7 @@
     "review": [
       "translation"
     ],
-    "note": "Website membership card body"
+    "note": "Website membership card body No 'with Google' (Guy, 12 Dec 2026)."
   },
   "web.free_cta": {
     "board": "Website",
@@ -27660,6 +27660,13 @@
     ],
     "note": "Clinic sharing in the app (PM-275, Guy 19 Nov 2026)"
   },
+  "care.sc_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
   "care.consent_1": {
     "board": "ClinicPortal",
     "review": [
@@ -32670,7 +32677,7 @@
       "translation",
       "copy"
     ],
-    "note": "Who Stedio fits on the home page (Guy, 11 Dec 2026, PM-817): with or without insulin, and health and nutrition without diabetes. Observations and habits only; no medical claims, no prevention promises."
+    "note": "Who Stedio fits on the home page (Guy, 11 Dec 2026, PM-817): with or without insulin, and health and nutrition without diabetes. Observations and habits only; no medical claims, no prevention promises. Guy 12 Dec 2026: nutrition and lifestyle, not 'eating better'."
   },
   "web.sd_f1_b": {
     "board": "Website",
@@ -34275,6 +34282,132 @@
       "translation"
     ],
     "note": "Clinic portal roles, visits, periods (PM-556..562, Guy 26 Nov 2026)"
+  },
+  "clc.pm_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_source": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_none": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_when": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_kind": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_remote": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_doctor": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_nurse": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_lab": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_procedure": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_imaging": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dietitian": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_eye": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dental": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_vaccine": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_other": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
   },
   "care.consent_5": {
     "board": "ClinicPortal",
@@ -41005,6 +41138,13 @@
       "translation"
     ]
   },
+  "appt.update": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Calendar import switch on a build without the calendar module (PM-854)"
+  },
   "visit.w_doctor": {
     "board": "Settings",
     "review": [
@@ -41016,5 +41156,131 @@
     "review": [
       "translation"
     ]
+  },
+  "appt.d_when": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_all_day": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_m": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_hm": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_from": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_place": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_link": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_notes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_cal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_open": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_reading": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_local": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_elsewhere": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_gone": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_remove": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_missing": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_kind": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
   }
 }
