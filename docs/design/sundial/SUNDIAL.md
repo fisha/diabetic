@@ -16,7 +16,8 @@ The app is not built in Sundial yet. Step 3 of the plan builds it. Until then th
 ## 1. What makes it Sundial
 
 **The 24-hour dial is the signature.**
-- The Overview shows a person's day as a clock face: midnight at the bottom, noon at the top.
+- The Overview shows a person's day as a clock face: midnight at the top, noon at the bottom, like a 24-hour clock
+  (Guy, 12 Dec 2026, PM-862; it was noon at the top until then).
 - Glucose is a single ink line, and the person's own range is a green band.
 - Sleep and walks from Apple Health / Health Connect sit on an outer ring.
 - Meals are dots on the inside.
@@ -139,12 +140,19 @@ Exact values are in `tokens.json` under `motion`.
 - **Size:** viewBox 316 (centre 158), drawn at 272.
 - **Glucose ring:** radius 84 to 131.
 - **Outer elements:** sleep and walk arcs at radius 138 (stroke 7), the "now" marker at 146, hour labels at 152.
-- **Orientation:** noon at the top, midnight at the bottom, like the sun, in the app and on the website. The dial never
-  mirrors in right-to-left languages (Guy, 10 Dec 2026, PM-800).
-- **Readability marks:** outside the disc, a sun centred above it over "12" and a crescent moon centred below it under
-  "00", both 26 px, ink2, 4 px from the disc edge (decorative, hidden from screen readers). Inside, the "12" and "00"
+- **Orientation:** midnight at the top, noon at the bottom, like a 24-hour clock, in the app, on the watch, in the
+  widgets and on the website (Guy, 12 Dec 2026, PM-862). The dial never mirrors in right-to-left languages (Guy, 10 Dec
+  2026, PM-800).
+- **Touch a time (PM-862):** a touch or drag on the ring shows what was recorded at that time in the centre: the value,
+  the unit, and the badge holding the reading's clock time (ink fill, like the tooltips). A thin ink hand at 55% marks
+  the time and a ring dot sits on the trace; the "now" hand dims to 35% and loses its word. It stays 3 seconds after the
+  finger lifts, then the reading now returns; a tap in the centre returns at once. A time with nothing recorded shows
+  "—" and "No reading"; a week or longer shows the typical day's median for that half hour ("typical at 14:00").
+  Screen readers get an adjustable element that moves 15 minutes per swipe. Recorded data only, nothing ahead of now.
+- **Readability marks:** outside the disc, a crescent moon centred above it over "00" and a sun centred below it under
+  "12", both 26 px, ink2, 4 px from the disc edge (decorative, hidden from screen readers). Inside, the "12" and "00"
   labels stay, with short minor ticks at 03, 09, 15 and 21 from radius 146 to 153, stroke 1.2, ink2, round caps. In the
-  app the caption row and the legend move down by the moon's size (26 px) so nothing touches it.
+  app the caption row and the legend move down by the sun's size (26 px) so nothing touches it.
 - **The "now" word:** "now" (Hebrew "עכשיו"), Heebo 12 semibold in accentText (#0A6560 by day), at the inner end of the
   now hand. Its line is at a right angle to the hand and its baseline faces the hand, so hand and word form a T. Where
   that would read upside down the word turns half a turn and its baseline moves in by its height (r 74 to r 65), so it
