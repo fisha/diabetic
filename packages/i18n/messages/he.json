@@ -6172,6 +6172,7 @@
   "appt.kind_other": "תור רפואי",
   "appt.kind_remote": "{kind} בטלפון או בווידאו",
   "appt.web_on": "מיובא מהיומן שבטלפון שלך",
+  "appt.update": "צריך את הגרסה החדשה של האפליקציה בטלפון הזה",
   "visit.w_doctor": "רופא/ה",
   "visit.saved_cal": "מהיומן שלך: {date} אצל {whom}. ההכנה תופיע כאן החל מ־{from}.",
   "appt.d_when": "מתי",
