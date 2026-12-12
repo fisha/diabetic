@@ -40974,5 +40974,131 @@
     "review": [
       "translation"
     ]
+  },
+  "appt.d_when": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_all_day": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_m": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_hm": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_from": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_place": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_link": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_notes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_cal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_open": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_reading": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_local": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_elsewhere": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_gone": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_remove": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_missing": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_kind": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
   }
 }
