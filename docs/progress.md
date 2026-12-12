@@ -23,6 +23,12 @@ and no visit history kept. Also in Kids mode. API tests `tests/test_parent_acts.
 lines) and OTA to 0.11.0+.
 
 
+12 Dec 2026 (Jira PM-858, same thread): after PM-853, Cloud Run scale-ups still kept a few requests about 11 s while
+a new instance started. The image had no bytecode for our own code (PYTHONDONTWRITEBYTECODE, only uv compiled the
+dependencies) and the API imported LangGraph/LangSmith/LangChain (about 590 of 1,650 modules) at start. api #441:
+compileall in the Dockerfile, LangGraph imported only where a graph or the checkpointer is built, test
+`test_startup_imports.py`. Local import on one CPU 2.5 s -> 1.65 s. Full API suite 1774 pass. Needs an API deploy.
+
 12 Dec 2026 (Jira PM-853, thread "Stop failed loads during API deploys"): 503 "busy" bursts seconds after new GCP API
 revisions (23 requests on 12 Dec, 12 on 11 Dec, "db pool exhausted") were a deadlock between FastAPI's thread pool
 (40) and the DB pool (15): requests holding every connection waited for a thread while all threads waited for a
