@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-862, thread "Make the dial read like a clock"): Guy asked that the dial follow regular clock
+time and that touching a time show that time's number in the centre. Mockup https://claude.ai/artifact/F1wSC1nMHUFdKDfVuWpwbs;
+Guy chose A (24-hour clock, midnight at the top, everything else as before). Built: one `clockAngle()` in the app's
+dial geometry (Overview dial, now word, body dial, quiet mode), moon above the disc and sun below, the same formula in
+the iOS widget/Live Activity, Apple Watch + complications, Wear OS and the Android widget, and the website's dial. Touch
+or drag on the ring shows the recorded reading at that time with its clock time, back to now 3 s after release; week
+and longer show the typical median. Tour card 1 text updated. App tests 401 + `dial-clock.test.ts`; web preview checked.
+App #456, web #207, root branch claude/project-thread-l2btj4. Native parts need the next build; JS by OTA.
+
 12 Dec 2026 (Jira PM-852, lawyer PM-856, thread "Let parents manage child's clinic and labs"): Guy asked that a parent
 viewing their child sees Clinic & tests in the child's Settings, can upload the child's lab results and can prepare the
 clinic (visit) report. Built for a confirmed parent (guardian share) of someone under 18 only; other followers stay
