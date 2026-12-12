@@ -31,6 +31,13 @@ of channel, link use, return and first action; mentor context line on return; ex
 newest message. Waits for privacy version 2026-12-16T23:00:00Z (lines in project files `win-back-pm873/`) and for
 `STEADY_EMAIL_POSTAL_ADDRESS` from Guy. `STEADY_WIN_BACK=true` in stedio-gcp. API deploy + OTA.
 
+12 Dec 2026 (Jira PM-883..888, thread "Review app quality with skills"): Guy approved every proposal of the PM-867
+review ("תתקן את הכל"). Merged app #465 (night contrast on the accent fill, 14 numbers follow the text size, dial
+touch-only targets hidden from assistive tech, island names value first, lint 0/0 gated with --max-warnings 0,
+refreshStep and follow-up sign-out tests, 8 hidden failures reported) and api #454 (Google gets no entry kind or
+device). Copy (PM-886) here: neutral Hebrew in 14 strings, gal.note "לא התראה בזמן אמת", English device "alerts".
+Needs an OTA (0.11.0+) and an API deploy. PM-887 part 2 (remove Duet code paths) follows.
+
 12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
 experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
 models start from and score against real readings only (gap-joined steps leaked up to 15 min ahead); forecast backtest
