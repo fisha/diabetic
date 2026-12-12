@@ -40671,5 +40671,198 @@
       "translation"
     ],
     "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "appt.h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Medical appointments imported from the phone calendar on Clinic & tests (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.coming": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.past": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.all": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.reading": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.switch": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.switch_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.checked": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.denied": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.allow": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.open_settings": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.web": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_doctor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_nurse": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_lab": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_procedure": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_imaging": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_dietitian": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_eye": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_dental": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_vaccine": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_other": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_remote": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.web_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
   }
 }
