@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-845, thread "Delete rows from change history"): Guy asked to delete a row of Settings > Change
+history. `DELETE /profile/history/{id}` (owner only; a viewer, clinic or admin view gets view_only), the row is removed,
+the answer stays; app rows swipe to delete after a confirm (hint key `profile-history`); the history is now in the
+export (`profile_change_history`). Consent is never in this log, so PM-672 proof is unaffected; no policy line needed.
+API test `tests/test_profile_history_delete.py`, e2e `tools/e2e/profile-history-delete.cjs` 11/11.
+
 12 Dec 2026 (Jira PM-842, thread "Fix crowded insight card buttons"): on Itay's phone a Sundial check-in card showed
 four outline buttons wrapping into two rows. Guy picked option A of three mockups: at most two same-width buttons on one
 row (the main one filled), "Mark as read" and "All insights ›" on a quiet 13 pt line under them (44 pt hit areas),

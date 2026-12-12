@@ -16885,6 +16885,34 @@
       "translation"
     ]
   },
+  "set.pf_history_del_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_fail": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_q": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
   "set.pf_history_fail": {
     "board": "Settings",
     "review": [
