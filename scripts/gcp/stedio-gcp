@@ -24,6 +24,11 @@
 #   stedio-gcp backup         Cloud SQL on-demand backup + a plain dump into the locked backups bucket
 #   stedio-gcp trainer [--start]   (Re)create the hourly trainer schedule; --start runs one training now
 #   stedio-gcp status         Services, worker, jobs, database and last backups
+#   stedio-gcp qdrant         The vector index (PM-872, Guy 12 Dec 2026): a private Qdrant VM in us-east1 (no public
+#                             address, no internet route), its data disk with daily snapshots, its API key in Secret
+#                             Manager (generated, never printed) and the firewall rule for the API's network only.
+#                             The API uses it from the next deploy-api; until then (or if the VM is down) recall
+#                             searches the database as before
 #   stedio-gcp wa-templates [kind...]   Submit the WhatsApp content templates to Meta for review (all, or e.g.
 #                             daily_v3 daily_win_v3) from the migrate job, which holds the WhatsApp secrets; prints
 #                             each template's review status
@@ -57,6 +62,10 @@ API_ENV="$REPO/services/api/.env"
 BUILDS_INSTALL="${STEDIO_INSTALL_DIR:-/Volumes/Studio SSD/Workspace/steady-builds/install}"
 OLD_WEB_HOST="stedio.ngrok.dev"
 ALERT_EMAIL="${STEDIO_ALERT_EMAIL:-guy@stedio.io}"
+# The vector index (PM-872). The image is pinned by digest and copied into our registry: the VM has no internet route.
+QDRANT="stedio-qdrant"; QDRANT_ZONE="$REGION-b"
+QDRANT_SOURCE="docker.io/qdrant/qdrant:v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+QDRANT_IMAGE="$AR/qdrant:v1.20.3"
 
 say() { printf '==> %s\n' "$*"; }
 die() { printf 'stedio-gcp: %s\n' "$*" >&2; exit 1; }
@@ -101,6 +110,7 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     "PGSSLCERT=/tmp/no-client-cert.crt"
     "PGSSLKEY=/tmp/no-client-cert.key"
   )
+  local q; q="$(qdrant_url)"; [ -z "$q" ] || e+=("STEADY_QDRANT_URL=$q")
   local IFS='@'; printf '^@^%s' "${e[*]}"  # gcloud's custom delimiter: values may hold commas
 }
 
@@ -119,8 +129,21 @@ API_SECRETS=(STEADY_DATABASE_URL STEADY_JWT_SECRET STEADY_SEALING_KEY STEADY_OPE
 # service's variables and secrets, so a value set by hand in the console is lost; it must be in one of these lists.
 #   STEADY_LIVE_VOICES: the Hebrew Israeli voices, JSON {"he:marin":"voice_...","he:cedar":"voice_...","he":...}; ids
 #     belong to the OpenAI project of STEADY_OPENAI_API_KEY (`python -m steady_api.ai.voice_design`, PM-516).
+#   STEADY_QDRANT_API_KEY: made by `stedio-gcp qdrant` (PM-872), with STEADY_QDRANT_URL set from the VM's address.
 OPTIONAL_SECRETS=(STEADY_LIVE_VOICES STEADY_MIXPANEL_TOKEN STEADY_GA_APP_SECRET STEADY_GA_WEB_SECRET STEADY_OPENAI_PRICES
-  STEADY_EXPO_TOKEN STEADY_APP_ANDROID_LATEST_BUILD)
+  STEADY_EXPO_TOKEN STEADY_APP_ANDROID_LATEST_BUILD STEADY_QDRANT_API_KEY)
+
+QDRANT_URL_CACHE=""
+qdrant_url() { # the index's private address, once the VM and its key exist; empty otherwise (no index, as before)
+  if [ -z "$QDRANT_URL_CACHE" ]; then
+    local ip=""
+    if has_secret STEADY_QDRANT_API_KEY && g compute instances describe "$QDRANT" --zone "$QDRANT_ZONE" >/dev/null 2>&1; then
+      ip="$(g compute addresses describe "$QDRANT" --region "$REGION" --format 'value(address)' 2>/dev/null || true)"
+    fi
+    QDRANT_URL_CACHE="${ip:+http://$ip:6333}"; QDRANT_URL_CACHE="${QDRANT_URL_CACHE:--}"
+  fi
+  [ "$QDRANT_URL_CACHE" = - ] || printf '%s' "$QDRANT_URL_CACHE"
+}
 
 secret_flags() { # only the secrets that exist, each as NAME=NAME:latest
   local s out=()
@@ -759,12 +782,68 @@ cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args 
   say "written $out (the job log holds counts per userN only)"
 }
 
+cmd_qdrant() {
+  local vm_sa="sa-qdrant" range ip
+  say "Private Google Access on the $REGION default subnet (the VM reaches the registry and Secret Manager without internet)"
+  g compute networks subnets update default --region "$REGION" --enable-private-ip-google-access >/dev/null
+  range="$(g compute networks subnets describe default --region "$REGION" --format 'value(ipCidrRange)')"
+
+  say "image $QDRANT_IMAGE (copied from the pinned digest by Cloud Build)"
+  if ! g artifacts docker images describe "$QDRANT_IMAGE" >/dev/null 2>&1; then
+    g builds submit --no-source --region "$REGION" --config /dev/stdin <<YAML
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: [pull, "$QDRANT_SOURCE"]
+- name: gcr.io/cloud-builders/docker
+  args: [tag, "$QDRANT_SOURCE", "$QDRANT_IMAGE"]
+images: ["$QDRANT_IMAGE"]
+YAML
+  fi
+
+  say "API key STEADY_QDRANT_API_KEY (generated once, never printed)"
+  has_secret STEADY_QDRANT_API_KEY || openssl rand -base64 48 | tr -d '\n' | put_secret STEADY_QDRANT_API_KEY
+  grant_secrets STEADY_QDRANT_API_KEY
+
+  say "service account $vm_sa: this one secret, the registry, logs and metrics; nothing else"
+  g iam service-accounts describe "$(sa $vm_sa)" >/dev/null 2>&1 || g iam service-accounts create "$vm_sa" --display-name "Stedio qdrant VM"
+  g secrets add-iam-policy-binding STEADY_QDRANT_API_KEY --member "serviceAccount:$(sa $vm_sa)" --role roles/secretmanager.secretAccessor >/dev/null
+  g artifacts repositories add-iam-policy-binding stedio --location "$REGION" --member "serviceAccount:$(sa $vm_sa)" --role roles/artifactregistry.reader >/dev/null
+  local r; for r in roles/logging.logWriter roles/monitoring.metricWriter; do
+    g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa $vm_sa)" --role "$r" --condition None >/dev/null
+  done
+
+  say "firewall: port 6333 only from the $REGION subnet ($range: Cloud Run's Direct VPC egress), SSH only through IAP"
+  g compute firewall-rules describe "$QDRANT-api" >/dev/null 2>&1 ||
+    g compute firewall-rules create "$QDRANT-api" --network default --direction INGRESS --action ALLOW       --rules tcp:6333 --source-ranges "$range" --target-tags qdrant
+  g compute firewall-rules describe "$QDRANT-iap-ssh" >/dev/null 2>&1 ||
+    g compute firewall-rules create "$QDRANT-iap-ssh" --network default --direction INGRESS --action ALLOW       --rules tcp:22 --source-ranges 35.235.240.0/20 --target-tags qdrant
+
+  say "internal address, data disk (20 GB) and daily snapshots kept 7 days in $REGION"
+  g compute addresses describe "$QDRANT" --region "$REGION" >/dev/null 2>&1 ||
+    g compute addresses create "$QDRANT" --region "$REGION" --subnet default
+  ip="$(g compute addresses describe "$QDRANT" --region "$REGION" --format 'value(address)')"
+  g compute resource-policies describe "$QDRANT-daily" --region "$REGION" >/dev/null 2>&1 ||
+    g compute resource-policies create snapshot-schedule "$QDRANT-daily" --region "$REGION"       --daily-schedule --start-time 03:00 --max-retention-days 7 --storage-location "$REGION"       --on-source-disk-delete keep-auto-snapshots
+  g compute disks describe "$QDRANT-data" --zone "$QDRANT_ZONE" >/dev/null 2>&1 ||
+    g compute disks create "$QDRANT-data" --zone "$QDRANT_ZONE" --size 20GB --type pd-balanced       --resource-policies "$QDRANT-daily"
+
+  say "VM $QDRANT (e2-medium, Container-Optimized OS, no public address, Shielded VM)"
+  if ! g compute instances describe "$QDRANT" --zone "$QDRANT_ZONE" >/dev/null 2>&1; then
+    g compute instances create "$QDRANT" --zone "$QDRANT_ZONE" --machine-type e2-medium       --image-family cos-stable --image-project cos-cloud --boot-disk-size 10GB --boot-disk-type pd-balanced       --network-interface "subnet=default,private-network-ip=$ip,no-address"       --disk "name=$QDRANT-data,device-name=qdrant-data,mode=rw,boot=no,auto-delete=no"       --service-account "$(sa $vm_sa)" --scopes cloud-platform --tags qdrant       --shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring       --deletion-protection       --metadata "qdrant-image=$QDRANT_IMAGE,qdrant-secret=STEADY_QDRANT_API_KEY,google-logging-enabled=true,google-monitoring-enabled=true,enable-oslogin=true"       --metadata-from-file "startup-script=$REPO/deploy/gcp/qdrant/startup.sh"
+  else
+    g compute instances add-metadata "$QDRANT" --zone "$QDRANT_ZONE"       --metadata "qdrant-image=$QDRANT_IMAGE,qdrant-secret=STEADY_QDRANT_API_KEY"       --metadata-from-file "startup-script=$REPO/deploy/gcp/qdrant/startup.sh"
+    say "VM exists: metadata refreshed (takes effect at its next boot: gcloud compute instances reset $QDRANT --zone $QDRANT_ZONE)"
+  fi
+  say "index at http://$ip:6333 (private). It reaches the API at the next: stedio-gcp deploy-api"
+}
+
 cmd_status() {
   g run services list --region "$REGION"
   g run worker-pools list --region "$REGION" 2>/dev/null || true
   g run jobs list --region "$REGION"
   g sql instances describe "$SQL" --format 'table(name,state,settings.tier,settings.availabilityType,settings.backupConfiguration.pointInTimeRecoveryEnabled)'
   g sql backups list --instance "$SQL" --limit 3
+  g compute instances list --filter "name=$QDRANT" --format 'table(name,zone.basename(),status,networkInterfaces[0].networkIP)' 2>/dev/null || true
 }
 
 case "${1:-help}" in
@@ -783,8 +862,9 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
+  qdrant) cmd_qdrant ;;
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
