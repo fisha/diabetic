@@ -40889,6 +40889,517 @@
     ],
     "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
   },
+  "web.fc_nav": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_crumb": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_title": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_desc": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_eyebrow": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_s": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_cta": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_demo": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_signin_q": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_signin": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_facts": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_glance_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_cap": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r1_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r1_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r2_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r2_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r3_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r3_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r4_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r4_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_m_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_m_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_m_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_v_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_v_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_more": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_more": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j1_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j1_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j2_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j2_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j3_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j3_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_end_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_end_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_faq_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_visit": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_diet": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_nurse": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
   "clin.p_row_sub": {
     "board": "Settings",
     "review": [
