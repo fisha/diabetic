@@ -25,3 +25,16 @@ Run the `regulatory-check` and `privacy-compliance` skills from `fisha/diabetic/
 - [ ] Logs hold no values, text or tokens; new data is covered by export and deletion
 
 At-risk items (with Jira open-item keys), or "none":
+
+## Accessibility check
+
+Run the `accessibility-check` skill from `fisha/diabetic/.claude/skills/` (Israel IS 5568, US ADA / Section 508, EU EN
+301 549 / EAA: WCAG 2.2 AA). Write "No user-facing change" if nothing a person sees, hears or operates changed.
+
+- [ ] Tested: axe (WCAG 2.2 AA tags) and a keyboard pass on changed web pages, English and Hebrew, day and night; app
+      and watch: labels, roles and Dynamic Type checked (say if no VoiceOver / TalkBack pass on a device)
+- [ ] Text alternatives, contrast (4.5:1 text, 3:1 large text and UI), colour never the only signal
+- [ ] Targets 24 px+ (app 44 pt / 48 dp), visible focus never hidden, a tap alternative for every drag or swipe
+- [ ] Emails and PDFs: lang, title, headings, alt, real text; no accessibility overlay widget added
+
+Accessibility at-risk items (with Jira keys), or "none":

@@ -104,7 +104,7 @@ The dial is one SVG (react-native-svg, already in the app) in a 272 round view. 
   person's own range from settings.
 - **Hairline** at radius 138.
 - **Sleep and walk arcs** at radius 138, stroke 7, round caps. Sleep is nite; walk is acc (#0A6560 on the day sky).
-- **Trace:** stroke 2.4 in ink, at the last 24 h's points. Noon is at the top, angle = (hour − 12) / 24 × 360°.
+- **Trace:** stroke 2.4 in ink, at the last 24 h's points. Midnight is at the top, angle = hour / 24 × 360° (PM-862; it was (hour − 12) / 24 until 12 Dec 2026).
 - **Out-of-range fill:** polygons between the trace and the band edge, indigo above and amber below, at 70%.
 - **"Now" marker:** a line from radius 78 to 146 plus a dot of radius 5, both acc.
 - **Meals:** dots of radius 3.5 in ink2 at radius 74.

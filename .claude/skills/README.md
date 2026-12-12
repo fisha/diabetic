@@ -1,6 +1,7 @@
 # Vendored agent skills
 
-`regulatory-check` and `privacy-compliance` are Stedio's own skills. Everything else here is a third-party skill,
+`regulatory-check`, `privacy-compliance`, `accessibility-check` and `website-launch-check` are Stedio's own skills
+(the last two added 12 Dec 2026, PM-866). Everything else here is a third-party skill,
 read before it was copied in (PM-326, 20 Nov 2026, from the article "9 Best UI Skills for Claude Code in 2026").
 
 The project rules always win over these skills: `CLAUDE.md`, the handoff brief, the design in
@@ -20,6 +21,7 @@ their own.
 | `web-design-guidelines` | github.com/vercel-labs/agent-skills | 1a2c79d (27 Oct 2026) | MIT | The skill fetched its rules from GitHub on every run. A pinned copy is vendored as `guidelines.md` (github.com/vercel-labs/web-interface-guidelines `command.md`, 434b7f9, 5 Oct 2026) and SKILL.md reads that file instead. |
 | `mobile-app-ui-design` | github.com/ceorkm/mobile-app-ui-design | 0ad61f0 (8 Dec 2026) | MIT (per README; no LICENSE file upstream) | Only `SKILL.md` and `references/`. Removed the "Store Screenshots" section (it tells agents to suggest `npx skills add ceorkm/aso-shots`). A note at the top says the project look wins over its generic advice (emoji, glow, sparkles, Tailwind/Lucide/Recharts). Added 8 Dec 2026, PM-794. |
 | `improve-ui` | github.com/ibelick/skills (`skills/improve-ui`) | aa3806d (8 Dec 2026) | MIT | `agents/openai.yaml` left out (Codex metadata). Read-only audit; it writes plans only under `design-plans/`. Added 8 Dec 2026, PM-794. |
+| `cookie-tracker-audit` | github.com/zsrrica-pixel/gdpr-compliance-plugin (GDPRGard, `skills/cookie-tracker-audit`) | d62fe5a (5 Oct 2026) | MIT (`LICENSE` copied in) | Only this skill's `SKILL.md`; the plugin's six other GDPR skills, its two commands and its marketing links are left out. A "Stedio notes" section is added at the end (where the consent code lives, Cloudflare injection, same-origin widget frames, US/GPC/MHMDA, clean-profile test). The skill is instructions only: no scripts, no network calls, nothing is sent anywhere. Added 12 Dec 2026, PM-901. |
 
 Not vendored:
 

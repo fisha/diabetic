@@ -9270,19 +9270,6 @@
       "translation"
     ]
   },
-  "now.high_t": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.high_t@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
-  },
   "now.in_b": {
     "board": "Companion",
     "review": [
@@ -9327,19 +9314,6 @@
       "translation"
     ]
   },
-  "now.low_t": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.low_t@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
-  },
   "now.mark_read": {
     "board": "Companion",
     "review": [
@@ -9383,19 +9357,6 @@
     "review": [
       "translation"
     ]
-  },
-  "now.reading_b": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.reading_b@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
   },
   "now.reminder_t": {
     "board": "Companion",
@@ -10503,6 +10464,13 @@
     "review": [
       "translation"
     ]
+  },
+  "onb.fd_pt_src_other": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Who set the nutrition targets: care team, dietitian, the person, or someone else (Guy, 12 Dec 2026, PM-843)."
   },
   "onb.fd_pt_unit": {
     "board": "Onboarding",
@@ -16878,6 +16846,34 @@
       "translation"
     ]
   },
+  "set.pf_history_del_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_fail": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_q": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
+  "set.pf_history_del_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Delete a change history row by swipe (Guy, 12 Dec 2026, PM-845)."
+  },
   "set.pf_history_fail": {
     "board": "Settings",
     "review": [
@@ -20518,7 +20514,7 @@
     "review": [
       "translation"
     ],
-    "note": "Website membership card body"
+    "note": "Website membership card body No 'with Google' (Guy, 12 Dec 2026)."
   },
   "web.free_cta": {
     "board": "Website",
@@ -27625,6 +27621,13 @@
     ],
     "note": "Clinic sharing in the app (PM-275, Guy 19 Nov 2026)"
   },
+  "care.sc_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
   "care.consent_1": {
     "board": "ClinicPortal",
     "review": [
@@ -32096,6 +32099,13 @@
     ],
     "note": "Nutrition tiles and care-team targets (Guy, 24 Nov 2026, PM-506, PM-507)."
   },
+  "nt.src": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Who set the nutrition targets: care team, dietitian, the person, or someone else (Guy, 12 Dec 2026, PM-843)."
+  },
   "nt.carbs": {
     "board": "Settings",
     "review": [
@@ -32628,7 +32638,7 @@
       "translation",
       "copy"
     ],
-    "note": "Who Stedio fits on the home page (Guy, 11 Dec 2026, PM-817): with or without insulin, and health and nutrition without diabetes. Observations and habits only; no medical claims, no prevention promises."
+    "note": "Who Stedio fits on the home page (Guy, 11 Dec 2026, PM-817): with or without insulin, and health and nutrition without diabetes. Observations and habits only; no medical claims, no prevention promises. Guy 12 Dec 2026: nutrition and lifestyle, not 'eating better'."
   },
   "web.sd_f1_b": {
     "board": "Website",
@@ -34233,6 +34243,132 @@
       "translation"
     ],
     "note": "Clinic portal roles, visits, periods (PM-556..562, Guy 26 Nov 2026)"
+  },
+  "clc.pm_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_source": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_none": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_when": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_kind": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_remote": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_doctor": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_nurse": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_lab": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_procedure": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_imaging": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dietitian": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_eye": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dental": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_vaccine": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_other": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
   },
   "care.consent_5": {
     "board": "ClinicPortal",
@@ -39369,20 +39505,6 @@
     ],
     "note": "Badge under the live reading: the person's own range (PM-799)."
   },
-  "sd.c_avg": {
-    "board": "Overview",
-    "review": [
-      "translation"
-    ],
-    "note": "Dial centre for a past day (PM-799)."
-  },
-  "sd.c_med": {
-    "board": "Overview",
-    "review": [
-      "translation"
-    ],
-    "note": "Dial centre for a week or longer (PM-799)."
-  },
   "sd.wu": {
     "board": "Overview",
     "review": [
@@ -39782,6 +39904,27 @@
     ],
     "note": "Dial: the word across the inner end of the now hand, so hand and word form a T (Guy, 10 Dec 2026, PM-800). Keep it one short word."
   },
+  "sd.scrub_none": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial: centre line when the touched time on the dial has no recorded reading (PM-862)."
+  },
+  "sd.c_typ_at": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial, a week or longer: centre line when a time on the dial is touched; the value is that half hour's median (PM-862)."
+  },
+  "sd.dial_scrub": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial: screen-reader name of the adjustable dial; swiping up or down moves 15 minutes and reads that reading (PM-862)."
+  },
   "lrn.age_l": {
     "board": "Overview",
     "review": [
@@ -39936,6 +40079,90 @@
       "translation"
     ],
     "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
+  },
+  "set.w_title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_q": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_fail": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_used": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_added": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_hide": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_hide_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_glances": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_glances_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
   },
   "wd.we_t": {
     "board": "Admin",
@@ -40629,6 +40856,988 @@
       "translation"
     ],
     "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
+  },
+  "web.fc_nav": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_crumb": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_title": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_desc": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_eyebrow": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_s": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_cta": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_demo": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_signin_q": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_signin": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_facts": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_f4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_b_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_glance_alt": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_cap": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r1_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r1_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r2_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r2_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r3_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r3_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r4_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_r4_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_m_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_m_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_v_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_v_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_p_more": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_pv_more": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j1_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j1_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j2_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j2_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j3_t": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_j3_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_end_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_end_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_faq_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a1": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a2": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a3": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a4": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a5": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_q6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_a6": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_visit": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_diet": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "web.fc_img_nurse": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "For clinics sales page (Guy, 12 Dec 2026, PM-861)."
+  },
+  "clin.p_row_sub": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_results": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_report": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_report_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_page_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_ai_off": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_policy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.by_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "shr.viewing_b_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "shr.pc_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_t_privacy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_ai": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_ok": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_done": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "lab.from_report_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_intro": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_name": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_name_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_q_none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "appt.h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Medical appointments imported from the phone calendar on Clinic & tests (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.coming": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.past": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.all": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.reading": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.switch": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.switch_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.checked": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.denied": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.allow": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.open_settings": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.web": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.del_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.off_yes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_doctor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_nurse": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_lab": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_procedure": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_imaging": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_dietitian": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_eye": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_dental": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_vaccine": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_other": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.kind_remote": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.web_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.update": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Calendar import switch on a build without the calendar module (PM-854)"
+  },
+  "visit.w_doctor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "visit.saved_cal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "appt.d_when": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_all_day": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_m": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_hm": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_from": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_place": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_link": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_notes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_cal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_open": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_reading": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_local": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_elsewhere": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_gone": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_remove": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_missing": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "appt.d_kind": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
   },
   "set.sound": {
     "board": "Settings",

@@ -462,6 +462,18 @@
             "title": "Given At",
             "type": "string"
           },
+          "given_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Given By"
+          },
           "granted": {
             "title": "Granted",
             "type": "boolean"
@@ -863,6 +875,18 @@
             "format": "date-time",
             "title": "Given At",
             "type": "string"
+          },
+          "given_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Given By"
           },
           "granted": {
             "title": "Granted",
@@ -1576,6 +1600,152 @@
           "id_token"
         ],
         "title": "AppleIn",
+        "type": "object"
+      },
+      "AppointmentIn": {
+        "additionalProperties": false,
+        "properties": {
+          "all_day": {
+            "default": false,
+            "title": "All Day",
+            "type": "boolean"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          },
+          "key": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "doctor",
+              "nurse",
+              "lab",
+              "procedure",
+              "imaging",
+              "dietitian",
+              "eye",
+              "dental",
+              "vaccine",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "remote": {
+            "default": false,
+            "title": "Remote",
+            "type": "boolean"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "kind",
+          "starts_at"
+        ],
+        "title": "AppointmentIn",
+        "type": "object"
+      },
+      "AppointmentOut": {
+        "properties": {
+          "all_day": {
+            "title": "All Day",
+            "type": "boolean"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "remote": {
+            "title": "Remote",
+            "type": "boolean"
+          },
+          "starts_at": {
+            "title": "Starts At",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "remote",
+          "starts_at",
+          "ends_at",
+          "all_day"
+        ],
+        "title": "AppointmentOut",
+        "type": "object"
+      },
+      "AppointmentSyncIn": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AppointmentIn"
+            },
+            "maxItems": 400,
+            "title": "Items",
+            "type": "array"
+          },
+          "window_from": {
+            "format": "date-time",
+            "title": "Window From",
+            "type": "string"
+          },
+          "window_to": {
+            "format": "date-time",
+            "title": "Window To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "window_from",
+          "window_to"
+        ],
+        "title": "AppointmentSyncIn",
         "type": "object"
       },
       "ApprovedOut": {
@@ -2776,11 +2946,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"
@@ -7546,6 +7717,37 @@
         "title": "GamesOut",
         "type": "object"
       },
+      "GlanceIn": {
+        "additionalProperties": false,
+        "properties": {
+          "counts": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 200,
+            "title": "Counts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "counts"
+        ],
+        "title": "GlanceIn",
+        "type": "object"
+      },
       "GlucometerIn": {
         "additionalProperties": false,
         "properties": {
@@ -8114,7 +8316,7 @@
       },
       "HabitsIn": {
         "additionalProperties": false,
-        "description": "Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,\nand other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a\nfollower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).",
+        "description": "Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes or drinks alcohol, and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a\nfollower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).",
         "properties": {
           "alcohol": {
             "anyOf": [
@@ -8162,6 +8364,32 @@
             "maxItems": 20,
             "title": "Other",
             "type": "array"
+          },
+          "otherFreq": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "enum": [
+                    "never",
+                    "past",
+                    "sometimes",
+                    "weekly",
+                    "daily",
+                    "preferNot"
+                  ],
+                  "type": "string"
+                },
+                "maxProperties": 20,
+                "propertyNames": {
+                  "maxLength": 200
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Otherfreq"
           },
           "smoking": {
             "anyOf": [
@@ -10352,6 +10580,148 @@
         "title": "LocaleIn",
         "type": "object"
       },
+      "LogIn": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "client_id": {
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Client Id",
+            "type": "string"
+          },
+          "feeling": {
+            "anyOf": [
+              {
+                "enum": [
+                  "great",
+                  "good",
+                  "ok",
+                  "hard",
+                  "bad"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feeling"
+          },
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "maxItems": 40,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items"
+          },
+          "kind": {
+            "enum": [
+              "meal",
+              "water",
+              "walk",
+              "feeling"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 600.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "ml": {
+            "anyOf": [
+              {
+                "maximum": 2000.0,
+                "minimum": 50.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "usual_id": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usual Id"
+          }
+        },
+        "required": [
+          "client_id",
+          "kind",
+          "at"
+        ],
+        "title": "LogIn",
+        "type": "object"
+      },
+      "LogOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "new": {
+            "title": "New",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "new"
+        ],
+        "title": "LogOut",
+        "type": "object"
+      },
       "Me": {
         "properties": {
           "age_band": {
@@ -11810,6 +12180,25 @@
       "NoteData": {
         "additionalProperties": false,
         "properties": {
+          "feeling": {
+            "anyOf": [
+              {
+                "enum": [
+                  "great",
+                  "good",
+                  "ok",
+                  "hard",
+                  "bad"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Feeling"
+          },
           "symptoms": {
             "items": {
               "type": "string"
@@ -12724,6 +13113,48 @@
         "title": "PageIn",
         "type": "object"
       },
+      "PairIn": {
+        "properties": {
+          "name": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "watchos",
+              "wearos"
+            ],
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "title": "PairIn",
+        "type": "object"
+      },
+      "PairOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key"
+        ],
+        "title": "PairOut",
+        "type": "object"
+      },
       "ParentYoungOut": {
         "properties": {
           "band": {
@@ -12773,22 +13204,6 @@
           "controls"
         ],
         "title": "ParentYoungOut",
-        "type": "object"
-      },
-      "ParseIn": {
-        "additionalProperties": false,
-        "properties": {
-          "text": {
-            "maxLength": 1000,
-            "minLength": 2,
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
-        ],
-        "title": "ParseIn",
         "type": "object"
       },
       "PartIn": {
@@ -12955,6 +13370,21 @@
       },
       "PatientRow": {
         "properties": {
+          "appointments": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointments"
+          },
           "data_through": {
             "anyOf": [
               {
@@ -13405,11 +13835,12 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "type": "string"
             },
-            "maxItems": 13,
+            "maxItems": 14,
             "title": "Perms",
             "type": "array"
           }
@@ -14586,6 +15017,11 @@
       },
       "RecordOut": {
         "properties": {
+          "by_parent": {
+            "default": false,
+            "title": "By Parent",
+            "type": "boolean"
+          },
           "data": {
             "additionalProperties": true,
             "title": "Data",
@@ -16218,6 +16654,16 @@
             "title": "Timezone",
             "type": "string"
           },
+          "watch_glances": {
+            "default": false,
+            "title": "Watch Glances",
+            "type": "boolean"
+          },
+          "watch_hide_dimmed": {
+            "default": true,
+            "title": "Watch Hide Dimmed",
+            "type": "boolean"
+          },
           "weekly_email": {
             "default": true,
             "title": "Weekly Email",
@@ -16508,6 +16954,28 @@
               }
             ],
             "title": "Timezone"
+          },
+          "watch_glances": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Watch Glances"
+          },
+          "watch_hide_dimmed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Watch Hide Dimmed"
           },
           "weekly_email": {
             "anyOf": [
@@ -16885,6 +17353,30 @@
           "failed"
         ],
         "title": "SyncAllOut",
+        "type": "object"
+      },
+      "TalkIn": {
+        "additionalProperties": false,
+        "properties": {
+          "client_id": {
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Client Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_id",
+          "text"
+        ],
+        "title": "TalkIn",
         "type": "object"
       },
       "TandemProfileOut": {
@@ -17316,6 +17808,7 @@
               "type": "string"
             },
             "default": {
+              "appointments": "appointments",
               "body": "lifestyle",
               "body_write": "lifestyle",
               "insulin": "insulin",
@@ -17343,6 +17836,7 @@
               "visits",
               "visits_write",
               "questions",
+              "appointments",
               "request"
             ],
             "items": {
@@ -17382,6 +17876,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "doctor": [
@@ -17397,6 +17892,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "nurse": [
@@ -17410,6 +17906,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "social_worker": [
@@ -17418,6 +17915,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ]
             },
@@ -18465,10 +18963,10 @@
             "anyOf": [
               {
                 "enum": [
-                  "night",
                   "morning",
                   "afternoon",
-                  "evening"
+                  "evening",
+                  "night"
                 ],
                 "type": "string"
               },
@@ -18883,6 +19381,14 @@
             "title": "Accepted At",
             "type": "string"
           },
+          "child_pending": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Child Pending",
+            "type": "array"
+          },
           "guardian": {
             "default": false,
             "title": "Guardian",
@@ -18923,6 +19429,22 @@
             "format": "uuid",
             "title": "Owner Id",
             "type": "string"
+          },
+          "parent_acts": {
+            "default": false,
+            "title": "Parent Acts",
+            "type": "boolean"
+          },
+          "parent_wait": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Wait"
           },
           "scopes": {
             "default": [
@@ -19035,9 +19557,25 @@
       },
       "VisitOut": {
         "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
           "date": {
             "title": "Date",
             "type": "string"
+          },
+          "from_calendar": {
+            "default": false,
+            "title": "From Calendar",
+            "type": "boolean"
           },
           "prepares_from": {
             "title": "Prepares From",
@@ -19348,6 +19886,47 @@
           }
         },
         "title": "WarmupStateOut",
+        "type": "object"
+      },
+      "WatchOut": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "platform",
+          "name",
+          "created_at",
+          "last_seen_at"
+        ],
+        "title": "WatchOut",
         "type": "object"
       },
       "WeekOut": {
@@ -20337,10 +20916,10 @@
             "anyOf": [
               {
                 "enum": [
-                  "night",
                   "morning",
                   "afternoon",
-                  "evening"
+                  "evening",
+                  "night"
                 ],
                 "type": "string"
               },
@@ -20561,11 +21140,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"
@@ -20670,6 +21250,22 @@
           "dose"
         ],
         "title": "CheckOut",
+        "type": "object"
+      },
+      "steady_api__routers__meal__ParseIn": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 1000,
+            "minLength": 2,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ParseIn",
         "type": "object"
       },
       "steady_api__routers__progress__CheckOut": {
@@ -20801,6 +21397,41 @@
           "code"
         ],
         "title": "AcceptIn",
+        "type": "object"
+      },
+      "steady_api__routers__watch__AnswerIn": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "enum": [
+              "me",
+              "not_really",
+              "why"
+            ],
+            "title": "Answer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
+      "steady_api__routers__watch__ParseIn": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 400,
+            "minLength": 2,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ParseIn",
         "type": "object"
       }
     },
@@ -22854,6 +23485,143 @@
         "summary": "Version",
         "tags": [
           "app"
+        ]
+      }
+    },
+    "/appointments": {
+      "delete": {
+        "operationId": "delete_all_appointments_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete All",
+        "tags": [
+          "appointments"
+        ]
+      },
+      "get": {
+        "operationId": "list_appointments_appointments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AppointmentOut"
+                  },
+                  "title": "Response List Appointments Appointments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Appointments",
+        "tags": [
+          "appointments"
+        ]
+      }
+    },
+    "/appointments/sync": {
+      "post": {
+        "operationId": "sync_appointments_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentSyncIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AppointmentOut"
+                  },
+                  "title": "Response Sync Appointments Sync Post",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Sync",
+        "tags": [
+          "appointments"
+        ]
+      }
+    },
+    "/appointments/{appointment_id}": {
+      "delete": {
+        "operationId": "delete_one_appointments__appointment_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appointment_id",
+            "required": true,
+            "schema": {
+              "title": "Appointment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete One",
+        "tags": [
+          "appointments"
         ]
       }
     },
@@ -26314,6 +27082,126 @@
           }
         ],
         "summary": "Turn Ai Off",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/consent/child/{owner_id}": {
+      "get": {
+        "description": "What the confirmed parent's child under 18 still has to accept (Guy, 12 Dec 2026), asked by the parent's own\naccount (not while viewing, no X-View-As).",
+        "operationId": "get_child_consent_consent_child__owner_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Child Consent",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/consent/child/{owner_id}/accept": {
+      "post": {
+        "description": "A confirmed parent accepts the updated documents on behalf of their child under 18 (Guy, 12 Dec 2026: \"a child must\nbe linked to a parent, so why does the child have to sign?\"). Same rules as `accept`: refused as a whole when a\nversion is no longer in force. Recorded on the child's account with source \"parent\" and the parent in `given_by`,\nso the proof shows who agreed. The parent cannot turn the AI engine on when the child turned it off themselves\n(PM-177): that stays the child's choice. Afterwards the child is not asked again for these versions.",
+        "operationId": "accept_for_child_consent_child__owner_id__accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__consent__AcceptIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "child_turned_ai_off"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "409": {
+            "description": "version_changed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept For Child",
         "tags": [
           "profile"
         ]
@@ -31605,7 +32493,7 @@
     },
     "/labs/day/{taken_on}": {
       "delete": {
-        "description": "Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a\nreport away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay\nuntil account deletion.",
+        "description": "Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a\nreport away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay\nuntil account deletion. A parent acting for their child removes only the results they added themselves (PM-852).",
         "operationId": "delete_day_labs_day__taken_on__delete",
         "parameters": [
           {
@@ -31673,7 +32561,7 @@
             "description": "Successful Response"
           },
           "403": {
-            "description": "ai_consent_required or privacy_update_required"
+            "description": "ai_consent_required or privacy_update_required; for a parent acting for their child also subject_ai_consent_required or subject_privacy_update_required (the child's)"
           },
           "413": {
             "description": "too_large"
@@ -31991,7 +32879,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ParseIn"
+                "$ref": "#/components/schemas/steady_api__routers__meal__ParseIn"
               }
             }
           },
@@ -33749,6 +34637,51 @@
         ]
       }
     },
+    "/profile/history/{change_id}": {
+      "delete": {
+        "description": "Deletes one row of the person's own change history (Guy, 12 Dec 2026, PM-845): removed, not hidden. The current\nanswer is not touched (it is changed or cleared in the profile itself). Only the owner: a viewer, a clinic or an\nadmin viewing the account never writes through a share (deps.current_user answers view_only). Consent and\nacceptance records are never in this log (profile_answers skips them), so PM-672's proof is not affected.",
+        "operationId": "remove_history_row_profile_history__change_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "change_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Change Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove History Row",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
     "/profile/locale": {
       "put": {
         "description": "The app's language, sent when the person changes it or when it differs from the stored one (2 Dec 2026). Pushes,\ncheck-ins and messages from the server follow it. Only the person's own profile: a viewer gets view_only.",
@@ -34605,7 +35538,7 @@
     },
     "/reports/clinic": {
       "post": {
-        "description": "A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for\nEXPORT_DAYS. The person shares it themselves; nothing is sent from here.",
+        "description": "A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for\nEXPORT_DAYS. The person shares it themselves; nothing is sent from here. A confirmed parent may make their child's\n(PM-852, deps.PARENT_ACTS): the report is of the child's data, and only that parent and the child can open it.",
         "operationId": "create_clinic_report_reports_clinic_post",
         "requestBody": {
           "content": {
@@ -36595,6 +37528,522 @@
         "summary": "Transcribe",
         "tags": [
           "voice"
+        ]
+      }
+    },
+    "/watch/devices": {
+      "get": {
+        "operationId": "devices_watch_devices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchOut"
+                  },
+                  "title": "Response Devices Watch Devices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Devices",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/devices/{watch_id}": {
+      "delete": {
+        "description": "Removes a watch: its key stops working at once.",
+        "operationId": "remove_watch_devices__watch_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "watch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Watch Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/glances": {
+      "post": {
+        "description": "Glance counts, kept only while the person's switch is on (Settings > Privacy); otherwise dropped.",
+        "operationId": "glances_watch_glances_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GlanceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Glances Watch Glances Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Glances",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/insights/{key}/answer": {
+      "post": {
+        "description": "An answer to the noticed line, kept like the app's (feedback \"useful\" / \"not_relevant\", or a look at \"why\"), with\nvia \"watch\", so the ranker learns from it (PM-193) and its time after the insight was shown is known. That's me and\nNot really also mark it read, so it does not come back. Why? returns the rest of what was checked in the person's own\ndata (watch.why), for the watch to show; the line stays until answered.",
+        "operationId": "insight_answer_watch_insights__key__answer_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__watch__AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Insight Answer Watch Insights  Key  Answer Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Insight Answer",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/log": {
+      "post": {
+        "description": "An entry tapped on the watch, saved as the person's own (source \"watch\"). Never while demo or in a minor's\nparent view (the watch key is the person's own).",
+        "operationId": "log_entry_watch_log_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "already saved (retry)"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Log Entry",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/meal/parse": {
+      "post": {
+        "description": "What the person said they ate, as foods and carbs, for them to confirm on the watch before it is saved (the same\nmeal analyser as the app; nothing saved here).",
+        "operationId": "meal_parse_watch_meal_parse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__watch__ParseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Meal Parse Watch Meal Parse Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "ai_consent_required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "analysis_failed"
+          },
+          "503": {
+            "description": "food_provider_unconfigured"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Meal Parse",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/now": {
+      "get": {
+        "description": "With the watch's own key: the newest reading, its dial and today (watch.now).",
+        "operationId": "now_view_watch_now_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Now View Watch Now Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Now View",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/pair": {
+      "post": {
+        "description": "From the phone: a key for one watch, returned once. Never while viewing someone else's account.",
+        "operationId": "pair_watch_pair_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pair",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/people": {
+      "get": {
+        "description": "The people this person follows, with their newest reading (view only).",
+        "operationId": "people_watch_people_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response People Watch People Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "People",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/quick": {
+      "get": {
+        "description": "What the watch can log in two taps: recent meals, favorites and water amounts.",
+        "operationId": "quick_watch_quick_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Quick Watch Quick Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Quick",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/talk": {
+      "post": {
+        "description": "A mentor turn from the wrist: the same conversation, mentor and safety filter as the app (conversation.send),\nmarked as said by voice. The reply comes back as text for the watch to show with a haptic.",
+        "operationId": "talk_watch_talk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TalkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Talk Watch Talk Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "ai_consent_required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "llm_failed"
+          },
+          "503": {
+            "description": "llm_unconfigured"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Talk",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/today": {
+      "get": {
+        "description": "Today's extras for the watch: the noticed line and the watch switches (the reading itself is /watch/now).",
+        "operationId": "today_watch_today_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Today Watch Today Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Today",
+        "tags": [
+          "watch"
         ]
       }
     },

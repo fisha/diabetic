@@ -13,7 +13,153 @@ without a `sound` field is silent, and only the below-range look-back had one. G
 sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
 channel `personal`, or channel `quiet`), Settings `push_sound`; the glucose-stretch check-in (PM-611) and relayed device
 low/high alarms stay quiet (regulatory rule 2); app channels `personal`/`quiet` and a Sound row in Settings >
-Notifications (OTA). api #451, app #463. Next: deploy API, then OTA; Guy checks a check-in rings on his iPhone.
+Notifications (OTA). api #451, app #463 merged. Next: deploy API, then OTA; Guy checks a check-in rings on his iPhone.
+12 Dec 2026 (Jira PM-872, thread "Strengthen ML models with skills"): Guy approved Qdrant on our own Google Cloud VM
+(us-east1). Built in api (vector index client `steady_api/vectors.py`, `vector_sync.py`, meal vectors
+`brain/meal_index.py` + table `meal_embeddings`, migration c8f4b2a6d1e3) and here (`stedio-gcp qdrant`,
+`deploy/gcp/qdrant/startup.sh`, runbook section). Conversation recall searches the index while it matches the
+database and falls back to the database otherwise; `similar_meals` also finds meals by meaning (other words, other
+language) once a privacy version describes it (`meal_index.POLICY` is None; line in
+`/mnt/project-files/qdrant-pm872/privacy-lines.md` for the next bundled version). Next: Mac runs `stedio-gcp qdrant`,
+then `deploy-api`.
+
+12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
+experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
+models start from and score against real readings only (gap-joined steps leaked up to 15 min ahead); forecast backtest
+gets 90% day-block intervals and `clear_gain` plus a `repro` block; the ranker gate adds `gain_within_noise` (person-level
+bootstrap of the NDCG@3 gain); meal-photo portions no longer count a kept estimate that was already our correction.
+Follow-ups in PM-870. Qdrant semantic memory planned as self-hosted on a GCE VM in us-east1 (~$27-30/month, Google only)
+in PM-872, waiting for Guy's OK; Mixpanel research blocked (connector sees only MixMaster Pro). Report:
+https://claude.ai/artifact/HbUKzNhNac5aKwzinYRpS4. API deploy needed (training code only).
+
+12 Dec 2026 (Jira PM-865, thread "Update website loader to new logo"): Guy asked that the website's loader show the
+new logo's character instead of the old companion smiley. `LoaderOrb` (page-change and in-page loaders) now draws the
+official logo mark (PM-857, same `Mark` as the header and favicon); it breathes gently like the app's launch loader and
+is still with reduced motion. Nothing else on the site drew the old smiley; the app's LaunchLoader already shows the
+Sundial mark. Web typecheck and lint pass; screenshots in project files `loader-pm865/`. Merged web #209; needs a web deploy.
+
+12 Dec 2026 (Jira PM-862, thread "Make the dial read like a clock"): Guy asked that the dial follow regular clock
+time and that touching a time show that time's number in the centre. Mockup https://claude.ai/artifact/F1wSC1nMHUFdKDfVuWpwbs;
+Guy chose A (24-hour clock, midnight at the top, everything else as before). Built: one `clockAngle()` in the app's
+dial geometry (Overview dial, now word, body dial, quiet mode), moon above the disc and sun below, the same formula in
+the iOS widget/Live Activity, Apple Watch + complications, Wear OS and the Android widget, and the website's dial. Touch
+or drag on the ring shows the recorded reading at that time with its clock time, back to now 3 s after release; week
+and longer show the typical median. Tour card 1 text updated. App tests 401 + `dial-clock.test.ts`; web preview checked.
+App #456, web #207, root branch claude/project-thread-l2btj4. Native parts need the next build; JS by OTA.
+
+12 Dec 2026 (Jira PM-863, thread "Remove company address from emails"): Guy asked to remove the company's postal
+address ("6908716 Tel Aviv, Israel") from the emails. Every email footer (service emails, the weekly summary, the email
+pages) now shows "Stedio Ltd" only. CAN-SPAM needs a postal address only in commercial email; every email today is
+transactional or relationship content (the weekly summary reports the person's own data, no promotion), so a comment in
+`mail_layout.py` says a future marketing email needs one again (a P.O. box is fine). `tests/test_mailer.py` checks no
+address in HTML or plain text, EN and HE. Full API suite 1780 pass, 2 fail the same way on main (demo patients,
+forecast end-of-day; time-of-day). Merged api #447; needs an API deploy.
+
+12 Dec 2026 (Jira PM-852, lawyer PM-856, thread "Let parents manage child's clinic and labs"): Guy asked that a parent
+viewing their child sees Clinic & tests in the child's Settings, can upload the child's lab results and can prepare the
+clinic (visit) report. Built for a confirmed parent (guardian share) of someone under 18 only; other followers stay
+view-only. API `deps.PARENT_ACTS`: POST /labs/scan, POST /records (lab only), DELETE /labs/day (only what that parent
+added), POST /reports/clinic and the export it made (journal part; report also profile). Actor kept in
+`records.entered_by` (`by_parent` in RecordOut) and `exports.made_by` (migration d7a3e9c1f5b2). Reading a report needs
+both people's AI consent and privacy `2026-12-13T22:00:00Z` (new version, minors section EN+HE). App: "Clinic & tests"
+row on the viewer's Settings, results page with the scan card for the child, results saved straight to the child (not
+the phone's queue), "checked and added by a parent" on the date (child sees it too), report form with the child's name
+and no visit history kept. Also in Kids mode. API tests `tests/test_parent_acts.py` (6); browser check
+`tools/e2e/parent-labs.cjs` EN/HE day/night 36/36; full API suite 1756 pass. Guy approved the screenshots; merged 12 Dec
+(api #434, app #447, web #188, root #798); API + web deploy together (privacy version, also carries PM-854 calendar
+lines) and OTA to 0.11.0+.
+
+
+12 Dec 2026 (Jira PM-858, same thread): after PM-853, Cloud Run scale-ups still kept a few requests about 11 s while
+a new instance started. The image had no bytecode for our own code (PYTHONDONTWRITEBYTECODE, only uv compiled the
+dependencies) and the API imported LangGraph/LangSmith/LangChain (about 590 of 1,650 modules) at start. api #441:
+compileall in the Dockerfile, LangGraph imported only where a graph or the checkpointer is built, test
+`test_startup_imports.py`. Local import on one CPU 2.5 s -> 1.65 s. Full API suite 1774 pass. Needs an API deploy.
+
+12 Dec 2026 (Jira PM-853, thread "Stop failed loads during API deploys"): 503 "busy" bursts seconds after new GCP API
+revisions (23 requests on 12 Dec, 12 on 11 Dec, "db pool exhausted") were a deadlock between FastAPI's thread pool
+(40) and the DB pool (15): requests holding every connection waited for a thread while all threads waited for a
+connection, until the 10 s pool timeout. Reproduced locally (cold API on one CPU, 3 accounts opening the app at once:
+40 of 78 failed; thread dump confirmed). api #433 (`request_slots.py`): thread pool 100, at most 80 HTTP requests in
+flight, the rest wait on the event loop. After: 78/78 in 2.5 s, 234/234 in 4.7 s; full API suite 1752 pass. Merged
+12 Dec; needs an API deploy only.
+
+12 Dec 2026 (Jira PM-851, thread "Detect infusion set change from CareLink"): Guy changed his 780G set with a new
+reservoir; the Journal showed only "reservoir changed" (CareLink has no live fill-cannula marker; the day's setChange
+flag comes after the day closes). Guy chose (card): after a live reservoir change, when the set is on its last rated
+day or past it (or its age is unknown), the mentor asks once "set too, or only the reservoir?" (`brain/set_ask.py`,
+logistics notice like PM-835). New mentor tool `set_changed` keeps a person-sourced (`manual`) set change at the
+reservoir time; the pump's later history flag is stored beside the answer; a manual set change also stops the history's
+day-only duplicate. Tandem needs none (cannula fill is live). api #432, merged 12 Dec; needs an API deploy only.
+API tests `tests/test_set_ask.py` 7/7 plus CareLink, change_ahead, set_end, logs, app_data, worker suites pass.
+
+12 Dec 2026 (Jira PM-848, thread "Make fonts consistent across the app"): Guy found every tab different in font size
+and shape. A measured audit of the rendered screens found texts at 10, 12, 14, 15, 19, 24 and 26 beside the six
+Sundial steps. App #439: the `callout` and `title1` roles draw at 16 and 20, every hard-coded text size moved to the
+step the mockup uses (section heads 13/500, rows and buttons 16, screen titles 17/500, sheet titles 20/500), text
+fields use `inputFace()` (same face rule as AppText), and `test/type-scale.test.ts` blocks new off-scale sizes. Guy
+approved the before/after (https://claude.ai/artifact/RvpMpNbCravjKhnMqic8vz) on 12 Dec. Visual: web export checked
+EN/HE day/night; native check on the Mac simulator still to do before the OTA.
+
+12 Dec 2026 (Jira PM-841, PM-846, PM-847, thread "Declutter \"How do you move?\" screen"): Guy found the fitness step
+crowded and picked option B of five mockups (https://claude.ai/artifact/DQJqMu11UJpqjBftW3WVBR): in Sundial the kinds
+of training are icon tiles, four to a row, "Usually when" is one bar of four with sun/moon icons, goals are compact
+chips (app `onboarding/ui.tsx` `Tiles`, `SegmentBar`). Guy also took cannabis off the habits (API accepts and drops it;
+stored answers unused, still exported) and gave each own habit the same how-often choice (`habits.otherFreq`). api #426,
+app #437. Policy lines queued for the next privacy version (`docs/legal-open-items.md`). e2e `habits.cjs` 20/20.
+
+12 Dec 2026 (Jira PM-845, thread "Delete rows from change history"): Guy asked to delete a row of Settings > Change
+history. `DELETE /profile/history/{id}` (owner only; a viewer, clinic or admin view gets view_only), the row is removed,
+the answer stays; app rows swipe to delete after a confirm (hint key `profile-history`); the history is now in the
+export (`profile_change_history`). Consent is never in this log, so PM-672 proof is unaffected; no policy line needed.
+API test `tests/test_profile_history_delete.py`, e2e `tools/e2e/profile-history-delete.cjs` 11/11.
+
+12 Dec 2026 (Jira PM-842, thread "Fix crowded insight card buttons"): on Itay's phone a Sundial check-in card showed
+four outline buttons wrapping into two rows. Guy picked option A of three mockups: at most two same-width buttons on one
+row (the main one filled), "Mark as read" and "All insights ›" on a quiet 13 pt line under them (44 pt hit areas),
+buttons stack at larger text. Built in app #436 (`SundialActions`); e2e `tools/e2e/insight-card-actions.cjs` passes EN/HE
+day/night and larger text. Guy OK'd merge + OTA (12 Dec 09:18Z); app #436 merged. Next: OTA to runtimes >= 0.11.0.
+
+12 Dec 2026 (Jira PM-843, thread "Fix nutrition targets screen editing"): the number keyboard now goes away when a
+pushed screen is scrolled (`keyboardDismissMode="on-drag"` in PushedScreen) or tapped outside a field. Nutrition
+targets asks "Who set them" first (care team, dietitian, me, someone else; new source `other`, nothing assumed) with
+a new intro (EN + HE); the API accepts `other` and the mentor reads who set each target. Checked on the web export
+(tools/e2e/nutrition-targets-source.cjs, en/he, day/night); keyboard on a phone not yet. Waits for Guy's OK on the
+screenshots. Privacy policy wording "targets your care team set" goes into the next combined version (PM-844).
+
+11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
+option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
+`watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own
+Keychain key (Now + Today pages, wrist-down hides the value, offline line), new Wear OS module `wear/` (Now/Today, Tile,
+complications; signs with the phone app's key), the phone pairs via `hasWatch`/`sendKey`/`needsKey`. Wear OS checked on
+the Mac simulator; Apple Watch screens not yet (waits for Guy's Allow on the Mac's simulator-control prompt). Native:
+needs the combined local build (iOS + APK + Wear APK). Next: SW-2/3 Settings list and switch, SW-4 WidgetKit push.
+
+11 Dec 2026 (Jira PM-836, lawyer PM-838, thread "Make the mentor a nurse and dietitian"): Guy asked the mentor to act
+as a certified nurse and dietitian and recommend food types, exercise and daily habits, never medication or insulin.
+Scope set by Guy's regulatory table (green and yellow rows: general healthy eating, recipes, menus by weight and goals
+for adults, food-CGM look-backs; not recommendations from glucose responses or lab results). Built in the API (api #423:
+`brain/food_quality.py` shared food and activity view, tool `my_food_and_activity`, prompt rules, 9 guidance cards,
+critic, judge rubric 2026.12.11a, morning note, safety filter for "ratio on the plate"); regulatory-check skill rule and
+7 eval cases here. Eval set not run for it. Next: deploy API; the weekly email can reuse `food_quality.view`.
+11 Dec 2026 (Jira PM-837, thread "Update all emails to the new logo and design"): Guy asked every email to carry the
+new logo and design language. `mail_layout.py` (every API email) now uses the weekly summary's Sundial look: sky header,
+new logo on the left in both languages, warm page, white cards; words unchanged. Fonts are served by the API
+(`/email/font-*.ttf`) instead of Google Fonts in every email, the weekly one included. `/email/logo.png` serves the
+new logo for emails already sent. Guy approved the preview gallery (https://claude.ai/artifact/EU5dL6AiN2VWK2bts9VkJ2);
+API #422/#424 merged. Test copies: `python -m steady_api.mail_samples <email>`. Next: deploy API, send Guy test copies.
+11 Dec 2026 (Jira PM-835, thread "Remind before reservoir or sensor runs out"): Guy asked the mentor to make sure the
+person noticed a pump reservoir under 30 U or a sensor ending within 5 hours, especially before the night or a whole
+day, and to help plan the change. Built in the API (`brain/change_ahead.py`, worker step `change_ahead`, push kind
+`change_ahead` on the app or the WhatsApp check-in template): CareLink units, Tandem/CareLink low-insulin alert,
+`sensor_end.ends` for the sensor; evening widens to "ends before morning", morning to "ends before tonight"; once plus
+one before-night/before-day follow-up, never after a reply or a change; a logistics kind outside the 3-a-day budget;
+learns the person's usual change time and keeps per-notice outcomes for the mentor. Also (Guy's screenshot): the
+WhatsApp "sensor ending" and "connection lost" notices now carry their details in one content message (api #421).
+11 Dec 2026 (Jira PM-839, lawyer PM-840, thread "Add AI disclaimer to terms of use"): Guy's AI disclaimer clause added
+to the Terms of Use (en verbatim, he translation), section "Your acknowledgement and waiver of claims"; terms version
+`2026-12-12T22:00:00Z`, the same as the pending privacy version, so one re-accept screen. Web #187, API #420. Next:
+deploy API + web together with the weekly email privacy version.
 11 Dec 2026 (Jira PM-828 design, PM-834 build, lawyer PM-830, thread "Build the weekly summary email"): Guy approved
 the weekly summary email and asked for it in the app's language, with links that open the app directly and events to
 measure it (who opened it and who did not) in Google Analytics, Mixpanel and the admin pages. Built in the API
@@ -1519,7 +1665,7 @@ web typecheck, lint and tests pass; checked in a browser against the local test 
 footer with unsubscribe, company name and address) and approved the design preview. Every API email (verification and
 reset codes, approvals, clinic, demo, iPhone, support, parent safety alerts) now goes out as HTML in that layout plus the
 same plain text, `steady_api/mail_layout.py` and `mailer.py`: codes in a tinted box, a minor's words in a grey box,
-Hebrew emails right to left, footer "Stedio Ltd · 6908716 Tel Aviv, Israel" (Hebrew in Hebrew emails). Email copy is
+Hebrew emails right to left, footer "Stedio Ltd" (the postal address was removed on 12 Dec 2026, PM-863). Email copy is
 unchanged. Unsubscribe (`/email/unsubscribe`, an encrypted token so the address never shows in the link; the page asks
 before acting, one-click POST per RFC 8058) stops "updates" emails only, which carry List-Unsubscribe headers; none are
 sent yet. Account and safety emails always arrive and their footer says so. Opt-outs are kept as keyed hashes

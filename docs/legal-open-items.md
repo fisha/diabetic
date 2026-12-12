@@ -260,6 +260,15 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   snapshot s3 keeps only the answer ids and a daily count (training consent only). Open for the lawyer: whether this
   sensitive data (cannabis may be illegal in some places) needs its own explicit consent beyond the policy, and whether
   a confirmed parent of a minor must be able to see it.
+- 12 Dec 2026 (PM-846, PM-847, Guy): cannabis left the habits (no new answers or habit moments; ones stored before are
+  no longer used by the mentor, the learning or the snapshot, still in the export while stored, deleted with the
+  account), and each of the person's own habits gets a how-often answer (`habits.otherFreq`, owner only, exported,
+  snapshot keeps the frequency ids only). Policy text NOT changed yet (no forced re-accept): it still names cannabis,
+  which over-describes. Pending lines for the NEXT privacy version: drop "or use cannabis" / "or cannabis" (en) and
+  "משתמשים בקנאביס" / "או השתמשתם בקנאביס" (he), and add "and how often" to "other habits in your own words". Guy decided
+  (12 Dec 2026, 10:03Z) to delete the cannabis data already stored: api #430 `steady_api.oneoff.purge_cannabis`, run
+  with `scripts/gcp/stedio-gcp purge-cannabis --apply` (profile answer, change history, event notes, snapshot habits;
+  free text in conversations and memories untouched).
 
 - 11 Dec 2026 (PM-820, lawyer PM-821, thread "Remove Fly and model names from privacy policy"): privacy version
   `2026-12-11T22:00:00Z` (en and he) removes Fly.io as the previous host (processor line and the frozen-copy paragraph)
@@ -274,3 +283,25 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   legitimate interest, kept 12 months, admin-visible, in the export; GA counts with no id, Mixpanel only under an
   opted-in usage id), Resend's purpose list, and the pump's automatic basal under insulin (PM-820). Lawyer to confirm
   default-on and the open image (GDPR/ePrivacy, Israeli law, CAN-SPAM, Israeli Communications Law 30A).
+- 11 Dec 2026 (Guy, PM-839, lawyer PM-840): terms `2026-12-12T22:00:00Z` (en and he) add Guy's AI disclaimer as its own
+  paragraph in "Your acknowledgement and waiver of claims" ("I understand that Stedio uses artificial intelligence and
+  may provide inaccurate or incomplete information..."; English verbatim, Hebrew translation). Same version as the
+  privacy policy above, so one re-accept screen. Lawyer to confirm the first-person clickwrap wording, that "verifying
+  recommendations ... before making treatment decisions" does not suggest treatment recommendations, and the Hebrew.
+- 12 Dec 2026 (Guy, PM-852, lawyer PM-856): privacy `2026-12-13T22:00:00Z` (en and he), minors section: a confirmed
+  parent can read the child's lab report into the child's results (both AI consents; the document is not kept; the
+  record keeps which parent added it and the child sees "added by a parent"), delete a test date they added, and make
+  the child's clinic report (kept 7 days, opened only by that parent), also in Kids mode. Lawyer to confirm parental
+  authority for writes into a teen's account, the AI transfer at the parent's request, and whether the teen should be
+  told each time.
+- 12 Dec 2026 (Guy, PM-859, lawyer PM-860): privacy and terms `2026-12-14T23:00:00Z` (en and he, minors): a confirmed
+  parent can read and accept updated Terms, Privacy Policy and the AI consent on behalf of their child under 18
+  (recorded on the child's account with source "parent", the parent and the app), never turning the AI engine on for a
+  child who turned it off. Lawyer to confirm validity per age band (COPPA under 13, teen co-consent) and wording.
+- 12 Dec 2026 (Guy, PM-854, lawyer PM-855): privacy `2026-12-14T22:00:00Z` (en and he). Calendar appointments: the
+  mentor uses them to prepare for visits, link a lab date with later results and look back at days around appointments;
+  with the model-improvement consent only the kind and days between appointments go into the pseudonymised daily
+  summary. A clinic sees the person's upcoming appointments (date, time, kind, title) only when the person chose
+  "Upcoming medical appointments" in that share and the member's profile allows it (Guy approved the clinic view, card
+  17:06Z). The same version drops cannabis from the lifestyle habits line (PM-846). Lawyer to confirm the clinic
+  disclosure of appointment titles (other providers' names) and the purpose wording.

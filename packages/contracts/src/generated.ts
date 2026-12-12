@@ -736,6 +736,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_appointments_get"];
+        put?: never;
+        post?: never;
+        /** Delete All */
+        delete: operations["delete_all_appointments_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/appointments/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync */
+        post: operations["sync_appointments_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/appointments/{appointment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete One */
+        delete: operations["delete_one_appointments__appointment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/admin-session": {
         parameters: {
             query?: never;
@@ -1952,6 +2004,51 @@ export interface paths {
          *     What the AI engine already wrote (conversations, insight readings) stays until the person deletes it.
          */
         post: operations["turn_ai_off_consent_ai_off_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/consent/child/{owner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Child Consent
+         * @description What the confirmed parent's child under 18 still has to accept (Guy, 12 Dec 2026), asked by the parent's own
+         *     account (not while viewing, no X-View-As).
+         */
+        get: operations["get_child_consent_consent_child__owner_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/consent/child/{owner_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept For Child
+         * @description A confirmed parent accepts the updated documents on behalf of their child under 18 (Guy, 12 Dec 2026: "a child must
+         *     be linked to a parent, so why does the child have to sign?"). Same rules as `accept`: refused as a whole when a
+         *     version is no longer in force. Recorded on the child's account with source "parent" and the parent in `given_by`,
+         *     so the proof shows who agreed. The parent cannot turn the AI engine on when the child turned it off themselves
+         *     (PM-177): that stays the child's choice. Afterwards the child is not asked again for these versions.
+         */
+        post: operations["accept_for_child_consent_child__owner_id__accept_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3845,7 +3942,7 @@ export interface paths {
          * Delete Day
          * @description Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a
          *     report away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay
-         *     until account deletion.
+         *     until account deletion. A parent acting for their child removes only the results they added themselves (PM-852).
          */
         delete: operations["delete_day_labs_day__taken_on__delete"];
         options?: never;
@@ -4550,6 +4647,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/profile/history/{change_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove History Row
+         * @description Deletes one row of the person's own change history (Guy, 12 Dec 2026, PM-845): removed, not hidden. The current
+         *     answer is not touched (it is changed or cleared in the profile itself). Only the owner: a viewer, a clinic or an
+         *     admin viewing the account never writes through a share (deps.current_user answers view_only). Consent and
+         *     acceptance records are never in this log (profile_answers skips them), so PM-672's proof is not affected.
+         */
+        delete: operations["remove_history_row_profile_history__change_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/profile/locale": {
         parameters: {
             query?: never;
@@ -4823,7 +4943,8 @@ export interface paths {
         /**
          * Create Clinic Report
          * @description A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for
-         *     EXPORT_DAYS. The person shares it themselves; nothing is sent from here.
+         *     EXPORT_DAYS. The person shares it themselves; nothing is sent from here. A confirmed parent may make their child's
+         *     (PM-852, deps.PARENT_ACTS): the report is of the child's data, and only that parent and the child can open it.
          */
         post: operations["create_clinic_report_reports_clinic_post"];
         delete?: never;
@@ -5501,6 +5622,249 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/watch/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Devices */
+        get: operations["devices_watch_devices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/devices/{watch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove
+         * @description Removes a watch: its key stops working at once.
+         */
+        delete: operations["remove_watch_devices__watch_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/glances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Glances
+         * @description Glance counts, kept only while the person's switch is on (Settings > Privacy); otherwise dropped.
+         */
+        post: operations["glances_watch_glances_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/insights/{key}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Insight Answer
+         * @description An answer to the noticed line, kept like the app's (feedback "useful" / "not_relevant", or a look at "why"), with
+         *     via "watch", so the ranker learns from it (PM-193) and its time after the insight was shown is known. That's me and
+         *     Not really also mark it read, so it does not come back. Why? returns the rest of what was checked in the person's own
+         *     data (watch.why), for the watch to show; the line stays until answered.
+         */
+        post: operations["insight_answer_watch_insights__key__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log Entry
+         * @description An entry tapped on the watch, saved as the person's own (source "watch"). Never while demo or in a minor's
+         *     parent view (the watch key is the person's own).
+         */
+        post: operations["log_entry_watch_log_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/meal/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Meal Parse
+         * @description What the person said they ate, as foods and carbs, for them to confirm on the watch before it is saved (the same
+         *     meal analyser as the app; nothing saved here).
+         */
+        post: operations["meal_parse_watch_meal_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Now View
+         * @description With the watch's own key: the newest reading, its dial and today (watch.now).
+         */
+        get: operations["now_view_watch_now_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pair
+         * @description From the phone: a key for one watch, returned once. Never while viewing someone else's account.
+         */
+        post: operations["pair_watch_pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People
+         * @description The people this person follows, with their newest reading (view only).
+         */
+        get: operations["people_watch_people_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quick
+         * @description What the watch can log in two taps: recent meals, favorites and water amounts.
+         */
+        get: operations["quick_watch_quick_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/talk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Talk
+         * @description A mentor turn from the wrist: the same conversation, mentor and safety filter as the app (conversation.send),
+         *     marked as said by voice. The reply comes back as text for the watch to show with a haptic.
+         */
+        post: operations["talk_watch_talk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today
+         * @description Today's extras for the watch: the noticed line and the watch switches (the reading itself is /watch/now).
+         */
+        get: operations["today_watch_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/whatsapp": {
         parameters: {
             query?: never;
@@ -5952,6 +6316,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -6074,6 +6440,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -6320,6 +6688,67 @@ export interface components {
             id_token: string;
             /** Locale */
             locale?: ("en" | "he") | null;
+        };
+        /** AppointmentIn */
+        AppointmentIn: {
+            /**
+             * All Day
+             * @default false
+             */
+            all_day: boolean;
+            /** Ends At */
+            ends_at?: string | null;
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "doctor" | "nurse" | "lab" | "procedure" | "imaging" | "dietitian" | "eye" | "dental" | "vaccine" | "other";
+            /**
+             * Remote
+             * @default false
+             */
+            remote: boolean;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Title */
+            title: string;
+        };
+        /** AppointmentOut */
+        AppointmentOut: {
+            /** All Day */
+            all_day: boolean;
+            /** Ends At */
+            ends_at: string | null;
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Remote */
+            remote: boolean;
+            /** Starts At */
+            starts_at: string;
+            /** Title */
+            title: string;
+        };
+        /** AppointmentSyncIn */
+        AppointmentSyncIn: {
+            /** Items */
+            items?: components["schemas"]["AppointmentIn"][];
+            /**
+             * Window From
+             * Format: date-time
+             */
+            window_from: string;
+            /**
+             * Window To
+             * Format: date-time
+             */
+            window_to: string;
         };
         /** ApprovedOut */
         ApprovedOut: {
@@ -6745,7 +7174,7 @@ export interface components {
         /** CareScopesIn */
         CareScopesIn: {
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** CareTeamOut */
         CareTeamOut: {
@@ -8404,6 +8833,15 @@ export interface components {
             trivia_done: boolean;
             walk: components["schemas"]["WalkOut"];
         };
+        /** GlanceIn */
+        GlanceIn: {
+            /** Counts */
+            counts: [
+                string,
+                number,
+                number
+            ][];
+        };
         /** GlucometerIn */
         GlucometerIn: {
             /** Time */
@@ -8641,8 +9079,7 @@ export interface components {
         };
         /**
          * HabitsIn
-         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,
-         *     and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
+         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes or drinks alcohol, and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
          *     follower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).
          */
         HabitsIn: {
@@ -8652,6 +9089,10 @@ export interface components {
             cannabis?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
             /** Other */
             other?: string[];
+            /** Otherfreq */
+            otherFreq?: {
+                [key: string]: "never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot";
+            } | null;
             /** Smoking */
             smoking?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
         };
@@ -9406,6 +9847,47 @@ export interface components {
              */
             locale: "en" | "he";
         };
+        /** LogIn */
+        LogIn: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Client Id */
+            client_id: string;
+            /** Feeling */
+            feeling?: ("great" | "good" | "ok" | "hard" | "bad") | null;
+            /** Items */
+            items?: {
+                [key: string]: unknown;
+            }[] | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "meal" | "water" | "walk" | "feeling";
+            /** Minutes */
+            minutes?: number | null;
+            /** Ml */
+            ml?: number | null;
+            /** Record Id */
+            record_id?: string | null;
+            /** Usual Id */
+            usual_id?: string | null;
+        };
+        /** LogOut */
+        LogOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** New */
+            new: boolean;
+        };
         /** Me */
         Me: {
             /** Age Band */
@@ -9955,6 +10437,11 @@ export interface components {
         };
         /** NoteData */
         NoteData: {
+            /**
+             * Feeling
+             * @default null
+             */
+            feeling: ("great" | "good" | "ok" | "hard" | "bad") | null;
             /** Symptoms */
             symptoms?: string[];
             /**
@@ -10261,6 +10748,29 @@ export interface components {
             /** Title */
             title?: string | null;
         };
+        /** PairIn */
+        PairIn: {
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "watchos" | "wearos";
+        };
+        /** PairOut */
+        PairOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+        };
         /** ParentYoungOut */
         ParentYoungOut: {
             /** Band */
@@ -10274,11 +10784,6 @@ export interface components {
             pending: components["schemas"]["PendingOut"][];
             /** Teen Early Possible */
             teen_early_possible: boolean;
-        };
-        /** ParseIn */
-        ParseIn: {
-            /** Text */
-            text: string;
         };
         /**
          * PartIn
@@ -10327,6 +10832,10 @@ export interface components {
         };
         /** PatientRow */
         PatientRow: {
+            /** Appointments */
+            appointments?: {
+                [key: string]: unknown;
+            }[] | null;
             /** Data Through */
             data_through?: string | null;
             /** Decided At */
@@ -10485,7 +10994,7 @@ export interface components {
             /** Name */
             name: string;
             /** Perms */
-            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "request")[];
+            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "appointments" | "request")[];
         };
         /** PermProfileOut */
         PermProfileOut: {
@@ -10914,6 +11423,11 @@ export interface components {
         };
         /** RecordOut */
         RecordOut: {
+            /**
+             * By Parent
+             * @default false
+             */
+            by_parent: boolean;
             /** Data */
             data: {
                 [key: string]: unknown;
@@ -11533,6 +12047,16 @@ export interface components {
             /** Timezone */
             timezone: string;
             /**
+             * Watch Glances
+             * @default false
+             */
+            watch_glances: boolean;
+            /**
+             * Watch Hide Dimmed
+             * @default true
+             */
+            watch_hide_dimmed: boolean;
+            /**
              * Weekly Email
              * @default true
              */
@@ -11573,6 +12097,10 @@ export interface components {
             set_end_reminder?: (72 | 24 | 5)[] | null;
             /** Timezone */
             timezone?: string | null;
+            /** Watch Glances */
+            watch_glances?: boolean | null;
+            /** Watch Hide Dimmed */
+            watch_hide_dimmed?: boolean | null;
             /** Weekly Email */
             weekly_email?: boolean | null;
         };
@@ -11709,6 +12237,13 @@ export interface components {
             skipped: string[];
             /** Synced */
             synced: string[];
+        };
+        /** TalkIn */
+        TalkIn: {
+            /** Client Id */
+            client_id: string;
+            /** Text */
+            text: string;
         };
         /** TandemProfileOut */
         TandemProfileOut: {
@@ -11863,6 +12398,7 @@ export interface components {
             /**
              * Parts
              * @default {
+             *       "appointments": "appointments",
              *       "body": "lifestyle",
              *       "body_write": "lifestyle",
              *       "insulin": "insulin",
@@ -11892,6 +12428,7 @@ export interface components {
              *       "visits",
              *       "visits_write",
              *       "questions",
+             *       "appointments",
              *       "request"
              *     ]
              */
@@ -11917,6 +12454,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "doctor": [
@@ -11932,6 +12470,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "nurse": [
@@ -11945,6 +12484,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "social_worker": [
@@ -11953,6 +12493,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ]
              *     }
@@ -12337,7 +12878,7 @@ export interface components {
             /** Median */
             median: number | null;
             /** Part */
-            part: ("night" | "morning" | "afternoon" | "evening") | null;
+            part: ("morning" | "afternoon" | "evening" | "night") | null;
             /** Today */
             today: number | null;
             /** Weekday */
@@ -12492,6 +13033,11 @@ export interface components {
              */
             accepted_at: string;
             /**
+             * Child Pending
+             * @default []
+             */
+            child_pending: string[];
+            /**
              * Guardian
              * @default false
              */
@@ -12512,6 +13058,13 @@ export interface components {
              * Format: uuid
              */
             owner_id: string;
+            /**
+             * Parent Acts
+             * @default false
+             */
+            parent_acts: boolean;
+            /** Parent Wait */
+            parent_wait?: string | null;
             /**
              * Scopes
              * @default [
@@ -12552,8 +13105,15 @@ export interface components {
         };
         /** VisitOut */
         VisitOut: {
+            /** Appointment Id */
+            appointment_id?: string | null;
             /** Date */
             date: string;
+            /**
+             * From Calendar
+             * @default false
+             */
+            from_calendar: boolean;
             /** Prepares From */
             prepares_from: string;
             /** Time */
@@ -12664,6 +13224,22 @@ export interface components {
             sensor_battery?: components["schemas"]["SensorBatteryOut"] | null;
             updating?: components["schemas"]["UpdatingOut"] | null;
             warmup?: components["schemas"]["WarmupOut"] | null;
+        };
+        /** WatchOut */
+        WatchOut: {
+            /** Created At */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Seen At */
+            last_seen_at: string | null;
+            /** Name */
+            name: string;
+            /** Platform */
+            platform: string;
         };
         /** WeekOut */
         WeekOut: {
@@ -12935,7 +13511,7 @@ export interface components {
             /** Minutes */
             minutes: number | null;
             /** Part */
-            part: ("night" | "morning" | "afternoon" | "evening") | null;
+            part: ("morning" | "afternoon" | "evening" | "night") | null;
         };
         /** YoungOut */
         YoungOut: {
@@ -13008,7 +13584,7 @@ export interface components {
             /** Consent Version */
             consent_version?: string | null;
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** AcceptIn */
         steady_api__routers__consent__AcceptIn: {
@@ -13046,6 +13622,11 @@ export interface components {
         steady_api__routers__live_rtc__CheckOut: {
             /** Dose */
             dose: boolean;
+        };
+        /** ParseIn */
+        steady_api__routers__meal__ParseIn: {
+            /** Text */
+            text: string;
         };
         /** CheckOut */
         steady_api__routers__progress__CheckOut: {
@@ -13102,6 +13683,19 @@ export interface components {
              * @default false
              */
             guardian_confirm: boolean;
+        };
+        /** AnswerIn */
+        steady_api__routers__watch__AnswerIn: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "me" | "not_really" | "why";
+        };
+        /** ParseIn */
+        steady_api__routers__watch__ParseIn: {
+            /** Text */
+            text: string;
         };
     };
     responses: never;
@@ -14504,6 +15098,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AppVersionOut"];
+                };
+            };
+        };
+    };
+    list_appointments_appointments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppointmentOut"][];
+                };
+            };
+        };
+    };
+    delete_all_appointments_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    sync_appointments_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentSyncIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppointmentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_one_appointments__appointment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -16826,6 +17520,100 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ConsentOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_child_consent_consent_child__owner_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_for_child_consent_child__owner_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__consent__AcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description child_turned_ai_off */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description version_changed */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -20634,7 +21422,7 @@ export interface operations {
                     "application/json": components["schemas"]["LabScan"];
                 };
             };
-            /** @description ai_consent_required or privacy_update_required */
+            /** @description ai_consent_required or privacy_update_required; for a parent acting for their child also subject_ai_consent_required or subject_privacy_update_required (the child's) */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -20906,7 +21694,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ParseIn"];
+                "application/json": components["schemas"]["steady_api__routers__meal__ParseIn"];
             };
         };
         responses: {
@@ -22051,6 +22839,42 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ProfileChangeOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_history_row_profile_history__change_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                change_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -23969,6 +24793,407 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    devices_watch_devices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchOut"][];
+                };
+            };
+        };
+    };
+    remove_watch_devices__watch_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                watch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    glances_watch_glances_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GlanceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    insight_answer_watch_insights__key__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__watch__AnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_entry_watch_log_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogIn"];
+            };
+        };
+        responses: {
+            /** @description already saved (retry) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    meal_parse_watch_meal_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__watch__ParseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description ai_consent_required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description analysis_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description food_provider_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    now_view_watch_now_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    pair_watch_pair_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    people_watch_people_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    quick_watch_quick_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    talk_watch_talk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description ai_consent_required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description llm_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description llm_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    today_watch_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
             };
         };
     };

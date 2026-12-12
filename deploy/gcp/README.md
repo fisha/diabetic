@@ -23,9 +23,38 @@ run again. Fly stays the production host until the cutover below; until then not
 | Secrets | Secret Manager, one per env var | Guy enters values (`stedio-gcp secrets` reads `services/api/.env`, `stedio-gcp secret-set NAME` stores one); never in chat. Every `deploy-api` replaces all of the service's variables and secrets: a setting lives in `api_env`, `API_SECRETS` or `OPTIONAL_SECRETS` in `scripts/gcp/stedio-gcp`, never only in the console |
 | Voice mentor | direct WebRTC, phone <-> OpenAI | `STEADY_LIVE_RTC_ENABLED=true` in `api_env` (PM-827): the API only mints the session; audio never passes through Cloud Run. Without it phones fall back to the relay through us-east1, which sounds choppy. Hebrew Israeli voices: optional secret `STEADY_LIVE_VOICES` |
 | Meal photos | Cloudflare R2 `stedio-meals` (unchanged) | |
+| Vector index | Compute Engine VM `stedio-qdrant` (`us-east1-b`, e2-medium, Container-Optimized OS) + disk `stedio-qdrant-data` (20 GB) | Qdrant (PM-872, Guy 12 Dec 2026), see below |
 
 One image (`services/api/Dockerfile`) serves api, worker, migrate and trainer; `deploy/start.sh` picks the role from
 `STEADY_ROLE`.
+
+## Vector index (Qdrant, PM-872)
+
+Guy chose on 12 Dec 2026 "self-hosted VM in us-east1" (about $27-30 a month). `stedio-gcp qdrant` makes, once:
+
+- the image: `qdrant/qdrant:v1.20.3` pinned by digest, copied by Cloud Build into our registry (`stedio/qdrant`);
+- the VM `stedio-qdrant` with no public address and no internet route: it reaches the registry and Secret Manager
+  through Private Google Access (turned on for the `us-east1` default subnet), its own service account `sa-qdrant`
+  reads only the key secret and the registry and writes logs and metrics; Shielded VM, deletion protection, OS Login;
+- the data disk `stedio-qdrant-data` (kept when the VM is deleted) with the snapshot schedule `stedio-qdrant-daily`
+  (03:00 UTC, kept 7 days, stored in `us-east1`): the backups. The database is the source of every vector, so a lost
+  disk is also rebuilt by the worker's `vector_sync` step, a few people per pass;
+- the key `STEADY_QDRANT_API_KEY` (generated, never printed) and the address `stedio-qdrant` (internal, static);
+- firewall `stedio-qdrant-api`: tcp:6333 only from the `us-east1` default subnet (Cloud Run's Direct VPC egress);
+  `stedio-qdrant-iap-ssh`: SSH only through IAP (`gcloud compute ssh stedio-qdrant --zone us-east1-b --tunnel-through-iap`).
+
+The boot script (`deploy/gcp/qdrant/startup.sh`, runs at every boot) mounts the disk, reads the key into memory and
+starts the container with telemetry off. The next `deploy-api` adds `STEADY_QDRANT_URL` (the VM's private address)
+and the key to the API, worker and jobs. Without them, or while the VM is down, recall searches the database as before
+(`steady_api/vectors.py` stops asking the index for 60 s after a failure); nothing breaks.
+
+What it holds: vectors, account ids, times and the embedding model, never text. Deleting in the database deletes there
+(memory off, AI off, account deleted), and `vector_sync` removes anything the database no longer has.
+
+Watching it: `stedio-gcp status` lists the VM; the worker's `vector_sync` step reports `{"error": "unavailable"}`
+while it does not answer; container logs are in Cloud Logging (`gcplogs`, level WARN). Upgrading: change the tag and
+digest in `stedio-gcp`, run `stedio-gcp qdrant` (copies the new image, refreshes the metadata), then
+`gcloud compute instances reset stedio-qdrant --zone us-east1-b`; one minor version at a time.
 
 ## Budget
 
