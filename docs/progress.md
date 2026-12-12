@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-853, thread "Stop failed loads during API deploys"): 503 "busy" bursts seconds after new GCP API
+revisions (23 requests on 12 Dec, 12 on 11 Dec, "db pool exhausted") were a deadlock between FastAPI's thread pool
+(40) and the DB pool (15): requests holding every connection waited for a thread while all threads waited for a
+connection, until the 10 s pool timeout. Reproduced locally (cold API on one CPU, 3 accounts opening the app at once:
+40 of 78 failed; thread dump confirmed). api #433 (`request_slots.py`): thread pool 100, at most 80 HTTP requests in
+flight, the rest wait on the event loop. After: 78/78 in 2.5 s, 234/234 in 4.7 s; full API suite 1752 pass. Merged
+12 Dec; needs an API deploy only.
+
 12 Dec 2026 (Jira PM-851, thread "Detect infusion set change from CareLink"): Guy changed his 780G set with a new
 reservoir; the Journal showed only "reservoir changed" (CareLink has no live fill-cannula marker; the day's setChange
 flag comes after the day closes). Guy chose (card): after a live reservoir change, when the set is on its last rated
