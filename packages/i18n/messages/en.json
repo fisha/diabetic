@@ -6125,5 +6125,19 @@
   "web.ww_s1_alt": "Apple Watch: asking the mentor how the night was, and its short answer",
   "web.ww_s2_alt": "Apple Watch: the mentor shares something it noticed, with a button to say it fits",
   "web.ww_s3_alt": "Apple Watch: log a meal, water, a walk or how you feel",
-  "web.ww_s4_alt": "Wear OS watch: something the mentor noticed, with buttons to answer"
+  "web.ww_s4_alt": "Wear OS watch: something the mentor noticed, with buttons to answer",
+  "clin.p_row_sub": "{name}'s test results and a report for the clinic",
+  "clin.p_results": "{name}'s test results",
+  "clin.p_report": "Report for {name}'s clinic",
+  "clin.p_report_s": "A PDF of {name}'s data for the doctor, nurse or dietitian",
+  "lab.p_page_b": "Photograph {name}'s report, or choose up to 4 photos. Stedio copies the results for you to check and saves them in {name}'s test results. The photos are not kept.",
+  "lab.p_ai_off": "The external AI engine is off in {name}'s account, so a report can't be read for them.",
+  "lab.p_policy": "{name} needs to open Stedio and accept the updated privacy policy first.",
+  "lab.by_parent": "Added by a parent",
+  "shr.viewing_b_parent": "You are seeing {name}'s data as it is now. As {name}'s parent you can add test results and make a clinic report; nothing else can be changed from your phone.",
+  "lab.from_report_parent": "From a photographed report · checked and added by a parent",
+  "rep.p_intro": "{name}'s glucose figures, a profile by time of day and what was logged, in one PDF that you share yourself. It's a record of {name}'s data, not medical advice.",
+  "rep.p_name": "Name on the report",
+  "rep.p_name_h": "Printed at the top of the report.",
+  "rep.p_q_none": "No questions yet. Add the ones you want to ask."
 }

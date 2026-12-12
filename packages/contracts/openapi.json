@@ -14654,6 +14654,11 @@
       },
       "RecordOut": {
         "properties": {
+          "by_parent": {
+            "default": false,
+            "title": "By Parent",
+            "type": "boolean"
+          },
           "data": {
             "additionalProperties": true,
             "title": "Data",
@@ -18975,6 +18980,11 @@
             "format": "uuid",
             "title": "Owner Id",
             "type": "string"
+          },
+          "parent_acts": {
+            "default": false,
+            "title": "Parent Acts",
+            "type": "boolean"
           },
           "scopes": {
             "default": [
@@ -31698,7 +31708,7 @@
     },
     "/labs/day/{taken_on}": {
       "delete": {
-        "description": "Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a\nreport away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay\nuntil account deletion.",
+        "description": "Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a\nreport away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay\nuntil account deletion. A parent acting for their child removes only the results they added themselves (PM-852).",
         "operationId": "delete_day_labs_day__taken_on__delete",
         "parameters": [
           {
@@ -31766,7 +31776,7 @@
             "description": "Successful Response"
           },
           "403": {
-            "description": "ai_consent_required or privacy_update_required"
+            "description": "ai_consent_required or privacy_update_required; for a parent acting for their child also subject_ai_consent_required or subject_privacy_update_required (the child's)"
           },
           "413": {
             "description": "too_large"
@@ -34743,7 +34753,7 @@
     },
     "/reports/clinic": {
       "post": {
-        "description": "A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for\nEXPORT_DAYS. The person shares it themselves; nothing is sent from here.",
+        "description": "A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for\nEXPORT_DAYS. The person shares it themselves; nothing is sent from here. A confirmed parent may make their child's\n(PM-852, deps.PARENT_ACTS): the report is of the child's data, and only that parent and the child can open it.",
         "operationId": "create_clinic_report_reports_clinic_post",
         "requestBody": {
           "content": {

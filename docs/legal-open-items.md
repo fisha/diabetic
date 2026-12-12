@@ -288,3 +288,9 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   may provide inaccurate or incomplete information..."; English verbatim, Hebrew translation). Same version as the
   privacy policy above, so one re-accept screen. Lawyer to confirm the first-person clickwrap wording, that "verifying
   recommendations ... before making treatment decisions" does not suggest treatment recommendations, and the Hebrew.
+- 12 Dec 2026 (Guy, PM-852, lawyer PM-856): privacy `2026-12-13T22:00:00Z` (en and he), minors section: a confirmed
+  parent can read the child's lab report into the child's results (both AI consents; the document is not kept; the
+  record keeps which parent added it and the child sees "added by a parent"), delete a test date they added, and make
+  the child's clinic report (kept 7 days, opened only by that parent), also in Kids mode. Lawyer to confirm parental
+  authority for writes into a teen's account, the AI transfer at the parent's request, and whether the teen should be
+  told each time.

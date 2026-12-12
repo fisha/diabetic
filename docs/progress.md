@@ -8,6 +8,19 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-852, lawyer PM-856, thread "Let parents manage child's clinic and labs"): Guy asked that a parent
+viewing their child sees Clinic & tests in the child's Settings, can upload the child's lab results and can prepare the
+clinic (visit) report. Built for a confirmed parent (guardian share) of someone under 18 only; other followers stay
+view-only. API `deps.PARENT_ACTS`: POST /labs/scan, POST /records (lab only), DELETE /labs/day (only what that parent
+added), POST /reports/clinic and the export it made (journal part; report also profile). Actor kept in
+`records.entered_by` (`by_parent` in RecordOut) and `exports.made_by` (migration d7a3e9c1f5b2). Reading a report needs
+both people's AI consent and privacy `2026-12-13T22:00:00Z` (new version, minors section EN+HE). App: "Clinic & tests"
+row on the viewer's Settings, results page with the scan card for the child, results saved straight to the child (not
+the phone's queue), "checked and added by a parent" on the date (child sees it too), report form with the child's name
+and no visit history kept. Also in Kids mode. API tests `tests/test_parent_acts.py` (6); browser check
+`tools/e2e/parent-labs.cjs` EN/HE day/night 33/33. Waiting for Guy's OK on the screenshots before merge; then API +
+web deploy together (privacy version) and OTA to 0.11.0+.
+
 12 Dec 2026 (Jira PM-851, thread "Detect infusion set change from CareLink"): Guy changed his 780G set with a new
 reservoir; the Journal showed only "reservoir changed" (CareLink has no live fill-cannula marker; the day's setChange
 flag comes after the day closes). Guy chose (card): after a live reservoir change, when the set is on its last rated
