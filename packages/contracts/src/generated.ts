@@ -12755,6 +12755,8 @@ export interface components {
              * @default false
              */
             parent_acts: boolean;
+            /** Parent Wait */
+            parent_wait?: string | null;
             /**
              * Scopes
              * @default [

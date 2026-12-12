@@ -19132,6 +19132,17 @@
             "title": "Parent Acts",
             "type": "boolean"
           },
+          "parent_wait": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Wait"
+          },
           "scopes": {
             "default": [
               "glucose",
