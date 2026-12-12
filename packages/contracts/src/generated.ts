@@ -5691,7 +5691,9 @@ export interface paths {
         /**
          * Insight Answer
          * @description An answer to the noticed line, kept like the app's (feedback "useful" / "not_relevant", or a look at "why"), with
-         *     via "watch", so the ranker learns from it (PM-193) and its time after the insight was shown is known.
+         *     via "watch", so the ranker learns from it (PM-193) and its time after the insight was shown is known. That's me and
+         *     Not really also mark it read, so it does not come back. Why? returns the rest of what was checked in the person's own
+         *     data (watch.why), for the watch to show; the line stays until answered.
          */
         post: operations["insight_answer_watch_insights__key__answer_post"];
         delete?: never;
@@ -12002,6 +12004,11 @@ export interface components {
              */
             product_updates: boolean;
             /**
+             * Push Sound
+             * @default true
+             */
+            push_sound: boolean;
+            /**
              * Sensor End Options
              * @default {}
              */
@@ -12080,6 +12087,8 @@ export interface components {
             photo_retention?: ("afterAnalysis" | "days90" | "untilDeleted") | null;
             /** Product Updates */
             product_updates?: boolean | null;
+            /** Push Sound */
+            push_sound?: boolean | null;
             /** Sensor End Reminder */
             sensor_end_reminder?: {
                 [key: string]: (168 | 72 | 24 | 5)[] | (168 | 72 | 24 | 5) | null;
@@ -24887,11 +24896,15 @@ export interface operations {
         };
         responses: {
             /** @description Successful Response */
-            204: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
             };
             /** @description Validation Error */
             422: {

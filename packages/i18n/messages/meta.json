@@ -41838,5 +41838,19 @@
       "translation"
     ],
     "note": "Details of an imported calendar appointment, read from the phone's calendar when opened (Guy, 12 Dec 2026, PM-854)."
+  },
+  "set.sound": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Push sound switch (PM-871, Guy 12 Dec 2026)"
+  },
+  "set.sound_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Push sound switch (PM-871, Guy 12 Dec 2026)"
   }
 }

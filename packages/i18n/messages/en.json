@@ -6296,5 +6296,7 @@
   "appt.d_gone": "This appointment isn't in the calendar on this phone anymore.",
   "appt.d_remove": "Remove from Stedio",
   "appt.d_missing": "This appointment was removed.",
-  "appt.d_kind": "Type"
+  "appt.d_kind": "Type",
+  "set.sound": "Sound",
+  "set.sound_b": "Mentor messages, check-ins and reminders play your phone's sound. Insights, app updates and cheers stay quiet. The below-range notice always keeps its own sound."
 }

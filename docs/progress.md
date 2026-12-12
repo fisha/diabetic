@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
+without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
+sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
+channel `personal`, or channel `quiet`), Settings `push_sound`; the glucose-stretch check-in (PM-611) and relayed device
+low/high alarms stay quiet (regulatory rule 2); app channels `personal`/`quiet` and a Sound row in Settings >
+Notifications (OTA). api #451, app #463 merged. Next: deploy API, then OTA; Guy checks a check-in rings on his iPhone.
 12 Dec 2026 (Jira PM-872, thread "Strengthen ML models with skills"): Guy approved Qdrant on our own Google Cloud VM
 (us-east1). Built in api (vector index client `steady_api/vectors.py`, `vector_sync.py`, meal vectors
 `brain/meal_index.py` + table `meal_embeddings`, migration c8f4b2a6d1e3) and here (`stedio-gcp qdrant`,
