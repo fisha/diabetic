@@ -1,6 +1,7 @@
 # Vendored agent skills
 
-`regulatory-check` and `privacy-compliance` are Stedio's own skills. Everything else here is a third-party skill,
+`regulatory-check`, `privacy-compliance`, `accessibility-check` and `website-launch-check` are Stedio's own skills
+(the last two added 12 Dec 2026, PM-866). Everything else here is a third-party skill,
 read before it was copied in (PM-326, 20 Nov 2026, from the article "9 Best UI Skills for Claude Code in 2026").
 
 The project rules always win over these skills: `CLAUDE.md`, the handoff brief, the design in

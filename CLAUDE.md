@@ -45,19 +45,26 @@ from it; if the answer is nothing, say so and name the small signal it could add
 The guardrails do not move: no dose, ratio or treatment advice; no clinical thresholds of the app's own; nothing
 predictive is shown to users; device data stays read-only; every new signal is covered by consent, data minimisation,
 export and deletion (`privacy-compliance`); conclusions are worded as observations about the person's own data, never
-as a diagnosis or a medical claim. The `regulatory-check` and `privacy-compliance` skills still run on every PR.
+as a diagnosis or a medical claim. The `regulatory-check`, `privacy-compliance` and `accessibility-check` skills still run on every PR.
 
-## Regulatory and privacy check (every change)
+## Regulatory, privacy and accessibility check (every change)
 
-Guy, 16 Nov 2026: every piece of development is checked for medical-device and privacy compliance. Before opening or
-merging any PR, in any of the four repositories, run the two skills in `.claude/skills/`:
+Guy, 16 Nov 2026: every piece of development is checked for medical-device and privacy compliance, and (12 Dec 2026)
+for accessibility. Before opening or merging any PR, in any of the four repositories, run the three skills in
+`.claude/skills/`:
 
 - `regulatory-check`: no dosing or treatment instructions, no app-set clinical thresholds, no real-time glucose
   alarms, read-only devices, no medical claims in any language.
 - `privacy-compliance`: health data minimisation, consent, processors, need-to-know access, logs, export and deletion.
+- `accessibility-check` (Guy, 12 Dec 2026, PM-866): everything we build (app, watch, web, emails, PDFs) meets the
+  accessibility standard required in Israel (IS 5568), the US (ADA, Section 508) and Europe (EN 301 549, European
+  Accessibility Act), i.e. WCAG 2.2 AA. No accessibility overlay widgets; fix the code.
 
-Fill in the "Regulatory and privacy check" section of the PR template with the result. A fail blocks the merge; an
-at-risk item goes into the PR and, if not fixed, into Jira as an `open-item` task under PM-12.
+A website PR also runs `website-launch-check` (SEO, GEO, the closed-site rules and the launch-day list).
+
+Fill in the "Regulatory and privacy check" and "Accessibility check" sections of the PR template with the result. A
+fail blocks the merge; an at-risk item goes into the PR and, if not fixed, into Jira as an `open-item` task under PM-12
+(accessibility items: label `accessibility`, under PM-866).
 
 Companion changes (Guy, 23 Nov 2026, PM-436, replaces the 17 Nov PM-198 rule): the fixed regression set
 (`evals/steady_evals/regression.py`, see `evals/README.md`) is NOT run for each change or deploy, because the runs were
