@@ -15,6 +15,25 @@ chips (app `onboarding/ui.tsx` `Tiles`, `SegmentBar`). Guy also took cannabis of
 stored answers unused, still exported) and gave each own habit the same how-often choice (`habits.otherFreq`). api #426,
 app #437. Policy lines queued for the next privacy version (`docs/legal-open-items.md`). e2e `habits.cjs` 20/20.
 
+12 Dec 2026 (Jira PM-845, thread "Delete rows from change history"): Guy asked to delete a row of Settings > Change
+history. `DELETE /profile/history/{id}` (owner only; a viewer, clinic or admin view gets view_only), the row is removed,
+the answer stays; app rows swipe to delete after a confirm (hint key `profile-history`); the history is now in the
+export (`profile_change_history`). Consent is never in this log, so PM-672 proof is unaffected; no policy line needed.
+API test `tests/test_profile_history_delete.py`, e2e `tools/e2e/profile-history-delete.cjs` 11/11.
+
+12 Dec 2026 (Jira PM-842, thread "Fix crowded insight card buttons"): on Itay's phone a Sundial check-in card showed
+four outline buttons wrapping into two rows. Guy picked option A of three mockups: at most two same-width buttons on one
+row (the main one filled), "Mark as read" and "All insights ›" on a quiet 13 pt line under them (44 pt hit areas),
+buttons stack at larger text. Built in app #436 (`SundialActions`); e2e `tools/e2e/insight-card-actions.cjs` passes EN/HE
+day/night and larger text. Guy OK'd merge + OTA (12 Dec 09:18Z); app #436 merged. Next: OTA to runtimes >= 0.11.0.
+
+12 Dec 2026 (Jira PM-843, thread "Fix nutrition targets screen editing"): the number keyboard now goes away when a
+pushed screen is scrolled (`keyboardDismissMode="on-drag"` in PushedScreen) or tapped outside a field. Nutrition
+targets asks "Who set them" first (care team, dietitian, me, someone else; new source `other`, nothing assumed) with
+a new intro (EN + HE); the API accepts `other` and the mentor reads who set each target. Checked on the web export
+(tools/e2e/nutrition-targets-source.cjs, en/he, day/night); keyboard on a phone not yet. Waits for Guy's OK on the
+screenshots. Privacy policy wording "targets your care team set" goes into the next combined version (PM-844).
+
 11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
 option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
 `watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own

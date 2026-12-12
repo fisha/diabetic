@@ -4550,6 +4550,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/profile/history/{change_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove History Row
+         * @description Deletes one row of the person's own change history (Guy, 12 Dec 2026, PM-845): removed, not hidden. The current
+         *     answer is not touched (it is changed or cleared in the profile itself). Only the owner: a viewer, a clinic or an
+         *     admin viewing the account never writes through a share (deps.current_user answers view_only). Consent and
+         *     acceptance records are never in this log (profile_answers skips them), so PM-672's proof is not affected.
+         */
+        delete: operations["remove_history_row_profile_history__change_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/profile/locale": {
         parameters: {
             query?: never;
@@ -22163,6 +22186,42 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ProfileChangeOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_history_row_profile_history__change_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                change_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

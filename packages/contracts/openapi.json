@@ -33842,6 +33842,51 @@
         ]
       }
     },
+    "/profile/history/{change_id}": {
+      "delete": {
+        "description": "Deletes one row of the person's own change history (Guy, 12 Dec 2026, PM-845): removed, not hidden. The current\nanswer is not touched (it is changed or cleared in the profile itself). Only the owner: a viewer, a clinic or an\nadmin viewing the account never writes through a share (deps.current_user answers view_only). Consent and\nacceptance records are never in this log (profile_answers skips them), so PM-672's proof is not affected.",
+        "operationId": "remove_history_row_profile_history__change_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "change_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Change Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove History Row",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
     "/profile/locale": {
       "put": {
         "description": "The app's language, sent when the person changes it or when it differs from the stored one (2 Dec 2026). Pushes,\ncheck-ins and messages from the server follow it. Only the person's own profile: a viewer gets view_only.",
