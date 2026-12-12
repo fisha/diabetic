@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-842, thread "Fix crowded insight card buttons"): on Itay's phone a Sundial check-in card showed
+four outline buttons wrapping into two rows. Guy picked option A of three mockups: at most two same-width buttons on one
+row (the main one filled), "Mark as read" and "All insights ›" on a quiet 13 pt line under them (44 pt hit areas),
+buttons stack at larger text. Built in app #436 (`SundialActions`); e2e `tools/e2e/insight-card-actions.cjs` passes EN/HE
+day/night and larger text. Guy OK'd merge + OTA (12 Dec 09:18Z); app #436 merged. Next: OTA to runtimes >= 0.11.0.
+
 12 Dec 2026 (Jira PM-843, thread "Fix nutrition targets screen editing"): the number keyboard now goes away when a
 pushed screen is scrolled (`keyboardDismissMode="on-drag"` in PushedScreen) or tapped outside a field. Nutrition
 targets asks "Who set them" first (care team, dietitian, me, someone else; new source `other`, nothing assumed) with
