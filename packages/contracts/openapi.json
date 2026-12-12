@@ -462,6 +462,18 @@
             "title": "Given At",
             "type": "string"
           },
+          "given_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Given By"
+          },
           "granted": {
             "title": "Granted",
             "type": "boolean"
@@ -863,6 +875,18 @@
             "format": "date-time",
             "title": "Given At",
             "type": "string"
+          },
+          "given_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Given By"
           },
           "granted": {
             "title": "Granted",
@@ -2922,11 +2946,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"
@@ -13169,6 +13194,21 @@
       },
       "PatientRow": {
         "properties": {
+          "appointments": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointments"
+          },
           "data_through": {
             "anyOf": [
               {
@@ -13619,11 +13659,12 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "type": "string"
             },
-            "maxItems": 13,
+            "maxItems": 14,
             "title": "Perms",
             "type": "array"
           }
@@ -17519,6 +17560,7 @@
               "type": "string"
             },
             "default": {
+              "appointments": "appointments",
               "body": "lifestyle",
               "body_write": "lifestyle",
               "insulin": "insulin",
@@ -17546,6 +17588,7 @@
               "visits",
               "visits_write",
               "questions",
+              "appointments",
               "request"
             ],
             "items": {
@@ -17585,6 +17628,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "doctor": [
@@ -17600,6 +17644,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "nurse": [
@@ -17613,6 +17658,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "social_worker": [
@@ -17621,6 +17667,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ]
             },
@@ -19085,6 +19132,14 @@
             "format": "date-time",
             "title": "Accepted At",
             "type": "string"
+          },
+          "child_pending": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Child Pending",
+            "type": "array"
           },
           "guardian": {
             "default": false,
@@ -20837,11 +20892,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"
@@ -26727,6 +26783,126 @@
           }
         ],
         "summary": "Turn Ai Off",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/consent/child/{owner_id}": {
+      "get": {
+        "description": "What the confirmed parent's child under 18 still has to accept (Guy, 12 Dec 2026), asked by the parent's own\naccount (not while viewing, no X-View-As).",
+        "operationId": "get_child_consent_consent_child__owner_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Child Consent",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/consent/child/{owner_id}/accept": {
+      "post": {
+        "description": "A confirmed parent accepts the updated documents on behalf of their child under 18 (Guy, 12 Dec 2026: \"a child must\nbe linked to a parent, so why does the child have to sign?\"). Same rules as `accept`: refused as a whole when a\nversion is no longer in force. Recorded on the child's account with source \"parent\" and the parent in `given_by`,\nso the proof shows who agreed. The parent cannot turn the AI engine on when the child turned it off themselves\n(PM-177): that stays the child's choice. Afterwards the child is not asked again for these versions.",
+        "operationId": "accept_for_child_consent_child__owner_id__accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__consent__AcceptIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "child_turned_ai_off"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "409": {
+            "description": "version_changed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept For Child",
         "tags": [
           "profile"
         ]

@@ -2010,6 +2010,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/consent/child/{owner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Child Consent
+         * @description What the confirmed parent's child under 18 still has to accept (Guy, 12 Dec 2026), asked by the parent's own
+         *     account (not while viewing, no X-View-As).
+         */
+        get: operations["get_child_consent_consent_child__owner_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/consent/child/{owner_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept For Child
+         * @description A confirmed parent accepts the updated documents on behalf of their child under 18 (Guy, 12 Dec 2026: "a child must
+         *     be linked to a parent, so why does the child have to sign?"). Same rules as `accept`: refused as a whole when a
+         *     version is no longer in force. Recorded on the child's account with source "parent" and the parent in `given_by`,
+         *     so the proof shows who agreed. The parent cannot turn the AI engine on when the child turned it off themselves
+         *     (PM-177): that stays the child's choice. Afterwards the child is not asked again for these versions.
+         */
+        post: operations["accept_for_child_consent_child__owner_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/consent/cookies": {
         parameters: {
             query?: never;
@@ -6105,6 +6150,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -6227,6 +6274,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -6959,7 +7008,7 @@ export interface components {
         /** CareScopesIn */
         CareScopesIn: {
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** CareTeamOut */
         CareTeamOut: {
@@ -10567,6 +10616,10 @@ export interface components {
         };
         /** PatientRow */
         PatientRow: {
+            /** Appointments */
+            appointments?: {
+                [key: string]: unknown;
+            }[] | null;
             /** Data Through */
             data_through?: string | null;
             /** Decided At */
@@ -10725,7 +10778,7 @@ export interface components {
             /** Name */
             name: string;
             /** Perms */
-            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "request")[];
+            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "appointments" | "request")[];
         };
         /** PermProfileOut */
         PermProfileOut: {
@@ -12101,6 +12154,7 @@ export interface components {
             /**
              * Parts
              * @default {
+             *       "appointments": "appointments",
              *       "body": "lifestyle",
              *       "body_write": "lifestyle",
              *       "insulin": "insulin",
@@ -12130,6 +12184,7 @@ export interface components {
              *       "visits",
              *       "visits_write",
              *       "questions",
+             *       "appointments",
              *       "request"
              *     ]
              */
@@ -12155,6 +12210,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "doctor": [
@@ -12170,6 +12226,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "nurse": [
@@ -12183,6 +12240,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "social_worker": [
@@ -12191,6 +12249,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ]
              *     }
@@ -12729,6 +12788,11 @@ export interface components {
              * Format: date-time
              */
             accepted_at: string;
+            /**
+             * Child Pending
+             * @default []
+             */
+            child_pending: string[];
             /**
              * Guardian
              * @default false
@@ -13276,7 +13340,7 @@ export interface components {
             /** Consent Version */
             consent_version?: string | null;
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** AcceptIn */
         steady_api__routers__consent__AcceptIn: {
@@ -17194,6 +17258,100 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ConsentOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_child_consent_consent_child__owner_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_for_child_consent_child__owner_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__consent__AcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description child_turned_ai_off */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description version_changed */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
