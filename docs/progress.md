@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-841, PM-846, PM-847, thread "Declutter \"How do you move?\" screen"): Guy found the fitness step
+crowded and picked option B of five mockups (https://claude.ai/artifact/DQJqMu11UJpqjBftW3WVBR): in Sundial the kinds
+of training are icon tiles, four to a row, "Usually when" is one bar of four with sun/moon icons, goals are compact
+chips (app `onboarding/ui.tsx` `Tiles`, `SegmentBar`). Guy also took cannabis off the habits (API accepts and drops it;
+stored answers unused, still exported) and gave each own habit the same how-often choice (`habits.otherFreq`). api #426,
+app #437. Policy lines queued for the next privacy version (`docs/legal-open-items.md`). e2e `habits.cjs` 20/20.
+
 12 Dec 2026 (Jira PM-845, thread "Delete rows from change history"): Guy asked to delete a row of Settings > Change
 history. `DELETE /profile/history/{id}` (owner only; a viewer, clinic or admin view gets view_only), the row is removed,
 the answer stays; app rows swipe to delete after a confirm (hint key `profile-history`); the history is now in the

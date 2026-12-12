@@ -8741,8 +8741,7 @@ export interface components {
         };
         /**
          * HabitsIn
-         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,
-         *     and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
+         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes or drinks alcohol, and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
          *     follower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).
          */
         HabitsIn: {
@@ -8752,6 +8751,10 @@ export interface components {
             cannabis?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
             /** Other */
             other?: string[];
+            /** Otherfreq */
+            otherFreq?: {
+                [key: string]: "never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot";
+            } | null;
             /** Smoking */
             smoking?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
         };

@@ -260,6 +260,13 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   snapshot s3 keeps only the answer ids and a daily count (training consent only). Open for the lawyer: whether this
   sensitive data (cannabis may be illegal in some places) needs its own explicit consent beyond the policy, and whether
   a confirmed parent of a minor must be able to see it.
+- 12 Dec 2026 (PM-846, PM-847, Guy): cannabis left the habits (no new answers or habit moments; ones stored before are
+  no longer used by the mentor, the learning or the snapshot, still in the export while stored, deleted with the
+  account), and each of the person's own habits gets a how-often answer (`habits.otherFreq`, owner only, exported,
+  snapshot keeps the frequency ids only). Policy text NOT changed yet (no forced re-accept): it still names cannabis,
+  which over-describes. Pending lines for the NEXT privacy version: drop "or use cannabis" / "or cannabis" (en) and
+  "משתמשים בקנאביס" / "או השתמשתם בקנאביס" (he), and add "and how often" to "other habits in your own words". Open for
+  Guy: whether to purge the cannabis answers and moments already stored.
 
 - 11 Dec 2026 (PM-820, lawyer PM-821, thread "Remove Fly and model names from privacy policy"): privacy version
   `2026-12-11T22:00:00Z` (en and he) removes Fly.io as the previous host (processor line and the frozen-copy paragraph)
