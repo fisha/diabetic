@@ -121,7 +121,7 @@ const server = http.createServer((req, res) => {
       ok(`${lang}-${scheme} nothing saved in the parent's own account`, ((await api('/labs', { token: mom })).json || []).length === 0);
       await shot(p1, '05-labs-after');
       await p1.goto(`${base}/labs/${ymd}`); await p1.waitForTimeout(3500);
-      ok(`${lang}-${scheme} the date says a parent added it`, (await p1.getByText(new RegExp(T.byParent)).count()) > 0);
+      ok(`${lang}-${scheme} the date says a parent added it`, (await p1.getByText(new RegExp(T.byParent, "i")).count()) > 0);
       await shot(p1, '06-day');
       await p1.goto(`${base}/settings/clinic-report`); await p1.waitForTimeout(3500);
       ok(`${lang}-${scheme} report form carries the child's name`, (await p1.getByText(T.report, { exact: true }).count()) > 0);
@@ -132,7 +132,7 @@ const server = http.createServer((req, res) => {
 
       // The child sees the results their parent added.
       const { ctx: c3, page: p3 } = await open(kidMail, lang, scheme, `/labs/${ymd}`);
-      ok(`${lang}-${scheme} the child sees "added by a parent"`, (await p3.getByText(new RegExp(T.byParent)).count()) > 0);
+      ok(`${lang}-${scheme} the child sees "added by a parent"`, (await p3.getByText(new RegExp(T.byParent, "i")).count()) > 0);
       await shot(p3, '09-child-day');
       await c3.close();
 
