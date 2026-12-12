@@ -5964,8 +5964,6 @@
   "sd.rg_in": "In range",
   "sd.rg_hi": "Above range",
   "sd.rg_lo": "Below range",
-  "sd.c_avg": "average · {date}",
-  "sd.c_med": "median · typical day",
   "sd.wu": "warming up",
   "sd.wu_ready": "ready about {time}",
   "sd.nod": "No reading since {time}",

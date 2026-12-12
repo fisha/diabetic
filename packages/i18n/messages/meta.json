@@ -39544,20 +39544,6 @@
     ],
     "note": "Badge under the live reading: the person's own range (PM-799)."
   },
-  "sd.c_avg": {
-    "board": "Overview",
-    "review": [
-      "translation"
-    ],
-    "note": "Dial centre for a past day (PM-799)."
-  },
-  "sd.c_med": {
-    "board": "Overview",
-    "review": [
-      "translation"
-    ],
-    "note": "Dial centre for a week or longer (PM-799)."
-  },
   "sd.wu": {
     "board": "Overview",
     "review": [
