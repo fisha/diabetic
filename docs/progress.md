@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-865, thread "Update website loader to new logo"): Guy asked that the website's loader show the
+new logo's character instead of the old companion smiley. `LoaderOrb` (page-change and in-page loaders) now draws the
+official logo mark (PM-857, same `Mark` as the header and favicon); it breathes gently like the app's launch loader and
+is still with reduced motion. Nothing else on the site drew the old smiley; the app's LaunchLoader already shows the
+Sundial mark. Web typecheck and lint pass; screenshots in project files `loader-pm865/`. Merged web #209; needs a web deploy.
+
 12 Dec 2026 (Jira PM-862, thread "Make the dial read like a clock"): Guy asked that the dial follow regular clock
 time and that touching a time show that time's number in the centre. Mockup https://claude.ai/artifact/F1wSC1nMHUFdKDfVuWpwbs;
 Guy chose A (24-hour clock, midnight at the top, everything else as before). Built: one `clockAngle()` in the app's
