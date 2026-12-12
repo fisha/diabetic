@@ -5501,6 +5501,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/watch/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Devices */
+        get: operations["devices_watch_devices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/devices/{watch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove
+         * @description Removes a watch: its key stops working at once.
+         */
+        delete: operations["remove_watch_devices__watch_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Now View
+         * @description With the watch's own key: the newest reading, its dial and today (watch.now).
+         */
+        get: operations["now_view_watch_now_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pair
+         * @description From the phone: a key for one watch, returned once. Never while viewing someone else's account.
+         */
+        post: operations["pair_watch_pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/whatsapp": {
         parameters: {
             query?: never;
@@ -8641,8 +8718,7 @@ export interface components {
         };
         /**
          * HabitsIn
-         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,
-         *     and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
+         * @description Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes or drinks alcohol, and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a
          *     follower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).
          */
         HabitsIn: {
@@ -8652,6 +8728,10 @@ export interface components {
             cannabis?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
             /** Other */
             other?: string[];
+            /** Otherfreq */
+            otherFreq?: {
+                [key: string]: "never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot";
+            } | null;
             /** Smoking */
             smoking?: ("never" | "past" | "sometimes" | "weekly" | "daily" | "preferNot") | null;
         };
@@ -10260,6 +10340,29 @@ export interface components {
             referrer?: string | null;
             /** Title */
             title?: string | null;
+        };
+        /** PairIn */
+        PairIn: {
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "watchos" | "wearos";
+        };
+        /** PairOut */
+        PairOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
         };
         /** ParentYoungOut */
         ParentYoungOut: {
@@ -12657,6 +12760,22 @@ export interface components {
             sensor_battery?: components["schemas"]["SensorBatteryOut"] | null;
             updating?: components["schemas"]["UpdatingOut"] | null;
             warmup?: components["schemas"]["WarmupOut"] | null;
+        };
+        /** WatchOut */
+        WatchOut: {
+            /** Created At */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Seen At */
+            last_seen_at: string | null;
+            /** Name */
+            name: string;
+            /** Platform */
+            platform: string;
         };
         /** WeekOut */
         WeekOut: {
@@ -23962,6 +24081,110 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    devices_watch_devices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchOut"][];
+                };
+            };
+        };
+    };
+    remove_watch_devices__watch_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                watch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    now_view_watch_now_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    pair_watch_pair_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };

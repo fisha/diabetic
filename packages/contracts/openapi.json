@@ -8114,7 +8114,7 @@
       },
       "HabitsIn": {
         "additionalProperties": false,
-        "description": "Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes, drinks alcohol or uses cannabis,\nand other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a\nfollower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).",
+        "description": "Lifestyle habits (Guy, 10 Dec 2026, PM-802): how often the person smokes or vapes or drinks alcohol, and other habits in their own words, one a row. Every part optional; nothing is preselected. Owner only: never to a\nfollower, a clinic or a viewer's mentor (routers/profile.py, ai/context.py).",
         "properties": {
           "alcohol": {
             "anyOf": [
@@ -8162,6 +8162,32 @@
             "maxItems": 20,
             "title": "Other",
             "type": "array"
+          },
+          "otherFreq": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "enum": [
+                    "never",
+                    "past",
+                    "sometimes",
+                    "weekly",
+                    "daily",
+                    "preferNot"
+                  ],
+                  "type": "string"
+                },
+                "maxProperties": 20,
+                "propertyNames": {
+                  "maxLength": 200
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Otherfreq"
           },
           "smoking": {
             "anyOf": [
@@ -12722,6 +12748,48 @@
           "path"
         ],
         "title": "PageIn",
+        "type": "object"
+      },
+      "PairIn": {
+        "properties": {
+          "name": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "watchos",
+              "wearos"
+            ],
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "title": "PairIn",
+        "type": "object"
+      },
+      "PairOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key"
+        ],
+        "title": "PairOut",
         "type": "object"
       },
       "ParentYoungOut": {
@@ -19332,6 +19400,47 @@
           }
         },
         "title": "WarmupStateOut",
+        "type": "object"
+      },
+      "WatchOut": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "platform",
+          "name",
+          "created_at",
+          "last_seen_at"
+        ],
+        "title": "WatchOut",
         "type": "object"
       },
       "WeekOut": {
@@ -36579,6 +36688,154 @@
         "summary": "Transcribe",
         "tags": [
           "voice"
+        ]
+      }
+    },
+    "/watch/devices": {
+      "get": {
+        "operationId": "devices_watch_devices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchOut"
+                  },
+                  "title": "Response Devices Watch Devices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Devices",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/devices/{watch_id}": {
+      "delete": {
+        "description": "Removes a watch: its key stops working at once.",
+        "operationId": "remove_watch_devices__watch_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "watch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Watch Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/now": {
+      "get": {
+        "description": "With the watch's own key: the newest reading, its dial and today (watch.now).",
+        "operationId": "now_view_watch_now_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Now View Watch Now Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Now View",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/pair": {
+      "post": {
+        "description": "From the phone: a key for one watch, returned once. Never while viewing someone else's account.",
+        "operationId": "pair_watch_pair_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pair",
+        "tags": [
+          "watch"
         ]
       }
     },

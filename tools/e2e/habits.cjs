@@ -1,6 +1,7 @@
 // Lifestyle habits in Settings > Diabetes profile (Guy, 10 Dec 2026, PM-802): the "Habits" row after Medicines opens the
-// optional question (smoking or vaping, alcohol, cannabis: how often; other habits as rows), Continue saves it, the row
-// then says Entered and the change history lists it. A follower never sees it (API test tests/test_habits.py).
+// optional question (smoking or vaping, alcohol: how often; other habits as rows, each with its own how-often choice,
+// PM-847; cannabis left the list, PM-846), Continue saves it, the row then says Entered. Then the Fitness row: the
+// "How do you move?" step as icon tiles, a time bar and compact goal chips (PM-841, option B). A follower never sees it (API test tests/test_habits.py).
 // Usage: node tools/e2e/habits.cjs <web export (EXPO_PUBLIC_API_URL=http://localhost:8000)> <screenshot dir>
 // Needs the test server (services/api: uvicorn tests.e2e_server:app) and LINK_SQL (a psql command for its database).
 const http = require('http'); const fs = require('fs'); const path = require('path'); const { execSync } = require('child_process');
@@ -64,21 +65,32 @@ const server = http.createServer((req, res) => {
       await shot('01-profile');
       await page.getByText(row, { exact: true }).first().click(); await page.waitForTimeout(2500);
       txt = await page.evaluate(() => document.body.innerText);
-      ok(`${lang}-${scheme} question shown`, txt.includes(he ? 'עישון, אלכוהול והרגלים נוספים' : 'Smoking, alcohol and other habits') && txt.includes(he ? 'קנאביס' : 'Cannabis'));
+      ok(`${lang}-${scheme} question shown`, txt.includes(he ? 'עישון, אלכוהול והרגלים נוספים' : 'Smoking, alcohol and other habits') && !txt.includes(he ? 'קנאביס' : 'Cannabis'));
       await shot('02-step');
       // Smoking: In the past; alcohol: Every week (the first and second "Every week"/"In the past" chips belong to smoking and alcohol).
       await page.getByText(he ? 'בעבר' : 'In the past', { exact: true }).nth(0).click(); await page.waitForTimeout(300);
       await page.getByText(he ? 'כל שבוע' : 'Every week', { exact: true }).nth(1).click(); await page.waitForTimeout(300);
-      await page.getByText(he ? 'מעדיף/ה לא לומר' : 'Prefer not to say', { exact: true }).nth(2).click(); await page.waitForTimeout(300);
-      await page.getByLabel(he ? 'הוספת הרגל' : 'Add a habit', { exact: true }).fill(he ? 'משקאות אנרגיה' : 'Energy drinks'); await page.waitForTimeout(400);
+      await page.getByLabel(he ? 'הוספת הרגל' : 'Add a habit', { exact: true }).fill(he ? 'משקאות אנרגיה' : 'Energy drinks'); await page.waitForTimeout(600);
+      // The habit they added gets its own how-often chips (the third group).
+      await page.getByText(he ? 'כל יום' : 'Every day', { exact: true }).nth(2).click(); await page.waitForTimeout(300);
       await page.mouse.move(195, 500); await page.mouse.wheel(0, 900); await page.waitForTimeout(800);
       await shot('03-step-filled');
       await page.getByText(he ? 'המשך' : 'Continue', { exact: true }).last().click(); await page.waitForTimeout(3000);
       const got = (await api('/profile', { token: tk })).json.answers.habits || {};
-      ok(`${lang}-${scheme} saved`, got.smoking === 'past' && got.alcohol === 'weekly' && got.cannabis === 'preferNot' && (got.other || []).length === 1, JSON.stringify(got));
+      ok(`${lang}-${scheme} saved`, got.smoking === 'past' && got.alcohol === 'weekly' && !got.cannabis && (got.other || []).length === 1 && Object.values(got.otherFreq || {})[0] === 'daily', JSON.stringify(got));
       txt = await page.evaluate(() => document.body.innerText);
       ok(`${lang}-${scheme} row says Entered`, txt.includes(he ? 'הוזן' : 'Entered'));
       await shot('04-profile-after');
+      // How do you move? (PM-841 option B)
+      await page.getByText(he ? 'כושר' : 'Fitness', { exact: true }).first().click(); await page.waitForTimeout(2500);
+      await shot('05-fitness-empty');
+      for (const w of he ? ['הליכה', 'כוח'] : ['Walking', 'Strength']) { await page.getByText(w, { exact: true }).first().click(); await page.waitForTimeout(250); }
+      await page.getByText(he ? 'משתנה' : 'It varies', { exact: true }).first().click(); await page.waitForTimeout(250);
+      for (const w of he ? ['לשמור על המשקל', 'לבנות שריר', 'כושר ואנרגיה'] : ['Keep my weight', 'Build muscle', 'Fitness and energy']) { await page.getByText(w, { exact: true }).first().click(); await page.waitForTimeout(250); }
+      await shot('06-fitness-filled');
+      await page.getByText(he ? 'המשך' : 'Continue', { exact: true }).last().click(); await page.waitForTimeout(3000);
+      const fit = (await api('/profile', { token: tk })).json.answers.fitness || {};
+      ok(`${lang}-${scheme} fitness saved`, fit.kinds?.join() === 'walk,strength' && fit.times?.join() === 'varies' && fit.goals?.length === 3, JSON.stringify(fit));
       await ctx.close();
     }
   } catch (e) {

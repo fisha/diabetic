@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-841, PM-846, PM-847, thread "Declutter \"How do you move?\" screen"): Guy found the fitness step
+crowded and picked option B of five mockups (https://claude.ai/artifact/DQJqMu11UJpqjBftW3WVBR): in Sundial the kinds
+of training are icon tiles, four to a row, "Usually when" is one bar of four with sun/moon icons, goals are compact
+chips (app `onboarding/ui.tsx` `Tiles`, `SegmentBar`). Guy also took cannabis off the habits (API accepts and drops it;
+stored answers unused, still exported) and gave each own habit the same how-often choice (`habits.otherFreq`). api #426,
+app #437. Policy lines queued for the next privacy version (`docs/legal-open-items.md`). e2e `habits.cjs` 20/20.
+
 11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
 option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
 `watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own
