@@ -265,8 +265,10 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   account), and each of the person's own habits gets a how-often answer (`habits.otherFreq`, owner only, exported,
   snapshot keeps the frequency ids only). Policy text NOT changed yet (no forced re-accept): it still names cannabis,
   which over-describes. Pending lines for the NEXT privacy version: drop "or use cannabis" / "or cannabis" (en) and
-  "משתמשים בקנאביס" / "או השתמשתם בקנאביס" (he), and add "and how often" to "other habits in your own words". Open for
-  Guy: whether to purge the cannabis answers and moments already stored.
+  "משתמשים בקנאביס" / "או השתמשתם בקנאביס" (he), and add "and how often" to "other habits in your own words". Guy decided
+  (12 Dec 2026, 10:03Z) to delete the cannabis data already stored: api #430 `steady_api.oneoff.purge_cannabis`, run
+  with `scripts/gcp/stedio-gcp purge-cannabis --apply` (profile answer, change history, event notes, snapshot habits;
+  free text in conversations and memories untouched).
 
 - 11 Dec 2026 (PM-820, lawyer PM-821, thread "Remove Fly and model names from privacy policy"): privacy version
   `2026-12-11T22:00:00Z` (en and he) removes Fly.io as the previous host (processor line and the frozen-copy paragraph)

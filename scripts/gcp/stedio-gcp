@@ -27,6 +27,9 @@
 #   stedio-gcp wa-templates [kind...]   Submit the WhatsApp content templates to Meta for review (all, or e.g.
 #                             daily_v3 daily_win_v3) from the migrate job, which holds the WhatsApp secrets; prints
 #                             each template's review status
+#   stedio-gcp purge-cannabis [--apply]   One-off (PM-846, Guy 12 Dec 2026): counts, or with --apply deletes, the
+#                             stored cannabis habit data (profile answer, change history, event notes, snapshot
+#                             habits) in the deployed API image; prints counts only
 #   stedio-gcp testset OUT.zip   One-off de-identified test set for the outside ML reviewer (PM-823): reads the people
 #                             (one email or account id per line, optional "minor-ok") from stdin into a secret, runs a
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
@@ -708,6 +711,17 @@ cmd_wa_templates() { # [kind...]: steady_api.whatsapp.templates content, in the 
     --limit 50 --format 'value(textPayload)' | sort
 }
 
+cmd_purge_cannabis() { # [--apply]: steady_api.oneoff.purge_cannabis in the deployed API image (PM-846)
+  local since args="^@^python3@-m@steady_api.oneoff.purge_cannabis"
+  [ "${1:-}" = --apply ] && args+="@--apply"
+  since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  say "cannabis habit purge ${1:-(dry run)} (job $MIGRATE)"
+  g run jobs execute "$MIGRATE" --region "$REGION" --wait --args "$args" >/dev/null || say "the job reported a failure: see the lines below"
+  sleep 30  # log delivery
+  g logging read "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"$MIGRATE\" AND textPayload:\"purge_cannabis \" AND timestamp>=\"$since\"" \
+    --limit 20 --format 'value(textPayload)' | sort
+}
+
 cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args land in job history and audit logs)
   local out="${1:-}" job="stedio-testset" secret="STEADY_TESTSET_PEOPLE" bucket="$PROJECT-testset"
   [ -n "$out" ] || die "usage: stedio-gcp testset OUT.zip < people.txt"
@@ -771,5 +785,6 @@ case "${1:-help}" in
   status) cmd_status ;;
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
+  purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
   *) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
