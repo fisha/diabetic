@@ -75,9 +75,9 @@ const server = http.createServer((req, res) => {
       await page.getByText(lang === 'he' ? 'אחר כך' : 'Later', { exact: true }).first().click({ timeout: 1500 }).catch(() => {});
       return { ctx, page };
     };
-    const viewNoamSettings = async (page, he) => {
+    const viewNoamSettings = async (page, he, who = 'Noam') => {
       // Sundial: "Me | Noam" at the top of Overview switches the person.
-      await page.getByText('Noam', { exact: true }).first().click(); await page.waitForTimeout(3500);
+      await page.getByText(who, { exact: true }).first().click(); await page.waitForTimeout(3500);
       const s = he ? 'הגדרות' : 'Settings';
       await page.getByRole('tab', { name: s }).first().click({ timeout: 3000 }).catch(() => page.getByText(s, { exact: true }).last().click());
       await page.waitForTimeout(3000);
@@ -143,6 +143,30 @@ const server = http.createServer((req, res) => {
         await c2.close();
       }
     }
+
+    // Before the child accepted the privacy version that covers it (Guy, 12 Dec 2026: his PDF upload for his son "did
+    // nothing"), the parent is told so up front, with no file to pick that the server would refuse.
+    const talMail = `pl-tal-${run}@example.com`; const dadMail = `pl-dad-${run}@example.com`;
+    const tal = await signUp(talMail); const dad = await signUp(dadMail);
+    await consent(dad);
+    await api('/consent/ai', { method: 'POST', token: tal, body: { at: new Date().toISOString() } });
+    await api('/auth/birth', { method: 'PUT', token: tal, body: { birth } });
+    const inv3 = (await api('/sharing/invites', { method: 'POST', token: tal, body: { scopes: ['glucose', 'insights', 'journal', 'profile'], consent: true, relation: 'dad', guardian: true } })).json;
+    await api('/sharing/accept', { method: 'POST', token: dad, body: { code: inv3.code, guardian_confirm: true } });
+    await api('/profile', { method: 'PUT', token: tal, body: { locale: 'en', answers: { ...ANSWERS, ageGate: 'under18', birth, companion: { ...ANSWERS.companion, callMe: 'Tal' } } } });
+    await api('/profile', { method: 'PUT', token: dad, body: { locale: 'en', answers: { ...ANSWERS, companion: { ...ANSWERS.companion, callMe: 'Avi' } } } });
+    ok('API: the parent is told the child must accept the policy first', (await api('/sharing', { token: dad })).json.viewing[0].parent_wait === 'child_policy');
+    const { ctx: c4, page: p4 } = await open(dadMail, 'en', 'light');
+    await viewNoamSettings(p4, false, 'Tal');
+    await p4.getByText('Clinic & tests', { exact: true }).first().click(); await p4.waitForTimeout(2500);
+    await p4.getByText("Tal's test results", { exact: true }).first().click(); await p4.waitForTimeout(3000);
+    ok('the parent sees what has to happen first', (await p4.getByText(/Tal needs to open Stedio and accept the updated privacy policy first/).count()) > 0);
+    ok('no picker offered while the server would refuse', (await p4.getByRole('button', { name: 'Choose photos' }).count()) === 0);
+    await p4.screenshot({ path: path.join(out, 'en-light-10-child-must-accept.png') });
+    await consent(tal);
+    await p4.reload(); await p4.waitForTimeout(6000);
+    ok('once the child accepts, the ways in come back', (await p4.getByText('Choose photos', { exact: true }).count()) > 0);
+    await c4.close();
   } catch (e) {
     results.push(`FAIL crashed — ${e.message}`);
   }
