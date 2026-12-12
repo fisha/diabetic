@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-848, thread "Make fonts consistent across the app"): Guy found every tab different in font size
+and shape. A measured audit of the rendered screens found texts at 10, 12, 14, 15, 19, 24 and 26 beside the six
+Sundial steps. App #439: the `callout` and `title1` roles draw at 16 and 20, every hard-coded text size moved to the
+step the mockup uses (section heads 13/500, rows and buttons 16, screen titles 17/500, sheet titles 20/500), text
+fields use `inputFace()` (same face rule as AppText), and `test/type-scale.test.ts` blocks new off-scale sizes. Guy
+approved the before/after (https://claude.ai/artifact/RvpMpNbCravjKhnMqic8vz) on 12 Dec. Visual: web export checked
+EN/HE day/night; native check on the Mac simulator still to do before the OTA.
+
 12 Dec 2026 (Jira PM-841, PM-846, PM-847, thread "Declutter \"How do you move?\" screen"): Guy found the fitness step
 crowded and picked option B of five mockups (https://claude.ai/artifact/DQJqMu11UJpqjBftW3WVBR): in Sundial the kinds
 of training are icon tiles, four to a row, "Usually when" is one bar of four with sun/moon icons, goals are compact
