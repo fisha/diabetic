@@ -2922,11 +2922,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"
@@ -13169,6 +13170,21 @@
       },
       "PatientRow": {
         "properties": {
+          "appointments": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointments"
+          },
           "data_through": {
             "anyOf": [
               {
@@ -13619,11 +13635,12 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "type": "string"
             },
-            "maxItems": 13,
+            "maxItems": 14,
             "title": "Perms",
             "type": "array"
           }
@@ -17519,6 +17536,7 @@
               "type": "string"
             },
             "default": {
+              "appointments": "appointments",
               "body": "lifestyle",
               "body_write": "lifestyle",
               "insulin": "insulin",
@@ -17546,6 +17564,7 @@
               "visits",
               "visits_write",
               "questions",
+              "appointments",
               "request"
             ],
             "items": {
@@ -17585,6 +17604,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "doctor": [
@@ -17600,6 +17620,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "nurse": [
@@ -17613,6 +17634,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ],
               "social_worker": [
@@ -17621,6 +17643,7 @@
                 "visits",
                 "visits_write",
                 "questions",
+                "appointments",
                 "request"
               ]
             },
@@ -20837,11 +20860,12 @@
                 "insulin",
                 "lifestyle",
                 "labs",
-                "questions"
+                "questions",
+                "appointments"
               ],
               "type": "string"
             },
-            "maxItems": 5,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Scopes",
             "type": "array"

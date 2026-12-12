@@ -6959,7 +6959,7 @@ export interface components {
         /** CareScopesIn */
         CareScopesIn: {
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** CareTeamOut */
         CareTeamOut: {
@@ -10567,6 +10567,10 @@ export interface components {
         };
         /** PatientRow */
         PatientRow: {
+            /** Appointments */
+            appointments?: {
+                [key: string]: unknown;
+            }[] | null;
             /** Data Through */
             data_through?: string | null;
             /** Decided At */
@@ -10725,7 +10729,7 @@ export interface components {
             /** Name */
             name: string;
             /** Perms */
-            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "request")[];
+            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "appointments" | "request")[];
         };
         /** PermProfileOut */
         PermProfileOut: {
@@ -12101,6 +12105,7 @@ export interface components {
             /**
              * Parts
              * @default {
+             *       "appointments": "appointments",
              *       "body": "lifestyle",
              *       "body_write": "lifestyle",
              *       "insulin": "insulin",
@@ -12130,6 +12135,7 @@ export interface components {
              *       "visits",
              *       "visits_write",
              *       "questions",
+             *       "appointments",
              *       "request"
              *     ]
              */
@@ -12155,6 +12161,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "doctor": [
@@ -12170,6 +12177,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "nurse": [
@@ -12183,6 +12191,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ],
              *       "social_worker": [
@@ -12191,6 +12200,7 @@ export interface components {
              *         "visits",
              *         "visits_write",
              *         "questions",
+             *         "appointments",
              *         "request"
              *       ]
              *     }
@@ -13276,7 +13286,7 @@ export interface components {
             /** Consent Version */
             consent_version?: string | null;
             /** Scopes */
-            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions")[];
+            scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
         /** AcceptIn */
         steady_api__routers__consent__AcceptIn: {

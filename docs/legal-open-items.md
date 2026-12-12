@@ -294,3 +294,10 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   the child's clinic report (kept 7 days, opened only by that parent), also in Kids mode. Lawyer to confirm parental
   authority for writes into a teen's account, the AI transfer at the parent's request, and whether the teen should be
   told each time.
+- 12 Dec 2026 (Guy, PM-854, lawyer PM-855): privacy `2026-12-14T22:00:00Z` (en and he). Calendar appointments: the
+  mentor uses them to prepare for visits, link a lab date with later results and look back at days around appointments;
+  with the model-improvement consent only the kind and days between appointments go into the pseudonymised daily
+  summary. A clinic sees the person's upcoming appointments (date, time, kind, title) only when the person chose
+  "Upcoming medical appointments" in that share and the member's profile allows it (Guy approved the clinic view, card
+  17:06Z). The same version drops cannabis from the lifestyle habits line (PM-846). Lawyer to confirm the clinic
+  disclosure of appointment titles (other providers' names) and the purpose wording.

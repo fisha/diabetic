@@ -27660,6 +27660,13 @@
     ],
     "note": "Clinic sharing in the app (PM-275, Guy 19 Nov 2026)"
   },
+  "care.sc_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
   "care.consent_1": {
     "board": "ClinicPortal",
     "review": [
@@ -34275,6 +34282,132 @@
       "translation"
     ],
     "note": "Clinic portal roles, visits, periods (PM-556..562, Guy 26 Nov 2026)"
+  },
+  "clc.pm_appointments": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_source": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_none": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_when": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_kind": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_col_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_remote": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_doctor": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_nurse": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_lab": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_procedure": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_imaging": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dietitian": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_eye": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_dental": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_vaccine": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
+  },
+  "clc.ap_k_other": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
   },
   "care.consent_5": {
     "board": "ClinicPortal",
