@@ -19243,9 +19243,25 @@
       },
       "VisitOut": {
         "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
           "date": {
             "title": "Date",
             "type": "string"
+          },
+          "from_calendar": {
+            "default": false,
+            "title": "From Calendar",
+            "type": "boolean"
           },
           "prepares_from": {
             "title": "Prepares From",

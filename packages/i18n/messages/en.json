@@ -6171,5 +6171,7 @@
   "appt.kind_vaccine": "Vaccine",
   "appt.kind_other": "Medical appointment",
   "appt.kind_remote": "{kind} by phone or video",
-  "appt.web_on": "Imported from the calendar on your phone"
+  "appt.web_on": "Imported from the calendar on your phone",
+  "visit.w_doctor": "Doctor",
+  "visit.saved_cal": "From your calendar: {date} with {whom}. Your preparation will be here from {from}."
 }

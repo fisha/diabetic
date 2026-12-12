@@ -12795,8 +12795,15 @@ export interface components {
         };
         /** VisitOut */
         VisitOut: {
+            /** Appointment Id */
+            appointment_id?: string | null;
             /** Date */
             date: string;
+            /**
+             * From Calendar
+             * @default false
+             */
+            from_calendar: boolean;
             /** Prepares From */
             prepares_from: string;
             /** Time */

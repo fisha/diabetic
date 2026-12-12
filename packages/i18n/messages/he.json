@@ -6171,5 +6171,7 @@
   "appt.kind_vaccine": "חיסון",
   "appt.kind_other": "תור רפואי",
   "appt.kind_remote": "{kind} בטלפון או בווידאו",
-  "appt.web_on": "מיובא מהיומן שבטלפון שלך"
+  "appt.web_on": "מיובא מהיומן שבטלפון שלך",
+  "visit.w_doctor": "רופא/ה",
+  "visit.saved_cal": "מהיומן שלך: {date} אצל {whom}. ההכנה תופיע כאן החל מ־{from}."
 }

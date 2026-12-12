@@ -40962,5 +40962,17 @@
     "review": [
       "translation"
     ]
+  },
+  "visit.w_doctor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "visit.saved_cal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
   }
 }
