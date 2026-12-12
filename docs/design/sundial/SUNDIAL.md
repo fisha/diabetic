@@ -39,6 +39,7 @@ states).
 - Karantina regular is used ONLY on the dial centre, the four islands, and numbers of 44 pt or more.
 - Every other number is Barlow Condensed 500 with tabular figures.
 - Text is Heebo. On iPhone, a text with no Hebrew letters uses the system font (San Francisco) at the same weight; any text with Hebrew stays Heebo; Android is Heebo everywhere (Guy, 11 Dec 2026). Numbers keep Karantina and Barlow Condensed.
+- Text fields follow the same face rule as the text around them (`inputFace()`), and every text size is one of the six steps below; `test/type-scale.test.ts` in the app enforces it (Guy, 12 Dec 2026, PM-848).
 
 **Our green.** One brand green: day `#0B7A75`, night `#14958D`. It is used for primary buttons, the + button, the
 walk arc, the "now" marker and the active tab dot.
