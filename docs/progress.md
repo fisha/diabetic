@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-845, thread "Delete rows from change history"): Guy asked to delete a row of Settings > Change
+history. `DELETE /profile/history/{id}` (owner only; a viewer, clinic or admin view gets view_only), the row is removed,
+the answer stays; app rows swipe to delete after a confirm (hint key `profile-history`); the history is now in the
+export (`profile_change_history`). Consent is never in this log, so PM-672 proof is unaffected; no policy line needed.
+API test `tests/test_profile_history_delete.py`, e2e `tools/e2e/profile-history-delete.cjs` 11/11.
+
 11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
 option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
 `watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own

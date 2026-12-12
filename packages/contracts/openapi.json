@@ -12724,6 +12724,48 @@
         "title": "PageIn",
         "type": "object"
       },
+      "PairIn": {
+        "properties": {
+          "name": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "watchos",
+              "wearos"
+            ],
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "title": "PairIn",
+        "type": "object"
+      },
+      "PairOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key"
+        ],
+        "title": "PairOut",
+        "type": "object"
+      },
       "ParentYoungOut": {
         "properties": {
           "band": {
@@ -19332,6 +19374,47 @@
           }
         },
         "title": "WarmupStateOut",
+        "type": "object"
+      },
+      "WatchOut": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "platform",
+          "name",
+          "created_at",
+          "last_seen_at"
+        ],
+        "title": "WatchOut",
         "type": "object"
       },
       "WeekOut": {
@@ -33733,6 +33816,51 @@
         ]
       }
     },
+    "/profile/history/{change_id}": {
+      "delete": {
+        "description": "Deletes one row of the person's own change history (Guy, 12 Dec 2026, PM-845): removed, not hidden. The current\nanswer is not touched (it is changed or cleared in the profile itself). Only the owner: a viewer, a clinic or an\nadmin viewing the account never writes through a share (deps.current_user answers view_only). Consent and\nacceptance records are never in this log (profile_answers skips them), so PM-672's proof is not affected.",
+        "operationId": "remove_history_row_profile_history__change_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "change_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Change Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove History Row",
+        "tags": [
+          "profile"
+        ]
+      }
+    },
     "/profile/locale": {
       "put": {
         "description": "The app's language, sent when the person changes it or when it differs from the stored one (2 Dec 2026). Pushes,\ncheck-ins and messages from the server follow it. Only the person's own profile: a viewer gets view_only.",
@@ -36579,6 +36707,154 @@
         "summary": "Transcribe",
         "tags": [
           "voice"
+        ]
+      }
+    },
+    "/watch/devices": {
+      "get": {
+        "operationId": "devices_watch_devices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WatchOut"
+                  },
+                  "title": "Response Devices Watch Devices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Devices",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/devices/{watch_id}": {
+      "delete": {
+        "description": "Removes a watch: its key stops working at once.",
+        "operationId": "remove_watch_devices__watch_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "watch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Watch Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/now": {
+      "get": {
+        "description": "With the watch's own key: the newest reading, its dial and today (watch.now).",
+        "operationId": "now_view_watch_now_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Now View Watch Now Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Now View",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/pair": {
+      "post": {
+        "description": "From the phone: a key for one watch, returned once. Never while viewing someone else's account.",
+        "operationId": "pair_watch_pair_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pair",
+        "tags": [
+          "watch"
         ]
       }
     },
