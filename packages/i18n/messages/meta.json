@@ -40963,6 +40963,13 @@
       "translation"
     ]
   },
+  "appt.update": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Calendar import switch on a build without the calendar module (PM-854)"
+  },
   "visit.w_doctor": {
     "board": "Settings",
     "review": [
