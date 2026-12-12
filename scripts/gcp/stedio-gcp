@@ -101,6 +101,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     # The weekly summary email (PM-828/834), approved by Guy on 12 Dec 2026: Israel from Saturday 12 Dec 21:00 local,
     # every other country from Sunday 13 Dec 18:00 local, by users.country. Rollback: 'false'.
     "STEADY_WEEKLY_EMAIL=true"
+    # The win-back reminder after 3 quiet days (PM-873), approved by Guy on 12 Dec 2026. It waits by itself for the
+    # privacy version that describes it (2026-12-16T23:00:00Z) and for each person's acceptance; the email also waits
+    # for STEADY_EMAIL_POSTAL_ADDRESS (CAN-SPAM, Guy's choice). Rollback: 'false'.
+    "STEADY_WIN_BACK=true"
     "STEADY_EXPORTS_BUCKET=$EXPORTS_BUCKET"
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"

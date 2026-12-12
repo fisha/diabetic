@@ -22,6 +22,14 @@ database and falls back to the database otherwise; `similar_meals` also finds me
 language) once a privacy version describes it (`meal_index.POLICY` is None; line in
 `/mnt/project-files/qdrant-pm872/privacy-lines.md` for the next bundled version). Next: Mac runs `stedio-gcp qdrant`,
 then `deploy-api`.
+12 Dec 2026 (Jira PM-873, thread "Win back users inactive 3 days"): Guy asked for a warm email and a "we miss you"
+push to people who have not opened the app or logged anything for 3 days. Design https://claude.ai/artifact/5LMQfFT1rF1EufeXGwqwEL,
+approved with a postal address in this email (CAN-SPAM). Built: API `win_back.py` (72 h with no app open and nothing
+the person logged or wrote; device syncs do not count; push or WhatsApp at contact time, email at 18:00 local if still
+away; once per stretch, 14-day gap; adults only for the email; mentor welcome with one-tap replies; `win_backs` record
+of channel, link use, return and first action; mentor context line on return; export), app one-tap replies under the
+newest message. Waits for privacy version 2026-12-16T23:00:00Z (lines in project files `win-back-pm873/`) and for
+`STEADY_EMAIL_POSTAL_ADDRESS` from Guy. `STEADY_WIN_BACK=true` in stedio-gcp. API deploy + OTA.
 
 12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
 experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
