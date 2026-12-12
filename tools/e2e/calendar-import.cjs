@@ -4,6 +4,7 @@
 // a removed row that stays removed after the next sync, and turning the import off.
 // Runs against the test server (services/api: uvicorn tests.e2e_server:app), from an empty database.
 // Run with TZ set to the browser's zone (America/New_York for en, Asia/Jerusalem for he) so the hours read as written.
+// Tapping an appointment opens its details (place and notes come only from the phone's calendar).
 // Usage: node tools/e2e/calendar-import.cjs <web export built with EXPO_PUBLIC_API_URL=http://localhost:8000> <screenshot dir> <he|en> <day|night>
 const http = require('http'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const { chromium } = require('playwright');
@@ -50,6 +51,8 @@ const server = http.createServer((req, res) => {
     const ti = (await api('/auth/sign-in', { method: 'POST', body: { email, password: pw } })).json;
     const token = ti.access_token;
     await api('/profile', { method: 'PUT', token, body: { locale: lang, answers: ANSWERS } });
+    // The phone sends its time zone after launch; set it first so the next visit from the calendar reads as on the phone.
+    await api('/settings', { method: 'PATCH', token, body: { timezone: he ? 'Asia/Jerusalem' : 'America/New_York' } });
     const docs = (await api('/consent', { token })).json;
     await api('/consent/accept', { method: 'POST', token, body: { versions: Object.fromEntries(docs.documents.map((x) => [x.kind, x.version])), at: new Date().toISOString() } });
     await api('/consent/ai', { method: 'POST', token, body: { at: new Date().toISOString() } });
@@ -74,6 +77,18 @@ const server = http.createServer((req, res) => {
     await page.mouse.wheel(0, 800); await page.waitForTimeout(600);
     await shot('clinic-bottom');
     await page.mouse.wheel(0, -2000); await page.waitForTimeout(400);
+
+    // Tapping an appointment opens it (Guy, 12 Dec 2026): what Stedio keeps, then what the phone's calendar holds.
+    // The web build has no calendar, so it says where the place and notes are; DETAILS=demo shoots the phone's look.
+    await page.getByText(EVENTS[0][0]).first().click(); await page.waitForTimeout(2500);
+    ok('tap opens the appointment', page.url().includes('/settings/appointment/') && (await page.getByText(he ? 'מתי' : 'When', { exact: true }).count()) === 1);
+    await shot('detail');
+    await page.mouse.wheel(0, 800); await page.waitForTimeout(600);
+    await shot('detail-bottom');
+    await page.goBack(); await page.waitForTimeout(2500);
+    await page.getByText(EVENTS[2][0]).first().click(); await page.waitForTimeout(2500);
+    await shot('detail-remote');
+    await page.goBack(); await page.waitForTimeout(2500);
 
     // Swipe the first row open (toward the start of the reading direction).
     const row = page.getByText(EVENTS[0][0]).first();
