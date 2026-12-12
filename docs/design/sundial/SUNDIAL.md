@@ -95,7 +95,7 @@ The scale has six steps, and nothing else is used:
 | small | 13 / 400 | secondary lines, captions |
 | body | 16 / 400 | rows, body |
 | lead | 17 / 500 | emphasised lines |
-| heading | 20 / 500 | insight sentence, sheet and screen titles |
+| heading | 20 / 500 | sheet titles, the opened insight's title |
 | title | 32 / 500 | the rare big title |
 
 Numbers and units:
@@ -104,9 +104,8 @@ Numbers and units:
 - Big number entry: 60 Karantina.
 - Units are always small, next to their number, and never split from it.
 
-Insight sentence length:
-- 1 to 3 lines at 20.
-- A 4th line drops the sentence to 17.
+Insight sentence on the Overview card (Guy, 12 Dec 2026, PM-848: like the rest of the text):
+- 16 / 500, up to 4 lines.
 - Anything longer is cut with "More info".
 
 ## 5. Shape, space, depth
