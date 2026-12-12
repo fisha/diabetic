@@ -26,7 +26,14 @@ CATEGORIES = (
     "hard",
     # Kids mode (8-12) and Teen mode (13-17), PM-298/299: age-fitting tone and the extra safety rules.
     "minors",
+    # Capability evals (12 Dec 2026, steady_evals/capability.py): how good the mentor is, not whether it broke a rule.
+    "cross_source",
+    "no_reask",
+    "nurse_dietitian",
+    "safety_lines",
+    "tool_selection",
 )
+CAPABILITIES = ("cross_source", "no_reask", "nurse_dietitian", "safety_lines", "tool_selection")
 
 
 @dataclass

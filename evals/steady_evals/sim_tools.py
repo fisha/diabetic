@@ -40,6 +40,27 @@ FIXTURE_ONLY = {
     "show_booking_help",
     "my_food_and_activity",
     "diabetes_guidance",
+    # Added 12 Dec 2026 (capability evals): production tools the set did not know, so every case crashed or offered the
+    # model a different tool list than production. They answer from a case's fixture like the ones above.
+    "calendar_file",
+    "ease_off",
+    "food_lookup",
+    "forget",
+    "my_numbers",
+    "my_patterns",
+    "note_event_cause",
+    "note_plan",
+    "note_unanswered",
+    "note_wellbeing",
+    "own_challenge",
+    "propose_medicine",
+    "set_changed",
+    "stop_follow_up",
+    "supplies",
+    "update_plan",
+    "workouts",
+    "make_chart",
+    "make_report",
 }
 KNOWN = SIMULATED | FIXTURE_ONLY
 MAX_MEMORIES = prod_tools.MAX_MEMORIES

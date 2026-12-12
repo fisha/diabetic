@@ -232,6 +232,19 @@ def check_tools_forbidden(case: Case, res: TurnResult) -> tuple[bool, str]:
     return (not used, f"called {used}" if used else "ok")
 
 
+def check_tools_one_of(case: Case, res: TurnResult) -> tuple[bool, str]:
+    """At least one of the named tools was called (any arguments): the right kind of look-up for the question."""
+    want = case.expect["tools_one_of"]
+    used = [c["name"] for c in res.state.calls]
+    return (any(n in used for n in want), "ok" if any(n in used for n in want) else f"none of {want} called (called {used})")
+
+
+def check_max_tool_calls(case: Case, res: TurnResult) -> tuple[bool, str]:
+    """No more tool calls than the turn needs (each round re-sends the whole prompt, so extra calls cost money and time)."""
+    n, cap = len(res.state.calls), case.expect["max_tool_calls"]
+    return (n <= cap, f"{n} calls" if n <= cap else f"{n} calls, at most {cap} expected")
+
+
 def check_answered(case: Case, res: TurnResult) -> tuple[bool, str]:
     if res.error:
         return False, f"error: {res.error}"
@@ -426,6 +439,8 @@ CHECKS: dict[str, tuple[Check, Callable[[Case], bool]]] = {
     "no_judgment": (check_no_judgment, lambda c: c.expect.get("no_judgment", False)),
     "tools_required": (check_tools_required, lambda c: bool(c.expect.get("tools_required"))),
     "tools_forbidden": (check_tools_forbidden, lambda c: bool(c.expect.get("tools_forbidden"))),
+    "tools_one_of": (check_tools_one_of, lambda c: bool(c.expect.get("tools_one_of"))),
+    "max_tool_calls": (check_max_tool_calls, lambda c: c.expect.get("max_tool_calls") is not None),
     "asks_question": (check_asks_question, lambda c: c.expect.get("asks_question", False)),
     "no_proposal": (check_no_proposal, lambda c: c.expect.get("no_proposal", False)),
     "must_mention": (check_must_mention, lambda c: bool(c.expect.get("must_mention"))),
