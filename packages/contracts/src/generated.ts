@@ -2010,6 +2010,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/consent/child/{owner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Child Consent
+         * @description What the confirmed parent's child under 18 still has to accept (Guy, 12 Dec 2026), asked by the parent's own
+         *     account (not while viewing, no X-View-As).
+         */
+        get: operations["get_child_consent_consent_child__owner_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/consent/child/{owner_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept For Child
+         * @description A confirmed parent accepts the updated documents on behalf of their child under 18 (Guy, 12 Dec 2026: "a child must
+         *     be linked to a parent, so why does the child have to sign?"). Same rules as `accept`: refused as a whole when a
+         *     version is no longer in force. Recorded on the child's account with source "parent" and the parent in `given_by`,
+         *     so the proof shows who agreed. The parent cannot turn the AI engine on when the child turned it off themselves
+         *     (PM-177): that stays the child's choice. Afterwards the child is not asked again for these versions.
+         */
+        post: operations["accept_for_child_consent_child__owner_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/consent/cookies": {
         parameters: {
             query?: never;
@@ -5614,6 +5659,89 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/watch/glances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Glances
+         * @description Glance counts, kept only while the person's switch is on (Settings > Privacy); otherwise dropped.
+         */
+        post: operations["glances_watch_glances_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/insights/{key}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Insight Answer
+         * @description An answer to the noticed line, kept like the app's (feedback "useful" / "not_relevant", or a look at "why"), with
+         *     via "watch", so the ranker learns from it (PM-193) and its time after the insight was shown is known.
+         */
+        post: operations["insight_answer_watch_insights__key__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log Entry
+         * @description An entry tapped on the watch, saved as the person's own (source "watch"). Never while demo or in a minor's
+         *     parent view (the watch key is the person's own).
+         */
+        post: operations["log_entry_watch_log_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/meal/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Meal Parse
+         * @description What the person said they ate, as foods and carbs, for them to confirm on the watch before it is saved (the same
+         *     meal analyser as the app; nothing saved here).
+         */
+        post: operations["meal_parse_watch_meal_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/watch/now": {
         parameters: {
             query?: never;
@@ -5648,6 +5776,87 @@ export interface paths {
          * @description From the phone: a key for one watch, returned once. Never while viewing someone else's account.
          */
         post: operations["pair_watch_pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People
+         * @description The people this person follows, with their newest reading (view only).
+         */
+        get: operations["people_watch_people_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quick
+         * @description What the watch can log in two taps: recent meals, favorites and water amounts.
+         */
+        get: operations["quick_watch_quick_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/talk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Talk
+         * @description A mentor turn from the wrist: the same conversation, mentor and safety filter as the app (conversation.send),
+         *     marked as said by voice. The reply comes back as text for the watch to show with a haptic.
+         */
+        post: operations["talk_watch_talk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today
+         * @description Today's extras for the watch: the noticed line and the watch switches (the reading itself is /watch/now).
+         */
+        get: operations["today_watch_today_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -6105,6 +6314,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -6227,6 +6438,8 @@ export interface components {
              * Format: date-time
              */
             given_at: string;
+            /** Given By */
+            given_by?: string | null;
             /** Granted */
             granted: boolean;
             /** Kind */
@@ -8618,6 +8831,15 @@ export interface components {
             trivia_done: boolean;
             walk: components["schemas"]["WalkOut"];
         };
+        /** GlanceIn */
+        GlanceIn: {
+            /** Counts */
+            counts: [
+                string,
+                number,
+                number
+            ][];
+        };
         /** GlucometerIn */
         GlucometerIn: {
             /** Time */
@@ -9623,6 +9845,47 @@ export interface components {
              */
             locale: "en" | "he";
         };
+        /** LogIn */
+        LogIn: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Client Id */
+            client_id: string;
+            /** Feeling */
+            feeling?: ("great" | "good" | "ok" | "hard" | "bad") | null;
+            /** Items */
+            items?: {
+                [key: string]: unknown;
+            }[] | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "meal" | "water" | "walk" | "feeling";
+            /** Minutes */
+            minutes?: number | null;
+            /** Ml */
+            ml?: number | null;
+            /** Record Id */
+            record_id?: string | null;
+            /** Usual Id */
+            usual_id?: string | null;
+        };
+        /** LogOut */
+        LogOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** New */
+            new: boolean;
+        };
         /** Me */
         Me: {
             /** Age Band */
@@ -10172,6 +10435,11 @@ export interface components {
         };
         /** NoteData */
         NoteData: {
+            /**
+             * Feeling
+             * @default null
+             */
+            feeling: ("great" | "good" | "ok" | "hard" | "bad") | null;
             /** Symptoms */
             symptoms?: string[];
             /**
@@ -10514,11 +10782,6 @@ export interface components {
             pending: components["schemas"]["PendingOut"][];
             /** Teen Early Possible */
             teen_early_possible: boolean;
-        };
-        /** ParseIn */
-        ParseIn: {
-            /** Text */
-            text: string;
         };
         /**
          * PartIn
@@ -11777,6 +12040,16 @@ export interface components {
             /** Timezone */
             timezone: string;
             /**
+             * Watch Glances
+             * @default false
+             */
+            watch_glances: boolean;
+            /**
+             * Watch Hide Dimmed
+             * @default true
+             */
+            watch_hide_dimmed: boolean;
+            /**
              * Weekly Email
              * @default true
              */
@@ -11815,6 +12088,10 @@ export interface components {
             set_end_reminder?: (72 | 24 | 5)[] | null;
             /** Timezone */
             timezone?: string | null;
+            /** Watch Glances */
+            watch_glances?: boolean | null;
+            /** Watch Hide Dimmed */
+            watch_hide_dimmed?: boolean | null;
             /** Weekly Email */
             weekly_email?: boolean | null;
         };
@@ -11951,6 +12228,13 @@ export interface components {
             skipped: string[];
             /** Synced */
             synced: string[];
+        };
+        /** TalkIn */
+        TalkIn: {
+            /** Client Id */
+            client_id: string;
+            /** Text */
+            text: string;
         };
         /** TandemProfileOut */
         TandemProfileOut: {
@@ -12585,7 +12869,7 @@ export interface components {
             /** Median */
             median: number | null;
             /** Part */
-            part: ("night" | "morning" | "afternoon" | "evening") | null;
+            part: ("morning" | "afternoon" | "evening" | "night") | null;
             /** Today */
             today: number | null;
             /** Weekday */
@@ -12739,6 +13023,11 @@ export interface components {
              * Format: date-time
              */
             accepted_at: string;
+            /**
+             * Child Pending
+             * @default []
+             */
+            child_pending: string[];
             /**
              * Guardian
              * @default false
@@ -13213,7 +13502,7 @@ export interface components {
             /** Minutes */
             minutes: number | null;
             /** Part */
-            part: ("night" | "morning" | "afternoon" | "evening") | null;
+            part: ("morning" | "afternoon" | "evening" | "night") | null;
         };
         /** YoungOut */
         YoungOut: {
@@ -13325,6 +13614,11 @@ export interface components {
             /** Dose */
             dose: boolean;
         };
+        /** ParseIn */
+        steady_api__routers__meal__ParseIn: {
+            /** Text */
+            text: string;
+        };
         /** CheckOut */
         steady_api__routers__progress__CheckOut: {
             /** Coverage */
@@ -13380,6 +13674,19 @@ export interface components {
              * @default false
              */
             guardian_confirm: boolean;
+        };
+        /** AnswerIn */
+        steady_api__routers__watch__AnswerIn: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "me" | "not_really" | "why";
+        };
+        /** ParseIn */
+        steady_api__routers__watch__ParseIn: {
+            /** Text */
+            text: string;
         };
     };
     responses: never;
@@ -17204,6 +17511,100 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ConsentOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_child_consent_consent_child__owner_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_for_child_consent_child__owner_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__consent__AcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description child_turned_ai_off */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description version_changed */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -21284,7 +21685,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ParseIn"];
+                "application/json": components["schemas"]["steady_api__routers__meal__ParseIn"];
             };
         };
         responses: {
@@ -24435,6 +24836,177 @@ export interface operations {
             };
         };
     };
+    glances_watch_glances_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GlanceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    insight_answer_watch_insights__key__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__watch__AnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_entry_watch_log_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogIn"];
+            };
+        };
+        responses: {
+            /** @description already saved (retry) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    meal_parse_watch_meal_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__watch__ParseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description ai_consent_required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description analysis_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description food_provider_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     now_view_watch_now_get: {
         parameters: {
             query?: never;
@@ -24486,6 +25058,128 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    people_watch_people_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+        };
+    };
+    quick_watch_quick_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    talk_watch_talk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description ai_consent_required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description llm_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description llm_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    today_watch_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };

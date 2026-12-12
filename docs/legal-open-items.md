@@ -294,6 +294,10 @@ the separate checkbox is a valid MHMDA consent, and that the remaining pseudonym
   the child's clinic report (kept 7 days, opened only by that parent), also in Kids mode. Lawyer to confirm parental
   authority for writes into a teen's account, the AI transfer at the parent's request, and whether the teen should be
   told each time.
+- 12 Dec 2026 (Guy, PM-859, lawyer PM-860): privacy and terms `2026-12-14T23:00:00Z` (en and he, minors): a confirmed
+  parent can read and accept updated Terms, Privacy Policy and the AI consent on behalf of their child under 18
+  (recorded on the child's account with source "parent", the parent and the app), never turning the AI engine on for a
+  child who turned it off. Lawyer to confirm validity per age band (COPPA under 13, teen co-consent) and wording.
 - 12 Dec 2026 (Guy, PM-854, lawyer PM-855): privacy `2026-12-14T22:00:00Z` (en and he). Calendar appointments: the
   mentor uses them to prepare for visits, link a lab date with later results and look back at days around appointments;
   with the model-improvement consent only the kind and days between appointments go into the pseudonymised daily

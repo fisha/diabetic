@@ -40112,6 +40112,90 @@
     ],
     "note": "Weekly summary email (PM-828, Guy 11 Dec 2026)"
   },
+  "set.w_title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_q": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_remove_fail": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_used": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_added": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_hide": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_hide_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_glances": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
+  "set.w_glances_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Watch settings (PM-829, Guy 12 Dec 2026: build all watch steps)"
+  },
   "wd.we_t": {
     "board": "Admin",
     "review": [
@@ -41378,6 +41462,48 @@
       "translation"
     ],
     "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "shr.pc_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_t_privacy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_ai": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_ok": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
+  },
+  "shr.pc_done": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent approves the updated documents on their child's behalf (Guy, 12 Dec 2026)."
   },
   "lab.from_report_parent": {
     "board": "Settings",
