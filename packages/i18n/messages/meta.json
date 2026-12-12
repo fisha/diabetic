@@ -10504,6 +10504,13 @@
       "translation"
     ]
   },
+  "onb.fd_pt_src_other": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Who set the nutrition targets: care team, dietitian, the person, or someone else (Guy, 12 Dec 2026, PM-843)."
+  },
   "onb.fd_pt_unit": {
     "board": "Onboarding",
     "review": [
@@ -32123,6 +32130,13 @@
       "translation"
     ],
     "note": "Nutrition tiles and care-team targets (Guy, 24 Nov 2026, PM-506, PM-507)."
+  },
+  "nt.src": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Who set the nutrition targets: care team, dietitian, the person, or someone else (Guy, 12 Dec 2026, PM-843)."
   },
   "nt.carbs": {
     "board": "Settings",
