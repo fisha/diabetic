@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-872, thread "Strengthen ML models with skills"): Guy approved Qdrant on our own Google Cloud VM
+(us-east1). Built in api (vector index client `steady_api/vectors.py`, `vector_sync.py`, meal vectors
+`brain/meal_index.py` + table `meal_embeddings`, migration c8f4b2a6d1e3) and here (`stedio-gcp qdrant`,
+`deploy/gcp/qdrant/startup.sh`, runbook section). Conversation recall searches the index while it matches the
+database and falls back to the database otherwise; `similar_meals` also finds meals by meaning (other words, other
+language) once a privacy version describes it (`meal_index.POLICY` is None; line in
+`/mnt/project-files/qdrant-pm872/privacy-lines.md` for the next bundled version). Next: Mac runs `stedio-gcp qdrant`,
+then `deploy-api`.
+
 12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
 experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
 models start from and score against real readings only (gap-joined steps leaked up to 15 min ahead); forecast backtest
