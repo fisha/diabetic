@@ -93,7 +93,8 @@ The API, the research tool and the outcome windows all use the same functions.
   - The model trains on the other people before that day and is judged on the held-out people from that day on,
     against the rules order on the same rows: AUC, Brier and NDCG@3 per day's list.
   - Gate: at least 200 training rows, 50 test rows, 2 unseen people and 10 test lists with a relevant item; AUC of
-    at least 0.6; NDCG@3 at least 0.02 above the rules.
+    at least 0.6; NDCG@3 at least 0.02 above the rules; and (PM-869) the 90% interval of that NDCG@3 gain, from
+    resampling the unseen people, must be above 0, else the reason is `gain_within_noise`.
   - A model that fails is kept as `failed_gate`, with its reasons.
 - **Off-policy evaluation (PM-197, 17 Nov 2026, `steady_ml/ope.py`).**
   - Every listing keeps the probability that each insight was shown at each place (`insight_exposures.positions`,

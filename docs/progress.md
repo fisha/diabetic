@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
+experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
+models start from and score against real readings only (gap-joined steps leaked up to 15 min ahead); forecast backtest
+gets 90% day-block intervals and `clear_gain` plus a `repro` block; the ranker gate adds `gain_within_noise` (person-level
+bootstrap of the NDCG@3 gain); meal-photo portions no longer count a kept estimate that was already our correction.
+Follow-ups in PM-870. Qdrant semantic memory planned as self-hosted on a GCE VM in us-east1 (~$27-30/month, Google only)
+in PM-872, waiting for Guy's OK; Mixpanel research blocked (connector sees only MixMaster Pro). Report:
+https://claude.ai/artifact/HbUKzNhNac5aKwzinYRpS4. API deploy needed (training code only).
+
 12 Dec 2026 (Jira PM-865, thread "Update website loader to new logo"): Guy asked that the website's loader show the
 new logo's character instead of the old companion smiley. `LoaderOrb` (page-change and in-page loaders) now draws the
 official logo mark (PM-857, same `Mark` as the header and favicon); it breathes gently like the app's launch loader and
