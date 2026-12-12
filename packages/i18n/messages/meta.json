@@ -9270,19 +9270,6 @@
       "translation"
     ]
   },
-  "now.high_t": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.high_t@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
-  },
   "now.in_b": {
     "board": "Companion",
     "review": [
@@ -9327,19 +9314,6 @@
       "translation"
     ]
   },
-  "now.low_t": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.low_t@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
-  },
   "now.mark_read": {
     "board": "Companion",
     "review": [
@@ -9383,19 +9357,6 @@
     "review": [
       "translation"
     ]
-  },
-  "now.reading_b": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ]
-  },
-  "now.reading_b@v": {
-    "board": "Companion",
-    "review": [
-      "translation"
-    ],
-    "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
   },
   "now.reminder_t": {
     "board": "Companion",
