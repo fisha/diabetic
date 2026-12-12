@@ -20,7 +20,8 @@ rules below win over them.
   the layout sets `robots: noindex` (`src/app/[locale]/layout.tsx`). A PR never flips this; only Guy opens the site.
 - **/get and /install are never indexable, even after launch** (`src/seo/never-indexed.ts`, `test/never-indexed.test.ts`).
   They are never in the sitemap, never in llms.txt, and robots.txt never blocks them (a blocked page hides its noindex).
-- **Never in the sitemap or llms.txt**: sign-in, sign-up, `/app`, dashboard, clinic area, admin (`src/seo/sitemap-pages.ts`).
+- **Never in the sitemap or llms.txt**: the demo (open only to approved people, never indexed; Guy, 13 Dec 2026),
+  sign-in, sign-up, `/app`, dashboard, clinic area, admin (`src/seo/sitemap-pages.ts`).
 - English is the default, Hebrew the second language: every public page exists in both, with `hreflang` en, he and
   `x-default` (= English) on the page and in the sitemap.
 - Copy is marketing: it never reveals algorithms, names no prices ("free during the waiting list", and nothing about
@@ -50,12 +51,15 @@ rules below win over them.
   `snippet()` takes whole sentences of a legal page's lead; landing pages use `web.<prefix>_desc`).
 - Canonical = the page's own language URL on `https://stedio.io`; hreflang en/he/x-default; both languages point at
   each other. Helpers: `pageMetadata()` (home, demo, legal) and `landingMetadata()` (landing pages).
-- One `h1` that names the topic in words people search ("diabetes" on the home page, not only a slogan). Headings in
+- One `h1` that names the topic in words people search (the home `h1` starts with the `home_title` line above the
+  slogan, Guy 13 Dec 2026). Headings in
   order inside `main` (the cookie card's `h2` before the `h1` is accepted).
 - Images: `alt`, explicit width and height, `srcset`/WebP, the hero with `fetchpriority="high"`, nothing else eager.
 - Core Web Vitals in the lab: LCP < 2.5 s, CLS < 0.1, INP < 200 ms on a mid phone (Lighthouse mobile).
 - Internal links: every public page reachable from the header or footer in both languages; no broken links.
-- Open Graph: title, description, url, type, locale, and an `og:image` 1200 x 630 per language (missing today).
+- Open Graph and Twitter card: title, description, url, type, locale, and the share picture `public/og-<locale>.jpg`
+  (1200 x 630, `shareImage()`), with alt text. A new picture follows the logo kit (`brand/logo/README.md`): official
+  file, clear space, never the colour logo on a busy photo, no health claim beside it.
 - `/` redirects with 307 to `/en` (or the kept language); keep x-default on `/en`.
 
 ## GEO / AEO checklist (AI answer engines)
@@ -74,13 +78,13 @@ rules below win over them.
 ## Launch day (only when Guy says "open the site")
 
 1. Remove the site-wide `X-Robots-Tag` in `next.config.ts` (keep the `NEVER_INDEXED_SOURCES` headers) and the layout's
-   `robots: noindex`; set landing pages `indexable: true` (`src/landing/pages.ts`); keep the demo noindex unless Guy
-   says otherwise (it shows invented people). Update `test/` to assert the new state and that /get and /install stay
+   `robots: noindex`; set landing pages `indexable: true` (`src/landing/pages.ts`). The demo keeps its own noindex
+   for good (approved people only). Update `test/` to assert the new state and that /get, /install and the demo stay
    noindex.
 2. Make sure Apple Health / Health Connect icons are the official files before indexing (brand rules).
 3. Deploy web (`scripts/gcp/stedio-gcp`), then check live: a public page has no noindex header or meta, `/get` and
-   `/install` still do, `/sitemap.xml` lists the 8 pages x 2 languages (home, works-with, for-clinics, demo, privacy,
-   terms, cookies, accessibility).
+   `/install` still do, `/sitemap.xml` lists the 7 pages x 2 languages (home, works-with, for-clinics, privacy, terms,
+   cookies, accessibility).
 4. Follow `docs/seo/search-console.md` if present: submit the sitemap in Google Search Console (property
    `sc-domain:stedio.io`), import into Bing Webmaster Tools, and request indexing of `/en` and `/he`.
 5. Re-check Cloudflare bot settings and that `www` redirects to the apex.
