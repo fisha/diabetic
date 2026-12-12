@@ -17,6 +17,14 @@ or drag on the ring shows the recorded reading at that time with its clock time,
 and longer show the typical median. Tour card 1 text updated. App tests 401 + `dial-clock.test.ts`; web preview checked.
 App #456, web #207, root branch claude/project-thread-l2btj4. Native parts need the next build; JS by OTA.
 
+12 Dec 2026 (Jira PM-863, thread "Remove company address from emails"): Guy asked to remove the company's postal
+address ("6908716 Tel Aviv, Israel") from the emails. Every email footer (service emails, the weekly summary, the email
+pages) now shows "Stedio Ltd" only. CAN-SPAM needs a postal address only in commercial email; every email today is
+transactional or relationship content (the weekly summary reports the person's own data, no promotion), so a comment in
+`mail_layout.py` says a future marketing email needs one again (a P.O. box is fine). `tests/test_mailer.py` checks no
+address in HTML or plain text, EN and HE. Full API suite 1780 pass, 2 fail the same way on main (demo patients,
+forecast end-of-day; time-of-day). Merged api #447; needs an API deploy.
+
 12 Dec 2026 (Jira PM-852, lawyer PM-856, thread "Let parents manage child's clinic and labs"): Guy asked that a parent
 viewing their child sees Clinic & tests in the child's Settings, can upload the child's lab results and can prepare the
 clinic (visit) report. Built for a confirmed parent (guardian share) of someone under 18 only; other followers stay
@@ -1627,7 +1635,7 @@ web typecheck, lint and tests pass; checked in a browser against the local test 
 footer with unsubscribe, company name and address) and approved the design preview. Every API email (verification and
 reset codes, approvals, clinic, demo, iPhone, support, parent safety alerts) now goes out as HTML in that layout plus the
 same plain text, `steady_api/mail_layout.py` and `mailer.py`: codes in a tinted box, a minor's words in a grey box,
-Hebrew emails right to left, footer "Stedio Ltd · 6908716 Tel Aviv, Israel" (Hebrew in Hebrew emails). Email copy is
+Hebrew emails right to left, footer "Stedio Ltd" (the postal address was removed on 12 Dec 2026, PM-863). Email copy is
 unchanged. Unsubscribe (`/email/unsubscribe`, an encrypted token so the address never shows in the link; the page asks
 before acting, one-click POST per RFC 8058) stops "updates" emails only, which carry List-Unsubscribe headers; none are
 sent yet. Account and safety emails always arrive and their footer says so. Opt-outs are kept as keyed hashes
