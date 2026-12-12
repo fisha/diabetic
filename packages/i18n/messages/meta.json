@@ -40672,6 +40672,104 @@
     ],
     "note": "Works with landing page images (Guy, 11 Dec 2026, PM-831)."
   },
+  "clin.p_row_sub": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_results": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_report": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "clin.p_report_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_page_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_ai_off": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.p_policy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.by_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "shr.viewing_b_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "lab.from_report_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_intro": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_name": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_name_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
+  "rep.p_q_none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent acting for their child: lab results and clinic report (PM-852, Guy 12 Dec 2026)."
+  },
   "appt.h": {
     "board": "Settings",
     "review": [

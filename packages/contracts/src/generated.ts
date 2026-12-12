@@ -3897,7 +3897,7 @@ export interface paths {
          * Delete Day
          * @description Deletes one test date's results, the whole report as listed in My test results (Guy, 21 Nov 2026, PM-348: swipe a
          *     report away). Soft delete like a single record: gone from every screen and summary; the rows and their revisions stay
-         *     until account deletion.
+         *     until account deletion. A parent acting for their child removes only the results they added themselves (PM-852).
          */
         delete: operations["delete_day_labs_day__taken_on__delete"];
         options?: never;
@@ -4898,7 +4898,8 @@ export interface paths {
         /**
          * Create Clinic Report
          * @description A clinic report (DAP-10) for the last `days` local days, made in the background like an export and kept as one for
-         *     EXPORT_DAYS. The person shares it themselves; nothing is sent from here.
+         *     EXPORT_DAYS. The person shares it themselves; nothing is sent from here. A confirmed parent may make their child's
+         *     (PM-852, deps.PARENT_ACTS): the report is of the child's data, and only that parent and the child can open it.
          */
         post: operations["create_clinic_report_reports_clinic_post"];
         delete?: never;
@@ -11153,6 +11154,11 @@ export interface components {
         };
         /** RecordOut */
         RecordOut: {
+            /**
+             * By Parent
+             * @default false
+             */
+            by_parent: boolean;
             /** Data */
             data: {
                 [key: string]: unknown;
@@ -12744,6 +12750,11 @@ export interface components {
              * Format: uuid
              */
             owner_id: string;
+            /**
+             * Parent Acts
+             * @default false
+             */
+            parent_acts: boolean;
             /**
              * Scopes
              * @default [
@@ -20982,7 +20993,7 @@ export interface operations {
                     "application/json": components["schemas"]["LabScan"];
                 };
             };
-            /** @description ai_consent_required or privacy_update_required */
+            /** @description ai_consent_required or privacy_update_required; for a parent acting for their child also subject_ai_consent_required or subject_privacy_update_required (the child's) */
             403: {
                 headers: {
                     [name: string]: unknown;
