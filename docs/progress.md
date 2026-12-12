@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-842, thread "Fix crowded insight card buttons"): on Itay's phone a Sundial check-in card showed
+four outline buttons wrapping into two rows. Guy picked option A of three mockups: at most two same-width buttons on one
+row (the main one filled), "Mark as read" and "All insights ›" on a quiet 13 pt line under them (44 pt hit areas),
+buttons stack at larger text. Built in app #436 (`SundialActions`); e2e `tools/e2e/insight-card-actions.cjs` passes EN/HE
+day/night and larger text. Next: merge, bump the pointer, OTA to runtimes >= 0.11.0.
+
 11 Dec 2026 (Jira PM-829, project SW: epic SW-1, tasks SW-2..SW-14, thread "Build a full watch app"): Guy chose
 option C, the wrist companion on Apple Watch and Wear OS together. Step 1 merged (api #415, app #430, root #769):
 `watch_devices` + `/watch/pair|devices|now` (watch key opens only `/watch/now`), the Apple Watch fetches with its own
