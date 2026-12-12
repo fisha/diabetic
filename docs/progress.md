@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+12 Dec 2026 (Jira PM-851, thread "Detect infusion set change from CareLink"): Guy changed his 780G set with a new
+reservoir; the Journal showed only "reservoir changed" (CareLink has no live fill-cannula marker; the day's setChange
+flag comes after the day closes). Guy chose (card): after a live reservoir change, when the set is on its last rated
+day or past it (or its age is unknown), the mentor asks once "set too, or only the reservoir?" (`brain/set_ask.py`,
+logistics notice like PM-835). New mentor tool `set_changed` keeps a person-sourced (`manual`) set change at the
+reservoir time; the pump's later history flag is stored beside the answer; a manual set change also stops the history's
+day-only duplicate. Tandem needs none (cannula fill is live). api #432, merged 12 Dec; needs an API deploy only.
+API tests `tests/test_set_ask.py` 7/7 plus CareLink, change_ahead, set_end, logs, app_data, worker suites pass.
+
 12 Dec 2026 (Jira PM-848, thread "Make fonts consistent across the app"): Guy found every tab different in font size
 and shape. A measured audit of the rendered screens found texts at 10, 12, 14, 15, 19, 24 and 26 beside the six
 Sundial steps. App #439: the `callout` and `title1` roles draw at 16 and 20, every hard-coded text size moved to the
