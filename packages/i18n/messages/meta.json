@@ -42349,5 +42349,68 @@
       "translation"
     ],
     "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "sd.zoom_h": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): caption when the dial shows the last N hours (12, 6, 3)."
+  },
+  "sd.zoom_1h": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): caption when the dial shows the last hour."
+  },
+  "sd.zoom_in": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): screen-reader action on the dial."
+  },
+  "sd.zoom_out": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): screen-reader action on the dial."
+  },
+  "sd.zoom_earlier": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): button name, moves the zoomed window earlier."
+  },
+  "sd.zoom_later": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial zoom (PM-904): button name, moves the zoomed window later."
+  },
+  "sd.tip_check": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial: tooltip title word for a finger-stick reading dot (PM-904)."
+  },
+  "sd.tour_zoom_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour card about pinch zoom (PM-904, Guy 13 Dec 2026)."
+  },
+  "sd.tour_zoom_b": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial tour card body about pinch zoom (PM-904)."
   }
 }

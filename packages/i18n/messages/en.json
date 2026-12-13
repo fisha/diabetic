@@ -6083,7 +6083,7 @@
   "sd.tour_next": "Next",
   "sd.tour_done": "Done",
   "sd.tour_row": "How to read the dial",
-  "sd.tour_row_s": "A short tour, three cards",
+  "sd.tour_row_s": "A short tour",
   "set.del_note": "Export your data first if you want to keep a copy.",
   "sd.dial_now": "now",
   "sd.scrub_none": "No reading",
@@ -6369,5 +6369,14 @@
   "appt.d_missing": "This appointment was removed.",
   "appt.d_kind": "Type",
   "set.sound": "Sound",
-  "set.sound_b": "Mentor messages, check-ins and reminders play your phone's sound. Insights, app updates and cheers stay quiet. The below-range notice always keeps its own sound."
+  "set.sound_b": "Mentor messages, check-ins and reminders play your phone's sound. Insights, app updates and cheers stay quiet. The below-range notice always keeps its own sound.",
+  "sd.zoom_h": "{n} hours",
+  "sd.zoom_1h": "1 hour",
+  "sd.zoom_in": "Zoom in",
+  "sd.zoom_out": "Zoom out",
+  "sd.zoom_earlier": "Earlier",
+  "sd.zoom_later": "Later",
+  "sd.tip_check": "Finger stick",
+  "sd.tour_zoom_t": "Pinch to look closer",
+  "sd.tour_zoom_b": "Pinch the dial with two fingers to see the last 12, 6, 3 or 1 hour up close, then tap a dot to see its value. A double tap zooms in too. Pinch out to go back to 24 hours."
 }

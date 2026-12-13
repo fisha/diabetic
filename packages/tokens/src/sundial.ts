@@ -199,6 +199,8 @@ export const sundialDial = {
   arcStroke: 7,
   nowR: 146,
   mealR: 74,
+  /** Bolus diamonds (PM-904, Guy 13 Dec 2026: boluses, not basal): just inside the inner circle, outside the meal dots. */
+  bolusR: 80,
   centreSafeR: 78,
   traceStroke: 2.4,
   /** mg/dL -> fraction of the ring. Range band 56%; below and above the same 22% (Guy, 10 Dec 2026). */
