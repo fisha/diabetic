@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-919, thread "Add caching to public website pages"): public pages were prerendered but every
+answer set the NEXT_LOCALE cookie and `s-maxage=31536000`, so Cloudflare kept nothing and each visit reached Cloud Run;
+pictures said `max-age=0`. Now pages carry their own cache headers (public: browser revalidates, Cloudflare 5 min /
+legal 1 min via `Cloudflare-CDN-Cache-Control`; signed-in and install pages no-store; rest private), the language
+cookie is set by the page, pictures carry a content hash and are kept a year, and the console errors Guy sent are gone
+(sign-in/up CORS, 10 preload warnings). `stedio-gcp deploy-web` purges the public URLs when `STEDIO_CF_PURGE_TOKEN`
+is stored. web #224. Next: deploy web, check live headers; Guy OKs one Cloudflare Cache Rule (HTML eligible for cache
+on stedio.io) and creates the purge token.
 13 Dec 2026 (Jira PM-491, PM-147, PM-150, PM-153, PM-494, PM-914, PM-915, thread "Publish the app on App Store and
 Google Play"): store launch kit (https://claude.ai/artifact/MM6WbRoacvpv5gDWcqhiye) with Guy's answers: stay on the
 existing Apple account (Ming GF Ltd) for now and move to a Stedio Ltd account later by app transfer; submit with the
