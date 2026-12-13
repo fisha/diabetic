@@ -5804,6 +5804,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/watch/push-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Push Token
+         * @description The Apple Watch face's own push address (Guy 12 Dec 2026, SW-4), so each new reading reaches the face at once. Kept
+         *     only after the privacy version that describes it was accepted: `kept` false asks the watch to send it again later.
+         */
+        post: operations["push_token_watch_push_token_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/watch/quick": {
         parameters: {
             query?: never;
@@ -5859,6 +5880,28 @@ export interface paths {
         get: operations["today_watch_today_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Transcribe
+         * @description What the person said on the watch, as text (Guy 12 Dec 2026: talking to the mentor on the watch is voice only, no
+         *     typing). The same transcription as the app's voice messages (routers/voice.py): the recording is handled in memory
+         *     and never stored, only with the AI consent. The watch then sends the words to /watch/talk or /watch/meal/parse.
+         */
+        post: operations["transcribe_watch_transcribe_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6933,6 +6976,11 @@ export interface components {
         };
         /** Body_transcribe_voice_transcribe_post */
         Body_transcribe_voice_transcribe_post: {
+            /** File */
+            file: string;
+        };
+        /** Body_transcribe_watch_transcribe_post */
+        Body_transcribe_watch_transcribe_post: {
             /** File */
             file: string;
         };
@@ -13240,6 +13288,11 @@ export interface components {
             name: string;
             /** Platform */
             platform: string;
+        };
+        /** WatchPushTokenIn */
+        WatchPushTokenIn: {
+            /** Token */
+            token?: string | null;
         };
         /** WeekOut */
         WeekOut: {
@@ -25097,6 +25150,41 @@ export interface operations {
             };
         };
     };
+    push_token_watch_push_token_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchPushTokenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     quick_watch_quick_get: {
         parameters: {
             query?: never;
@@ -25194,6 +25282,76 @@ export interface operations {
                         [key: string]: unknown;
                     };
                 };
+            };
+        };
+    };
+    transcribe_watch_transcribe_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_transcribe_watch_transcribe_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description ai_consent_required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description too_large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description unsupported_type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description transcription_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description voice_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
