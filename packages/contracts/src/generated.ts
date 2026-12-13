@@ -7135,6 +7135,8 @@ export interface components {
         Body_upload_meal_photos_post: {
             /** File */
             file: string;
+            /** Idempotency Key */
+            idempotency_key?: string | null;
         };
         /**
          * BreakIn
