@@ -377,11 +377,17 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
     return out
 
 
-def ensure_policies(project: str, specs: list[dict]) -> None:
+def ensure_policies(project: str, specs: list[dict], managed: set[str] | None = None) -> None:
+    """Upsert. Channels on an existing policy that this script doesn't manage stay on it: the Google Cloud app's
+    channel (type cloud_console_mobile) is hidden from notificationChannels.list, so it is attached once by hand
+    (or by `phone-channel ID`) and must survive every run."""
     have = {p["displayName"]: p for p in list_all(f"{MON}/projects/{project}/alertPolicies", "alertPolicies")}
+    managed = managed or set()
     for spec in specs:
         name = spec["displayName"]
         if name in have:
+            keep = [c for c in have[name].get("notificationChannels", []) if c not in managed]
+            spec = {**spec, "notificationChannels": list(dict.fromkeys(spec["notificationChannels"] + keep))}
             call("PATCH", f"{MON}/{have[name]['name']}", spec)  # no mask: the whole policy is replaced
             say(f"policy {name}: updated")
         else:
@@ -424,7 +430,8 @@ def cmd_apply(project: str, args: list[str]) -> None:
             say(f"channel {c['displayName']}: {c['type']} (gets the outage policies)")
     if not phone:
         say("no phone channel yet: sign in to the Google Cloud app (guy@stedio.io), then run alerts again")
-    ensure_policies(project, policy_specs(project, up, phone, [mail_ch["name"]], fix))
+    managed = {c["name"] for n, c in have.items() if n in (SMS_CHANNEL, EMAIL_CHANNEL, TWILIO_CHANNEL, FIX_CHANNEL)}
+    ensure_policies(project, policy_specs(project, up, phone, [mail_ch["name"]], fix), managed)
 
 
 def cmd_webhook_channel(project: str, name: str) -> None:
@@ -457,6 +464,10 @@ def cmd_resend(project: str) -> None:
 def cmd_test(project: str, wait_s: int) -> None:
     have = channels(project)
     chans = [c["name"] for c in have.values() if "mobile" in c["type"]]
+    # The app channel is hidden from the list API: take whatever the outage policies already send to.
+    for p in list_all(f"{MON}/projects/{project}/alertPolicies", "alertPolicies"):
+        if p["displayName"] == f"{PREFIX} DOWN: API":
+            chans += [c for c in p.get("notificationChannels", []) if c != have.get(SMS_CHANNEL, {}).get("name")]
     chans += [have[n]["name"] for n in (TWILIO_CHANNEL, EMAIL_CHANNEL) if n in have]
     if SMS_CHANNEL in have and have[SMS_CHANNEL].get("verificationStatus") == "VERIFIED":
         chans.append(have[SMS_CHANNEL]["name"])
@@ -470,7 +481,7 @@ def cmd_test(project: str, wait_s: int) -> None:
         "conditions": [threshold("test condition, always true",
                                  'metric.type="cloudsql.googleapis.com/database/up" AND resource.type="cloudsql_database"',
                                  -1, 60, 0, "ALIGN_MAX", "REDUCE_MAX")],
-        "notificationChannels": chans,
+        "notificationChannels": list(dict.fromkeys(chans)),
         "severity": "WARNING",
         "documentation": {"content": "Test of the Stedio alert channels (PM-913). Nothing is wrong.",
                           "mimeType": "text/markdown", "subject": name},

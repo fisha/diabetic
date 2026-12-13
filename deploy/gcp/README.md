@@ -182,7 +182,7 @@ The Action also needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (`claude s
 
 ### Outage SMS through Twilio
 
-Google's own SMS channel never delivered its verification code ("A user error occurred while sending the SMS message" in notification_channel_events). Guy chose (14 Dec) Google Cloud app pushes instead: install the Google Cloud app, sign in as guy@stedio.io, pick the project; `alerts` then adds every app channel (type containing "mobile") to the "Stedio DOWN" policies, and drops the unverified Google SMS channel. Twilio stays as an option: to Guy's Israeli number (13 Dec 2026), so outage SMS can
+Google's own SMS channel never delivered its verification code ("A user error occurred while sending the SMS message" in notification_channel_events). Guy chose (14 Dec) Google Cloud app pushes instead: install the Google Cloud app, sign in as guy@stedio.io, pick the project; `alerts` then keeps the app channel (type cloud_console_mobile, hidden from the list API, attached once to the 7 "Stedio DOWN" policies by id) on every run, since apply keeps channels it does not manage, and drops the unverified Google SMS channel. Twilio stays as an option: to Guy's Israeli number (13 Dec 2026), so outage SMS can
 go through Twilio instead: `stedio-gcp sms-twilio` stores the Account SID, Auth Token, Twilio sender number and the
 phone (typed without echo, Secret Manager only), deploys the relay with them and creates the webhook channel
 "Stedio crashes (Twilio SMS)" (relay `/sms`). From then on `alerts` sends the "Stedio DOWN" policies there instead of
