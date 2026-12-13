@@ -24,6 +24,8 @@ the same holds for everything it sees that deserves reinforcement. Built in api:
 change the devices reported, with the existing milestone card; told first is never praised again, and `give_badge`
 answers "already given" for 24 h. The inventory of praise-worthy events and where each is handled is in the module.
 Needs only an API deploy.
+Second part (api #460): a meal-logging streak (7/14/30/60/100 days) and a night wholly in the person's own range that
+stands out among their last 14 nights (adults, the morning after, at most weekly), text only. API deploy only.
 12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
 without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
 sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
