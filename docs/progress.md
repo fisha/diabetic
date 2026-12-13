@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-912, thread "Fix meal photo analysis failing for Itay"): Itay's "Photo analysis isn't available
+right now" was not a server failure: prod logs show the analysis finished (200 after 11 s) while his phone moved from
+mobile data to Wi-Fi, so the answer went to the dropped connection. Photo upload and analysis that get no answer are now
+sent again up to twice (1.5 s, 4 s) once the app is in front; the server returns the finished analysis without a second
+provider call (PM-755). app #477 merged; app typecheck, lint, 423 tests. Never run on a phone switching networks.
 13 Dec 2026 (Jira PM-911, thread "Make website header opaque"): the sticky site header was 86% see-through with a
 blur, so page headings showed through it while scrolling. It is now the solid page colour with the hairline under it
 (home after the hero, every other public page, and /get); focus stays clear of it (scroll-padding-top, skip link above
