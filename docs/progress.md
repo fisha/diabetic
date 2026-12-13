@@ -43,7 +43,9 @@ review ("תתקן את הכל"). Merged app #465 (night contrast on the accent f
 touch-only targets hidden from assistive tech, island names value first, lint 0/0 gated with --max-warnings 0,
 refreshStep and follow-up sign-out tests, 8 hidden failures reported) and api #454 (Google gets no entry kind or
 device). Copy (PM-886) here: neutral Hebrew in 14 strings, gal.note "לא התראה בזמן אמת", English device "alerts".
-Needs an OTA (0.11.0+) and an API deploy. PM-887 part 2 (remove Duet code paths) follows.
+Needs an OTA (0.11.0+) and an API deploy. PM-887 part 2 merged 13 Dec in app #467: the Duet code
+paths are removed (70 files, -3,300 lines net, no text changed; 82 before/after web screenshots identical apart from the
+clock). Needs an OTA (0.11.0+).
 
 12 Dec 2026 (Jira PM-869, PM-870, PM-872, thread "Strengthen ML models with skills"): Guy asked to run the ML
 experiment standards, Qdrant and Mixpanel deep-research skills. ML fixes merged in api #450: forecast and shadow event
