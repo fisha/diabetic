@@ -28,7 +28,7 @@ made from 13 Dec only), printable `/parent-consent`. Policy/terms lines are in p
 "Change the sensor before bed". Reminders were closed only by new logs, never by a device change. Now a reminder or
 check-in about changing the sensor, set or reservoir (topic sensor/set/reservoir, or a title naming it, en/he) is
 withdrawn once the device data shows the change (`steady_api/device_done.py`, reusing brain/cheers detection; Dexcom
-Share has no start, so it stays manual). A change counts only from 24 h before the reminder is due, so a reminder for the next change is not closed by the current one (api #468). api #467, #468 merged. Next: API deploy only.
+Share has no start, so it stays manual). A change counts only from 24 h before the reminder is due, so a reminder for the next change is not closed by the current one (api #468). api #467, #468 merged and live. CareLink sent no "sensor connected" for that sensor, so a CareLink warm-up now keeps a sensor_start event like Libre and Tandem (api #469).
 13 Dec 2026 (Jira PM-903, thread "Detect sensor change and reach out proactively"): Guy: the mentor congratulated him
 and gave the "sensor change" milestone only after he wrote "replaced"; it should know from the data and reach out, and
 the same holds for everything it sees that deserves reinforcement. Built in api: `brain/cheers.py`, a reach trigger
