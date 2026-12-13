@@ -429,7 +429,8 @@ def cmd_apply(project: str, args: list[str]) -> None:
         if "mobile" in c["type"]:
             say(f"channel {c['displayName']}: {c['type']} (gets the outage policies)")
     if not phone:
-        say("no phone channel yet: sign in to the Google Cloud app (guy@stedio.io), then run alerts again")
+        say("phone: the Google Cloud app channel is hidden from the list API; existing attachments are kept "
+            "(check with alerts-status)")
     managed = {c["name"] for n, c in have.items() if n in (SMS_CHANNEL, EMAIL_CHANNEL, TWILIO_CHANNEL, FIX_CHANNEL)}
     ensure_policies(project, policy_specs(project, up, phone, [mail_ch["name"]], fix), managed)
 
