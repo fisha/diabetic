@@ -15,7 +15,9 @@
 #   stedio-gcp deploy-api [--trial]   Run the evals harness tests (offline), build the API image, back up the database,
 #                             run migrations (job), then deploy the API service, the worker and the trainer job.
 #                             --trial: no worker (Fly keeps syncing)
-#   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
+#   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks,
+#                             then purge the public pages from Cloudflare's cache (PM-919) when a purge token is stored
+#   stedio-gcp cf-purge-token   Store the Cloudflare API token (Zone > Cache Purge, stedio.io only) that deploy-web uses
 #   stedio-gcp research-setup    The research tool's settings from Fly and its read-only database login (new password)
 #   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
 #   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket, import it into a
@@ -51,7 +53,8 @@
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
 #                             from a private bucket, then deletes the object, the bucket, the secret and the job
 #
-# Nothing here changes Cloudflare, Fly or the app: those steps are in the cutover runbook.
+# Apart from deploy-web's cache purge (PM-919), nothing here changes Cloudflare, Fly or the app: those steps are in the
+# cutover runbook.
 
 set -euo pipefail
 # gcloud's gRPC calls (worker pools) use their own DNS resolver (c-ares), which fails on this Mac with "DNS query
@@ -498,6 +501,42 @@ cmd_deploy_web() {
     --cpu 1 --memory 512Mi --min-instances 0 --max-instances 3 --port 3000 --ingress all --no-invoker-iam-check
   check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
   check_install_closed "$stage"
+  purge_site_cache
+}
+
+# Cloudflare keeps the public pages for minutes (apps/web src/seo/cache-policy.ts, PM-919), so a deploy purges them by
+# address (all the Free plan offers): every page the live sitemap lists, both languages. Pictures need no purge, since a
+# changed file gets a new address. Without the token the pages still refresh by themselves: within 5 minutes, legal
+# pages within about 2. The zone id of stedio.io is not a secret; the token is read from Secret Manager, never printed.
+CF_ZONE=5e41dcbf30cf54e15b6e4b4e973af27b
+purge_site_cache() {
+  if ! has_secret STEDIO_CF_PURGE_TOKEN; then
+    say "no Cloudflare purge token (stedio-gcp cf-purge-token): public pages refresh within 5 minutes, legal pages within 2"
+    return 0
+  fi
+  say "purging the public pages from Cloudflare's cache"
+  CF_TOKEN="$(g secrets versions access latest --secret STEDIO_CF_PURGE_TOKEN)" CF_ZONE="$CF_ZONE" python3 - <<'PY' ||
+import json, os, re, urllib.request
+req = urllib.request.Request('https://stedio.io/sitemap.xml', headers={'User-Agent': 'stedio-deploy'})
+urls = sorted(set(re.findall(r'<loc>(https://stedio\.io/[^<]*)</loc>', urllib.request.urlopen(req, timeout=30).read().decode())))
+assert urls, 'the sitemap lists no pages'
+for i in range(0, len(urls), 30):
+    body = json.dumps({'files': urls[i:i + 30]}).encode()
+    purge = urllib.request.Request(
+        'https://api.cloudflare.com/client/v4/zones/' + os.environ['CF_ZONE'] + '/purge_cache', data=body, method='POST',
+        headers={'Authorization': 'Bearer ' + os.environ['CF_TOKEN'], 'Content-Type': 'application/json'})
+    assert json.load(urllib.request.urlopen(purge, timeout=30)).get('success'), 'Cloudflare refused the purge'
+print('purged', len(urls), 'pages', flush=True)
+PY
+    say "purge failed (above): the pages refresh by themselves within 5 minutes"
+}
+
+cmd_cf_purge_token() { # the Cloudflare API token for deploy-web's purge: typed without echo or piped; never printed
+  local value
+  if [ -t 0 ]; then read -rs -p "STEDIO_CF_PURGE_TOKEN: " value; echo; else value="$(cat)"; fi
+  [ -n "$value" ] || die "empty value, nothing stored"
+  printf '%s' "$value" | put_secret STEDIO_CF_PURGE_TOKEN
+  say "STEDIO_CF_PURGE_TOKEN stored (newest version); the next deploy-web purges the public pages"
 }
 
 # The research tool on Cloud Run (Guy, 16 Nov 2026 on Fly; moved with the cutover, 9 Dec 2026). Its own read-only
@@ -963,6 +1002,7 @@ case "${1:-help}" in
   secret-set) shift; cmd_secret_set "$@" ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
+  cf-purge-token) cmd_cf_purge_token ;;
   research-setup) cmd_research_setup ;;
   deploy-research) cmd_deploy_research ;;
   copy-data) cmd_copy_data ;;
@@ -981,5 +1021,5 @@ case "${1:-help}" in
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,57p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
