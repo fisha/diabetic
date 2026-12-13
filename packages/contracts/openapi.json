@@ -4931,6 +4931,32 @@
       "DeleteIn": {
         "additionalProperties": false,
         "properties": {
+          "apple_bundle": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9.-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apple Bundle"
+          },
+          "apple_code": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "pattern": "^[A-Za-z0-9._-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apple Code"
+          },
           "confirm": {
             "const": "DELETE",
             "title": "Confirm",
@@ -10655,6 +10681,19 @@
               }
             ]
           },
+          "bundle": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9.-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle"
+          },
           "parts": {
             "items": {
               "$ref": "#/components/schemas/PartIn"
@@ -10933,6 +10972,11 @@
               }
             ],
             "title": "Age Band"
+          },
+          "apple": {
+            "default": false,
+            "title": "Apple",
+            "type": "boolean"
           },
           "approved": {
             "default": true,
@@ -20209,6 +20253,19 @@
       "WatchPushTokenIn": {
         "additionalProperties": false,
         "properties": {
+          "bundle": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9.-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle"
+          },
           "token": {
             "anyOf": [
               {

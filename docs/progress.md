@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-491, PM-147, PM-150, PM-153, PM-494, PM-914, PM-915, thread "Publish the app on App Store and
+Google Play"): store launch kit (https://claude.ai/artifact/MM6WbRoacvpv5gDWcqhiye) with Guy's answers: stay on the
+existing Apple account (Ming GF Ltd) for now and move to a Stedio Ltd account later by app transfer; submit with the
+direct device sign-ins; store age 13+; synthetic reviewer account; lawyer not a gate now. Built: production profile
+`io.stedio.app` beside the testers app (API `STEADY_APPLE_APPS` / `STEADY_ANDROID_APPS`, Live Activity and watch face
+pick the app), Sign in with Apple revoke on deletion, `ITSAppUsesNonExemptEncryption` false, store build asks 13+,
+web `/delete-account`, reviewer account (`python -m steady_api.demo.review_account add --email ...`, is_demo, kept out
+of learning, fully usable incl. delete). Next: Guy registers the ids and key on the Apple account, the store records in
+App Store Connect and Play Console; report a mentor reply (PM-152, mockup first); screenshots (PM-917).
 13 Dec 2026 (Jira PM-912, thread "Fix meal photo analysis failing for Itay"): Itay's "Photo analysis isn't available
 right now" was not a server failure: prod logs show the analysis finished (200 after 11 s) while his phone moved from
 mobile data to Wi-Fi, so the answer went to the dropped connection. Photo upload and analysis that get no answer are now
