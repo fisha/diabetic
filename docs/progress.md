@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-905, thread "Run security scan on the app"): Claude Security full scans of the API (72 findings,
+0 critical/high, 43 medium), website (2 low) and app (35: 7 medium, 28 low); consent-kit and the main repository not
+scanned (Guy: token cost). Fixed and deployed: api #461-#464, #466 (minor birth-date lock, watch and follower data
+gates, sign-in cap, atomic code tries, watch keys revoked on reset, log masking, CSV formulas, WhatsApp code guessing,
+voice frame cap, request body ceilings) and web #217-#218 (failed clinic sign-out stays pending). Guy kept patient names
+in the clinic tab title. Reports and the prioritised open list: `/mnt/project-files/security-scan-2026-12/summary.md`
+and PM-905. Next: app medium findings F1-F7 (deep-link auto-send, cold-start app lock, onboarding draft after sign-out).
 13 Dec 2026 (Jira PM-898, PM-899, PM-900, thread "Legal review of terms, privacy and site"): Guy asked to build
 legal items 1-3 (item 4, the check suggestion, stays off; item 5 unchanged). SB 243 / AB 489: AI notice in the chat,
 a break reminder for minors at most every 3 hours (`flags.ai_reminder`, also on WhatsApp), no licensed-title claims
