@@ -41,7 +41,7 @@ RUN_SERVICES = ("cloud_run_revision", "cloud_run_worker_pool", "cloud_run_job")
 
 # Thresholds (set from `calibrate` on 13 Dec 2026; change here and run `apply` again).
 FIVEXX_PER_5MIN = 10  # Cloud Run's own scale-up 500s come in ones and twos (PM-853)
-ERROR_LINES_PER_10MIN = 20  # one exception writes several lines (message + traceback)
+ERROR_LINES_PER_10MIN = 5  # 24 h baseline on 13 Dec: 7 lines in total; one exception writes several lines
 MEAL_FAILS_PER_30MIN = 3
 CRASHES_FOR_LOOP = 3  # container exits in 10 minutes that count as a crash loop
 WORKER_SILENT_S = 1800  # the worker writes its cost line every 10 minutes (worker.STATS_EVERY)
@@ -244,8 +244,21 @@ def absent(name: str, filt: str, duration_s: int) -> dict:
     }
 
 
-def log_metric(name: str) -> str:
-    return f'metric.type="logging.googleapis.com/user/{name}"'
+def log_metric(name: str, resource: str) -> str:
+    # Monitoring needs a resource type in every filter; a log metric carries the resource of the counted entry.
+    return f'metric.type="logging.googleapis.com/user/{name}" AND resource.type="{resource}"'
+
+
+SHORT = {"cloud_run_revision": "services", "cloud_run_worker_pool": "worker", "cloud_run_job": "jobs"}
+
+
+def per_resource(name: str, metric: str, resources: tuple[str, ...], value: float, period_s: int) -> list[dict]:
+    """One condition per resource type (OR-ed in the policy): the threshold applies to each type on its own."""
+    return [threshold(f"{name} ({SHORT[r]})", log_metric(metric, r), value, period_s, 0, "ALIGN_SUM", "REDUCE_SUM")
+            for r in resources]
+
+
+RUN_SERVING = ("cloud_run_revision", "cloud_run_worker_pool")
 
 
 def doc(text: str) -> dict:
@@ -254,13 +267,14 @@ def doc(text: str) -> dict:
 
 
 def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[str]) -> list[dict]:
-    def policy(name: str, cond: dict, channels_: list[str], severity: str, text: str, auto_close_s: int = 1800) -> dict:
+    def policy(name: str, cond: dict | list[dict], channels_: list[str], severity: str, text: str,
+               auto_close_s: int = 1800) -> dict:
         d = doc(text)
         d["subject"] = name
         return {
             "displayName": name,
             "combiner": "OR",
-            "conditions": [cond],
+            "conditions": cond if isinstance(cond, list) else [cond],
             "notificationChannels": channels_,
             "severity": severity,
             "documentation": d,
@@ -283,7 +297,7 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
                           "Runbook: deploy/gcp/README.md#alerts"))
     out.append(policy(
         f"{PREFIX} DOWN: worker stopped",
-        absent("no worker cost line", log_metric("stedio_worker_heartbeat"), WORKER_SILENT_S),
+        absent("no worker cost line", log_metric("stedio_worker_heartbeat", "cloud_run_worker_pool"), WORKER_SILENT_S),
         outage, "CRITICAL",
         f"The worker wrote no cost line for {WORKER_SILENT_S // 60} minutes: syncs, glucose alerts and check-ins are "
         "not running. Check `stedio-gcp status` and the stedio-worker logs.",
@@ -296,8 +310,8 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
     ))
     out.append(policy(
         f"{PREFIX} DOWN: crash loop",
-        threshold(f"{CRASHES_FOR_LOOP}+ container crashes in 10 min", log_metric("stedio_container_crash"),
-                  CRASHES_FOR_LOOP - 1, 600, 0, "ALIGN_SUM", "REDUCE_SUM"),
+        per_resource(f"{CRASHES_FOR_LOOP}+ container crashes in 10 min", "stedio_container_crash", RUN_SERVING,
+                     CRASHES_FOR_LOOP - 1, 600),
         outage, "CRITICAL",
         f"{CRASHES_FOR_LOOP} or more Cloud Run container crashes (exit, out of memory or failed start) in 10 minutes.",
     ))
@@ -314,21 +328,21 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
         ))
     out.append(policy(
         f"{PREFIX} errors: error lines in logs",
-        threshold(f"over {ERROR_LINES_PER_10MIN} error lines in 10 min", log_metric("stedio_error_lines"),
-                  ERROR_LINES_PER_10MIN, 600, 0, "ALIGN_SUM", "REDUCE_SUM"),
+        per_resource(f"over {ERROR_LINES_PER_10MIN} error lines in 10 min", "stedio_error_lines", RUN_SERVICES,
+                     ERROR_LINES_PER_10MIN, 600),
         mail, "ERROR",
         f"More than {ERROR_LINES_PER_10MIN} ERROR/CRITICAL or traceback lines in 10 minutes across the API, worker and "
         "jobs. Logs Explorer: log metric stedio_error_lines.",
     ))
     out.append(policy(
         f"{PREFIX} errors: meal photo analysis failing",
-        threshold(f"{MEAL_FAILS_PER_30MIN}+ failures in 30 min", log_metric("stedio_meal_photo_failed"),
-                  MEAL_FAILS_PER_30MIN - 1, 1800, 0, "ALIGN_SUM", "REDUCE_SUM"),
+        per_resource(f"{MEAL_FAILS_PER_30MIN}+ failures in 30 min", "stedio_meal_photo_failed", RUN_SERVING,
+                     MEAL_FAILS_PER_30MIN - 1, 1800),
         mail, "ERROR", f"{MEAL_FAILS_PER_30MIN} or more meal photo analyses failed in 30 minutes (app or WhatsApp).",
     ))
     out.append(policy(
         f"{PREFIX} errors: container crashed",
-        threshold("a container crashed", log_metric("stedio_container_crash"), 0, 300, 0, "ALIGN_SUM", "REDUCE_SUM"),
+        per_resource("a container crashed", "stedio_container_crash", RUN_SERVING, 0, 300),
         mail, "ERROR", "A Cloud Run container exited, ran out of memory or failed its start probe.",
     ))
     out.append(policy(

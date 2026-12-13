@@ -148,7 +148,7 @@ again). The phone number is stored only in the GCP notification channel "Stedio 
 | By SMS + e-mail ("Stedio DOWN: ...") | By e-mail ("Stedio errors/warning: ...") |
 |---|---|
 | Uptime checks fail from 2+ of 4 locations for 2 min: api.stedio.io/health (checks the DB too), stedio.io/en, app.stedio.io/app, WhatsApp webhook (403 without Meta's token = up) | Over 10 5xx in 5 min on stedio-api or stedio-web |
-| Worker wrote no "worker cost" line for 30 min (it writes one every 10) | Over 20 ERROR/CRITICAL/traceback lines in 10 min (log metric `stedio_error_lines`) |
+| Worker wrote no "worker cost" line for 30 min (it writes one every 10) | Over 5 ERROR/CRITICAL/traceback lines in 10 min (log metric `stedio_error_lines`) |
 | Cloud SQL `database/up` below 1 for 2 min | 3+ meal photo analyses failed in 30 min |
 | 3+ Cloud Run container crashes in 10 min | Any container crash; any failed Cloud Run job; DB disk > 85%; DB CPU > 90% for 15 min |
 
