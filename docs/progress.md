@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-903, thread "Detect sensor change and reach out proactively"): Guy: the mentor congratulated him
+and gave the "sensor change" milestone only after he wrote "replaced"; it should know from the data and reach out, and
+the same holds for everything it sees that deserves reinforcement. Built in api: `brain/cheers.py`, a reach trigger
+(kind `data_cheer`, the send policy's budget, quiet push, WhatsApp check-in template) that praises a new sensor or set
+change the devices reported, with the existing milestone card; told first is never praised again, and `give_badge`
+answers "already given" for 24 h. The inventory of praise-worthy events and where each is handled is in the module.
+Needs only an API deploy.
 12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
 without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
 sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
