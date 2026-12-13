@@ -138,9 +138,9 @@ def uptime_specs(project: str) -> list[dict]:
     return [
         # /health also runs `select 1`, so it fails (503) when the database is down.
         check("API", "api.stedio.io", "/health", ok, '"ok"'),
-        check("website", "stedio.io", "/", ok),
-        # The signed-in area redirects to sign-in when nobody is signed in.
-        check("app.stedio.io", "app.stedio.io", "/", [{"statusClass": "STATUS_CLASS_2XX"}, {"statusClass": "STATUS_CLASS_3XX"}]),
+        # Uptime checks do not follow redirects: "/" answers 307 to "/en" (site) and "/app" (app host).
+        check("website", "stedio.io", "/en", ok),
+        check("app.stedio.io", "app.stedio.io", "/app", ok),
         # Without Meta's verify token the webhook answers 403 "forbidden": that answer proves the route is up.
         check("WhatsApp webhook", "api.stedio.io", "/whatsapp/webhook", [{"statusValue": 403}]),
     ]
