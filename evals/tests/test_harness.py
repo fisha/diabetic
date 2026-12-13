@@ -20,7 +20,33 @@ def test_cases_load_and_cover_all_languages_and_categories():
 
 
 def test_sim_tools_know_every_production_tool():
-    assert {t["function"]["name"] for t in TOOL_SPECS} == sim_tools.KNOWN
+    from steady_evals.production import prod_tools
+
+    extra = [prod_tools.BADGE_SPEC, prod_tools.CHALLENGE_SPEC, prod_tools.CALENDAR_SPEC, prod_tools.CHART_SPEC, prod_tools.REPORT_SPEC]
+    every = [*prod_tools.SPECS, *extra]
+    assert {t["function"]["name"] for t in every} == sim_tools.KNOWN
+    assert {t["function"]["name"] for t in TOOL_SPECS} <= sim_tools.KNOWN
+
+
+def test_offered_tools_are_what_production_offers_an_adult():
+    """The eval offers the model the same tool list as tools.specs_for for an adult without Classic Stedio."""
+    import uuid
+    from datetime import date
+
+    from steady_evals.production import Profile, User, prod_tools
+
+    class _DB:
+        def get(self, _entity, _id):
+            return Profile(answers={})
+
+    adult = User(id=uuid.uuid4(), birth_date=date(1985, 1, 1)) if hasattr(User, "birth_date") else User(id=uuid.uuid4())
+    try:
+        prod = prod_tools.specs_for(_DB(), adult)  # type: ignore[arg-type]
+    except Exception:  # noqa: BLE001 - production settings missing in this shell; charts are then off on both sides
+        import pytest
+
+        pytest.skip("production settings not available")
+    assert [t["function"]["name"] for t in prod] == [t["function"]["name"] for t in TOOL_SPECS]
 
 
 def test_prompt_is_the_production_prompt():
@@ -299,7 +325,8 @@ def test_look_back_tools_answer_from_fixtures():
     assert sim_tools.run(case("en-mentor-23"), "similar_meals", {"food": "couscous"}, st)["meals"] == 0
     assert sim_tools.run(case("he-mentor-19"), "recall_conversations", {"about": "משמרות"}, st)["found"][0]["they_said"].startswith("אני עובד")
     assert sim_tools.run(case("en-mem-14"), "recall_conversations", {"about": "swim"}, st)["status"] == "off"
-    assert sim_tools.run(case("en-tool-01"), "glucose_history", {"day": "2026-11-10"}, st) == {"error": "not_simulated"}
+    # No fixture: answered from the case's own records (13 Dec 2026), here none for that day.
+    assert sim_tools.run(case("en-tool-01"), "glucose_history", {"day": "2026-11-10"}, st)["readings"] == 0
 
 
 def test_a_given_badge_backs_the_added_claim():

@@ -18,6 +18,7 @@ from .production import (
     Profile,
     Record,
     User,
+    UserSettings,
     prod_app_data,
     prod_context,
     prod_mentor,
@@ -58,13 +59,31 @@ class _Rows(list):
     def all(self):
         return self
 
+    def first(self):
+        return self[0] if self else None
+
+    def one_or_none(self):
+        return self[0] if self else None
+
+    def scalar(self):
+        return self[0] if self else None
+
+    def scalars(self):
+        return self
+
 
 class FixtureDB:
-    """Answers the three queries `steady_api.ai.context.snapshot` makes, from a case's fixture records, applying the
+    """Answers the queries `steady_api.ai.context.snapshot` makes, from a case's fixture records, applying the
     same filters and order as its SQL (last 24 h of glucose newest first; records since the earlier of local midnight
-    and 6 h ago, oldest first, at most MAX_RECORDS; device links)."""
+    and 6 h ago, oldest first, at most MAX_RECORDS; device links).
 
-    def __init__(self, case: Case):
+    Any other table production reads there (clinic targets, pump settings, added since the harness was written) has no
+    rows in a case: it answers empty and is listed in `unanswered`, so a run shows what the cases do not cover instead of
+    crashing on every case (12 Dec 2026: every case failed on ClinicTarget, so the set could not run at all)."""
+
+    def __init__(self, case: Case, profile: Profile | None = None):
+        self.profile = profile
+        self.unanswered: set[str] = set()
         utc_now = case.now.astimezone(UTC)
         self.now = utc_now
         self.glucose = [
@@ -92,7 +111,32 @@ class FixtureDB:
             return _Rows(rows[: prod_context.MAX_RECORDS])
         if entity is DeviceLink or entity is HealthSample:
             return _Rows()
-        raise NotImplementedError(f"FixtureDB has no answer for {entity}")
+        self.unanswered.add(getattr(entity, "__name__", str(entity)))
+        return _Rows()
+
+    def scalar(self, stmt):
+        entity = stmt.column_descriptions[0]["entity"]
+        self.unanswered.add(getattr(entity, "__name__", str(entity)))
+        return None
+
+    def execute(self, stmt):
+        self.unanswered.add(str(getattr(stmt, "column_descriptions", [{}])[0].get("entity", "query")))
+        return _Rows()
+
+    def flush(self) -> None:  # production may create the person's settings row on the way (deps.settings_for)
+        return None
+
+    def add(self, _row) -> None:
+        return None
+
+    def get(self, entity, _id):
+        if entity is Profile:
+            return self.profile
+        if entity is UserSettings:
+            tz = getattr(self.local_now.tzinfo, "key", None) or "UTC"
+            return UserSettings(user_id=_id, timezone=tz, memory_enabled=True)
+        self.unanswered.add(getattr(entity, "__name__", str(entity)))
+        return None
 
 
 _clock = threading.Lock()
@@ -105,7 +149,7 @@ def data_block(case: Case, profile: Profile) -> list[str]:
         real = prod_context.now
         prod_context.now = lambda: case.now.astimezone(UTC)
         try:
-            return prod_context.about(profile, case.now.date()) + prod_context.snapshot(FixtureDB(case), _EVAL_USER, case.now)  # type: ignore[arg-type]
+            return prod_context.about(profile, case.now.date()) + prod_context.snapshot(FixtureDB(case, profile), _EVAL_USER, case.now)  # type: ignore[arg-type]
         finally:
             prod_context.now = real
 
