@@ -17,6 +17,11 @@ no website page count without consent (US opt-in itself is web #215). COPPA: sig
 admin (`/admin/parent-forms`), under-13 accounts closed until approved, deleted after 30 days without consent (accounts
 made from 13 Dec only), printable `/parent-consent`. Policy/terms lines are in privacy+terms 2026-12-16T23:00:00Z
 (web #208). Procedures PM-889..896 (needs-lawyer). api #456, web #216, app #466 merged. Next: deploy API + web, then OTA.
+13 Dec 2026 (Jira PM-906, thread "Fix stale sensor-change insight"): Guy changed his sensor but the Home card kept
+"Change the sensor before bed". Reminders were closed only by new logs, never by a device change. Now a reminder or
+check-in about changing the sensor, set or reservoir (topic sensor/set/reservoir, or a title naming it, en/he) is
+withdrawn once the device data shows the change (`steady_api/device_done.py`, reusing brain/cheers detection; Dexcom
+Share has no start, so it stays manual). api #467 merged. Next: API deploy only.
 13 Dec 2026 (Jira PM-903, thread "Detect sensor change and reach out proactively"): Guy: the mentor congratulated him
 and gave the "sensor change" milestone only after he wrote "replaced"; it should know from the data and reach out, and
 the same holds for everything it sees that deserves reinforcement. Built in api: `brain/cheers.py`, a reach trigger
