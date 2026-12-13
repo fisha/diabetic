@@ -5181,7 +5181,7 @@ export interface paths {
         };
         /**
          * New Answers
-         * @description Answers to this person's questions not shown yet (the asker's pop-up).
+         * @description Answers to this person's questions not shown yet (the asker's pop-up), only while they still follow the person.
          */
         get: operations["new_answers_sharing_questions_answers_get"];
         put?: never;
@@ -5825,6 +5825,28 @@ export interface paths {
          *     meal analyser as the app; nothing saved here).
          */
         post: operations["meal_parse_watch_meal_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/watch/messages/{message_id}/speech": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Speech
+         * @description The mentor's reply from /watch/talk, spoken on the watch (Guy 13 Dec 2026: "the replies can be read aloud on the
+         *     watch"). The same speech as the app's spoken replies (routers/voice.py): only this person's own mentor replies, in
+         *     the voice and language they chose, with the AI consent, never stored. Not for a child whose parent turned voice off.
+         */
+        get: operations["speech_watch_messages__message_id__speech_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -16072,6 +16094,13 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
+            /** @description too_many_attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     sign_out_auth_sign_out_post: {
@@ -25448,6 +25477,65 @@ export interface operations {
                 content?: never;
             };
             /** @description food_provider_unconfigured */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    speech_watch_messages__message_id__speech_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                message_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "audio/mpeg": unknown;
+                };
+            };
+            /** @description ai_consent_required or voice_off */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description speech_failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description voice_unconfigured */
             503: {
                 headers: {
                     [name: string]: unknown;

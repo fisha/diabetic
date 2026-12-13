@@ -24715,6 +24715,9 @@
               }
             },
             "description": "Validation Error"
+          },
+          "429": {
+            "description": "too_many_attempts"
           }
         },
         "summary": "Sign In",
@@ -36534,7 +36537,7 @@
     },
     "/sharing/questions/answers": {
       "get": {
-        "description": "Answers to this person's questions not shown yet (the asker's pop-up).",
+        "description": "Answers to this person's questions not shown yet (the asker's pop-up), only while they still follow the person.",
         "operationId": "new_answers_sharing_questions_answers_get",
         "responses": {
           "200": {
@@ -38463,6 +38466,63 @@
           }
         ],
         "summary": "Meal Parse",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/messages/{message_id}/speech": {
+      "get": {
+        "description": "The mentor's reply from /watch/talk, spoken on the watch (Guy 13 Dec 2026: \"the replies can be read aloud on the\nwatch\"). The same speech as the app's spoken replies (routers/voice.py): only this person's own mentor replies, in\nthe voice and language they chose, with the AI consent, never stored. Not for a child whose parent turned voice off.",
+        "operationId": "speech_watch_messages__message_id__speech_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Message Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/mpeg": {}
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "ai_consent_required or voice_off"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "speech_failed"
+          },
+          "503": {
+            "description": "voice_unconfigured"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Speech",
         "tags": [
           "watch"
         ]
