@@ -17,6 +17,14 @@ pick the app), Sign in with Apple revoke on deletion, `ITSAppUsesNonExemptEncryp
 web `/delete-account`, reviewer account (`python -m steady_api.demo.review_account add --email ...`, is_demo, kept out
 of learning, fully usable incl. delete). Next: Guy registers the ids and key on the Apple account, the store records in
 App Store Connect and Play Console; report a mentor reply (PM-152, mockup first); screenshots (PM-917).
+13 Dec 2026 (Jira PM-912, thread "Fix meal photo analysis failing for Itay"): Itay's "Photo analysis isn't available
+right now" was not a server failure: prod logs show the analysis finished (200 after 11 s) while his phone moved from
+mobile data to Wi-Fi, so the answer went to the dropped connection. Photo upload and analysis that get no answer are now
+sent again up to twice (1.5 s, 4 s) once the app is in front; the server returns the finished analysis without a second
+provider call (PM-755). app #477 merged; app typecheck, lint, 423 tests. Never run on a phone switching networks.
+Follow-up the same evening: an analysis asked again while the same one runs now waits for it (a claim on the photo,
+atomic across instances) instead of a second paid AI call, and a re-sent upload with the same idempotency_key returns
+the photo already kept. api #470 (migration e5c1a7f3b9d2), app #478; 191 related API tests, app 423 tests.
 13 Dec 2026 (Jira PM-911, thread "Make website header opaque"): the sticky site header was 86% see-through with a
 blur, so page headings showed through it while scrolling. It is now the solid page colour with the hairline under it
 (home after the hero, every other public page, and /get); focus stays clear of it (scroll-padding-top, skip link above
