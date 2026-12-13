@@ -68,7 +68,9 @@ Guy's rule (16 Nov 2026): every piece of development is checked against this ski
 ### Pages and notices
 - Privacy policy, terms and accessibility statement exist in English and Hebrew with the same placeholders
   (`apps/web/test/legal.test.ts`). Changes go to both.
-- The website stays noindex until Guy says otherwise.
+- The website is open to search engines since 13 Dec 2026 (PM-910), on stedio.io only. Personal and signed-in pages
+  (/get, /install, demo, sign-in/up, /app, dashboard, clinic, parent consent) and every other host stay noindex
+  (`apps/web/src/seo/private-pages.ts`, `never-indexed.ts`); a new page with personal data joins that list.
 
 ## Quick searches
 
