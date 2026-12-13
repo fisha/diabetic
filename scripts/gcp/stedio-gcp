@@ -25,6 +25,10 @@
 #   stedio-gcp backup         Cloud SQL on-demand backup + a plain dump into the locked backups bucket
 #   stedio-gcp trainer [--start]   (Re)create the hourly trainer schedule; --start runs one training now
 #   stedio-gcp status         Services, worker, jobs, database and last backups
+#   stedio-gcp alerts [--phone +972...] [--email addr]   Production alerts (PM-913, Guy 13 Dec 2026): uptime checks,
+#                             log metrics and alert policies; crashes/outages by SMS (+ e-mail copy), errors by e-mail.
+#                             The phone number lives only in the GCP channel. Then: alerts-verify CODE (the SMS code),
+#                             alerts-resend, alerts-test [seconds], alerts-calibrate (24 h counts), alerts-status
 #   stedio-gcp qdrant         The vector index (PM-872, Guy 12 Dec 2026): a private Qdrant VM in us-east1 (no public
 #                             address, no internet route), its data disk with daily snapshots, its API key in Secret
 #                             Manager (generated, never printed) and the firewall rule for the API's network only.
@@ -881,9 +885,12 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
+  alerts) shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply "$@" ;;
+  alerts-verify|alerts-resend|alerts-test|alerts-calibrate|alerts-status)
+    sub="${1#alerts-}"; shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" "$sub" "$@" ;;
   qdrant) cmd_qdrant ;;
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,48p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

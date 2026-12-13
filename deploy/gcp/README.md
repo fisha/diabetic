@@ -138,3 +138,27 @@ never on a command line (job arguments land in job history and audit logs). The 
 `<project>-testset` (objects deleted after a day), is downloaded, and then the object, the bucket, the secret and the
 job are deleted. The job log holds counts per userN only. Accounts under 18 need `minor-ok` (the confirmed parent's decision,
 PM-824). Needs Guy's OK each time: it reads other people's health data.
+
+## Alerts
+
+Guy, 13 Dec 2026 (PM-913): errors go to e-mail, crashes and outages go to his phone by SMS (with an e-mail copy).
+Everything is in `scripts/gcp/stedio-alerts.py`, run through `stedio-gcp alerts` (upsert by display name, safe to run
+again). The phone number is stored only in the GCP notification channel "Stedio crashes (SMS)", never in git.
+
+| By SMS + e-mail ("Stedio DOWN: ...") | By e-mail ("Stedio errors/warning: ...") |
+|---|---|
+| Uptime checks fail from 2+ of 4 locations for 2 min: api.stedio.io/health (checks the DB too), stedio.io, app.stedio.io, WhatsApp webhook (403 without Meta's token = up) | Over 10 5xx in 5 min on stedio-api or stedio-web |
+| Worker wrote no "worker cost" line for 30 min (it writes one every 10) | Over 20 ERROR/CRITICAL/traceback lines in 10 min (log metric `stedio_error_lines`) |
+| Cloud SQL `database/up` below 1 for 2 min | 3+ meal photo analyses failed in 30 min |
+| 3+ Cloud Run container crashes in 10 min | Any container crash; any failed Cloud Run job; DB disk > 85%; DB CPU > 90% for 15 min |
+
+```
+stedio-gcp alerts --phone +972XXXXXXXXX --email guy@stedio.io   # first run; later runs need no flags
+stedio-gcp alerts-verify CODE      # the code Google texts to the phone; SMS stays silent until verified
+stedio-gcp alerts-test 300         # one test incident to both channels, then the test policy is deleted
+stedio-gcp alerts-calibrate        # read-only: last 24 h counts behind the log thresholds
+stedio-gcp alerts-status
+```
+
+Thresholds are constants at the top of `stedio-alerts.py`. Alert texts carry service names, hosts and counts only: the
+log metrics count lines and extract no labels, so no log content, account or health value reaches a notification.
