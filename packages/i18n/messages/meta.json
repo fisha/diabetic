@@ -41852,5 +41852,502 @@
       "translation"
     ],
     "note": "Push sound switch (PM-871, Guy 12 Dec 2026)"
+  },
+  "com.ai_note": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "com.ai_break": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "hd.t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "hd.b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "hd.c": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "hd.cb": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "hd.read": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "shr.consent_5": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "care.consent_6": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "shr.gd_ai": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.card_t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.card_b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.card_again_b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.card_wait_t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.card_wait_b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.open": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.nav": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.notice_t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n1": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n2": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n3": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n4": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n5": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.n6": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.how_t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.how_b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.print": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.name": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.camera": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.library": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.photo_alt": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.private": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.send": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.pending": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.done": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.rejected": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.err_name": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.err_photo": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.err_type": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.kid_needed": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "pf.kid_wait": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "web.lg_print": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "web.health_policy": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "web.safety_page": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.nav_parent_forms": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_t": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_b": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_filter": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_s_pending": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_s_approved": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_s_rejected": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_s_all": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_empty": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_fail": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_parent": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_child": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_signed": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_sent": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_status": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_open": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_review": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_check": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_pdf": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_img_alt": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_approve": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_reason": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_reject": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_reason_req": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_approved": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
+  },
+  "ad.pf_rejected": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
   }
 }
