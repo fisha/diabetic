@@ -2246,6 +2246,20 @@
         "title": "Body_transcribe_voice_transcribe_post",
         "type": "object"
       },
+      "Body_transcribe_watch_transcribe_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_transcribe_watch_transcribe_post",
+        "type": "object"
+      },
       "Body_upload_meal_photos_post": {
         "properties": {
           "file": {
@@ -19927,6 +19941,27 @@
           "last_seen_at"
         ],
         "title": "WatchOut",
+        "type": "object"
+      },
+      "WatchPushTokenIn": {
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 32,
+                "pattern": "^[0-9a-fA-F]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
+          }
+        },
+        "title": "WatchPushTokenIn",
         "type": "object"
       },
       "WeekOut": {
@@ -37931,6 +37966,55 @@
         ]
       }
     },
+    "/watch/push-token": {
+      "post": {
+        "description": "The Apple Watch face's own push address (Guy 12 Dec 2026, SW-4), so each new reading reaches the face at once. Kept\nonly after the privacy version that describes it was accepted: `kept` false asks the watch to send it again later.",
+        "operationId": "push_token_watch_push_token_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchPushTokenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Push Token Watch Push Token Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Push Token",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
     "/watch/quick": {
       "get": {
         "description": "What the watch can log in two taps: recent meals, favorites and water amounts.",
@@ -38042,6 +38126,70 @@
           }
         ],
         "summary": "Today",
+        "tags": [
+          "watch"
+        ]
+      }
+    },
+    "/watch/transcribe": {
+      "post": {
+        "description": "What the person said on the watch, as text (Guy 12 Dec 2026: talking to the mentor on the watch is voice only, no\ntyping). The same transcription as the app's voice messages (routers/voice.py): the recording is handled in memory\nand never stored, only with the AI consent. The watch then sends the words to /watch/talk or /watch/meal/parse.",
+        "operationId": "transcribe_watch_transcribe_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_transcribe_watch_transcribe_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Transcribe Watch Transcribe Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "ai_consent_required"
+          },
+          "413": {
+            "description": "too_large"
+          },
+          "415": {
+            "description": "unsupported_type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "transcription_failed"
+          },
+          "503": {
+            "description": "voice_unconfigured"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Transcribe",
         "tags": [
           "watch"
         ]
