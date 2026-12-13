@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-898, PM-899, PM-900, thread "Legal review of terms, privacy and site"): Guy asked to build
+legal items 1-3 (item 4, the check suggestion, stays off; item 5 unchanged). SB 243 / AB 489: AI notice in the chat,
+a break reminder for minors at most every 3 hours (`flags.ai_reminder`, also on WhatsApp), no licensed-title claims
+(prompt + `safety.without_professional_claims`), yearly crisis-line counts, `/safety` page. MHMDA: opt-in consent kind
+`health` (only for apps that send `?supports=health`), share/clinic consent versions 2026-12-13, `/health` policy page,
+no website page count without consent (US opt-in itself is web #215). COPPA: signed parent form photo reviewed by an
+admin (`/admin/parent-forms`), under-13 accounts closed until approved, deleted after 30 days without consent (accounts
+made from 13 Dec only), printable `/parent-consent`. Policy/terms lines are in privacy+terms 2026-12-16T23:00:00Z
+(web #208). Procedures PM-889..896 (needs-lawyer). api #456, web #216, app #466 merged. Next: deploy API + web, then OTA.
 12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
 without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
 sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
