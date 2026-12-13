@@ -8,6 +8,10 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-909, thread "Fix overflowing insight chart legend"): the curves chart legend on the insight card
+("After longer nights 171 mg/dL" / "After shorter nights 144 mg/dL") was one row and ran off the card in Hebrew. It now
+wraps, the value drops under its label when needed, and number and unit never split. app #476 merged; checked on the
+web export (he/en, day/night, 320-390 px, 2x zoom, axe 0). Visual check on a phone pending after the OTA.
 13 Dec 2026 (Jira PM-908, thread "Fix invisible text in photo note field"): on Check your photo the footer's four
 buttons rode up with the keyboard and hid the "What's in the photo?" field (the text colour was fine). `PushedScreen`
 now scrolls the focused field into view once the keyboard is up (`fieldShift`), and the opt-in `typingHidesFooter`
