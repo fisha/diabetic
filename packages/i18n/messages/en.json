@@ -2274,6 +2274,7 @@
   "set.pv_thanks": "Thanks. De-identified records may be used to improve models. Turning this off stops future use; see the policy for data already used.",
   "set.pv_train": "Help improve models",
   "set.pv_train_b": "Optional, and separate from providing the service.",
+  "set.pv_demo": "This is a demo account, so these choices are shown but can’t be changed here. In your own account, you make them and can change them at any time.",
   "set.pv_analytics": "Share how I use the app",
   "set.pv_analytics_b": "Which screens and features you use, and screen recordings with every text, picture and chart hidden. Never your health data.",
   "set.pv_identify": "Show my name and email with my usage",

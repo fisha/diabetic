@@ -16983,6 +16983,13 @@
       "translation"
     ]
   },
+  "set.pv_demo": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Website demo only (PM-233, 13 Dec 2026): privacy choices shown read-only for shared demo accounts."
+  },
   "set.pv_analytics": {
     "board": "Settings",
     "review": [
