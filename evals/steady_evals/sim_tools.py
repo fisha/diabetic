@@ -171,9 +171,102 @@ def _dispatch(case: Case, name: str, args: dict, state: SimState) -> dict:
         if any(c["name"] == name for c in state.calls):
             return {"status": "already_given"}
         return {"status": "given"}
+    if name in case.tool_results and name in FIXTURE_ONLY:
+        return case.tool_results[name]
+    # Answered from the case's own records when it gives no fixture (13 Dec 2026, PM-902: the first capability run had
+    # 35 of 92 calls come back "not_simulated", which the mentor read as a broken app). Same shapes as production.
+    if name in DERIVED:
+        return DERIVED[name](case, args)
     if name in FIXTURE_ONLY:
-        return case.tool_results.get(name, {"error": "not_simulated"})
+        return {"error": "not_simulated"}
     return {"error": "unknown_tool"}
+
+
+def _workouts(case: Case, args: dict) -> dict:
+    kind = args.get("type")
+    acts = [x for x in case.records.get("records", []) if x["kind"] == "activity" and x["minutes_ago"] <= 14 * 24 * 60]
+    acts = [x for x in acts if not kind or kind in str(x.get("data", {}).get("type", "")).lower()]
+    acts = sorted(acts, key=lambda x: x["minutes_ago"])[: int(args.get("count") or 3)]
+    if not acts:
+        return {
+            "workouts": 0,
+            "days_looked_at": 14,
+            "detail": "No workout or activity saved in this time (logged in the app or from the health app). Say so; don't guess one.",
+        }
+    return {
+        "workouts": [
+            {
+                "at_local": _at(case, x["minutes_ago"]).strftime("%Y-%m-%d %a %H:%M"),
+                "type": str(x.get("data", {}).get("type") or "other")[:20],
+                "minutes": x.get("data", {}).get("minutes"),
+                "from": "logged by them",
+            }
+            for x in acts
+        ],
+        "days_looked_at": 14,
+    }
+
+
+def _glucose_history(case: Case, args: dict) -> dict:
+    day = str(args.get("day") or "today")
+    midnight = case.now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if day in ("today", "yesterday"):
+        start = midnight - timedelta(days=1 if day == "yesterday" else 0)
+    else:
+        try:
+            start = datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=case.now.tzinfo)
+        except ValueError:
+            return {"error": "bad_day"}
+        if start > midnight:
+            return {"error": "in_the_future"}
+    end = start + timedelta(days=1)
+    rows = [x for x in case.records.get("glucose", []) if start <= _at(case, x["minutes_ago"]) < min(end, case.now)]
+    rows = sorted(rows, key=lambda x: -x["minutes_ago"])
+    if not rows:
+        return {"day": day, "readings": 0, "detail": "No glucose readings saved for that time. Say so; don't guess."}
+    return {
+        "day": day,
+        "readings": [{"at_local": _at(case, x["minutes_ago"]).strftime("%H:%M"), "value": x["value"], "unit": x["unit"]} for x in rows],
+        "source": rows[0].get("source", "manual"),
+    }
+
+
+def _food_and_activity(case: Case, args: dict) -> dict:
+    recs = case.records.get("records", [])
+    meals = [x for x in recs if x["kind"] == "meal"]
+    acts = [x for x in recs if x["kind"] == "activity"]
+    if not meals and not acts:
+        return {"status": "nothing_yet", "detail": "No meals or activity saved in the last 14 days. Say so; don't guess."}
+    return {
+        "days": 14,
+        "meals_logged": len(meals),
+        "activities_logged": len(acts),
+        "meals": [{"at_local": _at(case, x["minutes_ago"]).strftime("%a %H:%M"), **x.get("data", {})} for x in meals][:10],
+        "activities": [{"at_local": _at(case, x["minutes_ago"]).strftime("%a %H:%M"), **x.get("data", {})} for x in acts][:10],
+    }
+
+
+def _guidance(case: Case, args: dict) -> dict:
+    """The production cards themselves (ai/knowledge.py): reviewed general guidance, no person's data in them."""
+    from steady_api.ai import knowledge
+
+    topic = str(args.get("topic") or "")[:120]
+    if not topic.strip():
+        return {"error": "invalid_arguments", "detail": ["topic is required"]}
+    return knowledge.search(topic, case.profile.get("diabetes_type") or "type1")
+
+
+DERIVED = {
+    "workouts": _workouts,
+    "glucose_history": _glucose_history,
+    "my_food_and_activity": _food_and_activity,
+    "diabetes_guidance": _guidance,
+    "note_unanswered": lambda case, args: {"status": "noted"},
+    "note_event_cause": lambda case, args: {"status": "noted"},
+    "note_wellbeing": lambda case, args: {"status": "noted"},
+    "show_support": lambda case, args: {"status": "shown"},
+    "show_booking_help": lambda case, args: {"status": "shown"},
+}
 
 
 def _recent(case: Case, hours: int) -> dict:

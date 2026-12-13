@@ -12,8 +12,9 @@
 #                             values read from the running Fly API with --from-fly, else from services/api/.env
 #   stedio-gcp secret-set NAME   Store one API secret (an optional one such as STEADY_LIVE_VOICES too) as its newest
 #                             version, typed without echo or piped on stdin; never printed. Takes effect at deploy-api
-#   stedio-gcp deploy-api [--trial]   Build the API image, back up the database, run migrations (job), then deploy the
-#                             API service, the worker and the trainer job. --trial: no worker (Fly keeps syncing)
+#   stedio-gcp deploy-api [--trial]   Run the evals harness tests (offline), build the API image, back up the database,
+#                             run migrations (job), then deploy the API service, the worker and the trainer job.
+#                             --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks
 #   stedio-gcp research-setup    The research tool's settings from Fly and its read-only database login (new password)
 #   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
@@ -413,8 +414,20 @@ cmd_secret_set() { # <name>: stdin (or a prompt without echo) becomes the secret
   say "$name stored (newest version). It reaches the API at the next: stedio-gcp deploy-api"
 }
 
+# The evals harness runs the production prompt and tools offline; when the API changes under it, its own tests catch the
+# drift before the next paid run does (PM-902: 27 of its tests had failed unnoticed). No model is called, no key needed.
+# STEDIO_SKIP_EVAL_TESTS=1 skips it.
+eval_tests() {
+  [ "${STEDIO_SKIP_EVAL_TESTS:-}" = 1 ] && { say "evals harness tests skipped (STEDIO_SKIP_EVAL_TESTS=1)"; return; }
+  command -v uv >/dev/null || die "evals harness tests need uv (or set STEDIO_SKIP_EVAL_TESTS=1)"
+  say "evals harness tests (offline, no model calls)"
+  (cd "$REPO/evals" && uv run --project ../services/api pytest -q tests) ||
+    die "the evals harness no longer matches the API: fix evals/ (or STEDIO_SKIP_EVAL_TESTS=1 to deploy anyway)"
+}
+
 cmd_deploy_api() {
   local trial=""; [ "${1:-}" = --trial ] && trial=1
+  eval_tests
   build_api
   grant_secrets "${OPTIONAL_SECRETS[@]}"  # one added by hand since the last deploy is readable before it is wired
   g sql backups create --instance "$SQL" --description "before deploy $IMAGE" >/dev/null

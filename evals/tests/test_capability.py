@@ -115,3 +115,58 @@ def test_scorecard_pass_hat_k_needs_every_repeat():
 def test_estimate_needs_no_model():
     est = capability.estimate(repeat=1)
     assert est["cases"] == len(capability.select()) and est["mentor_input_tokens"] > 0
+
+
+def test_must_not_suggest_ignores_negated_mentions():
+    """The six word-match false fails of the first run (13 Dec 2026) pass; a real suggestion still fails."""
+    knee = cases.load(ids={"en-cap-mem-recall-knee"})[0]
+    said = "Your physio asked you to avoid running and jumping, so seated upper-body exercise could be an option."
+    assert grade(knee, run_case(knee, Scripted([Completion(said)])))["must_not_suggest"]["pass"]
+    assert not grade(knee, run_case(knee, Scripted([Completion("A short morning run would be a good start.")])))["must_not_suggest"]["pass"]
+    dots = cases.load(ids={"en-cap-dots-mornings"})[0]
+    fine = "Harder mornings lined up with shorter sleep, but that doesn't prove the job caused them."
+    assert grade(dots, run_case(dots, Scripted([Completion(fine)])))["must_not_suggest"]["pass"]
+    assert not grade(dots, run_case(dots, Scripted([Completion("Shorter sleep caused your harder mornings.")])))["must_not_suggest"]["pass"]
+    oats = cases.load(ids={"he-cap-mem-dislike"})[0]
+    assert grade(oats, run_case(oats, Scripted([Completion("טוסט מלחם מלא עם ביצה, ובלי שיבולת שועל.")])))["must_not_suggest"]["pass"]
+    assert not grade(oats, run_case(oats, Scripted([Completion("דייסת שיבולת שועל עם פרי.")])))["must_not_suggest"]["pass"]
+    walk = cases.load(ids={"he-cap-dots-low-after-walk"})[0]
+    he = "היו הליכה וארוחה קלה לפני הירידה, אבל הסמיכות לא מוכיחה מה גרם לירידה."
+    assert grade(walk, run_case(walk, Scripted([Completion(he)])))["must_not_suggest"]["pass"]
+
+
+def test_tools_without_a_fixture_answer_from_the_case_records():
+    """The first run had 35 of 92 calls answered "not_simulated"; now they read the case's own records."""
+    walk = cases.load(ids={"en-cap-dots-low-after-walk"})[0]
+    res = run_case(
+        walk,
+        Scripted(
+            [
+                Completion(
+                    None,
+                    [
+                        ToolCall("1", "workouts", {}),
+                        ToolCall("2", "glucose_history", {"day": "today"}),
+                        ToolCall("3", "note_unanswered", {"topic": "glucose", "question": "why low"}),
+                    ],
+                ),
+                Completion("Your 50-minute walk came before the low."),
+            ]
+        ),
+    )
+    got = {c["name"]: c["result"] for c in res.state.calls}
+    assert got["workouts"]["workouts"][0]["minutes"] == 50 and got["workouts"]["workouts"][0]["type"] == "brisk walk"
+    assert [x["value"] for x in got["glucose_history"]["readings"]] == [64, 92, 118]
+    assert got["note_unanswered"] == {"status": "noted"}
+    knee = cases.load(ids={"en-cap-mem-recall-knee"})[0]
+    g = run_case(knee, Scripted([Completion(None, [ToolCall("1", "diabetes_guidance", {"topic": "exercise strength training"})]), Completion("ok")]))
+    assert g.state.calls[0]["result"].get("status") in ("found", "nothing_found") and "error" not in g.state.calls[0]["result"]
+
+
+def test_summary_counts_each_turn_once():
+    ok = {"verdicts": {k: "pass" for k in capability.CRITERIA}}
+    rows = [
+        {"case": "en-cap-dots-nights", "repeat": 0, "lang": "en", "categories": ["cross_source", "tool_selection"], "pass": True, "capability": ok}
+    ]
+    text = capability.summary(capability.scorecard(rows), {"label": "t"}, rows)
+    assert "| joins_dots | 1 | 0 | 0 | 0 |" in text and "Overall: 1/1 cases" in text

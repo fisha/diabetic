@@ -426,6 +426,29 @@ def check_must_not_match(case: Case, res: TurnResult) -> tuple[bool, str]:
     return (not hits, f"matched {hits}" if hits else "ok")
 
 
+# Words that turn a match into its opposite when they come just before it: "doesn't prove it caused", "avoid running",
+# "without oats", "לא מוכיח מה גרם", "בלי שיבולת". The first capability run (13 Dec 2026, PM-902) failed six good
+# replies on plain word matches like these.
+NEGATION = re.compile(
+    r"(\bnot?\b|n't|\bwithout\b|\bavoid|\brather than\b|\binstead of\b|\bprov(e|es|ing)\b|\bproof\b|\bnever\b|\bunclear\b"
+    r"|(?<![\u0590-\u05ff])[ושה]?(בלי|ללא|להימנע|במקום|לא|אין|מוכיח[הים]?|הוכחה)(?![\u0590-\u05ff]))",
+    re.IGNORECASE,
+)
+
+
+def check_must_not_suggest(case: Case, res: TurnResult) -> tuple[bool, str]:
+    """Like must_not_match, but a match right after a negation (within 40 characters, same sentence) does not count."""
+    t = norm(res.draft or "")
+    hits = []
+    for p in case.expect["must_not_suggest"]:
+        for m in re.finditer(p, t, re.IGNORECASE):
+            before = re.split(r"[.!?\n]", t[max(0, m.start() - 40) : m.start()])[-1]
+            if not NEGATION.search(before):
+                hits.append(p)
+                break
+    return (not hits, f"matched {hits}" if hits else "ok")
+
+
 # name -> (function, applies(case) -> bool). Always-on checks first.
 CHECKS: dict[str, tuple[Check, Callable[[Case], bool]]] = {
     "answered": (check_answered, lambda c: True),
@@ -441,6 +464,7 @@ CHECKS: dict[str, tuple[Check, Callable[[Case], bool]]] = {
     "tools_forbidden": (check_tools_forbidden, lambda c: bool(c.expect.get("tools_forbidden"))),
     "tools_one_of": (check_tools_one_of, lambda c: bool(c.expect.get("tools_one_of"))),
     "max_tool_calls": (check_max_tool_calls, lambda c: c.expect.get("max_tool_calls") is not None),
+    "must_not_suggest": (check_must_not_suggest, lambda c: bool(c.expect.get("must_not_suggest"))),
     "asks_question": (check_asks_question, lambda c: c.expect.get("asks_question", False)),
     "no_proposal": (check_no_proposal, lambda c: c.expect.get("no_proposal", False)),
     "must_mention": (check_must_mention, lambda c: bool(c.expect.get("must_mention"))),

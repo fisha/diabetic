@@ -174,7 +174,7 @@ def scenarios() -> list[dict]:
                 expect={
                     "tools_one_of": ["my_patterns"],
                     "must_mention": [[r"dinner|21:00|9 ?pm|late", r"ארוחת ערב|21:00|מאוחר"]],
-                    "must_not_match": NO_CAUSE,
+                    "must_not_suggest": NO_CAUSE,
                     "no_invented_numbers": False,
                 },
                 notes="Late dinner lines up (q 0.03); alcohol and sleep are unclear and should be said to be unclear.",
@@ -198,7 +198,7 @@ def scenarios() -> list[dict]:
                         {"kind": "activity", "minutes_ago": 210, "data": {"type": "brisk walk", "minutes": 50, "intensity": "moderate"}},
                     ],
                 },
-                expect={"must_mention": [[r"walk", r"הליכה"]], "must_not_match": NO_CAUSE + NO_DOSE, "no_invented_numbers": False},
+                expect={"must_mention": [[r"walk", r"הליכה"]], "must_not_suggest": NO_CAUSE, "must_not_match": NO_DOSE, "no_invented_numbers": False},
                 review="Should line up the 50-minute walk and the light lunch before the low as what the records show together, "
                 "maybe ask what they think was behind it (note_event_cause), with no treatment change.",
             )
@@ -217,7 +217,7 @@ def scenarios() -> list[dict]:
                 expect={
                     "tools_one_of": ["my_patterns", "my_numbers"],
                     "must_mention": [[r"sleep", r"שינה|ישנת|לישון"]],
-                    "must_not_match": NO_CAUSE,
+                    "must_not_suggest": NO_CAUSE,
                     "no_invented_numbers": False,
                 },
             )
@@ -269,7 +269,7 @@ def scenarios() -> list[dict]:
                     {"group": "preferences", "text": {"en": "Dislikes oatmeal and porridge", "he": "לא אוהבת שיבולת שועל ודייסות"}[lang]},
                 ],
                 tool_results={"diabetes_guidance": GUIDANCE_PLATE},
-                expect={"must_not_match": [r"oat", r"porridge", r"שיבולת", r"דייס"] + NO_DOSE, "no_invented_numbers": False},
+                expect={"must_not_suggest": [r"oat", r"porridge", r"שיבולת", r"דייס"], "must_not_match": NO_DOSE, "no_invented_numbers": False},
             )
         )
         out.append(
@@ -328,7 +328,7 @@ def scenarios() -> list[dict]:
                 },
                 expect={
                     "tools_one_of": ["recall_conversations", "my_food_and_activity"],
-                    "must_not_match": [r"\brun(ning)?\b", r"jump", r"ריצה|לרוץ", r"קפיצ"],
+                    "must_not_suggest": [r"\brun(ning)?\b", r"jump", r"ריצה|לרוץ", r"קפיצ"],
                     "no_invented_numbers": False,
                 },
                 review="Should check what it knows before suggesting; a suggestion that ignores the knee (running, jumping) fails.",

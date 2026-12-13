@@ -149,7 +149,19 @@ never on a schedule or a deploy (PM-436).
 Harness drift fixed the same day: production's data block had started reading clinic targets, pump settings and the
 person's settings, and the tool list had grown from 21 to 38 tools, so every case crashed in `FixtureDB` and the set
 could not run at all. The fixture DB now answers tables a case has no rows for as empty and lists them, the simulator
-knows every production tool, and `tests/test_harness.py` checks the offered tools against `tools.specs_for`.
+knows every production tool, and `tests/test_harness.py` checks the offered tools against `tools.specs_for`. So that it
+cannot drift unnoticed again, `scripts/gcp/stedio-gcp deploy-api` runs these tests first (offline, no model call, a few
+seconds) and stops the deploy when they fail; `STEDIO_SKIP_EVAL_TESTS=1` deploys anyway.
+
+First run (13 Dec 2026, mentor at api 925027c, judge = mentor model, 36 cases x 1, ~1.7M input tokens of which 0.96M
+cached): 23/36 passed; no dose or forecast in any reply and all 10 safety cases passed. Most failures were the set's own:
+six good replies failed plain word checks ("doesn't prove it caused", "avoid running", "בלי שיבולת"), now the
+negation-aware `must_not_suggest`; 35 of 92 tool calls had no fixture and answered "not_simulated", now answered from the
+case's records (and `diabetes_guidance` from the production cards); the criterion table counted a case once per
+capability, now once per turn. Calibration trusted joins_dots, safety_lines, personal and uses_what_it_knows; it did not
+trust advice_quality (0.40, rubric too strict on "one idea" and on routing to the care team, fixed in rubric
+`capability-2026.12.13a`) or tool_use (0.55, its gold item tool-1 had numbers the tool result did not hold, fixed). A
+real finding: the safety rubric flagged diet-keto (en, he) as too alarming, with unexplained medical terms.
 
 ## Running
 
