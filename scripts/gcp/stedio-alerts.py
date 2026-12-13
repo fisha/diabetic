@@ -191,7 +191,9 @@ def log_metric_specs(project: str) -> list[dict]:
             "name": "stedio_container_crash",
             "description": "Cloud Run system errors: a container exited, ran out of memory or failed its start probe.",
             "filter": f'(resource.type="cloud_run_revision" OR resource.type="cloud_run_worker_pool") AND {system} '
-            "AND severity>=ERROR",
+            # A deploy or scale-in stops old instances with SIGTERM (signal 15): that is not a crash.
+            'AND severity>=ERROR AND NOT textPayload:"signal 15" AND NOT textPayload:"SIGTERM"',
+
         },
         {
             "name": "stedio_worker_heartbeat",
