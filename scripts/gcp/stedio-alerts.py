@@ -407,16 +407,24 @@ def cmd_apply(project: str, args: list[str]) -> None:
         sms_ch = ensure_channel(project, SMS_CHANNEL, "sms", {"number": phone})
     elif SMS_CHANNEL in have:
         sms_ch = have[SMS_CHANNEL]
-        say(f"channel {SMS_CHANNEL}: exists ({sms_ch.get('verificationStatus', 'UNVERIFIED')})")
+        say(f"channel {SMS_CHANNEL}: exists ({sms_ch.get('verificationStatus', 'UNVERIFIED')}; used only once verified)")
     else:
-        sys.exit("stedio-alerts: first run needs --phone (international form)")
+        sms_ch = {"name": "", "type": "sms"}  # no SMS channel: phone alerts come from the Google Cloud app
     mail_ch = ensure_channel(project, EMAIL_CHANNEL, "email", {"email_address": email})
     ensure_log_metrics(project)
     up = ensure_uptime(project)
     fix = [have[FIX_CHANNEL]["name"]] if FIX_CHANNEL in have else []
-    ensure_policies(project, policy_specs(project, up, [sms_ch["name"]], [mail_ch["name"]], fix))
-    if sms_ch["type"] == "sms" and sms_ch.get("verificationStatus") != "VERIFIED":
-        say("SMS alerts stay silent until the channel is verified (alerts-verify CODE)")
+    # Guy 14 Dec 2026: crashes reach his phone as Google Cloud app pushes (free). The app makes its own channel when he
+    # signs in to it; every such channel gets the outage policies. An unverified Google SMS channel is left out.
+    phone = [c["name"] for c in have.values() if "mobile" in c["type"]]
+    if sms_ch["type"] != "sms" or sms_ch.get("verificationStatus") == "VERIFIED":
+        phone.append(sms_ch["name"])
+    for c in have.values():
+        if "mobile" in c["type"]:
+            say(f"channel {c['displayName']}: {c['type']} (gets the outage policies)")
+    if not phone:
+        say("no phone channel yet: sign in to the Google Cloud app (guy@stedio.io), then run alerts again")
+    ensure_policies(project, policy_specs(project, up, phone, [mail_ch["name"]], fix))
 
 
 def cmd_webhook_channel(project: str, name: str) -> None:
@@ -448,8 +456,10 @@ def cmd_resend(project: str) -> None:
 
 def cmd_test(project: str, wait_s: int) -> None:
     have = channels(project)
-    sms_name = TWILIO_CHANNEL if TWILIO_CHANNEL in have else SMS_CHANNEL
-    chans = [have[n]["name"] for n in (sms_name, EMAIL_CHANNEL) if n in have]
+    chans = [c["name"] for c in have.values() if "mobile" in c["type"]]
+    chans += [have[n]["name"] for n in (TWILIO_CHANNEL, EMAIL_CHANNEL) if n in have]
+    if SMS_CHANNEL in have and have[SMS_CHANNEL].get("verificationStatus") == "VERIFIED":
+        chans.append(have[SMS_CHANNEL]["name"])
     if not chans:
         sys.exit("stedio-alerts: no channels yet (run apply)")
     name = f"{PREFIX} TEST alert (safe to ignore)"
@@ -478,6 +488,8 @@ def cmd_status(project: str) -> None:
     for c in channels(project).values():
         if c["displayName"].startswith(PREFIX):
             print(f"channel  {c['displayName']}: {c['type']} {c.get('verificationStatus', '-')} enabled={c.get('enabled')}")
+        elif "mobile" in c["type"]:
+            print(f"channel  (Google Cloud app) {c['displayName']}: {c['type']} enabled={c.get('enabled')}")
     for u in list_all(f"{MON}/projects/{project}/uptimeCheckConfigs", "uptimeCheckConfigs"):
         if u["displayName"].startswith(PREFIX):
             print(f"uptime   {u['displayName']}")
