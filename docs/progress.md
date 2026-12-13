@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-907, thread "Add manual sleep logging"): Guy asked why sleep hours can't be logged. Sleep reached
+the dial, Body today, the watch and findings only from Apple Health or Health Connect; the old Sleep habit (hours only)
+was ignored by them. Built per the approved mockup (https://claude.ai/artifact/3CvBSPTe6H1NBzTmgaUR67): record kind
+`sleep` (fell asleep, woke up, optional rating and wake-ups) joined into `body.nights` (one night per waking day; the
+store's times win on overlap and the rating is kept, unless "Use my times"); old Sleep habit entries migrated
+(f3a9c5e7b1d4); mentor context, app_data and export carry it; `kinds=3` keeps it from older apps. App: Sleep tile on Log,
+sleep sheet (24 h ring, time cards with the wake-day calendar, rating, wake-ups, edit and delete), journal rows for
+logged and Health nights. Privacy 2026-12-17T23:00:00Z. e2e `tools/e2e/sleep-log.cjs` (axe clean on the new screens).
+Next: deploy API+web together, then OTA. Follow-ups: log sleep from the watch and from the mentor chat.
 13 Dec 2026 (Jira PM-919, thread "Add caching to public website pages"): public pages were prerendered but every
 answer set the NEXT_LOCALE cookie and `s-maxage=31536000`, so Cloudflare kept nothing and each visit reached Cloud Run;
 pictures said `max-age=0`. Now pages carry their own cache headers (public: browser revalidates, Cloudflare 5 min /
