@@ -6,12 +6,17 @@ lines, looks for the cause and opens a draft PR with a fix and a test. Nothing i
 Cloud Monitoring posts its webhook (webhook_tokenauth) to POST /?token=<STEDIO_RELAY_TOKEN>. Only the policy name, the
 incident id and its start time are passed on: no log line, user or health value goes through here.
 
+POST /sms?token=... (outage policies, when Google's own SMS can't reach the phone): texts "Stedio DOWN: <policy>" on
+open and "resolved" on close through Twilio. Only the policy name goes into the text.
+
 Env (Secret Manager): STEDIO_RELAY_TOKEN, STEDIO_GITHUB_DISPATCH_TOKEN (fine-grained PAT, fisha/diabetic-api only,
-Contents: read and write, which repository_dispatch needs). Standard library only.
+Contents: read and write, which repository_dispatch needs); for /sms: STEDIO_TWILIO_SID, STEDIO_TWILIO_TOKEN,
+STEDIO_TWILIO_FROM, STEDIO_ALERT_PHONE. Standard library only.
 """
 
 from __future__ import annotations
 
+import base64
 import hmac
 import json
 import logging
@@ -38,6 +43,17 @@ def dispatch(policy: str, incident: str, started: int) -> int:
         return r.status
 
 
+def text_sms(body: str) -> int:
+    sid = os.environ["STEDIO_TWILIO_SID"]
+    form = urllib.parse.urlencode({"To": os.environ["STEDIO_ALERT_PHONE"], "From": os.environ["STEDIO_TWILIO_FROM"],
+                                   "Body": body[:300]}).encode()
+    req = urllib.request.Request(f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json", data=form, method="POST")
+    auth = base64.b64encode(f"{sid}:{os.environ['STEDIO_TWILIO_TOKEN']}".encode()).decode()
+    req.add_header("Authorization", f"Basic {auth}")
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.status
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args) -> None:  # no request lines (the URL holds the token)
         pass
@@ -60,6 +76,8 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return self._end(400)
         policy = str(inc.get("policy_name", ""))[:120]
+        if urllib.parse.urlparse(self.path).path.rstrip("/") == "/sms":
+            return self._sms(policy, str(inc.get("state", "")))
         if inc.get("state") != "open" or not policy.startswith("Stedio errors:"):
             return self._end(204)  # closed incidents, tests and outage policies start nothing
         now = time.time()
@@ -73,6 +91,18 @@ class Handler(BaseHTTPRequestHandler):
             log.warning("relay: dispatch failed: %s", type(exc).__name__)
             return self._end(502)
         log.warning("relay: fix run started for %s (%s)", policy, status)
+        self._end(202)
+
+    def _sms(self, policy: str, state: str) -> None:
+        if not policy.startswith("Stedio") or state not in ("open", "closed"):
+            return self._end(204)
+        msg = f"{policy}" if state == "open" else f"Resolved: {policy}"
+        try:
+            text_sms(msg)
+        except Exception as exc:
+            log.warning("relay: sms failed: %s", type(exc).__name__)
+            return self._end(502)
+        log.warning("relay: sms sent (%s)", state)
         self._end(202)
 
 

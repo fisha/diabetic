@@ -35,6 +35,7 @@ PREFIX = "Stedio"
 EMAIL_DEFAULT = "guy@stedio.io"
 SMS_CHANNEL = f"{PREFIX} crashes (SMS)"
 EMAIL_CHANNEL = f"{PREFIX} errors (e-mail)"
+TWILIO_CHANNEL = f"{PREFIX} crashes (Twilio SMS)"  # webhook to the relay's /sms (Google's SMS never reached Israel)
 FIX_CHANNEL = f"{PREFIX} auto-fix (Claude)"  # PM-918: webhook to the alert relay, made by `stedio-gcp autofix`
 # Four probe locations; an outage needs two of them failing for two minutes, so one bad probe never pages.
 REGIONS = ["USA_VIRGINIA", "USA_OREGON", "USA_IOWA", "EUROPE"]
@@ -397,7 +398,10 @@ def cmd_apply(project: str, args: list[str]) -> None:
     email = arg(args, "--email") or EMAIL_DEFAULT
     phone = arg(args, "--phone")
     have = channels(project)
-    if phone:
+    if TWILIO_CHANNEL in have:
+        sms_ch = have[TWILIO_CHANNEL]
+        say(f"channel {TWILIO_CHANNEL}: exists (outage SMS go through Twilio)")
+    elif phone:
         if not phone.startswith("+") or not phone[1:].isdigit():
             sys.exit("stedio-alerts: --phone must be in international form, e.g. +9725XXXXXXXX")
         sms_ch = ensure_channel(project, SMS_CHANNEL, "sms", {"number": phone})
@@ -411,22 +415,22 @@ def cmd_apply(project: str, args: list[str]) -> None:
     up = ensure_uptime(project)
     fix = [have[FIX_CHANNEL]["name"]] if FIX_CHANNEL in have else []
     ensure_policies(project, policy_specs(project, up, [sms_ch["name"]], [mail_ch["name"]], fix))
-    if sms_ch.get("verificationStatus") != "VERIFIED":
+    if sms_ch["type"] == "sms" and sms_ch.get("verificationStatus") != "VERIFIED":
         say("SMS alerts stay silent until the channel is verified (alerts-verify CODE)")
 
 
-def cmd_autofix_channel(project: str) -> None:
+def cmd_webhook_channel(project: str, name: str) -> None:
     url = sys.stdin.read().strip()  # holds the relay token: read from stdin, never printed
     if not url.startswith("https://") or "token=" not in url:
         sys.exit("stedio-alerts: expected the relay URL with ?token= on stdin")
-    have = channels(project).get(FIX_CHANNEL)
-    body = {"type": "webhook_tokenauth", "displayName": FIX_CHANNEL, "labels": {"url": url}, "enabled": True}
+    have = channels(project).get(name)
+    body = {"type": "webhook_tokenauth", "displayName": name, "labels": {"url": url}, "enabled": True}
     if have is None:
         call("POST", f"{MON}/projects/{project}/notificationChannels", body)
-        say(f"channel {FIX_CHANNEL}: created")
+        say(f"channel {name}: created")
     else:
         call("PATCH", f"{MON}/{have['name']}", body, {"updateMask": "labels,enabled"})
-        say(f"channel {FIX_CHANNEL}: updated")
+        say(f"channel {name}: updated")
 
 
 def cmd_verify(project: str, code: str) -> None:
@@ -444,7 +448,8 @@ def cmd_resend(project: str) -> None:
 
 def cmd_test(project: str, wait_s: int) -> None:
     have = channels(project)
-    chans = [have[n]["name"] for n in (SMS_CHANNEL, EMAIL_CHANNEL) if n in have]
+    sms_name = TWILIO_CHANNEL if TWILIO_CHANNEL in have else SMS_CHANNEL
+    chans = [have[n]["name"] for n in (sms_name, EMAIL_CHANNEL) if n in have]
     if not chans:
         sys.exit("stedio-alerts: no channels yet (run apply)")
     name = f"{PREFIX} TEST alert (safe to ignore)"
@@ -509,7 +514,9 @@ def main() -> None:
     elif cmd == "verify" and rest:
         cmd_verify(project, rest[0])
     elif cmd == "autofix-channel":
-        cmd_autofix_channel(project)
+        cmd_webhook_channel(project, FIX_CHANNEL)
+    elif cmd == "twilio-channel":
+        cmd_webhook_channel(project, TWILIO_CHANNEL)
     elif cmd == "resend":
         cmd_resend(project)
     elif cmd == "test":

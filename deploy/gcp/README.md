@@ -179,3 +179,11 @@ stedio-gcp autofix         # relay, its token, webhook channel, log view, servic
 ```
 The Action also needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` on the Mac, then
 `gh secret set CLAUDE_CODE_OAUTH_TOKEN -R fisha/diabetic-api`). Manual run: Actions > Prod error fix > Run workflow.
+
+### Outage SMS through Twilio
+
+Google's own SMS channel never delivered its verification code to Guy's Israeli number (13 Dec 2026), so outage SMS can
+go through Twilio instead: `stedio-gcp sms-twilio` stores the Account SID, Auth Token, Twilio sender number and the
+phone (typed without echo, Secret Manager only), deploys the relay with them and creates the webhook channel
+"Stedio crashes (Twilio SMS)" (relay `/sms`). From then on `alerts` sends the "Stedio DOWN" policies there instead of
+the Google SMS channel. The text holds only the policy name ("Stedio DOWN: API", "Resolved: ...").

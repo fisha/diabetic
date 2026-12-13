@@ -29,6 +29,9 @@
 #                             log metrics and alert policies; crashes/outages by SMS (+ e-mail copy), errors by e-mail.
 #                             The phone number lives only in the GCP channel. Then: alerts-verify CODE (the SMS code),
 #                             alerts-resend, alerts-test [seconds], alerts-calibrate (24 h counts), alerts-status
+#   stedio-gcp sms-twilio [--reset]   Outage SMS through Twilio instead of Google's SMS (which never reached an Israeli
+#                             number): stores the Twilio SID, token, from-number and the phone (no echo), deploys the
+#                             relay and moves the "Stedio DOWN" policies to the Twilio channel
 #   stedio-gcp autofix-token / autofix   Production error fix (PM-918): store the GitHub dispatch token, then deploy the
 #                             alert relay, hook it to the error policies and give the GitHub Action (fisha/diabetic-api)
 #                             keyless read access to one log view of our services' own output
@@ -885,27 +888,49 @@ cmd_autofix_token() {
   printf '%s' "$value" | put_secret STEDIO_GITHUB_DISPATCH_TOKEN
   say "STEDIO_GITHUB_DISPATCH_TOKEN stored (newest version); run: stedio-gcp autofix"
 }
-cmd_autofix() {
-  has_secret STEDIO_GITHUB_DISPATCH_TOKEN || die "store the GitHub token first: stedio-gcp autofix-token"
-  local num a url
-  num="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
-  # 1. The relay's token (generated, never printed) and service account.
-  has_secret STEDIO_RELAY_TOKEN || { openssl rand -hex 32 | tr -d '\n' | put_secret STEDIO_RELAY_TOKEN; say "relay token generated"; }
-  g iam service-accounts describe "$(sa sa-relay)" >/dev/null 2>&1 || g iam service-accounts create sa-relay --display-name "Stedio sa-relay"
-  for a in STEDIO_RELAY_TOKEN STEDIO_GITHUB_DISPATCH_TOKEN; do
+TWILIO_SECRETS=(STEDIO_TWILIO_SID STEDIO_TWILIO_TOKEN STEDIO_TWILIO_FROM STEDIO_ALERT_PHONE)
+deploy_relay() { # the relay with whichever of its secrets exist (GitHub dispatch, Twilio); prints its URL
+  local a mounts=""
+  has_secret STEDIO_RELAY_TOKEN || { openssl rand -hex 32 | tr -d '\n' | put_secret STEDIO_RELAY_TOKEN; say "relay token generated" >&2; }
+  g iam service-accounts describe "$(sa sa-relay)" >/dev/null 2>&1 || g iam service-accounts create sa-relay --display-name "Stedio sa-relay" >&2
+  for a in STEDIO_RELAY_TOKEN STEDIO_GITHUB_DISPATCH_TOKEN "${TWILIO_SECRETS[@]}"; do
+    has_secret "$a" || continue
     g secrets add-iam-policy-binding "$a" --member "serviceAccount:$(sa sa-relay)" --role roles/secretmanager.secretAccessor >/dev/null
+    mounts="${mounts:+$mounts,}$a=$a:latest"
   done
-  # 2. The relay: standard library only, one small instance at most, scale to zero.
   g builds submit "$REPO/deploy/gcp/alert-relay" --region "$REGION" --tag "$AR/alert-relay:latest" >/dev/null
   g run deploy "$RELAY" --region "$REGION" --image "$AR/alert-relay:latest" --service-account "$(sa sa-relay)" \
     --no-invoker-iam-check --min-instances 0 --max-instances 1 --memory 256Mi --cpu 1 --concurrency 10 \
-    --set-secrets "STEDIO_RELAY_TOKEN=STEDIO_RELAY_TOKEN:latest,STEDIO_GITHUB_DISPATCH_TOKEN=STEDIO_GITHUB_DISPATCH_TOKEN:latest" \
-    --set-env-vars "STEDIO_FIX_REPO=$FIX_REPO" >/dev/null
-  url="$(g run services describe "$RELAY" --region "$REGION" --format 'value(status.url)')"
+    --set-secrets "$mounts" --set-env-vars "STEDIO_FIX_REPO=$FIX_REPO" >/dev/null
+  g run services describe "$RELAY" --region "$REGION" --format 'value(status.url)'
+}
+relay_url_with_token() { # <path>: the relay URL with its token, straight from Secret Manager to stdout (piped, never shown)
+  printf '%s%s?token=%s' "$(g run services describe "$RELAY" --region "$REGION" --format 'value(status.url)')" "$1" \
+    "$(g secrets versions access latest --secret STEDIO_RELAY_TOKEN)"
+}
+# Outage SMS through Twilio (Guy 14 Dec 2026: Google's SMS never reached his Israeli number). Typed without echo:
+# Account SID, Auth Token, the Twilio "from" number, and Guy's phone. Then the outage policies text through the relay.
+cmd_sms_twilio() {
+  local a value
+  for a in "${TWILIO_SECRETS[@]}"; do
+    if has_secret "$a" && [ "${1:-}" != --reset ]; then say "$a exists (kept; --reset to replace)"; continue; fi
+    read -rs -p "$a: " value; echo
+    [ -n "$value" ] || die "empty $a, nothing stored"
+    printf '%s' "$value" | put_secret "$a"
+  done
+  say "relay: $(deploy_relay)"
+  relay_url_with_token /sms | python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" twilio-channel
+  python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply
+}
+cmd_autofix() {
+  has_secret STEDIO_GITHUB_DISPATCH_TOKEN || die "store the GitHub token first: stedio-gcp autofix-token"
+  local num url
+  num="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
+  url="$(deploy_relay)"
   say "relay deployed: $url"
   # 3. The webhook channel (URL with the token goes straight from Secret Manager into the channel, never printed),
   #    then the error policies pick it up.
-  printf '%s/?token=%s' "$url" "$(g secrets versions access latest --secret STEDIO_RELAY_TOKEN)" |
+  relay_url_with_token / |
     python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" autofix-channel
   python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply
   # 4. Keyless read access for the GitHub Action: one log view, one service account, one repository.
@@ -948,6 +973,7 @@ case "${1:-help}" in
   status) cmd_status ;;
   autofix) cmd_autofix ;;
   autofix-token) cmd_autofix_token ;;
+  sms-twilio) shift; cmd_sms_twilio "$@" ;;
   alerts) shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply "$@" ;;
   alerts-verify|alerts-resend|alerts-test|alerts-calibrate|alerts-status)
     sub="${1#alerts-}"; shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" "$sub" "$@" ;;
@@ -955,5 +981,5 @@ case "${1:-help}" in
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,51p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
