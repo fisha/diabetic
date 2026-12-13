@@ -8060,6 +8060,10 @@ export interface components {
         };
         /** DeleteIn */
         DeleteIn: {
+            /** Apple Bundle */
+            apple_bundle?: string | null;
+            /** Apple Code */
+            apple_code?: string | null;
             /**
              * Confirm
              * @constant
@@ -10021,6 +10025,8 @@ export interface components {
         /** LiveActivityIn */
         LiveActivityIn: {
             band?: components["schemas"]["BandIn"] | null;
+            /** Bundle */
+            bundle?: string | null;
             /** Parts */
             parts?: components["schemas"]["PartIn"][];
             /** Relay */
@@ -10098,6 +10104,11 @@ export interface components {
         Me: {
             /** Age Band */
             age_band?: ("child" | "teen") | null;
+            /**
+             * Apple
+             * @default false
+             */
+            apple: boolean;
             /**
              * Approved
              * @default true
@@ -13464,6 +13475,8 @@ export interface components {
         };
         /** WatchPushTokenIn */
         WatchPushTokenIn: {
+            /** Bundle */
+            bundle?: string | null;
             /** Token */
             token?: string | null;
         };
