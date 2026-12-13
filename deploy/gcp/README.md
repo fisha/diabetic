@@ -138,3 +138,52 @@ never on a command line (job arguments land in job history and audit logs). The 
 `<project>-testset` (objects deleted after a day), is downloaded, and then the object, the bucket, the secret and the
 job are deleted. The job log holds counts per userN only. Accounts under 18 need `minor-ok` (the confirmed parent's decision,
 PM-824). Needs Guy's OK each time: it reads other people's health data.
+
+## Alerts
+
+Guy, 13 Dec 2026 (PM-913): errors go to e-mail, crashes and outages go to his phone by SMS (with an e-mail copy).
+Everything is in `scripts/gcp/stedio-alerts.py`, run through `stedio-gcp alerts` (upsert by display name, safe to run
+again). The phone number is stored only in the GCP notification channel "Stedio crashes (SMS)", never in git.
+
+| By SMS + e-mail ("Stedio DOWN: ...") | By e-mail ("Stedio errors/warning: ...") |
+|---|---|
+| Uptime checks fail from 2+ of 4 locations for 2 min: api.stedio.io/health (checks the DB too), stedio.io/en, app.stedio.io/app, WhatsApp webhook (403 without Meta's token = up) | Over 10 5xx in 5 min on stedio-api or stedio-web |
+| Worker wrote no "worker cost" line for 30 min (it writes one every 10) | Over 5 ERROR/CRITICAL/traceback lines in 10 min (log metric `stedio_error_lines`) |
+| Cloud SQL `database/up` below 1 for 2 min | 3+ meal photo analyses failed in 30 min |
+| 3+ Cloud Run container crashes in 10 min | Any container crash; any failed Cloud Run job; DB disk > 85%; DB CPU > 90% for 15 min |
+
+```
+stedio-gcp alerts --phone +972XXXXXXXXX --email guy@stedio.io   # first run; later runs need no flags
+stedio-gcp alerts-verify CODE      # the code Google texts to the phone; SMS stays silent until verified
+stedio-gcp alerts-test 300         # one test incident to both channels, then the test policy is deleted
+stedio-gcp alerts-calibrate        # read-only: last 24 h counts behind the log thresholds
+stedio-gcp alerts-status
+```
+
+Thresholds are constants at the top of `stedio-alerts.py`. Alert texts carry service names, hosts and counts only: the
+log metrics count lines and extract no labels, so no log content, account or health value reaches a notification.
+
+### Production error fix (PM-918)
+
+Error policies on the API (5xx, error lines, meal photo failures) also notify the webhook channel "Stedio auto-fix
+(Claude)". The relay `stedio-alert-relay` (`deploy/gcp/alert-relay`, scale to zero) checks its token and starts the
+`Prod error fix` GitHub Action in fisha/diabetic-api with only the policy name, incident id and start time (at most one
+run per policy per 30 min). The Action signs in keylessly (Workload Identity Federation, pool `github`, that repository
+only) as `sa-error-reader`, which can read only the log view `stedio-run-errors` (our services' stdout/stderr, no
+request logs), scrubs the lines (`scripts/prod_errors.py`), and Claude opens a DRAFT PR with a failing test and a fix,
+or writes why there is none. Nothing is merged or deployed by it; at most three `auto-fix/*` PRs are open at once.
+
+```
+stedio-gcp autofix-token   # fine-grained GitHub PAT: fisha/diabetic-api only, Contents read and write
+stedio-gcp autofix         # relay, its token, webhook channel, log view, service account, identity pool
+```
+The Action also needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` on the Mac, then
+`gh secret set CLAUDE_CODE_OAUTH_TOKEN -R fisha/diabetic-api`). Manual run: Actions > Prod error fix > Run workflow.
+
+### Outage SMS through Twilio
+
+Google's own SMS channel never delivered its verification code ("A user error occurred while sending the SMS message" in notification_channel_events). Guy chose (14 Dec) Google Cloud app pushes instead: install the Google Cloud app, sign in as guy@stedio.io, pick the project; `alerts` then keeps the app channel (type cloud_console_mobile, hidden from the list API, attached once to the 7 "Stedio DOWN" policies by id) on every run, since apply keeps channels it does not manage, and drops the unverified Google SMS channel. Twilio stays as an option: to Guy's Israeli number (13 Dec 2026), so outage SMS can
+go through Twilio instead: `stedio-gcp sms-twilio` stores the Account SID, Auth Token, Twilio sender number and the
+phone (typed without echo, Secret Manager only), deploys the relay with them and creates the webhook channel
+"Stedio crashes (Twilio SMS)" (relay `/sms`). From then on `alerts` sends the "Stedio DOWN" policies there instead of
+the Google SMS channel. The text holds only the policy name ("Stedio DOWN: API", "Resolved: ...").
