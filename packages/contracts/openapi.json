@@ -577,6 +577,95 @@
         "title": "AdminDeviceLinkOut",
         "type": "object"
       },
+      "AdminParentFormOut": {
+        "properties": {
+          "child_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Email"
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "notice_version": {
+            "title": "Notice Version",
+            "type": "string"
+          },
+          "parent_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Email"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "signed_name": {
+            "title": "Signed Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "signed_name",
+          "parent_email",
+          "child_email",
+          "notice_version",
+          "content_type",
+          "submitted_at",
+          "decided_at",
+          "reason"
+        ],
+        "title": "AdminParentFormOut",
+        "type": "object"
+      },
       "AdminProfileOut": {
         "properties": {
           "app_language": {
@@ -2232,6 +2321,33 @@
         "title": "Body_scan_labs_scan_post",
         "type": "object"
       },
+      "Body_send_form_parent_form__child_id__post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          },
+          "notice_version": {
+            "maxLength": 40,
+            "title": "Notice Version",
+            "type": "string"
+          },
+          "signed_name": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Signed Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "signed_name",
+          "notice_version"
+        ],
+        "title": "Body_send_form_parent_form__child_id__post",
+        "type": "object"
+      },
       "Body_transcribe_voice_transcribe_post": {
         "properties": {
           "file": {
@@ -2987,7 +3103,7 @@
             "type": "array"
           },
           "consent_version": {
-            "default": "clinic-2026-11-27",
+            "default": "clinic-2026-12-13",
             "title": "Consent Version",
             "type": "string"
           },
@@ -4189,6 +4305,17 @@
             "title": "At",
             "type": "string"
           },
+          "health": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health"
+          },
           "legal": {
             "anyOf": [
               {
@@ -4240,7 +4367,8 @@
               "enum": [
                 "terms",
                 "privacy",
-                "ai"
+                "ai",
+                "health"
               ],
               "type": "string"
             },
@@ -4758,6 +4886,32 @@
           "value"
         ],
         "title": "DayValueOut",
+        "type": "object"
+      },
+      "DecisionIn": {
+        "additionalProperties": false,
+        "properties": {
+          "approve": {
+            "title": "Approve",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "approve"
+        ],
+        "title": "DecisionIn",
         "type": "object"
       },
       "DeleteIn": {
@@ -5541,7 +5695,8 @@
             "enum": [
               "terms",
               "privacy",
-              "ai"
+              "ai",
+              "health"
             ],
             "title": "Kind",
             "type": "string"
@@ -9509,6 +9664,18 @@
             "title": "Consent",
             "type": "boolean"
           },
+          "consent_version": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Version"
+          },
           "guardian": {
             "default": false,
             "title": "Guardian",
@@ -10839,6 +11006,23 @@
             "default": false,
             "title": "Org Manager",
             "type": "boolean"
+          },
+          "parent_form": {
+            "anyOf": [
+              {
+                "enum": [
+                  "needed",
+                  "pending",
+                  "rejected",
+                  "approved"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Form"
           },
           "persona": {
             "anyOf": [
@@ -13167,6 +13351,60 @@
           "key"
         ],
         "title": "PairOut",
+        "type": "object"
+      },
+      "ParentFormOut": {
+        "properties": {
+          "notice_version": {
+            "title": "Notice Version",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "enum": [
+                  "needed",
+                  "pending",
+                  "rejected",
+                  "approved"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          }
+        },
+        "required": [
+          "state",
+          "notice_version"
+        ],
+        "title": "ParentFormOut",
         "type": "object"
       },
       "ParentYoungOut": {
@@ -19449,6 +19687,17 @@
             "title": "Parent Acts",
             "type": "boolean"
           },
+          "parent_form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Form"
+          },
           "parent_wait": {
             "anyOf": [
               {
@@ -21210,7 +21459,8 @@
               "enum": [
                 "terms",
                 "privacy",
-                "ai"
+                "ai",
+                "health"
               ]
             },
             "title": "Versions",
@@ -22863,6 +23113,173 @@
         "summary": "Admin Org Manager Remove",
         "tags": [
           "organizations"
+        ]
+      }
+    },
+    "/admin/parent-forms": {
+      "get": {
+        "description": "The forms to review (pending first by age), or past decisions.",
+        "operationId": "admin_list_admin_parent_forms_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "pending",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "all"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminParentFormOut"
+                  },
+                  "title": "Response Admin List Admin Parent Forms Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin List",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/admin/parent-forms/{form_id}/decision": {
+      "post": {
+        "description": "An admin approves the form, which opens the child's account, or rejects it with a reason the parent sees.",
+        "operationId": "admin_decide_admin_parent_forms__form_id__decision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "form_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Form Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminParentFormOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "409": {
+            "description": "decided"
+          },
+          "422": {
+            "description": "reason_required"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Decide",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/admin/parent-forms/{form_id}/image": {
+      "get": {
+        "description": "The form's image, for the admin's eyes only; never cached.",
+        "operationId": "admin_image_admin_parent_forms__form_id__image_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "form_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Form Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Image",
+        "tags": [
+          "sharing"
         ]
       }
     },
@@ -26954,7 +27371,26 @@
     },
     "/consent": {
       "get": {
+        "description": "`supports`: the opt-in kinds this app can show (`health`, PM-899); an older app is not asked for them.",
         "operationId": "get_consent_consent_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "supports",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supports"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -26965,6 +27401,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "security": [
@@ -26982,6 +27428,24 @@
       "post": {
         "description": "The person read and agreed to these versions. Refused as a whole when any of them is no longer the one in force,\nso a record always names the text the person saw. Recorded once per version (append-only history). The AI consent\ncan be withdrawn with `POST /consent/ai/off` and given again here; the others end by deleting the account.",
         "operationId": "accept_consent_accept_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "supports",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supports"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -27136,6 +27600,22 @@
               "title": "Owner Id",
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "supports",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supports"
+            }
           }
         ],
         "responses": {
@@ -27187,6 +27667,22 @@
               "format": "uuid",
               "title": "Owner Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "supports",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Supports"
             }
           }
         ],
@@ -34392,6 +34888,120 @@
         "summary": "Org Me",
         "tags": [
           "organizations"
+        ]
+      }
+    },
+    "/parent-form/{child_id}": {
+      "get": {
+        "description": "Whether this parent still has to send the signed consent form for their child under 13, and its state.",
+        "operationId": "get_form_parent_form__child_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "child_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Child Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentFormOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Form",
+        "tags": [
+          "sharing"
+        ]
+      },
+      "post": {
+        "description": "The parent read the direct notice and sends a photo or scan of the form they signed. It waits for an admin.",
+        "operationId": "send_form_parent_form__child_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "child_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Child Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_send_form_parent_form__child_id__post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentFormOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_your_child"
+          },
+          "409": {
+            "description": "not_needed: the child is 13 or older, or a form is already approved"
+          },
+          "413": {
+            "description": "too_large"
+          },
+          "415": {
+            "description": "unsupported_type"
+          },
+          "422": {
+            "description": "notice_changed: the app showed an older notice"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send Form",
+        "tags": [
+          "sharing"
         ]
       }
     },

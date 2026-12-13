@@ -487,6 +487,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/parent-forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin List
+         * @description The forms to review (pending first by age), or past decisions.
+         */
+        get: operations["admin_list_admin_parent_forms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/parent-forms/{form_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin Decide
+         * @description An admin approves the form, which opens the child's account, or rejects it with a reason the parent sees.
+         */
+        post: operations["admin_decide_admin_parent_forms__form_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/parent-forms/{form_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin Image
+         * @description The form's image, for the admin's eyes only; never cached.
+         */
+        get: operations["admin_image_admin_parent_forms__form_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/support": {
         parameters: {
             query?: never;
@@ -1933,7 +1993,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Consent */
+        /**
+         * Get Consent
+         * @description `supports`: the opt-in kinds this app can show (`health`, PM-899); an older app is not asked for them.
+         */
         get: operations["get_consent_consent_get"];
         put?: never;
         post?: never;
@@ -4528,6 +4591,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent-form/{child_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Form
+         * @description Whether this parent still has to send the signed consent form for their child under 13, and its state.
+         */
+        get: operations["get_form_parent_form__child_id__get"];
+        put?: never;
+        /**
+         * Send Form
+         * @description The parent read the direct notice and sends a photo or scan of the form they signed. It waits for an admin.
+         */
+        post: operations["send_form_parent_form__child_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/profile": {
         parameters: {
             query?: never;
@@ -6391,6 +6478,35 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** AdminParentFormOut */
+        AdminParentFormOut: {
+            /** Child Email */
+            child_email: string | null;
+            /** Content Type */
+            content_type: string;
+            /** Decided At */
+            decided_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Notice Version */
+            notice_version: string;
+            /** Parent Email */
+            parent_email: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Signed Name */
+            signed_name: string;
+            /** Status */
+            status: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+        };
         /** AdminProfileOut */
         AdminProfileOut: {
             /** App Language */
@@ -6974,6 +7090,15 @@ export interface components {
             /** Files */
             files: string[];
         };
+        /** Body_send_form_parent_form__child_id__post */
+        Body_send_form_parent_form__child_id__post: {
+            /** File */
+            file: string;
+            /** Notice Version */
+            notice_version: string;
+            /** Signed Name */
+            signed_name: string;
+        };
         /** Body_transcribe_voice_transcribe_post */
         Body_transcribe_voice_transcribe_post: {
             /** File */
@@ -7230,7 +7355,7 @@ export interface components {
             clinics: components["schemas"]["CareClinicOut"][];
             /**
              * Consent Version
-             * @default clinic-2026-11-27
+             * @default clinic-2026-12-13
              */
             consent_version: string;
             /** Requests */
@@ -7682,6 +7807,8 @@ export interface components {
              * Format: date-time
              */
             at: string;
+            /** Health */
+            health?: boolean | null;
             /** Legal */
             legal?: boolean | null;
             /** Service */
@@ -7701,7 +7828,7 @@ export interface components {
             /** Documents */
             documents: components["schemas"]["DocumentOut"][];
             /** Pending */
-            pending: ("terms" | "privacy" | "ai")[];
+            pending: ("terms" | "privacy" | "ai" | "health")[];
         };
         /** Controls */
         Controls: {
@@ -7901,6 +8028,13 @@ export interface components {
             day: string;
             /** Value */
             value: number;
+        };
+        /** DecisionIn */
+        DecisionIn: {
+            /** Approve */
+            approve: boolean;
+            /** Reason */
+            reason?: string | null;
         };
         /** DeleteIn */
         DeleteIn: {
@@ -8211,7 +8345,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "terms" | "privacy" | "ai";
+            kind: "terms" | "privacy" | "ai" | "health";
             /** Version */
             version: string;
         };
@@ -9530,6 +9664,8 @@ export interface components {
         InviteIn: {
             /** Consent */
             consent: boolean;
+            /** Consent Version */
+            consent_version?: string | null;
             /**
              * Guardian
              * @default false
@@ -9990,6 +10126,8 @@ export interface components {
              * @default false
              */
             org_manager: boolean;
+            /** Parent Form */
+            parent_form?: ("needed" | "pending" | "rejected" | "approved") | null;
             /** Persona */
             persona?: ("self" | "prediabetes" | "child" | "family") | null;
         };
@@ -10818,6 +10956,17 @@ export interface components {
             id: string;
             /** Key */
             key: string;
+        };
+        /** ParentFormOut */
+        ParentFormOut: {
+            /** Notice Version */
+            notice_version: string;
+            /** Reason */
+            reason?: string | null;
+            /** State */
+            state: ("needed" | "pending" | "rejected" | "approved") | null;
+            /** Submitted At */
+            submitted_at?: string | null;
         };
         /** ParentYoungOut */
         ParentYoungOut: {
@@ -13111,6 +13260,8 @@ export interface components {
              * @default false
              */
             parent_acts: boolean;
+            /** Parent Form */
+            parent_form?: string | null;
             /** Parent Wait */
             parent_wait?: string | null;
             /**
@@ -14689,6 +14840,122 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["OrgOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_admin_parent_forms_get: {
+        parameters: {
+            query?: {
+                status?: "pending" | "approved" | "rejected" | "all";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminParentFormOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_decide_admin_parent_forms__form_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                form_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminParentFormOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description decided */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description reason_required */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    admin_image_admin_parent_forms__form_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                form_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -17461,7 +17728,9 @@ export interface operations {
     };
     get_consent_consent_get: {
         parameters: {
-            query?: never;
+            query?: {
+                supports?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -17477,11 +17746,22 @@ export interface operations {
                     "application/json": components["schemas"]["ConsentOut"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
         };
     };
     accept_consent_accept_post: {
         parameters: {
-            query?: never;
+            query?: {
+                supports?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -17587,7 +17867,9 @@ export interface operations {
     };
     get_child_consent_consent_child__owner_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                supports?: string | null;
+            };
             header?: never;
             path: {
                 owner_id: string;
@@ -17625,7 +17907,9 @@ export interface operations {
     };
     accept_for_child_consent_child__owner_id__accept_post: {
         parameters: {
-            query?: never;
+            query?: {
+                supports?: string | null;
+            };
             header?: never;
             path: {
                 owner_id: string;
@@ -22689,6 +22973,105 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["OrgMeOut"];
                 };
+            };
+        };
+    };
+    get_form_parent_form__child_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                child_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParentFormOut"];
+                };
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_form_parent_form__child_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                child_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_send_form_parent_form__child_id__post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParentFormOut"];
+                };
+            };
+            /** @description not_your_child */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_needed: the child is 13 or older, or a form is already approved */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description too_large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description unsupported_type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description notice_changed: the app showed an older notice */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
