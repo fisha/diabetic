@@ -8,6 +8,10 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-911, thread "Make website header opaque"): the sticky site header was 86% see-through with a
+blur, so page headings showed through it while scrolling. It is now the solid page colour with the hairline under it
+(home after the hero, every other public page, and /get); focus stays clear of it (scroll-padding-top, skip link above
+it). web #222 merged; checked on a local build (en/he, 1440 and 390 px, axe 0 new, keyboard pass).
 13 Dec 2026 (Jira PM-910, thread "Open the website to search indexing"): Guy opened stedio.io to search engines. The
 site-wide noindex is gone; the 9 public pages (home, works-with, for-clinics, privacy, terms, cookies, accessibility,
 health, safety) x en/he are indexable on stedio.io only, with canonical, hreflang and sitemap. Still noindex, nofollow
