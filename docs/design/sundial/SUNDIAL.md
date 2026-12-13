@@ -151,6 +151,15 @@ Exact values are in `tokens.json` under `motion`.
   finger lifts, then the reading now returns; a tap in the centre returns at once. A time with nothing recorded shows
   "—" and "No reading"; a week or longer shows the typical day's median for that half hour ("typical at 14:00").
   Screen readers get an adjustable element that moves 15 minutes per swipe. Recorded data only, nothing ahead of now.
+- **Zoom (PM-904, Guy 13 Dec 2026):** on a day's dial (24 hours or Day) a pinch steps through 24, 12, 6, 3 and 1 hours;
+  a double tap steps to the next level (1 hour back to 24). No − / + buttons (Guy). Zoomed in, the ring shows the
+  window from the top clockwise, ending on the first quarter-window mark after now; the four rim labels sit exactly
+  where 00 / 06 / 12 / 18 sit and show the window's times (never times inside the ring); the minor ticks stay; the
+  sun and moon are hidden. The caption reads "12 hours" … "1 hour", with the window's times and ‹ › (earlier, later,
+  half a window, never past now) under it. Finger sticks are drawn with a sensor too (ink dots, 7 when zoomed, their
+  value beside them from 3 hours down); boluses (never basal) are accent diamonds at radius 80, as recorded. Each
+  finger stick and bolus is a tip button. Screen readers: zoom in / zoom out actions on the dial. The dial tour has a
+  "Pinch to look closer" card; people who saw the tour before get that card alone, once.
 - **Readability marks:** outside the disc, a crescent moon centred above it over "00" and a sun centred below it under
   "12", both 26 px, ink2, 4 px from the disc edge (decorative, hidden from screen readers). Inside, the "12" and "00"
   labels stay, with short minor ticks at 03, 09, 15 and 21 from radius 146 to 153, stroke 1.2, ink2, round caps. In the

@@ -71,6 +71,12 @@ official logo mark (PM-857, same `Mark` as the header and favicon); it breathes 
 is still with reduced motion. Nothing else on the site drew the old smiley; the app's LaunchLoader already shows the
 Sundial mark. Web typecheck and lint pass; screenshots in project files `loader-pm865/`. Merged web #209; needs a web deploy.
 
+13 Dec 2026 (Jira PM-904, same thread): dial zoom. Guy approved the pinch mockup (https://claude.ai/artifact/9MtPUqWnsSYu1Fjdycnacv)
+without − / + buttons: pinch 24/12/6/3/1 h, double tap = next level (single-pointer alternative, WCAG 2.5.1), screen
+reader zoom actions, rim labels in the 00/06/12/18 places, no sun/moon zoomed, earlier/later under the caption, finger
+sticks drawn with a sensor too (bug), bolus diamonds (not basal), "Pinch to look closer" tour card (alone, once, for
+people who saw the tour). App test `dial-zoom.test.ts`; web preview checked (pinch, double tap). Native: JS only (OTA).
+
 12 Dec 2026 (Jira PM-862, thread "Make the dial read like a clock"): Guy asked that the dial follow regular clock
 time and that touching a time show that time's number in the centre. Mockup https://claude.ai/artifact/F1wSC1nMHUFdKDfVuWpwbs;
 Guy chose A (24-hour clock, midnight at the top, everything else as before). Built: one `clockAngle()` in the app's
