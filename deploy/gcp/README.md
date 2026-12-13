@@ -162,3 +162,20 @@ stedio-gcp alerts-status
 
 Thresholds are constants at the top of `stedio-alerts.py`. Alert texts carry service names, hosts and counts only: the
 log metrics count lines and extract no labels, so no log content, account or health value reaches a notification.
+
+### Production error fix (PM-918)
+
+Error policies on the API (5xx, error lines, meal photo failures) also notify the webhook channel "Stedio auto-fix
+(Claude)". The relay `stedio-alert-relay` (`deploy/gcp/alert-relay`, scale to zero) checks its token and starts the
+`Prod error fix` GitHub Action in fisha/diabetic-api with only the policy name, incident id and start time (at most one
+run per policy per 30 min). The Action signs in keylessly (Workload Identity Federation, pool `github`, that repository
+only) as `sa-error-reader`, which can read only the log view `stedio-run-errors` (our services' stdout/stderr, no
+request logs), scrubs the lines (`scripts/prod_errors.py`), and Claude opens a DRAFT PR with a failing test and a fix,
+or writes why there is none. Nothing is merged or deployed by it; at most three `auto-fix/*` PRs are open at once.
+
+```
+stedio-gcp autofix-token   # fine-grained GitHub PAT: fisha/diabetic-api only, Contents read and write
+stedio-gcp autofix         # relay, its token, webhook channel, log view, service account, identity pool
+```
+The Action also needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` on the Mac, then
+`gh secret set CLAUDE_CODE_OAUTH_TOKEN -R fisha/diabetic-api`). Manual run: Actions > Prod error fix > Run workflow.

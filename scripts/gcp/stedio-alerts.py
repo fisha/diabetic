@@ -35,6 +35,7 @@ PREFIX = "Stedio"
 EMAIL_DEFAULT = "guy@stedio.io"
 SMS_CHANNEL = f"{PREFIX} crashes (SMS)"
 EMAIL_CHANNEL = f"{PREFIX} errors (e-mail)"
+FIX_CHANNEL = f"{PREFIX} auto-fix (Claude)"  # PM-918: webhook to the alert relay, made by `stedio-gcp autofix`
 # Four probe locations; an outage needs two of them failing for two minutes, so one bad probe never pages.
 REGIONS = ["USA_VIRGINIA", "USA_OREGON", "USA_IOWA", "EUROPE"]
 RUN_SERVICES = ("cloud_run_revision", "cloud_run_worker_pool", "cloud_run_job")
@@ -268,7 +269,9 @@ def doc(text: str) -> dict:
     return {"content": text, "mimeType": "text/markdown", "subject": None}
 
 
-def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[str]) -> list[dict]:
+def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[str],
+                 fix: list[str] | None = None) -> list[dict]:
+    fix = fix or []  # the auto-fix webhook goes on the API's code-error policies only
     def policy(name: str, cond: dict | list[dict], channels_: list[str], severity: str, text: str,
                auto_close_s: int = 1800) -> dict:
         d = doc(text)
@@ -326,13 +329,14 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
         out.append(policy(
             f"{PREFIX} errors: 5xx on {label}",
             threshold(f"over {FIVEXX_PER_5MIN} 5xx in 5 min", filt, FIVEXX_PER_5MIN, 300, 0, "ALIGN_SUM", "REDUCE_SUM"),
-            mail, "ERROR", f"More than {FIVEXX_PER_5MIN} server errors (5xx) on {svc} in 5 minutes.",
+            mail + (fix if svc == "stedio-api" else []), "ERROR",
+            f"More than {FIVEXX_PER_5MIN} server errors (5xx) on {svc} in 5 minutes.",
         ))
     out.append(policy(
         f"{PREFIX} errors: error lines in logs",
         per_resource(f"over {ERROR_LINES_PER_10MIN} error lines in 10 min", "stedio_error_lines", RUN_SERVICES,
                      ERROR_LINES_PER_10MIN, 600),
-        mail, "ERROR",
+        mail + fix, "ERROR",
         f"More than {ERROR_LINES_PER_10MIN} ERROR/CRITICAL or traceback lines in 10 minutes across the API, worker and "
         "jobs. Logs Explorer: log metric stedio_error_lines.",
     ))
@@ -340,7 +344,7 @@ def policy_specs(project: str, up: dict[str, str], sms: list[str], mail: list[st
         f"{PREFIX} errors: meal photo analysis failing",
         per_resource(f"{MEAL_FAILS_PER_30MIN}+ failures in 30 min", "stedio_meal_photo_failed", RUN_SERVING,
                      MEAL_FAILS_PER_30MIN - 1, 1800),
-        mail, "ERROR", f"{MEAL_FAILS_PER_30MIN} or more meal photo analyses failed in 30 minutes (app or WhatsApp).",
+        mail + fix, "ERROR", f"{MEAL_FAILS_PER_30MIN} or more meal photo analyses failed in 30 minutes (app or WhatsApp).",
     ))
     out.append(policy(
         f"{PREFIX} errors: container crashed",
@@ -405,9 +409,24 @@ def cmd_apply(project: str, args: list[str]) -> None:
     mail_ch = ensure_channel(project, EMAIL_CHANNEL, "email", {"email_address": email})
     ensure_log_metrics(project)
     up = ensure_uptime(project)
-    ensure_policies(project, policy_specs(project, up, [sms_ch["name"]], [mail_ch["name"]]))
+    fix = [have[FIX_CHANNEL]["name"]] if FIX_CHANNEL in have else []
+    ensure_policies(project, policy_specs(project, up, [sms_ch["name"]], [mail_ch["name"]], fix))
     if sms_ch.get("verificationStatus") != "VERIFIED":
         say("SMS alerts stay silent until the channel is verified (alerts-verify CODE)")
+
+
+def cmd_autofix_channel(project: str) -> None:
+    url = sys.stdin.read().strip()  # holds the relay token: read from stdin, never printed
+    if not url.startswith("https://") or "token=" not in url:
+        sys.exit("stedio-alerts: expected the relay URL with ?token= on stdin")
+    have = channels(project).get(FIX_CHANNEL)
+    body = {"type": "webhook_tokenauth", "displayName": FIX_CHANNEL, "labels": {"url": url}, "enabled": True}
+    if have is None:
+        call("POST", f"{MON}/projects/{project}/notificationChannels", body)
+        say(f"channel {FIX_CHANNEL}: created")
+    else:
+        call("PATCH", f"{MON}/{have['name']}", body, {"updateMask": "labels,enabled"})
+        say(f"channel {FIX_CHANNEL}: updated")
 
 
 def cmd_verify(project: str, code: str) -> None:
@@ -489,6 +508,8 @@ def main() -> None:
         cmd_apply(project, rest)
     elif cmd == "verify" and rest:
         cmd_verify(project, rest[0])
+    elif cmd == "autofix-channel":
+        cmd_autofix_channel(project)
     elif cmd == "resend":
         cmd_resend(project)
     elif cmd == "test":

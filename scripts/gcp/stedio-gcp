@@ -29,6 +29,9 @@
 #                             log metrics and alert policies; crashes/outages by SMS (+ e-mail copy), errors by e-mail.
 #                             The phone number lives only in the GCP channel. Then: alerts-verify CODE (the SMS code),
 #                             alerts-resend, alerts-test [seconds], alerts-calibrate (24 h counts), alerts-status
+#   stedio-gcp autofix-token / autofix   Production error fix (PM-918): store the GitHub dispatch token, then deploy the
+#                             alert relay, hook it to the error policies and give the GitHub Action (fisha/diabetic-api)
+#                             keyless read access to one log view of our services' own output
 #   stedio-gcp qdrant         The vector index (PM-872, Guy 12 Dec 2026): a private Qdrant VM in us-east1 (no public
 #                             address, no internet route), its data disk with daily snapshots, its API key in Secret
 #                             Manager (generated, never printed) and the firewall rule for the API's network only.
@@ -869,6 +872,64 @@ cmd_status() {
   g compute instances list --filter "name=$QDRANT" --format 'table(name,zone.basename(),status,networkInterfaces[0].networkIP)' 2>/dev/null || true
 }
 
+# Production error fix (PM-918, Guy 13 Dec 2026): error alerts start a GitHub Action in fisha/diabetic-api where
+# Claude reads scrubbed error lines and opens a draft PR. This sets up the GCP side: the relay (Cloud Run, scale to
+# zero), its token, the webhook channel on the error policies, and keyless read access for the Action to one log view
+# (our services' stdout/stderr only; no request logs). Needs STEDIO_GITHUB_DISPATCH_TOKEN stored first:
+#   stedio-gcp autofix-token   (fine-grained PAT, fisha/diabetic-api only, Contents: read and write)
+RELAY="stedio-alert-relay"; FIX_REPO="fisha/diabetic-api"; LOG_VIEW="stedio-run-errors"
+cmd_autofix_token() {
+  local value
+  if [ -t 0 ]; then read -rs -p "STEDIO_GITHUB_DISPATCH_TOKEN: " value; echo; else value="$(cat)"; fi
+  [ -n "$value" ] || die "empty value, nothing stored"
+  printf '%s' "$value" | put_secret STEDIO_GITHUB_DISPATCH_TOKEN
+  say "STEDIO_GITHUB_DISPATCH_TOKEN stored (newest version); run: stedio-gcp autofix"
+}
+cmd_autofix() {
+  has_secret STEDIO_GITHUB_DISPATCH_TOKEN || die "store the GitHub token first: stedio-gcp autofix-token"
+  local num a url
+  num="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
+  # 1. The relay's token (generated, never printed) and service account.
+  has_secret STEDIO_RELAY_TOKEN || { openssl rand -hex 32 | tr -d '\n' | put_secret STEDIO_RELAY_TOKEN; say "relay token generated"; }
+  g iam service-accounts describe "$(sa sa-relay)" >/dev/null 2>&1 || g iam service-accounts create sa-relay --display-name "Stedio sa-relay"
+  for a in STEDIO_RELAY_TOKEN STEDIO_GITHUB_DISPATCH_TOKEN; do
+    g secrets add-iam-policy-binding "$a" --member "serviceAccount:$(sa sa-relay)" --role roles/secretmanager.secretAccessor >/dev/null
+  done
+  # 2. The relay: standard library only, one small instance at most, scale to zero.
+  g builds submit "$REPO/deploy/gcp/alert-relay" --region "$REGION" --tag "$AR/alert-relay:latest" >/dev/null
+  g run deploy "$RELAY" --region "$REGION" --image "$AR/alert-relay:latest" --service-account "$(sa sa-relay)" \
+    --no-invoker-iam-check --min-instances 0 --max-instances 1 --memory 256Mi --cpu 1 --concurrency 10 \
+    --set-secrets "STEDIO_RELAY_TOKEN=STEDIO_RELAY_TOKEN:latest,STEDIO_GITHUB_DISPATCH_TOKEN=STEDIO_GITHUB_DISPATCH_TOKEN:latest" \
+    --set-env-vars "STEDIO_FIX_REPO=$FIX_REPO" >/dev/null
+  url="$(g run services describe "$RELAY" --region "$REGION" --format 'value(status.url)')"
+  say "relay deployed: $url"
+  # 3. The webhook channel (URL with the token goes straight from Secret Manager into the channel, never printed),
+  #    then the error policies pick it up.
+  printf '%s/?token=%s' "$url" "$(g secrets versions access latest --secret STEDIO_RELAY_TOKEN)" |
+    python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" autofix-channel
+  python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply
+  # 4. Keyless read access for the GitHub Action: one log view, one service account, one repository.
+  g logging views describe "$LOG_VIEW" --bucket _Default --location global >/dev/null 2>&1 ||
+    g logging views create "$LOG_VIEW" --bucket _Default --location global \
+      --log-filter 'LOG_ID("run.googleapis.com/stdout") OR LOG_ID("run.googleapis.com/stderr")' \
+      --description "Our Cloud Run services' own output, for the prod error fix Action (PM-918)" >/dev/null
+  g iam service-accounts describe "$(sa sa-error-reader)" >/dev/null 2>&1 ||
+    g iam service-accounts create sa-error-reader --display-name "Stedio sa-error-reader (GitHub prod error fix)"
+  g projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$(sa sa-error-reader)" \
+    --role roles/logging.viewAccessor \
+    --condition "expression=resource.name == \"projects/$PROJECT/locations/global/buckets/_Default/views/$LOG_VIEW\",title=stedio-run-errors-only" >/dev/null
+  g iam workload-identity-pools describe github --location global >/dev/null 2>&1 ||
+    g iam workload-identity-pools create github --location global --display-name "GitHub Actions"
+  g iam workload-identity-pools providers describe github --workload-identity-pool github --location global >/dev/null 2>&1 ||
+    g iam workload-identity-pools providers create-oidc github --workload-identity-pool github --location global \
+      --issuer-uri https://token.actions.githubusercontent.com \
+      --attribute-mapping "google.subject=assertion.sub,attribute.repository=assertion.repository" \
+      --attribute-condition "assertion.repository == '$FIX_REPO'"
+  g iam service-accounts add-iam-policy-binding "$(sa sa-error-reader)" --role roles/iam.workloadIdentityUser \
+    --member "principalSet://iam.googleapis.com/projects/$num/locations/global/workloadIdentityPools/github/attribute.repository/$FIX_REPO" >/dev/null
+  say "GitHub Action access ready (project number $num). Last step, Guy: CLAUDE_CODE_OAUTH_TOKEN in $FIX_REPO's secrets"
+}
+
 case "${1:-help}" in
   setup) cmd_setup ;;
   budget) shift; cmd_budget "$@" ;;
@@ -885,6 +946,8 @@ case "${1:-help}" in
   backup) cmd_backup ;;
   trainer) shift; cmd_trainer "$@" ;;
   status) cmd_status ;;
+  autofix) cmd_autofix ;;
+  autofix-token) cmd_autofix_token ;;
   alerts) shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" apply "$@" ;;
   alerts-verify|alerts-resend|alerts-test|alerts-calibrate|alerts-status)
     sub="${1#alerts-}"; shift; python3 "$REPO/scripts/gcp/stedio-alerts.py" "$PROJECT" "$sub" "$@" ;;
@@ -892,5 +955,5 @@ case "${1:-help}" in
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,48p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,51p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
