@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-908, thread "Fix invisible text in photo note field"): on Check your photo the footer's four
+buttons rode up with the keyboard and hid the "What's in the photo?" field (the text colour was fine). `PushedScreen`
+now scrolls the focused field into view once the keyboard is up (`fieldShift`), and the opt-in `typingHidesFooter`
+lets a tall footer step aside while typing; the note's return key is Done. app #474 merged. Visual check on a phone
+pending after the OTA.
 13 Dec 2026 (Jira PM-905, thread "Run security scan on the app"): Claude Security full scans of the API (72 findings,
 0 critical/high, 43 medium), website (2 low) and app (35: 7 medium, 28 low); consent-kit and the main repository not
 scanned (Guy: token cost). Fixed and deployed: api #461-#464, #466 (minor birth-date lock, watch and follower data
