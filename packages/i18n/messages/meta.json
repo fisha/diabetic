@@ -42426,5 +42426,281 @@
       "translation"
     ],
     "note": "Dial tour card body about pinch zoom (PM-904)."
+  },
+  "slp.tile": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.ring": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.dur": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.dur_h": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.dur_m": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.u_h": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.u_min": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.last_night": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.night_before": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.night_to": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.fell": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.woke_up": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.how": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.optional": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.r_bad": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.r_ok": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.r_well": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.wakeups": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.fewer": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.more": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.save": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.delete": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.store_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.use_mine": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.mine_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.use_store": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.e_short": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.e_long": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.e_future": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.load_failed": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.deleted": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_title": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_span": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_habit": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_store": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_store_same": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_r_bad": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_r_ok": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_r_well": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.slp_span_k": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "ovr.sleep_src_you": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "slp.store_any": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.ql_more_row": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "sd.jh_edit_night": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ]
   }
 }

@@ -947,7 +947,8 @@ export interface paths {
          *     everyone signs in on the website's sign-in page, which then opens the app, the clinic dashboard or the admin
          *     dashboard). The website hands it to that area in the same tab and the area keeps it its own way: the app as it keeps
          *     any sign-in, the clinic dashboard in its own cookie (PM-607). A new family, so signing out of one area leaves the others as they
-         *     are. Never for a demo account, whose session is tied to its demo link.
+         *     are. Never for a demo account, whose session is tied to its demo link (the store reviewer's account signs in as a
+         *     person does, PM-147).
          */
         post: operations["handoff_session_auth_handoff_session_post"];
         delete?: never;
@@ -3521,7 +3522,8 @@ export interface paths {
         /**
          * List Nights
          * @description The nights that overlap [since, until), as "Body today" builds them (one source per night, the one that saw most of
-         *     it), for the sleep icons under the glucose graph (Guy, 18 Nov 2026, PM-244). Only what the health store recorded.
+         *     it), for the sleep icons under the glucose graph (Guy, 18 Nov 2026, PM-244), and the nights the person logged
+         *     themselves (PM-907).
          */
         get: operations["list_nights_health_data_nights_get"];
         put?: never;
@@ -4905,7 +4907,8 @@ export interface paths {
         };
         /**
          * List Records
-         * @description `kinds=2`: the client knows lab results and habits (13 Nov 2026); older app code gets only the kinds it knows.
+         * @description `kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907).
+         *     Older app code gets only the kinds it knows.
          */
         get: operations["list_records_records_get"];
         put?: never;
@@ -10633,6 +10636,11 @@ export interface components {
         };
         /** NightOut */
         NightOut: {
+            /**
+             * Also Store
+             * @default false
+             */
+            also_store: boolean;
             /** Asleep Min */
             asleep_min: number | null;
             /** Awake */
@@ -10648,6 +10656,15 @@ export interface components {
             deep_min: number | null;
             /** In Bed Min */
             in_bed_min: number | null;
+            /**
+             * Manual
+             * @default false
+             */
+            manual: boolean;
+            /** Rating */
+            rating?: ("bad" | "ok" | "well") | null;
+            /** Record Id */
+            record_id?: string | null;
             /** Rem Min */
             rem_min: number | null;
             /**
@@ -10655,6 +10672,8 @@ export interface components {
              * Format: date-time
              */
             wake: string;
+            /** Wakeups */
+            wakeups?: number | null;
         };
         /** NoteData */
         NoteData: {
@@ -11641,7 +11660,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit";
+            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep";
             /**
              * Occurred At
              * Format: date-time
@@ -11682,7 +11701,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit";
+            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep";
             /**
              * Occurred At
              * Format: date-time
@@ -12397,6 +12416,52 @@ export interface components {
             /** With Readings */
             with_readings: number;
             workout: components["schemas"]["WorkoutOut"];
+        };
+        /**
+         * SleepData
+         * @description A night the person logged themselves (Guy, 13 Dec 2026, PM-907: "why can't I log sleep hours?"): when they fell
+         *     asleep and woke up, and optionally how they slept and how often they woke during the night. Their own report, never
+         *     a clinical judgement. When Apple Health or Health Connect also recorded the night, the store's times are used for
+         *     the dial and the averages unless `use_mine`, and the rating is kept either way (body.nights).
+         *
+         *     Entries moved from the old "Sleep" habit (hours only, no times) carry `from_habit` and `minutes` instead of times.
+         */
+        SleepData: {
+            /**
+             * Bed
+             * @default null
+             */
+            bed: string | null;
+            /**
+             * From Habit
+             * @default false
+             */
+            from_habit: boolean;
+            /**
+             * Minutes
+             * @default null
+             */
+            minutes: number | null;
+            /**
+             * Rating
+             * @default null
+             */
+            rating: ("bad" | "ok" | "well") | null;
+            /**
+             * Use Mine
+             * @default false
+             */
+            use_mine: boolean;
+            /**
+             * Wake
+             * @default null
+             */
+            wake: string | null;
+            /**
+             * Wakeups
+             * @default null
+             */
+            wakeups: number | null;
         };
         /** SnoozeIn */
         SnoozeIn: {
@@ -23578,7 +23643,7 @@ export interface operations {
             query: {
                 since: string;
                 until: string;
-                kind?: ("insulin" | "activity" | "note" | "meal" | "lab" | "habit") | null;
+                kind?: ("insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep") | null;
                 include_hidden?: boolean;
                 kinds?: number;
             };

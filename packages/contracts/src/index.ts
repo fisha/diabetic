@@ -135,6 +135,7 @@ export type LabData = S['LabData'];
 export type LabRow = S['LabRow'];
 export type LabScan = S['LabScan'];
 export type HabitData = S['HabitData'];
+export type SleepData = S['SleepData'];
 export type FoodSummaryOut = S['FoodSummaryOut'];
 export type LearningOut = S['LearningOut'];
 export type LearningDaysOut = S['LearningDaysOut'];

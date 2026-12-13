@@ -12357,6 +12357,11 @@
       },
       "NightOut": {
         "properties": {
+          "also_store": {
+            "default": false,
+            "title": "Also Store",
+            "type": "boolean"
+          },
           "asleep_min": {
             "anyOf": [
               {
@@ -12403,6 +12408,39 @@
             ],
             "title": "In Bed Min"
           },
+          "manual": {
+            "default": false,
+            "title": "Manual",
+            "type": "boolean"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "enum": [
+                  "bad",
+                  "ok",
+                  "well"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
           "rem_min": {
             "anyOf": [
               {
@@ -12418,6 +12456,17 @@
             "format": "date-time",
             "title": "Wake",
             "type": "string"
+          },
+          "wakeups": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wakeups"
           }
         },
         "required": [
@@ -15294,7 +15343,8 @@
               "note",
               "meal",
               "lab",
-              "habit"
+              "habit",
+              "sleep"
             ],
             "title": "Kind",
             "type": "string"
@@ -15362,7 +15412,8 @@
               "note",
               "meal",
               "lab",
-              "habit"
+              "habit",
+              "sleep"
             ],
             "title": "Kind",
             "type": "string"
@@ -17480,6 +17531,95 @@
           "with_readings"
         ],
         "title": "SimilarOut",
+        "type": "object"
+      },
+      "SleepData": {
+        "additionalProperties": false,
+        "description": "A night the person logged themselves (Guy, 13 Dec 2026, PM-907: \"why can't I log sleep hours?\"): when they fell\nasleep and woke up, and optionally how they slept and how often they woke during the night. Their own report, never\na clinical judgement. When Apple Health or Health Connect also recorded the night, the store's times are used for\nthe dial and the averages unless `use_mine`, and the rating is kept either way (body.nights).\n\nEntries moved from the old \"Sleep\" habit (hours only, no times) carry `from_habit` and `minutes` instead of times.",
+        "properties": {
+          "bed": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bed"
+          },
+          "from_habit": {
+            "default": false,
+            "title": "From Habit",
+            "type": "boolean"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 1440,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Minutes"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "enum": [
+                  "bad",
+                  "ok",
+                  "well"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rating"
+          },
+          "use_mine": {
+            "default": false,
+            "title": "Use Mine",
+            "type": "boolean"
+          },
+          "wake": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Wake"
+          },
+          "wakeups": {
+            "anyOf": [
+              {
+                "maximum": 30,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Wakeups"
+          }
+        },
+        "title": "SleepData",
         "type": "object"
       },
       "SnoozeIn": {
@@ -24323,7 +24463,7 @@
     },
     "/auth/handoff-session": {
       "post": {
-        "description": "A second session for the same account, to open another area of the website signed in (PM-593, Guy 26 Nov 2026:\neveryone signs in on the website's sign-in page, which then opens the app, the clinic dashboard or the admin\ndashboard). The website hands it to that area in the same tab and the area keeps it its own way: the app as it keeps\nany sign-in, the clinic dashboard in its own cookie (PM-607). A new family, so signing out of one area leaves the others as they\nare. Never for a demo account, whose session is tied to its demo link.",
+        "description": "A second session for the same account, to open another area of the website signed in (PM-593, Guy 26 Nov 2026:\neveryone signs in on the website's sign-in page, which then opens the app, the clinic dashboard or the admin\ndashboard). The website hands it to that area in the same tab and the area keeps it its own way: the app as it keeps\nany sign-in, the clinic dashboard in its own cookie (PM-607). A new family, so signing out of one area leaves the others as they\nare. Never for a demo account, whose session is tied to its demo link (the store reviewer's account signs in as a\nperson does, PM-147).",
         "operationId": "handoff_session_auth_handoff_session_post",
         "responses": {
           "200": {
@@ -31858,7 +31998,7 @@
     },
     "/health-data/nights": {
       "get": {
-        "description": "The nights that overlap [since, until), as \"Body today\" builds them (one source per night, the one that saw most of\nit), for the sleep icons under the glucose graph (Guy, 18 Nov 2026, PM-244). Only what the health store recorded.",
+        "description": "The nights that overlap [since, until), as \"Body today\" builds them (one source per night, the one that saw most of\nit), for the sleep icons under the glucose graph (Guy, 18 Nov 2026, PM-244), and the nights the person logged\nthemselves (PM-907).",
         "operationId": "list_nights_health_data_nights_get",
         "parameters": [
           {
@@ -35709,7 +35849,7 @@
     },
     "/records": {
       "get": {
-        "description": "`kinds=2`: the client knows lab results and habits (13 Nov 2026); older app code gets only the kinds it knows.",
+        "description": "`kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907).\nOlder app code gets only the kinds it knows.",
         "operationId": "list_records_records_get",
         "parameters": [
           {
@@ -35745,7 +35885,8 @@
                     "note",
                     "meal",
                     "lab",
-                    "habit"
+                    "habit",
+                    "sleep"
                   ],
                   "type": "string"
                 },
