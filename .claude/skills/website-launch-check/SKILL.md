@@ -16,8 +16,11 @@ rules below win over them.
 
 ## Fixed rules (never change without Guy)
 
-- **The site is closed today.** Every answer carries `X-Robots-Tag: noindex, nofollow` (`apps/web/next.config.ts`) and
-  the layout sets `robots: noindex` (`src/app/[locale]/layout.tsx`). A PR never flips this; only Guy opens the site.
+- **The site is open to search engines since 13 Dec 2026** (Guy, PM-910): the public pages in `SITEMAP_PAGES` are
+  indexable on `stedio.io` only. Every other host (app.stedio.io, Cloud Run, fly.dev) says `noindex, nofollow`, and so
+  do the private pages on every host, each with a header (`apps/web/next.config.ts`) and a robots meta tag
+  (`src/seo/private-pages.ts`, `test/private-pages.test.ts`). A new private page joins `PRIVATE_SOURCES` and sets
+  `PRIVATE_ROBOTS`; the shared layout never sets robots.
 - **/get and /install are never indexable, even after launch** (`src/seo/never-indexed.ts`, `test/never-indexed.test.ts`).
   They are never in the sitemap, never in llms.txt, and robots.txt never blocks them (a blocked page hides its noindex).
 - **Never in the sitemap or llms.txt**: the demo (open only to approved people, never indexed; Guy, 13 Dec 2026),
@@ -75,7 +78,7 @@ rules below win over them.
   bots" and managed robots.txt off) so GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended get 200.
 - Content says things specifically and consistently (device names, languages, "read-only") so engines can quote it.
 
-## Launch day (only when Guy says "open the site")
+## Launch day (done 13 Dec 2026, PM-910; kept as the record)
 
 1. Remove the site-wide `X-Robots-Tag` in `next.config.ts` (keep the `NEVER_INDEXED_SOURCES` headers) and the layout's
    `robots: noindex`; set landing pages `indexable: true` (`src/landing/pages.ts`). The demo keeps its own noindex

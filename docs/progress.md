@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+13 Dec 2026 (Jira PM-910, thread "Open the website to search indexing"): Guy opened stedio.io to search engines. The
+site-wide noindex is gone; the 9 public pages (home, works-with, for-clinics, privacy, terms, cookies, accessibility,
+health, safety) x en/he are indexable on stedio.io only, with canonical, hreflang and sitemap. Still noindex, nofollow
+(header + meta, never in the sitemap): /get, /install, the demo, sign-in, sign-up, /app, /api, dashboard, clinic area,
+parent consent form, and every other host. Health Connect icon swapped for Google's official file; the Apple Health
+icon waits for Apple's file. Guy's Search Console and Bing steps: `docs/seo/search-console.md`.
 13 Dec 2026 (Jira PM-909, thread "Fix overflowing insight chart legend"): the curves chart legend on the insight card
 ("After longer nights 171 mg/dL" / "After shorter nights 144 mg/dL") was one row and ran off the card in Hebrew. It now
 wraps, the value drops under its label when needed, and number and unit never split. app #476 merged; checked on the
