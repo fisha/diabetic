@@ -17,6 +17,13 @@ no website page count without consent (US opt-in itself is web #215). COPPA: sig
 admin (`/admin/parent-forms`), under-13 accounts closed until approved, deleted after 30 days without consent (accounts
 made from 13 Dec only), printable `/parent-consent`. Policy/terms lines are in privacy+terms 2026-12-16T23:00:00Z
 (web #208). Procedures PM-889..896 (needs-lawyer). api #456, web #216, app #466 merged. Next: deploy API + web, then OTA.
+13 Dec 2026 (Jira PM-903, thread "Detect sensor change and reach out proactively"): Guy: the mentor congratulated him
+and gave the "sensor change" milestone only after he wrote "replaced"; it should know from the data and reach out, and
+the same holds for everything it sees that deserves reinforcement. Built in api: `brain/cheers.py`, a reach trigger
+(kind `data_cheer`, the send policy's budget, quiet push, WhatsApp check-in template) that praises a new sensor or set
+change the devices reported, with the existing milestone card; told first is never praised again, and `give_badge`
+answers "already given" for 24 h. The inventory of praise-worthy events and where each is handled is in the module.
+Needs only an API deploy.
 12 Dec 2026 (Jira PM-871, thread "Add sound to app pushes"): Guy said our pushes come without sound. Cause: an iOS push
 without a `sound` field is silent, and only the below-range look-back had one. Guy chose (card): personal pushes with
 sound, insights/updates/cheers quiet, and a switch. Built: API `push_sound.py` + `push._sound` (system sound + Android
