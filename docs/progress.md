@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+14 Dec 2026 (Jira PM-922, thread "Learn the MoH diabetes course"): the mentor studied the whole Ministry of Health
+course "Diabetes Education 101" (Campus IL) and got 16 guidance cards in our own words citing public guidance (api #477):
+lows vs anxiety, complications, carb quality, sweeteners, carb counting methods, weight, sitting less, exercise safety,
+supplements, insulin care, coping, family supporters, emergencies, support and rights in Israel. No dose or number.
+Lawyer check on the course terms: PM-923. Next: API deploy.
+
 13 Dec 2026 (Jira PM-907, thread "Add manual sleep logging"): Guy asked why sleep hours can't be logged. Sleep reached
 the dial, Body today, the watch and findings only from Apple Health or Health Connect; the old Sleep habit (hours only)
 was ignored by them. Built per the approved mockup (https://claude.ai/artifact/3CvBSPTe6H1NBzTmgaUR67): record kind
