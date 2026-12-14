@@ -1871,6 +1871,111 @@
     ],
     "note": "Viewer variant (PM-313): used instead of the id without @v while viewing someone's shared data; {person} is their name."
   },
+  "com.rr_copy": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_copied": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_report": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_title": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_sub": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_wrong": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_medical": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_hurtful": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_other": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_note": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_send": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_tag": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_thanks": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_fail": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
+  "com.rr_hint": {
+    "board": "Companion",
+    "note": "Report a mentor reply (PM-152, App Store 1.2 / 4.7.1; mockup approved by Guy 14 Dec 2026).",
+    "review": [
+      "translation"
+    ]
+  },
   "com.no_save": {
     "board": "Companion",
     "review": [
