@@ -17,6 +17,13 @@ store's times win on overlap and the rating is kept, unless "Use my times"); old
 sleep sheet (24 h ring, time cards with the wake-day calendar, rating, wake-ups, edit and delete), journal rows for
 logged and Health nights. Privacy 2026-12-17T23:00:00Z. e2e `tools/e2e/sleep-log.cjs` (axe clean on the new screens).
 Next: deploy API+web together, then OTA. Follow-ups: log sleep from the watch and from the mentor chat.
+14 Dec 2026 (PM-919 follow-up, web #228): the Cache Rule went live 05:33Z and the Mac found that a request with the
+`RSC: 1` header got a public 307 (and RSC payload) at the page's own URL, which Cloudflare (ignores Vary) could serve to
+the next visitor. Fixed twice: the Cloudflare rule now skips requests with RSC/Next-Router-* headers or an `_rsc` query
+(cache purged 14 Dec), and the proxy marks those requests and every redirect `private, no-store`
+(`skipProxyUrlNormalize` so the proxy sees them). `/llms.txt` now 5 min like the pages, not a year. Needs a web deploy
+(Mac gcloud login had expired) and a live check: `curl -sI -H 'RSC: 1' https://stedio.io/en` must say no-store.
+
 13 Dec 2026 (Jira PM-919, thread "Add caching to public website pages"): public pages were prerendered but every
 answer set the NEXT_LOCALE cookie and `s-maxage=31536000`, so Cloudflare kept nothing and each visit reached Cloud Run;
 pictures said `max-age=0`. Now pages carry their own cache headers (public: browser revalidates, Cloudflare 5 min /
