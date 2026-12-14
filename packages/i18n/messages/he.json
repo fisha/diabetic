@@ -2109,6 +2109,7 @@
   "set.del_keep": "להשאיר את החשבון",
   "set.del_running": "מוחקים את החשבון…",
   "set.del_store": "מחיקת החשבון לא מבטלת מינוי שנרכש דרך App Store או Google Play. יש לבטל אותו שם קודם.",
+  "set.del_apple": "בלחיצה על \"מחיקת החשבון\" Apple תציג חלון \"Sign in with Apple\". לוחצים בו Sign in כדי ש-Stedio תוסר גם מה-Apple ID שלך. החשבון יימחק גם אם תבטלו.",
   "set.del_t": "למחוק את החשבון?",
   "set.del_type": "יש להקליד DELETE לאישור",
   "set.delete": "מחיקת החשבון",
