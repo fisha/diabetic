@@ -657,7 +657,7 @@ export interface paths {
         /**
          * Approve
          * @description Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it, with the person's personal install link
-         *     (PM-674), made here. Approving twice changes nothing.
+         *     (PM-674), made here, unless the person uses the store app (PM-924). Approving twice changes nothing.
          */
         post: operations["approve_admin_users__user_id__approve_post"];
         delete?: never;
@@ -7639,6 +7639,11 @@ export interface components {
             platform: "ios" | "android" | "web";
             /** Region */
             region?: string | null;
+            /**
+             * Store
+             * @default false
+             */
+            store: boolean;
             /** Time Zone */
             time_zone?: string | null;
         };
