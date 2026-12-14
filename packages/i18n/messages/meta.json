@@ -16980,6 +16980,12 @@
       "translation"
     ]
   },
+  "set.perm_on_quiet": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
   "set.pf_history": {
     "board": "Settings",
     "review": [

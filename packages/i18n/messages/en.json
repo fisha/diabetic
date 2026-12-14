@@ -2266,6 +2266,7 @@
   "set.perm_na": "Not available on this device",
   "set.perm_off": "Off in system settings",
   "set.perm_on": "On",
+  "set.perm_on_quiet": "On, sound off in system settings",
   "set.pf_history": "Change history",
   "set.pf_history_del_q": "Delete this change?",
   "set.pf_history_del_b": "It is removed from your change history for good. Your current answer stays as it is; to change it, edit your profile.",
