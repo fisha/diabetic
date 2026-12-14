@@ -39791,6 +39791,13 @@
     ],
     "note": "Glucose filter line under a day: how many readings the folded list shows; the Overview dial has every one. (PM-799)"
   },
+  "sd.jr_cnt_g_all": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose tab line under a day: how many readings it lists, every one (PM-925)"
+  },
   "sd.jr_cnt_m": {
     "board": "Journal",
     "review": [
