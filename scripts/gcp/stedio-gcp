@@ -16,8 +16,10 @@
 #                             run migrations (job), then deploy the API service, the worker and the trainer job.
 #                             --trial: no worker (Fly keeps syncing)
 #   stedio-gcp deploy-web     Stage the tester install files, build and deploy the website, run the noindex checks,
-#                             then purge the public pages from Cloudflare's cache (PM-919) when a purge token is stored
+#                             then purge the public pages from Cloudflare's cache (PM-919) when a purge token is stored,
+#                             and warm it again from the live sitemap (scripts/gcp/warm-site-cache.mjs)
 #   stedio-gcp cf-purge-token   Store the Cloudflare API token (Zone > Cache Purge, stedio.io only) that deploy-web uses
+#   stedio-gcp warm-site [--purge]   Only (purge and) warm Cloudflare's cache of the public website, no deploy
 #   stedio-gcp research-setup    The research tool's settings from Fly and its read-only database login (new password)
 #   stedio-gcp deploy-research   Deploy the research tool (scale to zero, Google sign-in as on Fly)
 #   stedio-gcp copy-data      Cutover only: dump Fly's database straight into the backups bucket, import it into a
@@ -53,8 +55,8 @@
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
 #                             from a private bucket, then deletes the object, the bucket, the secret and the job
 #
-# Apart from deploy-web's cache purge (PM-919), nothing here changes Cloudflare, Fly or the app: those steps are in the
-# cutover runbook.
+# Apart from deploy-web's cache purge and warm-up (PM-919), nothing here changes Cloudflare, Fly or the app: those
+# steps are in the cutover runbook.
 
 set -euo pipefail
 # gcloud's gRPC calls (worker pools) use their own DNS resolver (c-ares), which fails on this Mac with "DNS query
@@ -502,6 +504,20 @@ cmd_deploy_web() {
   check_never_indexed "$([ -f "$stage/index.html" ] && echo with-install)"
   check_install_closed "$stage"
   purge_site_cache
+  warm_site_cache
+}
+
+# After the purge, every public page and the files it loads are fetched once as a visitor would, until nearly all are
+# a Cloudflare HIT, so the first real visitor after a deploy gets a cached page (Guy, 14 Dec 2026, PM-919). Public
+# addresses only; never fails the deploy.
+warm_site_cache() {
+  say "warming Cloudflare's cache from the live sitemap"
+  node "$REPO/scripts/gcp/warm-site-cache.mjs" --base https://stedio.io || say "warm-up failed (above): pages fill on first visit"
+}
+
+cmd_warm_site() { # [--purge]
+  [ "${1:-}" = --purge ] && purge_site_cache
+  warm_site_cache
 }
 
 # Cloudflare keeps the public pages for minutes (apps/web src/seo/cache-policy.ts, PM-919), so a deploy purges them by
@@ -520,6 +536,7 @@ import json, os, re, urllib.request
 req = urllib.request.Request('https://stedio.io/sitemap.xml', headers={'User-Agent': 'stedio-deploy'})
 urls = sorted(set(re.findall(r'<loc>(https://stedio\.io/[^<]*)</loc>', urllib.request.urlopen(req, timeout=30).read().decode())))
 assert urls, 'the sitemap lists no pages'
+urls.append('https://stedio.io/llms.txt')  # kept 5 minutes like the pages
 for i in range(0, len(urls), 30):
     body = json.dumps({'files': urls[i:i + 30]}).encode()
     purge = urllib.request.Request(
@@ -1003,6 +1020,7 @@ case "${1:-help}" in
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
   cf-purge-token) cmd_cf_purge_token ;;
+  warm-site) shift; cmd_warm_site "$@" ;;
   research-setup) cmd_research_setup ;;
   deploy-research) cmd_deploy_research ;;
   copy-data) cmd_copy_data ;;
@@ -1021,5 +1039,5 @@ case "${1:-help}" in
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,57p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,59p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
