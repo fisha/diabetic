@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+14 Dec 2026 (Jira PM-928, PM-929, thread "Show Hebrew site to Israel visitors only"): stedio.io opens in Hebrew for
+visitors from Israel (Cloudflare CF-IPCountry) and in English everywhere else; only "/" and paths without a language
+redirect (never stored), /en and /he pages stay one cacheable page for everyone, hreflang/canonical unchanged. English
+pages show the language switch only to Israel; Hebrew pages always offer English. NEXT_LOCALE now holds only a choice
+made with the switch (chose-en/chose-he). The English accessibility statement lists WCAG 2.2 AA, ADA/Section 508 and
+EN 301 549/EAA before IS 5568. Web #232. Next: merge, web deploy, live check with an Israeli and a US address.
+
 14 Dec 2026 (Jira PM-926, thread "Fix pump-stopped banner hiding the switcher"): viewing Yonatan's Overview while his pump
 was stopped, the red pump-stopped card floated over the top of the screen and hid the person pill, so Guy could not
 switch back to his own data. The card now sits in Overview's banner slot under the pill (app #498, merged): pill first in reading
