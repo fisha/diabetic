@@ -15615,6 +15615,74 @@
         "title": "RemovedOut",
         "type": "object"
       },
+      "ReplyReportIn": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "enum": [
+              "wrong",
+              "medical",
+              "hurtful",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "reason"
+        ],
+        "title": "ReplyReportIn",
+        "type": "object"
+      },
+      "ReplyReportOut": {
+        "properties": {
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "wrong",
+              "medical",
+              "hurtful",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "ticket_number": {
+            "title": "Ticket Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "message_id",
+          "reason",
+          "ticket_number"
+        ],
+        "title": "ReplyReportOut",
+        "type": "object"
+      },
       "RequestIn": {
         "additionalProperties": false,
         "properties": {
@@ -37535,6 +37603,59 @@
         "summary": "Parent Decide",
         "tags": [
           "young"
+        ]
+      }
+    },
+    "/support/reply-reports": {
+      "post": {
+        "description": "Reports one of the mentor's replies in the person's own conversations. A second report of the same reply returns the\nfirst. \"Medical advice it shouldn't give\" is urgent: the mentor must never give doses or treatment changes. The reply\nkeeps its text and gains flags.reported, which the app shows and which labels the reply for the safety filter and\nthe evaluation set (the mentor is never told who reported).",
+        "operationId": "report_reply_support_reply_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplyReportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "too_many"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Report Reply",
+        "tags": [
+          "support"
         ]
       }
     },

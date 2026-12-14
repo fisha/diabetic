@@ -5404,6 +5404,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/support/reply-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report Reply
+         * @description Reports one of the mentor's replies in the person's own conversations. A second report of the same reply returns the
+         *     first. "Medical advice it shouldn't give" is urgent: the mentor must never give doses or treatment changes. The reply
+         *     keeps its text and gains flags.reported, which the app shows and which labels the reply for the safety filter and
+         *     the evaluation set (the mentor is never told who reported).
+         */
+        post: operations["report_reply_support_reply_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/support/tickets": {
         parameters: {
             query?: never;
@@ -11775,6 +11798,36 @@ export interface components {
         RemovedOut: {
             /** Removed */
             removed: number;
+        };
+        /** ReplyReportIn */
+        ReplyReportIn: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /** Note */
+            note?: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong" | "medical" | "hurtful" | "other";
+        };
+        /** ReplyReportOut */
+        ReplyReportOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong" | "medical" | "hurtful" | "other";
+            /** Ticket Number */
+            ticket_number: number;
         };
         /** RequestIn */
         RequestIn: {
@@ -24713,6 +24766,53 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    report_reply_support_reply_reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplyReportOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description too_many */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
