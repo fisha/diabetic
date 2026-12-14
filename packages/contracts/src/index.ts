@@ -175,6 +175,7 @@ export type SupportListOut = S['SupportListOut'];
 /** Report a mentor reply (PM-152). */
 export type ReplyReportIn = S['ReplyReportIn'];
 export type ReplyReportOut = S['ReplyReportOut'];
+export type ReportedReplyOut = S['ReportedReplyOut'];
 export type ClientDeviceIn = S['ClientDeviceIn'];
 export type AdminTicketOut = S['AdminTicketOut'];
 export type AdminSupportOut = S['AdminSupportOut'];

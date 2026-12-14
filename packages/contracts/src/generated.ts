@@ -585,6 +585,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/support/{ticket_id}/reported-reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin Reported Reply
+         * @description The mentor reply a support request reports (PM-152), for the administrators who answer support requests. Only the
+         *     reported reply, never the rest of the conversation.
+         */
+        get: operations["admin_reported_reply_admin_support__ticket_id__reported_reply_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/users": {
         parameters: {
             query?: never;
@@ -6721,6 +6742,11 @@ export interface components {
             /** Number */
             number: number;
             /**
+             * Reported Reply
+             * @default false
+             */
+            reported_reply: boolean;
+            /**
              * Status
              * @enum {string}
              */
@@ -11829,6 +11855,31 @@ export interface components {
             /** Ticket Number */
             ticket_number: number;
         };
+        /** ReportedReplyOut */
+        ReportedReplyOut: {
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong" | "medical" | "hurtful" | "other";
+            /**
+             * Replied At
+             * Format: date-time
+             */
+            replied_at: string;
+            /**
+             * Reported At
+             * Format: date-time
+             */
+            reported_at: string;
+            /** Text */
+            text: string;
+        };
         /** RequestIn */
         RequestIn: {
             /**
@@ -15174,6 +15225,44 @@ export interface operations {
             };
             /** @description in_jira */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_reported_reply_admin_support__ticket_id__reported_reply_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportedReplyOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

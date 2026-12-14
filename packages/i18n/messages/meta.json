@@ -4553,6 +4553,41 @@
     ],
     "note": "Admin > Support: removing a request that never reached Jira, with an inline confirm (Guy, 26 Nov 2026, PM-571)."
   },
+  "wd.sp_reply": {
+    "board": "WebDashboard",
+    "note": "Admin > Support: read a reported mentor reply in Stedio (PM-152).",
+    "review": [
+      "translation"
+    ]
+  },
+  "wd.sp_reply_t": {
+    "board": "WebDashboard",
+    "note": "Admin > Support: read a reported mentor reply in Stedio (PM-152).",
+    "review": [
+      "translation"
+    ]
+  },
+  "wd.sp_reply_at": {
+    "board": "WebDashboard",
+    "note": "Admin > Support: read a reported mentor reply in Stedio (PM-152).",
+    "review": [
+      "translation"
+    ]
+  },
+  "wd.sp_reply_fail": {
+    "board": "WebDashboard",
+    "note": "Admin > Support: read a reported mentor reply in Stedio (PM-152).",
+    "review": [
+      "translation"
+    ]
+  },
+  "wd.sp_reply_close": {
+    "board": "WebDashboard",
+    "note": "Admin > Support: read a reported mentor reply in Stedio (PM-152).",
+    "review": [
+      "translation"
+    ]
+  },
   "wd.sp_filter": {
     "board": "WebDashboard",
     "review": [

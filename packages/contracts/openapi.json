@@ -1158,6 +1158,11 @@
             "title": "Number",
             "type": "integer"
           },
+          "reported_reply": {
+            "default": false,
+            "title": "Reported Reply",
+            "type": "boolean"
+          },
           "status": {
             "enum": [
               "open",
@@ -15683,6 +15688,48 @@
         "title": "ReplyReportOut",
         "type": "object"
       },
+      "ReportedReplyOut": {
+        "properties": {
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "wrong",
+              "medical",
+              "hurtful",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "replied_at": {
+            "format": "date-time",
+            "title": "Replied At",
+            "type": "string"
+          },
+          "reported_at": {
+            "format": "date-time",
+            "title": "Reported At",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "reason",
+          "replied_at",
+          "reported_at",
+          "text"
+        ],
+        "title": "ReportedReplyOut",
+        "type": "object"
+      },
       "RequestIn": {
         "additionalProperties": false,
         "properties": {
@@ -23668,6 +23715,58 @@
           }
         ],
         "summary": "Admin Delete Ticket",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/admin/support/{ticket_id}/reported-reply": {
+      "get": {
+        "description": "The mentor reply a support request reports (PM-152), for the administrators who answer support requests. Only the\nreported reply, never the rest of the conversation.",
+        "operationId": "admin_reported_reply_admin_support__ticket_id__reported_reply_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportedReplyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Reported Reply",
         "tags": [
           "support"
         ]
