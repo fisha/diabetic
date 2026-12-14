@@ -2109,6 +2109,7 @@
   "set.del_keep": "Keep my account",
   "set.del_running": "Deleting your account…",
   "set.del_store": "Deleting your account doesn’t cancel a subscription bought through the App Store or Google Play. Cancel it there first.",
+  "set.del_apple": "When you tap Delete account, Apple shows a \"Sign in with Apple\" window. Tap Sign in there so Stedio is also removed from your Apple ID. Your account is deleted even if you cancel.",
   "set.del_t": "Delete your account?",
   "set.del_type": "Type DELETE to confirm",
   "set.delete": "Delete account",
