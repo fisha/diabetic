@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+14 Dec 2026 (Jira PM-927, thread "Track every website action and flow"): Guy asked whether every button on stedio.io
+is measured and whether he can see people's flows. Audit: GA ran on public pages with consent but sent page views only,
+no clicks, nothing on the sign-up page (app.stedio.io), and Mixpanel had no website events. Built (web #233, api #494,
+merged): one consent-gated listener measures every button and link, home-page sections and the sign-up funnel in GA,
+with landing page and utm source; cookie policy 2026-12-17T23:00:00Z (website only, no app re-accept; visitors asked
+again). Mixpanel on the site is built and OFF until the privacy version names it (lines in stedio-pending-policy-lines).
+Event list and GA setup: `docs/analytics/website-events.md`. Next: web + API deploy; Guy registers the GA custom
+dimensions; see events in GA Realtime.
+
 14 Dec 2026 (Jira PM-928, PM-929, thread "Show Hebrew site to Israel visitors only"): stedio.io opens in Hebrew for
 visitors from Israel (Cloudflare CF-IPCountry) and in English everywhere else; only "/" and paths without a language
 redirect (never stored), /en and /he pages stay one cacheable page for everyone, hreflang/canonical unchanged. English
