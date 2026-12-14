@@ -4967,6 +4967,19 @@
             ],
             "title": "Apple Code"
           },
+          "apple_missing": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "pattern": "^[A-Za-z0-9_.-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apple Missing"
+          },
           "confirm": {
             "const": "DELETE",
             "title": "Confirm",

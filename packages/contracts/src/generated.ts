@@ -8123,6 +8123,8 @@ export interface components {
             apple_bundle?: string | null;
             /** Apple Code */
             apple_code?: string | null;
+            /** Apple Missing */
+            apple_missing?: string | null;
             /**
              * Confirm
              * @constant
