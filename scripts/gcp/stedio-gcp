@@ -12,6 +12,8 @@
 #                             values read from the running Fly API with --from-fly, else from services/api/.env
 #   stedio-gcp secret-set NAME   Store one API secret (an optional one such as STEADY_LIVE_VOICES too) as its newest
 #                             version, typed without echo or piped on stdin; never printed. Takes effect at deploy-api
+#   stedio-gcp siwa-key-set FILE   Store the Sign in with Apple key (AuthKey_29S72783B8.p8) for the App Store app, read
+#                             by the API only (account deletion revokes the Apple sign-in). Takes effect at deploy-api
 #   stedio-gcp deploy-api [--trial]   Run the evals harness tests (offline), build the API image, back up the database,
 #                             run migrations (job), then deploy the API service, the worker and the trainer job.
 #                             --trial: no worker (Fly keeps syncing)
@@ -133,7 +135,30 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     "PGSSLKEY=/tmp/no-client-cert.key"
   )
   local q; q="$(qdrant_url)"; [ -z "$q" ] || e+=("STEADY_QDRANT_URL=$q")
+  local a; a="$(apple_apps_env "$1")"; [ -z "$a" ] || e+=("STEADY_APPLE_APPS=$a")
   local IFS='@'; printf '^@^%s' "${e[*]}"  # gcloud's custom delimiter: values may hold commas
+}
+
+# The App Store app beside the testers app (PM-914, 14 Dec 2026). Same team and push key as the testers app; Sign in with
+# Apple has its own key (Apple refused a second team key carrying both). The API derives the Sign in with Apple audience
+# and the app-link id (S6L7799Q36.io.stedio.app) from this one setting. Each role points at where its key file really is:
+# the API mounts files from Secret Manager, the worker writes the push key to /tmp/apns.p8 (deploy/start.sh). Only the
+# API revokes Sign in with Apple (account deletion), so only it gets that key, and only once the secret exists.
+STORE_BUNDLE=io.stedio.app
+STORE_TEAM=S6L7799Q36
+STORE_PUSH_KEY_ID=CCB544QS6B
+SIWA_KEY_ID=29S72783B8
+SIWA_SECRET=STEADY_SIWA_KEY_P8
+apple_apps_env() { # <role>: the STEADY_APPLE_APPS JSON for that role, empty for roles that send nothing to Apple
+  local push siwa=""
+  case "$1" in
+    api) push=/secrets/apns/key.p8
+      has_secret "$SIWA_SECRET" && siwa=",\"siwa_key_id\":\"$SIWA_KEY_ID\",\"siwa_key_path\":\"/secrets/siwa/key.p8\"" ;;
+    worker) push=/tmp/apns.p8 ;;
+    *) return 0 ;;
+  esac
+  has_secret STEADY_APNS_KEY_P8 || return 0
+  printf '{"%s":{"team_id":"%s","key_id":"%s","key_path":"%s"%s}}' "$STORE_BUNDLE" "$STORE_TEAM" "$STORE_PUSH_KEY_ID" "$push" "$siwa"
 }
 
 # Every API secret: Secret Manager name = environment variable name.
@@ -402,6 +427,7 @@ run_common() { # <role>: sets RUN_FLAGS, the flags every API-image service and j
   local secrets; secrets="$(secret_flags)"
   if [ "$1" = api ]; then
     has_secret STEADY_APNS_KEY_P8 && secrets="${secrets:+$secrets,}/secrets/apns/key.p8=STEADY_APNS_KEY_P8:latest"
+    has_secret "$SIWA_SECRET" && secrets="${secrets:+$secrets,}/secrets/siwa/key.p8=$SIWA_SECRET:latest"
   elif [ "$1" = worker ] && has_secret STEADY_APNS_KEY_P8; then
     # Worker pools refuse secret volumes, so the worker gets the key base64-encoded in an environment variable, as on
     # Fly; deploy/start.sh writes it to /tmp/apns.p8 and points STEADY_APNS_KEY_PATH there.
@@ -418,6 +444,15 @@ cmd_backup() {
   g sql backups create --instance "$SQL" --description "stedio-gcp $(date -u +%Y%m%dT%H%MZ)"
   say "plain dump into gs://$BACKUPS_BUCKET/dumps/ (none deletable for 14 days)"
   g sql export sql "$SQL" "gs://$BACKUPS_BUCKET/dumps/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" --database steady --offload
+}
+
+cmd_siwa_key_set() { # <path to AuthKey_29S72783B8.p8>: the Sign in with Apple key, read by the API only
+  local f="${1:-}"
+  [ -f "$f" ] || die "usage: stedio-gcp siwa-key-set /path/to/AuthKey_${SIWA_KEY_ID}.p8"
+  grep -q "BEGIN PRIVATE KEY" "$f" || die "$f is not a .p8 private key"
+  put_secret "$SIWA_SECRET" < "$f"
+  g secrets add-iam-policy-binding "$SIWA_SECRET" --member "serviceAccount:$(sa sa-api)" --role roles/secretmanager.secretAccessor >/dev/null
+  say "$SIWA_SECRET stored (newest version), API only. It reaches the API at the next: stedio-gcp deploy-api"
 }
 
 cmd_secret_set() { # <name>: stdin (or a prompt without echo) becomes the secret's newest version
@@ -1017,6 +1052,7 @@ case "${1:-help}" in
   db) cmd_db ;;
   secrets) if [ "${2:-}" = --from-fly ]; then cmd_secrets_from_fly; else cmd_secrets; fi ;;
   secret-set) shift; cmd_secret_set "$@" ;;
+  siwa-key-set) shift; cmd_siwa_key_set "$@" ;;
   deploy-api) shift; cmd_deploy_api "$@" ;;
   deploy-web) cmd_deploy_web ;;
   cf-purge-token) cmd_cf_purge_token ;;
