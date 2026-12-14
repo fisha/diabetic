@@ -6070,6 +6070,7 @@
   "sd.jr_high_day": "הגבוה באותו יום",
   "sd.jr_low_day": "הנמוך באותו יום",
   "sd.jr_cnt_g": "{count, plural, one {מדידה אחת מוצגת} other {# מדידות מוצגות}} · כל המדידות במחוג",
+  "sd.jr_cnt_g_all": "{count, plural, one {מדידה אחת} other {# מדידות}}",
   "sd.jr_cnt_m": "{count, plural, one {ארוחה אחת} other {# ארוחות}} · {grams} ג׳ פחמימות",
   "sd.jr_cnt_m0": "{count, plural, one {ארוחה אחת} other {# ארוחות}}",
   "sd.jr_cnt_i": "{count, plural, one {רשומה אחת} other {# רשומות}}",
