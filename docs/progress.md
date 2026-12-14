@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+14 Dec 2026 (Jira PM-926, thread "Fix pump-stopped banner hiding the switcher"): viewing Yonatan's Overview while his pump
+was stopped, the red pump-stopped card floated over the top of the screen and hid the person pill, so Guy could not
+switch back to his own data. The card now sits in Overview's banner slot under the pill (app #498, merged): pill first in reading
+order, nothing covered, same look; its drop-in is opacity + transform only (a Reanimated layout `entering` took it out of
+the flow on web). Other tabs already showed the stop as an in-flow chip. e2e `tools/e2e/pump-stop-pill.cjs` (he/en,
+day/night, viewing, back to own, own view: all pass). Next: OTA; VoiceOver + large text pass on the simulator.
+
 14 Dec 2026 (Jira PM-922, thread "Learn the MoH diabetes course"): the mentor studied the whole Ministry of Health
 course "Diabetes Education 101" (Campus IL) and got 16 guidance cards in our own words citing public guidance (api #477):
 lows vs anxiety, complications, carb quality, sweeteners, carb counting methods, weight, sitting less, exercise safety,
