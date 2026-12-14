@@ -16,6 +16,7 @@ with landing page and utm source; cookie policy 2026-12-17T23:00:00Z (website on
 again). Mixpanel on the site is built and OFF until the privacy version names it (lines in stedio-pending-policy-lines).
 Event list and GA setup: `docs/analytics/website-events.md`. Next: web + API deploy; Guy registers the GA custom
 dimensions; see events in GA Realtime.
+
 14 Dec 2026 (Jira PM-928, PM-929, thread "Show Hebrew site to Israel visitors only"): stedio.io opens in Hebrew for
 visitors from Israel (Cloudflare CF-IPCountry) and in English everywhere else; only "/" and paths without a language
 redirect (never stored), /en and /he pages stay one cacheable page for everyone, hreflang/canonical unchanged. English
