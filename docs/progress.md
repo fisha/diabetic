@@ -29,6 +29,8 @@ the next visitor. Fixed twice: the Cloudflare rule now skips requests with RSC/N
 (cache purged 14 Dec), and the proxy marks those requests and every redirect `private, no-store`
 (`skipProxyUrlNormalize` so the proxy sees them). `/llms.txt` now 5 min like the pages, not a year. Needs a web deploy
 (Mac gcloud login had expired) and a live check: `curl -sI -H 'RSC: 1' https://stedio.io/en` must say no-store.
+Deployed (f84873f, Mac verified). Then web #229: public pages' stale-while-revalidate 10 min instead of a day (the Mac saw
+/he served 3 h old after the deploy, with no purge token).
 
 13 Dec 2026 (Jira PM-919, thread "Add caching to public website pages"): public pages were prerendered but every
 answer set the NEXT_LOCALE cookie and `s-maxage=31536000`, so Cloudflare kept nothing and each visit reached Cloud Run;
