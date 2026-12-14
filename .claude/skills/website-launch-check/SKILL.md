@@ -42,8 +42,8 @@ rules below win over them.
 2. For every public page in `SITEMAP_PAGES` (`src/seo/sitemap-pages.ts`), in `/en` and `/he`, collect with Playwright:
    status, `<title>` (length), meta description (length, unique), canonical, hreflang links, `html lang`/`dir`, the
    heading outline (one `h1`), Open Graph and Twitter tags, JSON-LD (parses, types), images without `alt`, word count.
-3. Fetch `/robots.txt`, `/sitemap.xml`, `/llms.txt`, a missing page (expect 404) and `/` (expect a redirect to `/en`
-   or the visitor's last language).
+3. Fetch `/robots.txt`, `/sitemap.xml`, `/llms.txt`, a missing page (expect 404) and `/` (expect a redirect to `/en`,
+   `/he` with `CF-IPCountry: IL`, or the language chosen with the switch).
 4. Run axe-core and the keyboard pass from `accessibility-check` on the same pages.
 5. Report each finding as pass / at risk / fail with file and line, and fix the clear-cut ones in the same PR.
 
@@ -63,7 +63,8 @@ rules below win over them.
 - Open Graph and Twitter card: title, description, url, type, locale, and the share picture `public/og-<locale>.jpg`
   (1200 x 630, `shareImage()`), with alt text. A new picture follows the logo kit (`brand/logo/README.md`): official
   file, clear space, never the colour logo on a busy photo, no health claim beside it.
-- `/` redirects with 307 to `/en` (or the kept language); keep x-default on `/en`.
+- `/` redirects with 307 (never stored) to the language the visitor chose with the switch, else `/he` from Israel
+  (`CF-IPCountry: IL`) and `/en` elsewhere (PM-928); `/en` and `/he` pages are never redirected; keep x-default on `/en`.
 
 ## GEO / AEO checklist (AI answer engines)
 

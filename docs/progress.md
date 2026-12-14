@@ -16,6 +16,12 @@ with landing page and utm source; cookie policy 2026-12-17T23:00:00Z (website on
 again). Mixpanel on the site is built and OFF until the privacy version names it (lines in stedio-pending-policy-lines).
 Event list and GA setup: `docs/analytics/website-events.md`. Next: web + API deploy; Guy registers the GA custom
 dimensions; see events in GA Realtime.
+14 Dec 2026 (Jira PM-928, PM-929, thread "Show Hebrew site to Israel visitors only"): stedio.io opens in Hebrew for
+visitors from Israel (Cloudflare CF-IPCountry) and in English everywhere else; only "/" and paths without a language
+redirect (never stored), /en and /he pages stay one cacheable page for everyone, hreflang/canonical unchanged. English
+pages show the language switch only to Israel; Hebrew pages always offer English. NEXT_LOCALE now holds only a choice
+made with the switch (chose-en/chose-he). The English accessibility statement lists WCAG 2.2 AA, ADA/Section 508 and
+EN 301 549/EAA before IS 5568. Web #232. Next: merge, web deploy, live check with an Israeli and a US address.
 
 14 Dec 2026 (Jira PM-926, thread "Fix pump-stopped banner hiding the switcher"): viewing Yonatan's Overview while his pump
 was stopped, the red pump-stopped card floated over the top of the screen and hid the person pill, so Guy could not
