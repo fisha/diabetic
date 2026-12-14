@@ -3751,6 +3751,11 @@
             ],
             "title": "Region"
           },
+          "store": {
+            "default": false,
+            "title": "Store",
+            "type": "boolean"
+          },
           "time_zone": {
             "anyOf": [
               {
@@ -23905,7 +23910,7 @@
     },
     "/admin/users/{user_id}/approve": {
       "post": {
-        "description": "Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it, with the person's personal install link\n(PM-674), made here. Approving twice changes nothing.",
+        "description": "Takes an account off the waitlist (Guy, 12 Nov 2026) and emails it, with the person's personal install link\n(PM-674), made here, unless the person uses the store app (PM-924). Approving twice changes nothing.",
         "operationId": "approve_admin_users__user_id__approve_post",
         "parameters": [
           {
