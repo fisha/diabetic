@@ -11719,6 +11719,139 @@
     ],
     "note": "PM-943 B7: goes through the questions with these values preselected."
   },
+  "onb.nw_conn": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now step after Connect (Guy approved 15 Dec 2026). {sources}: service names."
+  },
+  "onb.nw_t": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now step title."
+  },
+  "onb.nw_in": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: reading in range or no range. Never grades the number."
+  },
+  "onb.nw_above": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: above the person's own range. No advice."
+  },
+  "onb.nw_low_t": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: below the person's own range. Calm, no animation."
+  },
+  "onb.nw_low": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: below range. No treatment advice."
+  },
+  "onb.nw_wait_t": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: connected, no reading in the last hour yet."
+  },
+  "onb.nw_wait": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: no reading yet (warm-up or a delay)."
+  },
+  "onb.nw_go": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: continue button."
+  },
+  "onb.nw_done": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now: list of what the app now does by itself (accessibility label)."
+  },
+  "onb.nw_d_read": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now list."
+  },
+  "onb.nw_d_meals": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now list, pump connections only."
+  },
+  "onb.nw_d_change": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now list, pump connections only."
+  },
+  "onb.nw_d_sensor": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now list, LibreLinkUp."
+  },
+  "onb.nw_d_morning": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Glucose now list (the B5 morning card)."
+  },
+  "onb.nw_b_in": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge, only with the range the person set in the device service."
+  },
+  "onb.nw_b_above": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge, person's own range."
+  },
+  "onb.nw_b_below": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Badge, person's own range."
+  },
+  "onb.nw_a11y": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Screen reader label for the big reading."
+  },
   "onb.pu_t": {
     "board": "Onboarding",
     "review": [

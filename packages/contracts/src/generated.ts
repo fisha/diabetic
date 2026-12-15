@@ -9296,6 +9296,8 @@ export interface components {
         FoundOut: {
             /** Pump */
             pump?: ("minimed780g" | "tslimX2" | "tandemMobi") | null;
+            range?: components["schemas"]["FoundRangeOut"] | null;
+            reading?: components["schemas"]["FoundReadingOut"] | null;
             /** Sensor */
             sensor?: ("dexcomG7" | "libre3") | null;
             /** Sources */
@@ -9304,6 +9306,25 @@ export interface components {
             treatment?: "pump" | null;
             /** Units */
             units?: ("mgdl" | "mmol") | null;
+        };
+        /** FoundRangeOut */
+        FoundRangeOut: {
+            /** High Mgdl */
+            high_mgdl: number;
+            /** Low Mgdl */
+            low_mgdl: number;
+        };
+        /** FoundReadingOut */
+        FoundReadingOut: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Mgdl */
+            mgdl: number;
+            /** Trend */
+            trend?: string | null;
         };
         /** GamePlaysOut */
         GamePlaysOut: {

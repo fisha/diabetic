@@ -7909,6 +7909,26 @@
             ],
             "title": "Pump"
           },
+          "range": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoundRangeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reading": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoundReadingOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sensor": {
             "anyOf": [
               {
@@ -7963,6 +7983,54 @@
           "sources"
         ],
         "title": "FoundOut",
+        "type": "object"
+      },
+      "FoundRangeOut": {
+        "properties": {
+          "high_mgdl": {
+            "title": "High Mgdl",
+            "type": "number"
+          },
+          "low_mgdl": {
+            "title": "Low Mgdl",
+            "type": "number"
+          }
+        },
+        "required": [
+          "low_mgdl",
+          "high_mgdl"
+        ],
+        "title": "FoundRangeOut",
+        "type": "object"
+      },
+      "FoundReadingOut": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "mgdl": {
+            "title": "Mgdl",
+            "type": "number"
+          },
+          "trend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trend"
+          }
+        },
+        "required": [
+          "mgdl",
+          "at"
+        ],
+        "title": "FoundReadingOut",
         "type": "object"
       },
       "GamePlaysOut": {
