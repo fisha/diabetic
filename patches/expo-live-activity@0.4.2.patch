@@ -1,5 +1,5 @@
 diff --git a/build/index.d.ts b/build/index.d.ts
-index 1253114..37b6b77 100644
+index 1253114..2ef71f4 100644
 --- a/build/index.d.ts
 +++ b/build/index.d.ts
 @@ -14,6 +14,8 @@ export type LiveActivityState = {
@@ -11,20 +11,22 @@ index 1253114..37b6b77 100644
  };
  export type NativeLiveActivityState = {
      title: string;
-@@ -89,6 +91,8 @@ export declare function stopActivity(id: string, state: LiveActivityState): any;
+@@ -89,6 +91,10 @@ export declare function stopActivity(id: string, state: LiveActivityState): any;
   */
  export declare function updateActivity(id: string, state: LiveActivityState): any;
  export declare function addActivityTokenListener(listener: (event: ActivityTokenReceivedEvent) => void): Voidable<EventSubscription>;
 +/** Stedio patch (PM-782): the API base and this install's relay key for the native token relay; empty strings clear it. */
 +export declare function setRelay(url: string, key: string): any;
++/** Stedio patch: ends every card of this app except `keepId`; returns how many. Throws on builds without it. */
++export declare function endOtherActivities(keepId: string): number;
  export declare function addActivityPushToStartTokenListener(listener: (event: ActivityPushToStartTokenReceivedEvent) => void): Voidable<EventSubscription>;
  export declare function addActivityUpdatesListener(listener: (event: ActivityUpdateEvent) => void): Voidable<EventSubscription>;
  export {};
 diff --git a/build/index.js b/build/index.js
-index 4012ddc..102c8e6 100644
+index 4012ddc..c04d2a8 100644
 --- a/build/index.js
 +++ b/build/index.js
-@@ -78,6 +78,11 @@ export function addActivityTokenListener(listener) {
+@@ -78,6 +78,16 @@ export function addActivityTokenListener(listener) {
      if (assertIOS('addActivityTokenListener'))
          return ExpoLiveActivityModule.addListener('onTokenReceived', listener);
  }
@@ -32,6 +34,11 @@ index 4012ddc..102c8e6 100644
 +export function setRelay(url, key) {
 +    if (assertIOS('setRelay'))
 +        return ExpoLiveActivityModule.setRelay(url, key);
++}
++/** Stedio patch: ends every card of this app except `keepId`; returns how many. Throws on builds without it. */
++export function endOtherActivities(keepId) {
++    if (assertIOS('endOtherActivities'))
++        return ExpoLiveActivityModule.endOtherActivities(keepId);
 +}
  export function addActivityPushToStartTokenListener(listener) {
      if (assertIOS('addActivityPushToStartTokenListener'))
@@ -51,7 +58,7 @@ index 02284dd..064541c 100644
    "android": {
      "modules": ["expo.modules.liveactivity.ExpoLiveActivityModule"]
 diff --git a/ios/ExpoLiveActivityModule.swift b/ios/ExpoLiveActivityModule.swift
-index 6fdf9f5..5c9dee4 100644
+index 6fdf9f5..107d123 100644
 --- a/ios/ExpoLiveActivityModule.swift
 +++ b/ios/ExpoLiveActivityModule.swift
 @@ -12,6 +12,10 @@ public class ExpoLiveActivityModule: Module {
@@ -65,7 +72,7 @@ index 6fdf9f5..5c9dee4 100644
      struct ProgressBar: Record {
        @Field
        var date: Double?
-@@ -205,6 +209,20 @@ public class ExpoLiveActivityModule: Module {
+@@ -205,6 +209,31 @@ public class ExpoLiveActivityModule: Module {
  
      Events("onTokenReceived", "onPushToStartTokenReceived", "onStateChange")
  
@@ -83,10 +90,21 @@ index 6fdf9f5..5c9dee4 100644
 +      }
 +    }
 +
++    // Stedio patch (Guy 15 Dec 2026, two cards on Itay's lock screen): ends every card of this app but the one kept,
++    // such as a card the server started that the app never saw. Returns how many it ended.
++    Function("endOtherActivities") { (keepId: String) -> Int in
++      guard #available(iOS 16.2, *) else { return 0 }
++      let others = Activity<LiveActivityAttributes>.activities.filter { $0.id != keepId }
++      for old in others {
++        Task { await old.end(nil, dismissalPolicy: .immediate) }
++      }
++      return others.count
++    }
++
      Function("startActivity") {
        (state: LiveActivityState, maybeConfig: LiveActivityConfig?) -> String in
        guard #available(iOS 16.2, *) else { throw UnsupportedOSException("16.2") }
-@@ -252,16 +270,22 @@ public class ExpoLiveActivityModule: Module {
+@@ -252,16 +281,22 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
  
@@ -111,7 +129,7 @@ index 6fdf9f5..5c9dee4 100644
          }
  
          return activity.id
-@@ -315,7 +339,7 @@ public class ExpoLiveActivityModule: Module {
+@@ -315,7 +350,7 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
          try await updateImages(state: state, newState: &newState)
@@ -222,7 +240,7 @@ index 0000000..de1ef10
 +  }
 +}
 diff --git a/src/index.ts b/src/index.ts
-index 675bc9e..f753130 100644
+index 675bc9e..cf19f0c 100644
 --- a/src/index.ts
 +++ b/src/index.ts
 @@ -23,6 +23,8 @@ export type LiveActivityState = {
@@ -234,13 +252,19 @@ index 675bc9e..f753130 100644
  }
  
  export type NativeLiveActivityState = {
-@@ -187,6 +189,11 @@ export function addActivityTokenListener(
+@@ -187,6 +189,17 @@ export function addActivityTokenListener(
    if (assertIOS('addActivityTokenListener')) return ExpoLiveActivityModule.addListener('onTokenReceived', listener)
  }
  
 +/** Stedio patch (PM-782): the API base and this install's relay key for the native token relay; empty strings clear it. */
 +export function setRelay(url: string, key: string) {
 +  if (assertIOS('setRelay')) return ExpoLiveActivityModule.setRelay(url, key)
++}
++
++/** Stedio patch: ends every card of this app except `keepId`; returns how many. Throws on builds without it. */
++export function endOtherActivities(keepId: string): number {
++  if (assertIOS('endOtherActivities')) return ExpoLiveActivityModule.endOtherActivities(keepId)
++  return 0
 +}
 +
  export function addActivityPushToStartTokenListener(
