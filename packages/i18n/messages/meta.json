@@ -1420,6 +1420,20 @@
       "translation"
     ]
   },
+  "com.drawing_a11y": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-942 phase 2: the meal drawing card in the chat (Guy, 15 Dec 2026)."
+  },
+  "com.drawing_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-942 phase 2: the meal drawing card in the chat (Guy, 15 Dec 2026)."
+  },
   "com.edit": {
     "board": "Companion",
     "review": [
@@ -8725,13 +8739,6 @@
     ],
     "note": "Autosave status while changing a saved meal (Guy, 15 Nov 2026)."
   },
-  "meal.auto_saved": {
-    "board": "Meal",
-    "review": [
-      "translation"
-    ],
-    "note": "Autosave status while changing a saved meal (Guy, 15 Nov 2026)."
-  },
   "meal.auto_saving": {
     "board": "Meal",
     "review": [
@@ -8854,6 +8861,34 @@
     "review": [
       "translation"
     ]
+  },
+  "meal.auto_saved": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "A photo meal saved itself right after analysis (PM-943 B4)"
+  },
+  "meal.undo": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "Takes the meal that saved itself out of the journal (PM-943 B4)"
+  },
+  "meal.undo_done": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "Toast after Undo (PM-943 B4)"
+  },
+  "meal.undo_failed": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "Undo failed (PM-943 B4)"
   },
   "meal.desc_fail": {
     "board": "Meal",
@@ -9733,6 +9768,69 @@
       "translation"
     ],
     "note": "Late-lunch notification button (G-78, Guy 15 Nov 2026)"
+  },
+  "ntf.a_yes": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "One-tap answer button: logs the person's usual meal (PM-943 B3)"
+  },
+  "ntf.a_yes_log": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Late-lunch button with a usual lunch: logs it (PM-943 B3)"
+  },
+  "ntf.a_photo": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Opens the camera to log what was eaten (PM-943 B3)"
+  },
+  "ntf.a_skip": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Closes the question without opening the app (PM-943 B3)"
+  },
+  "ntf.a_other": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Late-lunch button: opens meal logging (PM-943 B3)"
+  },
+  "ntf.a_fine": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Feel check-in button: saved as the person's words (PM-943 B3)"
+  },
+  "ntf.a_not_great": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Feel check-in button: opens the conversation (PM-943 B3)"
+  },
+  "ntf.a_talk": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Feel check-in button: opens the conversation (PM-943 B3)"
+  },
+  "ntf.feel_bad_say": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Sent as the person's message when they tap Not great (PM-943 B3)"
   },
   "ntf.check_in": {
     "board": "Companion",

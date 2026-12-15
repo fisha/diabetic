@@ -15296,6 +15296,48 @@
         "title": "QuestionsIn",
         "type": "object"
       },
+      "QuickIn": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "enum": [
+              "yes",
+              "fine",
+              "not_great"
+            ],
+            "title": "Answer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "QuickIn",
+        "type": "object"
+      },
+      "QuickOut": {
+        "properties": {
+          "follow_up": {
+            "$ref": "#/components/schemas/FollowUpOut"
+          },
+          "result": {
+            "enum": [
+              "logged",
+              "said",
+              "done",
+              "not_open"
+            ],
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result",
+          "follow_up"
+        ],
+        "title": "QuickOut",
+        "type": "object"
+      },
       "QuietIn": {
         "additionalProperties": false,
         "properties": {
@@ -28360,6 +28402,54 @@
         ]
       }
     },
+    "/conversation/drawings/{drawing_id}": {
+      "get": {
+        "description": "A meal drawing the mentor made on their yes (PM-942 phase 2); only the person it was drawn for can open it.",
+        "operationId": "drawing_conversation_drawings__drawing_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "drawing_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Drawing Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found: no such drawing of theirs"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Drawing",
+        "tags": [
+          "conversation"
+        ]
+      }
+    },
     "/conversation/messages": {
       "get": {
         "description": "A conversation's messages, oldest first. Without an id: the current one, or none after a quiet gap.",
@@ -31323,6 +31413,65 @@
           }
         ],
         "summary": "Opened",
+        "tags": [
+          "follow-ups"
+        ]
+      }
+    },
+    "/follow-ups/{fid}/quick": {
+      "post": {
+        "description": "A one-tap answer from the notification's buttons (PM-943 B3): logs the person's usual meal, or saves how they\nfeel as their own words, without opening the app. 'not_open': the question has nothing left to answer.",
+        "operationId": "quick_follow_ups__fid__quick_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "fid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Fid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Quick",
         "tags": [
           "follow-ups"
         ]
