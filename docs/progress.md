@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+15 Dec 2026 (Jira PM-937, thread "Let users edit protein in a meal"): Guy asked to edit a meal's protein, not only the
+carbs. Typing a food's protein already worked on Check the foods but had no edit cue; the protein line now has the same
+pencil as the food name and the intro line names protein (app #506). The first protein estimate is stored beside a
+typed value as `est_protein_g` (api #498), a learning signal like `est_carbs_g`. e2e `tools/e2e/meal-protein.cjs`
+(he/en, day/night): pass. Next: API deploy, then OTA to testers.
+
 14 Dec 2026 (Jira PM-927, thread "Track every website action and flow"): Guy asked whether every button on stedio.io
 is measured and whether he can see people's flows. Audit: GA ran on public pages with consent but sent page views only,
 no clicks, nothing on the sign-up page (app.stedio.io), and Mixpanel had no website events. Built (web #233, api #494,
