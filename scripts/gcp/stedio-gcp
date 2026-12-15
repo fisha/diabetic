@@ -126,6 +126,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     # Postal address for the win-back email only (CAN-SPAM; Guy 12 Dec 2026, PM-873). Other emails show no address (PM-863).
     "STEADY_EMAIL_POSTAL_ADDRESS=6908716 Tel Aviv, Israel"
     "STEADY_EXPORTS_BUCKET=$EXPORTS_BUCKET"
+    # The mentor draws a meal for fun on the person's yes (PM-942 phase 2), approved by Guy on 15 Dec 2026: adults only,
+    # one a day, about 2.5 cents a picture on this model. Rollback: STEADY_MEAL_DRAWINGS='false'.
+    "STEADY_MEAL_DRAWINGS=true"
+    "STEADY_OPENAI_IMAGE_MODEL=gpt-image-2.6-flare"
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"
     "STEADY_DB_MAX_OVERFLOW=5"
