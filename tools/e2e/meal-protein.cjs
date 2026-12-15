@@ -1,4 +1,5 @@
-// PM-937 (Guy, 15 Dec 2026): protein is typed on the meal check like the carbs; the protein line carries the pencil.
+// PM-937 / PM-939 (Guy, 15 Dec 2026): protein, fat and calories are typed on the meal check like the carbs; each line
+// carries the pencil.
 // Usage: node tools/e2e/meal-protein.cjs <web export built with EXPO_PUBLIC_API_URL=http://localhost:8000> <screenshot dir>
 // Needs the test server (tests.e2e_server) on an empty database and a photo at /tmp/meal.png.
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -63,11 +64,15 @@ const server = http.createServer((req, res) => {
       await page.keyboard.type('12'); await shot('2-typing');
       await page.keyboard.press('Enter'); await page.waitForTimeout(600);
       ok(`${tag} typed protein shown`, (await page.locator('body').innerText()).replace(/[\u2066-\u2069\u200e\u200f]/g, '').includes(T('meal.protein_v', { grams: '12' })));
+      for (const [k, v] of [['fat', '7'], ['kcal', '250']]) {
+        await page.getByText(T(`meal.${k}_none`)).first().click(); await page.waitForTimeout(600);
+        await page.keyboard.type(v); await page.keyboard.press('Enter'); await page.waitForTimeout(600);
+      }
       await shot('3-typed');
       await page.getByText(new RegExp(`^${T('meal.save')}`)).last().click(); await page.waitForTimeout(2500);
       const meals = (await api(`/records?${range()}&kind=meal`, { token: tok })).json;
       const rice = meals[0] && meals[0].data.items.find((i) => i.name === 'Rice');
-      ok(`${tag} saved with the typed protein`, !!rice && rice.protein_g === 12 && meals[0].data.protein_total_g === 12, JSON.stringify(meals[0] && meals[0].data));
+      ok(`${tag} saved with the typed protein, fat and calories`, !!rice && rice.protein_g === 12 && meals[0].data.protein_total_g === 12 && rice.fat_g === 7 && rice.kcal === 250 && meals[0].data.kcal_total === 250, JSON.stringify(meals[0] && meals[0].data));
       await ctx.close();
     }
   } catch (e) { results.push(`FAIL error — ${e.message}`); }
