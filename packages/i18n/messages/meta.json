@@ -10661,12 +10661,6 @@
       "translation"
     ]
   },
-  "onb.fd_b": {
-    "board": "Onboarding",
-    "review": [
-      "translation"
-    ]
-  },
   "onb.fd_celiac": {
     "board": "Onboarding",
     "review": [
@@ -10819,12 +10813,6 @@
     ]
   },
   "onb.fd_style": {
-    "board": "Onboarding",
-    "review": [
-      "translation"
-    ]
-  },
-  "onb.fd_t": {
     "board": "Onboarding",
     "review": [
       "translation"
@@ -11695,6 +11683,41 @@
       "copy"
     ],
     "note": "Onboarding connect step (Guy, 18 Nov 2026, PM-245). Not on the board: design gap."
+  },
+  "onb.fd_t": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-943 B7: setup step after Connect, shows what the connected service reported (mockup approved by Guy 15 Dec 2026)."
+  },
+  "onb.fd_b": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-943 B7. {sources}: service names, e.g. CareLink."
+  },
+  "onb.fd_n": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-943 B7."
+  },
+  "onb.fd_yes": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-943 B7: confirms all values shown; the matching questions are skipped."
+  },
+  "onb.fd_fix": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-943 B7: goes through the questions with these values preselected."
   },
   "onb.pu_t": {
     "board": "Onboarding",

@@ -7890,6 +7890,81 @@
         "title": "ForgotIn",
         "type": "object"
       },
+      "FoundOut": {
+        "description": "What the connected device services report about the person's equipment, for the shorter setup (PM-943 B7).",
+        "properties": {
+          "pump": {
+            "anyOf": [
+              {
+                "enum": [
+                  "minimed780g",
+                  "tslimX2",
+                  "tandemMobi"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pump"
+          },
+          "sensor": {
+            "anyOf": [
+              {
+                "enum": [
+                  "dexcomG7",
+                  "libre3"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensor"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "treatment": {
+            "anyOf": [
+              {
+                "const": "pump",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Treatment"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "enum": [
+                  "mgdl",
+                  "mmol"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Units"
+          }
+        },
+        "required": [
+          "sources"
+        ],
+        "title": "FoundOut",
+        "type": "object"
+      },
       "GamePlaysOut": {
         "properties": {
           "id": {
@@ -29753,6 +29828,33 @@
           }
         ],
         "summary": "Device Events",
+        "tags": [
+          "devices"
+        ]
+      }
+    },
+    "/devices/found": {
+      "get": {
+        "description": "Read only: what a connected service itself reported (pump model, units, sensor). Nothing is guessed; what a\nservice does not report stays empty and onboarding asks it as before. The person's own (not in deps.VIEW_PATHS).",
+        "operationId": "device_found_devices_found_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoundOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Device Found",
         "tags": [
           "devices"
         ]
