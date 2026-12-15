@@ -10383,6 +10383,16 @@ export interface components {
              */
             est_carbs_g: number | null;
             /**
+             * Est Fat G
+             * @default null
+             */
+            est_fat_g: number | null;
+            /**
+             * Est Kcal
+             * @default null
+             */
+            est_kcal: number | null;
+            /**
              * Est Protein G
              * @default null
              */

@@ -11446,6 +11446,34 @@
             "default": null,
             "title": "Est Carbs G"
           },
+          "est_fat_g": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Est Fat G"
+          },
+          "est_kcal": {
+            "anyOf": [
+              {
+                "maximum": 20000,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Est Kcal"
+          },
           "est_protein_g": {
             "anyOf": [
               {

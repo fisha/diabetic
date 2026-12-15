@@ -22549,6 +22549,62 @@
     ],
     "note": "Fat and fiber per meal next to protein (Guy, 18 Nov 2026, PM-243)."
   },
+  "meal.fat_none": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.fat_for": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.edit_fat": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.kcal_v": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.kcal_none": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.kcal_for": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.edit_kcal": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
+  "meal.u_kcal": {
+    "board": "Meal",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-939: fat and calories typed on the meal check like protein"
+  },
   "meal.fiber_v": {
     "board": "Meal",
     "review": [

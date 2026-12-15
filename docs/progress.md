@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+15 Dec 2026 (Jira PM-939, same thread): Guy said yes to fat and calories too. Check the foods now types a food's
+fat and calories like its protein (pencil on each line, kids mode still carbs only); the first estimates are stored as
+`est_fat_g` and `est_kcal`. e2e `tools/e2e/meal-protein.cjs` now types protein, fat and calories (he/en, day/night):
+pass. Next: API deploy, then OTA to testers.
+
 15 Dec 2026 (Jira PM-937, thread "Let users edit protein in a meal"): Guy asked to edit a meal's protein, not only the
 carbs. Typing a food's protein already worked on Check the foods but had no edit cue; the protein line now has the same
 pencil as the food name and the intro line names protein (app #506). The first protein estimate is stored beside a
