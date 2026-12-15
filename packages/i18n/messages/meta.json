@@ -1420,6 +1420,20 @@
       "translation"
     ]
   },
+  "com.drawing_a11y": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-942 phase 2: the meal drawing card in the chat (Guy, 15 Dec 2026)."
+  },
+  "com.drawing_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-942 phase 2: the meal drawing card in the chat (Guy, 15 Dec 2026)."
+  },
   "com.edit": {
     "board": "Companion",
     "review": [
