@@ -6092,6 +6092,125 @@
     ],
     "note": "G-72 finding steps_glucose."
   },
+  "ins.l_sleep_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "One-sentence lead of an insight (PM-943 B6 copy pass, Guy approved 15 Dec 2026). Observation, never cause."
+  },
+  "ins.l_sleep_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_steps_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_steps_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_prev_steps_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_prev_steps_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_rhr_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_rhr_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_weekend_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_weekend_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_heat_hi": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_heat_lo": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_best": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943); the traits are under More."
+  },
+  "ins.l_late_rise": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_meal_gap": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.l_sensor_short": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead (PM-943)."
+  },
+  "ins.lead_more": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Opens the full insight text under the one-sentence lead (PM-943)."
+  },
   "ins.f_steps_t@v": {
     "board": "Insights",
     "review": [
