@@ -2792,8 +2792,33 @@ export interface paths {
          */
         put: operations["put_push_token_devices_push_token_put"];
         post?: never;
-        /** Delete Push Token */
+        /**
+         * Delete Push Token
+         * @deprecated
+         * @description The same for app builds made before PM-936, until they update. New builds use POST /devices/push-token/remove.
+         */
         delete: operations["delete_push_token_devices_push_token_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/devices/push-token/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove Push Token
+         * @description Signing out stops pushes to this phone. The token goes in the body: in a URL it was written to the load balancer's
+         *     and the server's request logs, and it is what lets anyone send this phone a push (PM-936).
+         */
+        post: operations["remove_push_token_devices_push_token_remove_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5556,6 +5581,27 @@ export interface paths {
          * @description A sign-in to the website's personal area or the clinic portal, counted in Google Analytics with no id at all.
          */
         post: operations["sign_in_usage_sign_in_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/usage/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Site
+         * @description Website events (PM-927, rules in site_events.py), sent on to Mixpanel without the IP address. Only from the
+         *     website's own origins and only once the privacy version that names them is current. Always 202.
+         */
+        post: operations["site_usage_site_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11634,6 +11680,11 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** PushTokenRemoveIn */
+        PushTokenRemoveIn: {
+            /** Token */
+            token: string;
+        };
         /** QuestOut */
         QuestOut: {
             /** Done */
@@ -12527,6 +12578,15 @@ export interface components {
             /** With Readings */
             with_readings: number;
             workout: components["schemas"]["WorkoutOut"];
+        };
+        /** SiteEventsIn */
+        SiteEventsIn: {
+            /** Events */
+            events?: {
+                [key: string]: unknown;
+            }[];
+            /** Visitor */
+            visitor: string;
         };
         /**
          * SleepData
@@ -19589,6 +19649,37 @@ export interface operations {
             };
         };
     };
+    remove_push_token_devices_push_token_remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushTokenRemoveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     set_changed_devices_set_change_post: {
         parameters: {
             query?: never;
@@ -25114,6 +25205,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["SignInIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    site_usage_site_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SiteEventsIn"];
             };
         };
         responses: {
