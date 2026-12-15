@@ -29167,6 +29167,118 @@
     ],
     "note": "Guy, 19 Nov 2026: biggest rises for a single day too; one Insights row on Overview opening All insights."
   },
+  "dfy.title": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you card title (PM-943 B5)"
+  },
+  "dfy.meals": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line: meals logged without typing (PM-943 B5)"
+  },
+  "dfy.set_change": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line (PM-943 B5)"
+  },
+  "dfy.sensor_change": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line (PM-943 B5)"
+  },
+  "dfy.sensors_left": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line: supplies counted down from device changes (PM-943 B5)"
+  },
+  "dfy.sets_left": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line (PM-943 B5)"
+  },
+  "dfy.held": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you line: check-ins not sent (PM-943 B5)"
+  },
+  "dfy.one_thing": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Done for you optional item label (PM-943 B5)"
+  },
+  "dfy.end_sensor": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Optional item: device-reported sensor end (PM-943 B5)"
+  },
+  "dfy.end_set": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Optional item: set end from the set type's rated days (PM-943 B5)"
+  },
+  "dfy.today": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Day word in the optional item"
+  },
+  "dfy.tomorrow": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Day word in the optional item"
+  },
+  "dfy.yes_at": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Button: sets the reminder (PM-943 B5)"
+  },
+  "dfy.no_need": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Button: not offered again today (PM-943 B5)"
+  },
+  "dfy.reminder_set": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "After Yes (PM-943 B5)"
+  },
+  "dfy.failed": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Error (PM-943 B5)"
+  },
   "ovr.ins_row_n": {
     "board": "Overview (PM-318)",
     "review": [

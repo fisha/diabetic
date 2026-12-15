@@ -5777,6 +5777,37 @@
         "title": "DocumentOut",
         "type": "object"
       },
+      "DoneOut": {
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/steady_api__routers__done_for_you__Line"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "optional": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Optional_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "lines"
+        ],
+        "title": "DoneOut",
+        "type": "object"
+      },
       "DraftOut": {
         "properties": {
           "at": {
@@ -10572,38 +10603,6 @@
         "title": "LevelsOut",
         "type": "object"
       },
-      "Line": {
-        "properties": {
-          "evidence": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Evidence",
-            "type": "array"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          },
-          "topic": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Topic"
-          }
-        },
-        "required": [
-          "text",
-          "evidence"
-        ],
-        "title": "Line",
-        "type": "object"
-      },
       "LinesOut": {
         "description": "The app's lines the phone hands the model, kept here with the rest of the companion's words.",
         "properties": {
@@ -12639,7 +12638,7 @@
           },
           "facts": {
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/steady_api__routers__notes__Line"
             },
             "title": "Facts",
             "type": "array"
@@ -12665,7 +12664,7 @@
           },
           "questions": {
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/steady_api__routers__notes__Line"
             },
             "title": "Questions",
             "type": "array"
@@ -12681,7 +12680,7 @@
           "win": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Line"
+                "$ref": "#/components/schemas/steady_api__routers__notes__Line"
               },
               {
                 "type": "null"
@@ -13131,6 +13130,35 @@
           "refreshing"
         ],
         "title": "OpenersOut",
+        "type": "object"
+      },
+      "Optional_": {
+        "properties": {
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "sensor",
+              "set"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "remind_at": {
+            "format": "date-time",
+            "title": "Remind At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "ends_at",
+          "remind_at"
+        ],
+        "title": "Optional_",
         "type": "object"
       },
       "OrgClinicIn": {
@@ -21941,6 +21969,48 @@
         "title": "AcceptIn",
         "type": "object"
       },
+      "steady_api__routers__done_for_you__Line": {
+        "properties": {
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "kind": {
+            "enum": [
+              "meals",
+              "set_change",
+              "sensor_change",
+              "supplies",
+              "held"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "what": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "What"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "Line",
+        "type": "object"
+      },
       "steady_api__routers__games__AnswerIn": {
         "additionalProperties": false,
         "properties": {
@@ -22018,6 +22088,38 @@
           "text"
         ],
         "title": "ParseIn",
+        "type": "object"
+      },
+      "steady_api__routers__notes__Line": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          }
+        },
+        "required": [
+          "text",
+          "evidence"
+        ],
+        "title": "Line",
         "type": "object"
       },
       "steady_api__routers__progress__CheckOut": {
@@ -30360,6 +30462,86 @@
         "summary": "Sensor Warmup",
         "tags": [
           "devices"
+        ]
+      }
+    },
+    "/done-for-you": {
+      "get": {
+        "operationId": "get_done_for_you_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoneOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get",
+        "tags": [
+          "done-for-you"
+        ]
+      }
+    },
+    "/done-for-you/remind": {
+      "post": {
+        "description": "Yes to today's optional thing: the reminder is set at the offered time.",
+        "operationId": "remind_done_for_you_remind_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoneOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remind",
+        "tags": [
+          "done-for-you"
+        ]
+      }
+    },
+    "/done-for-you/skip": {
+      "post": {
+        "description": "No to today's optional thing: not offered again today.",
+        "operationId": "skip_done_for_you_skip_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoneOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Skip",
+        "tags": [
+          "done-for-you"
         ]
       }
     },

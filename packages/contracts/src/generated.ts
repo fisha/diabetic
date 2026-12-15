@@ -2950,6 +2950,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/done-for-you": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["get_done_for_you_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/done-for-you/remind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remind
+         * @description Yes to today's optional thing: the reminder is set at the offered time.
+         */
+        post: operations["remind_done_for_you_remind_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/done-for-you/skip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Skip
+         * @description No to today's optional thing: not offered again today.
+         */
+        post: operations["skip_done_for_you_skip_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/environment": {
         parameters: {
             query?: never;
@@ -8523,6 +8580,14 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** DoneOut */
+        DoneOut: {
+            /** Day */
+            day: string;
+            /** Lines */
+            lines: components["schemas"]["steady_api__routers__done_for_you__Line"][];
+            optional?: components["schemas"]["Optional_"] | null;
+        };
         /** DraftOut */
         DraftOut: {
             /**
@@ -10103,15 +10168,6 @@ export interface components {
                 [key: string]: number;
             };
         };
-        /** Line */
-        Line: {
-            /** Evidence */
-            evidence: string[];
-            /** Text */
-            text: string;
-            /** Topic */
-            topic?: string | null;
-        };
         /**
          * LinesOut
          * @description The app's lines the phone hands the model, kept here with the rest of the companion's words.
@@ -10869,7 +10925,7 @@ export interface components {
             /** Created At */
             created_at: string;
             /** Facts */
-            facts: components["schemas"]["Line"][];
+            facts: components["schemas"]["steady_api__routers__notes__Line"][];
             /** Id */
             id: string;
             /** Kind */
@@ -10879,12 +10935,12 @@ export interface components {
             /** Missing */
             missing: string[];
             /** Questions */
-            questions: components["schemas"]["Line"][];
+            questions: components["schemas"]["steady_api__routers__notes__Line"][];
             /** Seen */
             seen: boolean;
             /** Subject */
             subject: string;
-            win?: components["schemas"]["Line"] | null;
+            win?: components["schemas"]["steady_api__routers__notes__Line"] | null;
         };
         /** NudgesIn */
         NudgesIn: {
@@ -11018,6 +11074,24 @@ export interface components {
             openers: components["schemas"]["OpenerOut"][];
             /** Refreshing */
             refreshing: boolean;
+        };
+        /** Optional_ */
+        Optional_: {
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "sensor" | "set";
+            /**
+             * Remind At
+             * Format: date-time
+             */
+            remind_at: string;
         };
         /** OrgClinicIn */
         OrgClinicIn: {
@@ -14148,6 +14222,18 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** Line */
+        steady_api__routers__done_for_you__Line: {
+            /** Count */
+            count?: number | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "meals" | "set_change" | "sensor_change" | "supplies" | "held";
+            /** What */
+            what?: string | null;
+        };
         /** AnswerIn */
         steady_api__routers__games__AnswerIn: {
             /** Choice */
@@ -14177,6 +14263,15 @@ export interface components {
         steady_api__routers__meal__ParseIn: {
             /** Text */
             text: string;
+        };
+        /** Line */
+        steady_api__routers__notes__Line: {
+            /** Evidence */
+            evidence: string[];
+            /** Text */
+            text: string;
+            /** Topic */
+            topic?: string | null;
         };
         /** CheckOut */
         steady_api__routers__progress__CheckOut: {
@@ -19983,6 +20078,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WarmupStateOut"];
+                };
+            };
+        };
+    };
+    get_done_for_you_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoneOut"];
+                };
+            };
+        };
+    };
+    remind_done_for_you_remind_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoneOut"];
+                };
+            };
+        };
+    };
+    skip_done_for_you_skip_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoneOut"];
                 };
             };
         };
