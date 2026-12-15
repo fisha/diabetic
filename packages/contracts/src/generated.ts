@@ -2201,6 +2201,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/conversation/drawings/{drawing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Drawing
+         * @description A meal drawing the mentor made on their yes (PM-942 phase 2); only the person it was drawn for can open it.
+         */
+        get: operations["drawing_conversation_drawings__drawing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/conversation/messages": {
         parameters: {
             query?: never;
@@ -3250,6 +3270,27 @@ export interface paths {
         put?: never;
         /** Opened */
         post: operations["opened_follow_ups__fid__opened_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/follow-ups/{fid}/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quick
+         * @description A one-tap answer from the notification's buttons (PM-943 B3): logs the person's usual meal, or saves how they
+         *     feel as their own words, without opening the app. 'not_open': the question has nothing left to answer.
+         */
+        post: operations["quick_follow_ups__fid__quick_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11730,6 +11771,23 @@ export interface components {
             /** Visit Date */
             visit_date?: string | null;
         };
+        /** QuickIn */
+        QuickIn: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "yes" | "fine" | "not_great";
+        };
+        /** QuickOut */
+        QuickOut: {
+            follow_up: components["schemas"]["FollowUpOut"];
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "logged" | "said" | "done" | "not_open";
+        };
         /** QuietIn */
         QuietIn: {
             /** On */
@@ -18423,6 +18481,44 @@ export interface operations {
             };
         };
     };
+    drawing_conversation_drawings__drawing_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                drawing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": unknown;
+                };
+            };
+            /** @description not_found: no such drawing of theirs */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     thread_conversation_messages_get: {
         parameters: {
             query?: {
@@ -20607,6 +20703,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowUpOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quick_follow_ups__fid__quick_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuickIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuickOut"];
                 };
             };
             /** @description Validation Error */
