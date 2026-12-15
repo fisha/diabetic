@@ -2269,6 +2269,8 @@
   "set.n4_b": "For example, data delayed (planned)",
   "set.n5": "Hide details on lock screen",
   "set.n5_b": "Shows “New message” only",
+  "set.n8": "Glucose card on lock screen",
+  "set.n8_b": "Your latest reading while the app is closed. Off removes it from this phone.",
   "set.name_needed": "Give your mentor a name to save the changes.",
   "set.night": "Night",
   "set.notif": "Notifications",
