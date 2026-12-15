@@ -3221,6 +3221,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/follow-ups/quick-buttons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quick Buttons
+         * @description The app registered the one-tap notification buttons (PM-943 B3): from now on questions may say "tap Yes".
+         */
+        post: operations["quick_buttons_follow_ups_quick_buttons_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/follow-ups/{fid}": {
         parameters: {
             query?: never;
@@ -3968,6 +3988,47 @@ export interface paths {
         get: operations["get_moment_insights_moment_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/insights/step/{finding}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Step */
+        get: operations["get_step_insights_step__finding__get"];
+        put?: never;
+        /**
+         * Accept Step
+         * @description Yes: the reminder is set at the offered time, as one the person set themselves.
+         */
+        post: operations["accept_step_insights_step__finding__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/insights/step/{finding}/no": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decline Step
+         * @description Not now: kept; a step declined twice is not offered again.
+         */
+        post: operations["decline_step_insights_step__finding__no_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -12794,6 +12855,23 @@ export interface components {
              */
             status: "active" | "suspended";
         };
+        /** StepOut */
+        StepOut: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "bedtime" | "walk";
+        };
+        /** StepState */
+        StepState: {
+            step?: components["schemas"]["StepOut"] | null;
+        };
         /** StickerOut */
         StickerOut: {
             /**
@@ -20685,6 +20763,24 @@ export interface operations {
             };
         };
     };
+    quick_buttons_follow_ups_quick_buttons_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     withdraw_follow_ups__fid__delete: {
         parameters: {
             query?: {
@@ -22032,6 +22128,97 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MomentOut"] | null;
+                };
+            };
+        };
+    };
+    get_step_insights_step__finding__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding: "sleep_glucose" | "steps_glucose" | "prev_steps_glucose" | "activity_gap";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StepState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_step_insights_step__finding__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding: "sleep_glucose" | "steps_glucose" | "prev_steps_glucose" | "activity_gap";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StepOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_step_insights_step__finding__no_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding: "sleep_glucose" | "steps_glucose" | "prev_steps_glucose" | "activity_gap";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
