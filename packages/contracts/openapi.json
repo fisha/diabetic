@@ -5996,7 +5996,9 @@
               "fix_records",
               "fix_target",
               "fix_goals",
-              "fix_log"
+              "fix_log",
+              "step_bedtime",
+              "step_walk"
             ],
             "title": "Name",
             "type": "string"

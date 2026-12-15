@@ -29167,6 +29167,41 @@
     ],
     "note": "Guy, 19 Nov 2026: biggest rises for a single day too; one Insights row on Overview opening All insights."
   },
+  "step.bedtime": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight step: bedtime reminder from their usual bedtime (PM-943 B6)"
+  },
+  "step.walk": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight step: walk reminder after their usual dinner (PM-943 B6)"
+  },
+  "step.yes": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight step button (PM-943 B6)"
+  },
+  "step.not_now": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight step button; declined twice, not offered again (PM-943 B6)"
+  },
+  "step.set": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "After yes (PM-943 B6)"
+  },
   "dfy.title": {
     "board": "Overview",
     "review": [
