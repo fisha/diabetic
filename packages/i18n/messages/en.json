@@ -158,6 +158,8 @@
   "com.disc_q": "Discard this entry?",
   "com.discard": "Discard",
   "com.done": "Done",
+  "com.drawing_a11y": "A drawing your mentor made of: {what}",
+  "com.drawing_note": "Drawn by your mentor, just for fun. Not your meal photo.",
   "com.edit": "Edit",
   "com.end": "End",
   "com.ex_b": "Correct anything before it becomes a record.",
