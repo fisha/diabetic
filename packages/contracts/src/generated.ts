@@ -2672,6 +2672,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/devices/found": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Device Found
+         * @description Read only: what a connected service itself reported (pump model, units, sensor). Nothing is guessed; what a
+         *     service does not report stays empty and onboarding asks it as before. The person's own (not in deps.VIEW_PATHS).
+         */
+        get: operations["device_found_devices_found_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices/glooko": {
         parameters: {
             query?: never;
@@ -9267,6 +9288,22 @@ export interface components {
              * @default en
              */
             locale: string;
+        };
+        /**
+         * FoundOut
+         * @description What the connected device services report about the person's equipment, for the shorter setup (PM-943 B7).
+         */
+        FoundOut: {
+            /** Pump */
+            pump?: ("minimed780g" | "tslimX2" | "tandemMobi") | null;
+            /** Sensor */
+            sensor?: ("dexcomG7" | "libre3") | null;
+            /** Sources */
+            sources: string[];
+            /** Treatment */
+            treatment?: "pump" | null;
+            /** Units */
+            units?: ("mgdl" | "mmol") | null;
         };
         /** GamePlaysOut */
         GamePlaysOut: {
@@ -19571,6 +19608,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    device_found_devices_found_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundOut"];
                 };
             };
         };

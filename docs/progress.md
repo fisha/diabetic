@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+15 Dec 2026 (Jira PM-943, thread "Lower the daily work the app asks for"): after a community voice said "I don't need
+more recommendations, I need relief", the value measure became tasks removed. Guy approved mockups B3-B7 ("מאשר לבנות
+הכל") and all are merged: B3 one-tap Yes / I'm fine on follow-up pushes (only to apps that registered the buttons; api
+#504 #507, app #514 #517), B4 a meal photo saves at once with Undo (app #514), B5 "What I did for you" morning card
+(api #506, app #516), B6 one concrete step under sleep and activity insights (api #509, app #518), B7 setup connects the
+device first and confirms what it reported, skipping units, treatment, pump and sensor (api #510, app #519). None run on
+a device yet. Next: API deploy, then OTA to testers.
+
 15 Dec 2026 (Jira PM-939, same thread): Guy said yes to fat and calories too. Check the foods now types a food's
 fat and calories like its protein (pencil on each line, kids mode still carbs only); the first estimates are stored as
 `est_fat_g` and `est_kcal`. e2e `tools/e2e/meal-protein.cjs` now types protein, fat and calories (he/en, day/night):
