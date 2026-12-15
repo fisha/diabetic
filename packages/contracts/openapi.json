@@ -17940,6 +17940,45 @@
         "title": "StatusIn",
         "type": "object"
       },
+      "StepOut": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "bedtime",
+              "walk"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "at"
+        ],
+        "title": "StepOut",
+        "type": "object"
+      },
+      "StepState": {
+        "properties": {
+          "step": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StepOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "StepState",
+        "type": "object"
+      },
       "StickerOut": {
         "properties": {
           "day": {
@@ -31306,6 +31345,26 @@
         ]
       }
     },
+    "/follow-ups/quick-buttons": {
+      "post": {
+        "description": "The app registered the one-tap notification buttons (PM-943 B3): from now on questions may say \"tap Yes\".",
+        "operationId": "quick_buttons_follow_ups_quick_buttons_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Quick Buttons",
+        "tags": [
+          "follow-ups"
+        ]
+      }
+    },
     "/follow-ups/{fid}": {
       "delete": {
         "description": "Withdraws this follow-up, or with `series` every open occurrence of a daily one.",
@@ -33418,6 +33477,158 @@
           }
         ],
         "summary": "Get Moment",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/insights/step/{finding}": {
+      "get": {
+        "operationId": "get_step_insights_step__finding__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "finding",
+            "required": true,
+            "schema": {
+              "enum": [
+                "sleep_glucose",
+                "steps_glucose",
+                "prev_steps_glucose",
+                "activity_gap"
+              ],
+              "title": "Finding",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StepState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Step",
+        "tags": [
+          "insights"
+        ]
+      },
+      "post": {
+        "description": "Yes: the reminder is set at the offered time, as one the person set themselves.",
+        "operationId": "accept_step_insights_step__finding__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "finding",
+            "required": true,
+            "schema": {
+              "enum": [
+                "sleep_glucose",
+                "steps_glucose",
+                "prev_steps_glucose",
+                "activity_gap"
+              ],
+              "title": "Finding",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StepOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Accept Step",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/insights/step/{finding}/no": {
+      "post": {
+        "description": "Not now: kept; a step declined twice is not offered again.",
+        "operationId": "decline_step_insights_step__finding__no_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "finding",
+            "required": true,
+            "schema": {
+              "enum": [
+                "sleep_glucose",
+                "steps_glucose",
+                "prev_steps_glucose",
+                "activity_gap"
+              ],
+              "title": "Finding",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decline Step",
         "tags": [
           "insights"
         ]
