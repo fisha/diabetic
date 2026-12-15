@@ -15118,6 +15118,22 @@
         "title": "PushTokenIn",
         "type": "object"
       },
+      "PushTokenRemoveIn": {
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "PushTokenRemoveIn",
+        "type": "object"
+      },
       "QuestOut": {
         "properties": {
           "done": {
@@ -17664,6 +17680,29 @@
           "with_readings"
         ],
         "title": "SimilarOut",
+        "type": "object"
+      },
+      "SiteEventsIn": {
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 50,
+            "title": "Events",
+            "type": "array"
+          },
+          "visitor": {
+            "maxLength": 64,
+            "title": "Visitor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "visitor"
+        ],
+        "title": "SiteEventsIn",
         "type": "object"
       },
       "SleepData": {
@@ -29828,6 +29867,8 @@
     },
     "/devices/push-token": {
       "delete": {
+        "deprecated": true,
+        "description": "The same for app builds made before PM-936, until they update. New builds use POST /devices/push-token/remove.",
         "operationId": "delete_push_token_devices_push_token_delete",
         "parameters": [
           {
@@ -29899,6 +29940,46 @@
           }
         ],
         "summary": "Put Push Token",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/devices/push-token/remove": {
+      "post": {
+        "description": "Signing out stops pushes to this phone. The token goes in the body: in a URL it was written to the load balancer's\nand the server's request logs, and it is what lets anyone send this phone a push (PM-936).",
+        "operationId": "remove_push_token_devices_push_token_remove_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushTokenRemoveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remove Push Token",
         "tags": [
           "settings"
         ]
@@ -38080,6 +38161,46 @@
           }
         ],
         "summary": "Sign In",
+        "tags": [
+          "usage"
+        ]
+      }
+    },
+    "/usage/site": {
+      "post": {
+        "description": "Website events (PM-927, rules in site_events.py), sent on to Mixpanel without the IP address. Only from the\nwebsite's own origins and only once the privacy version that names them is current. Always 202.",
+        "operationId": "site_usage_site_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteEventsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Site",
         "tags": [
           "usage"
         ]
