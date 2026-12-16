@@ -40369,6 +40369,13 @@
     ],
     "note": "Dial centre during warm-up: the device's own ready time (PM-799)."
   },
+  "sd.leg_wu": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Dial legend while a new sensor warms up: the thin dashed line from now to the ready time (PM-949)."
+  },
   "sd.nod": {
     "board": "Overview",
     "review": [
