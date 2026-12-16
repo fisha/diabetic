@@ -6155,6 +6155,7 @@
   "sd.rg_lo": "Below range",
   "sd.wu": "warming up",
   "sd.wu_ready": "ready about {time}",
+  "sd.leg_wu": "Sensor warming up",
   "sd.nod": "No reading since {time}",
   "sd.first": "No data yet",
   "sd.act_log": "Log a reading",
