@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+17 Dec 2026 (Jira PM-950, thread "Fix morning WhatsApp message style"): Guy saw the 08:00 WhatsApp morning message
+in a report's voice, and next Wednesday's dietitian visit under "Today". The preparing-agent notes and the openers
+now get the chat mentor's voice (api `brain/mentor_voice.py`: PM-942 style dial + humour off on quiet days), and
+`today_ahead` splits today from later days; later items go under "Coming up" (api #513). Deploy: API via stedio-gcp.
+
 15 Dec 2026 (Jira PM-943, thread "Lower the daily work the app asks for"): after a community voice said "I don't need
 more recommendations, I need relief", the value measure became tasks removed. Guy approved mockups B3-B7 ("מאשר לבנות
 הכל") and all are merged: B3 one-tap Yes / I'm fine on follow-up pushes (only to apps that registered the buttons; api
