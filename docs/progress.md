@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+18 Dec 2026 (Jira PM-952, thread "Fix missing CareLink sensor readings"): Guy's and Yonatan's readings stopped at
+18:50 Israel while the pump had data. CareLink's `/users/me` answered 503 to all three CareLink links 17:00-17:41 UTC;
+after six failures the links waited 30 minutes, so they stayed silent after CareLink was back (Guy's returned on a
+manual refresh; Yonatan's and the third link on their own at 18:09-18:11 UTC). Now a run of only 5xx/network failures
+waits at most 5 min, and a working fetch makes the other outage links due in the same pass (api #515, root #949).
+Live 18 Dec 2026 from root fe35e83 (API rev 00068); worker polled all three links fine after the deploy.
+
 17 Dec 2026 (Jira PM-950, thread "Fix morning WhatsApp message style"): Guy saw the 08:00 WhatsApp morning message
 in a report's voice, and next Wednesday's dietitian visit under "Today". The preparing-agent notes and the openers
 now get the chat mentor's voice (api `brain/mentor_voice.py`: PM-942 style dial + humour off on quiet days), and
