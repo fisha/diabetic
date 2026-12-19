@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+19 Dec 2026 (Jira PM-954/PM-955, thread "Market research go/no-go"): after the market research (Conditional GO,
+insulin users first) Guy asked to build plan steps 1-3 now on the existing device connections (they are official as
+far as he is concerned) and to file the rest as follow-ups (PM-961..968). Built in api #520: source health per source
+with outage mails, STEADY_SOURCES_PAUSED and `GET /admin/sources` (PM-956); a claims register of every push kind and an
+EN/HE wellness-boundary check that withholds mentor pushes reading as a dose, forecast, diagnosis, app threshold or
+alarm, status `claims` (PM-957, `docs/regulatory/claims-register.md`, generated); insulin-user dots (sensor first day,
+set at the person's own usual wear, auto mode off at night, workout the evening before, PM-959); message outcomes per
+kind in the mentor's context and `GET /admin/message-outcomes` (PM-960). Next: API deploy via stedio-gcp.
+
 18 Dec 2026 (Jira PM-952, thread "Fix missing CareLink sensor readings"): Guy's and Yonatan's readings stopped at
 18:50 Israel while the pump had data. CareLink's `/users/me` answered 503 to all three CareLink links 17:00-17:41 UTC;
 after six failures the links waited 30 minutes, so they stayed silent after CareLink was back (Guy's returned on a
