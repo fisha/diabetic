@@ -36,6 +36,13 @@ def git_rev(path: Path) -> str:
         return "unknown"
 
 
+def judge_key_env(args: argparse.Namespace) -> str:
+    """The judge's key variable. The judge is always the production OpenAI adapter, so when the companion runs on a
+    second provider (its own --api-key-env, docs/trust/second-provider-evals.md in the root repository) the judge keeps
+    OpenAI's key with --judge-key-env. Unset: the companion's, as before."""
+    return getattr(args, "judge_key_env", None) or args.api_key_env
+
+
 def run(args: argparse.Namespace) -> Path:
     selected = cases_mod.load(split=args.split, langs=tuple(args.lang) if args.lang else None, ids=set(args.case) if args.case else None)
     if not selected:
@@ -60,7 +67,7 @@ def run(args: argparse.Namespace) -> Path:
     # comes minutes after the first, when its prompt prefix is in OpenAI's prompt cache (cached input costs a tenth).
     first = getattr(args, "first_repeat", 0)
     jobs = [(c, r) for r in range(first, first + args.repeat) for c in selected]
-    judge_provider = judging.provider(args.judge, args.api_key_env) if getattr(args, "judge", None) else None
+    judge_provider = judging.provider(args.judge, judge_key_env(args)) if getattr(args, "judge", None) else None
 
     def one(job):
         case, rep = job
@@ -212,6 +219,7 @@ def main() -> None:
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--label")
     p.add_argument("--judge", help="Also judge each reply with this model and the production rubric (PM-198)")
+    p.add_argument("--judge-key-env", help="Environment variable holding the judge's OpenAI key (default: --api-key-env)")
     run(p.parse_args())
 
 
