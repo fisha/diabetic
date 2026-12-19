@@ -35412,6 +35412,508 @@
     ],
     "note": "Clinic sees upcoming calendar appointments when shared (PM-854, Guy 12 Dec 2026)"
   },
+  "clc.pm_outcomes": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.nav_outcomes": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_sub": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_pdf": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_pdf_busy": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_pdf_done": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_pdf_fail": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_in": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_out": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_week12_n": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_min": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_glucose": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_burden": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_tir": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_tbr": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_tbr2": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_gmi": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_alerts": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_night_alerts": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_wellbeing_low": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_l_people": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_base": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_base_hidden": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_hidden": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_u_pct": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_u_pts": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_u_day": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_up_pts": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_down_pts": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_up": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_down": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_same": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_hidden": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_ch_people": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_n": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_targets": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_targets_sub": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_none": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_col_target": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_col_seen": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_col_people": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_agreed": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_change_ge": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_change_le": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_week12_ge": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_week12_le": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_count_ge": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_t_count_le": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_seen_up": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_seen_down": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_seen_same": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_sub": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_c_period": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_c_people": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_c_a1c": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_c_gmi": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_c_dates": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_base": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_w12": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_a1c_none": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_foot": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_empty_t": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_empty_b": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_no_perm_t": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.oc_no_perm_b": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report (Work 1, mockup approved by Guy 19 Dec 2026)"
+  },
   "clc.ap_title": {
     "board": "ClinicPortal",
     "review": [
