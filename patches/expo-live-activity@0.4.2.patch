@@ -58,7 +58,7 @@ index 02284dd..064541c 100644
    "android": {
      "modules": ["expo.modules.liveactivity.ExpoLiveActivityModule"]
 diff --git a/ios/ExpoLiveActivityModule.swift b/ios/ExpoLiveActivityModule.swift
-index 6fdf9f5..107d123 100644
+index 6fdf9f5..96663ad 100644
 --- a/ios/ExpoLiveActivityModule.swift
 +++ b/ios/ExpoLiveActivityModule.swift
 @@ -12,6 +12,10 @@ public class ExpoLiveActivityModule: Module {
@@ -72,20 +72,24 @@ index 6fdf9f5..107d123 100644
      struct ProgressBar: Record {
        @Field
        var date: Double?
-@@ -205,6 +209,31 @@ public class ExpoLiveActivityModule: Module {
+@@ -205,6 +209,35 @@ public class ExpoLiveActivityModule: Module {
  
      Events("onTokenReceived", "onPushToStartTokenReceived", "onStateChange")
  
 +    // Stedio patch (PM-782): where and with which install key the native relay reports a card's token while the app is
-+    // closed (StedioLiveRelay). Empty strings clear it (signing out).
++    // closed (StedioLiveRelay). Empty strings clear it (signing out). The key goes to the Keychain, this device only and
++    // readable after the first unlock, never to UserDefaults, which device backups include (security review F7,
++    // 19 Dec 2026). Throws when the Keychain refuses it, so the app sends no key the relay could not use.
 +    Function("setRelay") { (url: String, key: String) in
 +      let defaults = UserDefaults.standard
 +      if url.isEmpty || key.isEmpty {
 +        defaults.removeObject(forKey: StedioLiveRelay.urlKey)
-+        defaults.removeObject(forKey: StedioLiveRelay.keyKey)
++        defaults.removeObject(forKey: StedioLiveRelay.legacyKeyKey)
++        StedioLiveRelay.deleteKey()
 +      } else {
++        guard StedioLiveRelay.storeKey(key) else { throw RelayKeyNotStoredException() }
++        defaults.removeObject(forKey: StedioLiveRelay.legacyKeyKey)
 +        defaults.set(url, forKey: StedioLiveRelay.urlKey)
-+        defaults.set(key, forKey: StedioLiveRelay.keyKey)
 +        StedioLiveRelay.start()
 +      }
 +    }
@@ -104,7 +108,7 @@ index 6fdf9f5..107d123 100644
      Function("startActivity") {
        (state: LiveActivityState, maybeConfig: LiveActivityConfig?) -> String in
        guard #available(iOS 16.2, *) else { throw UnsupportedOSException("16.2") }
-@@ -252,16 +281,22 @@ public class ExpoLiveActivityModule: Module {
+@@ -252,16 +285,22 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
  
@@ -129,7 +133,7 @@ index 6fdf9f5..107d123 100644
          }
  
          return activity.id
-@@ -315,7 +350,7 @@ public class ExpoLiveActivityModule: Module {
+@@ -315,7 +354,7 @@ public class ExpoLiveActivityModule: Module {
            progress: state.progressBar?.progress
          )
          try await updateImages(state: state, newState: &newState)
@@ -138,15 +142,31 @@ index 6fdf9f5..107d123 100644
        }
      }
    }
+diff --git a/ios/LiveActivityExceptions.swift b/ios/LiveActivityExceptions.swift
+index 54bec58..3b0afad 100644
+--- a/ios/LiveActivityExceptions.swift
++++ b/ios/LiveActivityExceptions.swift
+@@ -23,3 +23,10 @@ final class UnexpectedErrorException: GenericException<Error> {
+     "An unexpected error occurred: \(param.localizedDescription)"
+   }
+ }
++
++// Stedio patch (security review F7, 19 Dec 2026): the relay key could not be put in the Keychain.
++final class RelayKeyNotStoredException: Exception {
++  override var reason: String {
++    "The Live Activity relay key could not be stored in the Keychain"
++  }
++}
 diff --git a/ios/StedioLiveRelay.swift b/ios/StedioLiveRelay.swift
 new file mode 100644
-index 0000000..de1ef10
+index 0000000..217bc35
 --- /dev/null
 +++ b/ios/StedioLiveRelay.swift
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,146 @@
 +import ActivityKit
 +import ExpoModulesCore
 +import Foundation
++import Security
 +
 +/// Stedio patch (PM-782): keeps the lock-screen card updating while the app is closed and the phone is locked.
 +/// When the server starts a new card with a push (iOS 17.2+), iOS wakes the app in the background and gives the card
@@ -155,9 +175,16 @@ index 0000000..de1ef10
 +/// to the API with the install's relay key (a random secret the app set with `setRelay`; the server keeps its hash).
 +/// It also reports a card the person swiped away, so the server does not start it again. Only tokens and the event:
 +/// no health data.
++///
++/// The key is in the Keychain with kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly (security review F7, 19 Dec 2026):
++/// readable while the phone is locked after its first unlock, and left out of backups and of a move to a new phone.
++/// Builds before that kept it in UserDefaults; it is moved once, then removed there.
 +public class StedioLiveRelay: ExpoAppDelegateSubscriber {
 +  static let urlKey = "stedio.liveRelay.url"
-+  static let keyKey = "stedio.liveRelay.key"
++  /// Where builds before 19 Dec 2026 kept the key (UserDefaults, which backups include). Only read to move it.
++  static let legacyKeyKey = "stedio.liveRelay.key"
++  private static let keychainService = "stedio.liveRelay"
++  private static let keychainAccount = "key"
 +  nonisolated(unsafe) private static var watching = Set<String>()
 +  nonisolated(unsafe) private static var started = false
 +  private static let lock = NSLock()
@@ -170,7 +197,51 @@ index 0000000..de1ef10
 +    return true
 +  }
 +
++  private static func query() -> [String: Any] {
++    [
++      kSecClass as String: kSecClassGenericPassword,
++      kSecAttrService as String: keychainService,
++      kSecAttrAccount as String: keychainAccount,
++    ]
++  }
++
++  /// Puts the key in the Keychain, replacing the one there. False when the Keychain refused it.
++  static func storeKey(_ key: String) -> Bool {
++    guard let data = key.data(using: .utf8) else { return false }
++    SecItemDelete(query() as CFDictionary)
++    var item = query()
++    item[kSecValueData as String] = data
++    item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
++    return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
++  }
++
++  static func deleteKey() {
++    SecItemDelete(query() as CFDictionary)
++  }
++
++  /// The key from the Keychain. A key an older build left in UserDefaults is moved there first, and removed from
++  /// UserDefaults once the Keychain holds it (before the first unlock the Keychain refuses it; it is tried again later).
++  static func readKey() -> String? {
++    var q = query()
++    q[kSecReturnData as String] = true
++    q[kSecMatchLimit as String] = kSecMatchLimitOne
++    var out: AnyObject?
++    if SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data,
++      let key = String(data: data, encoding: .utf8), !key.isEmpty
++    {
++      UserDefaults.standard.removeObject(forKey: legacyKeyKey)
++      return key
++    }
++    guard let legacy = UserDefaults.standard.string(forKey: legacyKeyKey), !legacy.isEmpty else { return nil }
++    if storeKey(legacy) {
++      UserDefaults.standard.removeObject(forKey: legacyKeyKey)
++    }
++    return legacy
++  }
++
 +  static func start() {
++    // Moves a key an older build left in UserDefaults, at launch, before anything reports with it.
++    _ = readKey()
 +    guard #available(iOS 16.2, *) else { return }
 +    lock.lock()
 +    let first = !started
@@ -218,8 +289,7 @@ index 0000000..de1ef10
 +
 +  @MainActor
 +  private static func send(event: String, token: String, prev: String?) {
-+    let defaults = UserDefaults.standard
-+    guard let base = defaults.string(forKey: urlKey), let key = defaults.string(forKey: keyKey),
++    guard let base = UserDefaults.standard.string(forKey: urlKey), let key = readKey(),
 +      let url = URL(string: base + "/live-activity/relay")
 +    else { return }
 +    var body: [String: Any] = ["key": key, "event": event, "token": token]
