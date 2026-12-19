@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+19 Dec 2026 (thread "Merge open work and fix conflicts"): Guy approved everything waiting for him and asked to fix
+every conflict. Merged api #518 (AI audit log), #517 (outcomes report; migration moved onto b5e1a7c39d20) and #519
+(GLP-1 track; migration onto b3e8d1c4f702, export and models conflicts kept both sides), so the API has one Alembic
+head, c4e8a1d2f7b3. Merged web #237 (outcomes page next to the care queue), root #954 (strings), #952 (trust pack) and
+#960 (the legal skills of #830, cherry-picked because that branch no longer shared history with main; #830 closed).
+Closed root #399 and web #75 as superseded by the redesigned site that is open to search engines. Jira PM-969..971
+(Done) and PM-972 (privacy lines for the next policy version, with the app screens). Next: API + web deploy via
+stedio-gcp; the app consent screen (Work 1) and injection screens (Work 6).
+
 19 Dec 2026 (Jira PM-954/PM-955, thread "Market research go/no-go"): after the market research (Conditional GO,
 insulin users first) Guy asked to build plan steps 1-3 now on the existing device connections (they are official as
 far as he is concerned) and to file the rest as follow-ups (PM-961..968). Built in api #520: source health per source
