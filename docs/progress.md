@@ -8,12 +8,28 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+19 Dec 2026 (Jira PM-954/PM-955, thread "Market research go/no-go"): after the market research (Conditional GO,
+insulin users first) Guy asked to build plan steps 1-3 now on the existing device connections (they are official as
+far as he is concerned) and to file the rest as follow-ups (PM-961..968). Built in api #520: source health per source
+with outage mails, STEADY_SOURCES_PAUSED and `GET /admin/sources` (PM-956); a claims register of every push kind and an
+EN/HE wellness-boundary check that withholds mentor pushes reading as a dose, forecast, diagnosis, app threshold or
+alarm, status `claims` (PM-957, `docs/regulatory/claims-register.md`, generated); insulin-user dots (sensor first day,
+set at the person's own usual wear, auto mode off at night, workout the evening before, PM-959); message outcomes per
+kind in the mentor's context and `GET /admin/message-outcomes` (PM-960). Next: API deploy via stedio-gcp.
+
 18 Dec 2026 (Jira PM-952, thread "Fix missing CareLink sensor readings"): Guy's and Yonatan's readings stopped at
 18:50 Israel while the pump had data. CareLink's `/users/me` answered 503 to all three CareLink links 17:00-17:41 UTC;
 after six failures the links waited 30 minutes, so they stayed silent after CareLink was back (Guy's returned on a
 manual refresh; Yonatan's and the third link on their own at 18:09-18:11 UTC). Now a run of only 5xx/network failures
 waits at most 5 min, and a working fetch makes the other outage links due in the same pass (api #515, root #949).
 Live 18 Dec 2026 from root fe35e83 (API rev 00068); worker polled all three links fine after the deploy.
+
+19 Dec 2026 (Stedio 2027 plan, https://claude.ai/artifact/HSrdpGREgGsQffoqPbguJJ): Guy chose works 1, 2, 5, 6 to build, 3 and
+4 as follow-up Jira issues, and no work 7 (FHIR). Status, decisions and the Jira texts: `docs/plan-2027/README.md`. Guy
+approved the mockups (https://claude.ai/artifact/LG6L4X4gNh6TrvY7W1XVHh). Work 2 (clinic weekly care queue) merged: api
+#516, web #236, strings #951. Work 1 API (outcomes report, separate consent) is api #517, held until Guy approves the
+consent and privacy wording; its portal page is in progress. Works 5 (AI audit log, trust docs) and 6 (GLP-1 track)
+in progress. Jira issues for works 3 and 4 wait for the Mac with the Jira token. Next: deploy API + web for work 2.
 
 17 Dec 2026 (Jira PM-950, thread "Fix morning WhatsApp message style"): Guy saw the 08:00 WhatsApp morning message
 in a report's voice, and next Wednesday's dietitian visit under "Today". The preparing-agent notes and the openers
