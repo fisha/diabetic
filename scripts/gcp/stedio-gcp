@@ -55,7 +55,8 @@
 #   stedio-gcp testset OUT.zip   One-off de-identified test set for the outside ML reviewer (PM-823): reads the people
 #                             (one email or account id per line, optional "minor-ok") from stdin into a secret, runs a
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
-#                             from a private bucket, then deletes the object, the bucket, the secret and the job
+#                             from the project's own private testset bucket (kept, random suffix, ownership checked),
+#                             then deletes the object, the job's access to the bucket, the secret and the job
 #
 # Apart from deploy-web's cache purge and warm-up (PM-919), nothing here changes Cloudflare, Fly or the app: those
 # steps are in the cutover runbook.
@@ -94,6 +95,36 @@ source "$REPO/scripts/lib/stedio-web-stage.sh"
 g() { gcloud --project "$PROJECT" --quiet "$@"; }
 sa() { printf '%s@%s.iam.gserviceaccount.com' "$1" "$PROJECT"; }
 has_secret() { g secrets describe "$1" >/dev/null 2>&1; }
+
+# Bucket names are global and ours are derived from the project ID, which is committed in this repository: a bucket of
+# that name may exist in someone else's project and still answer describe (and accept our writes) if it grants us
+# access. So no bucket is ever used on "describe worked" alone: its project number must be this project's
+# (security review, 19 Dec 2026).
+PROJECT_NUMBER=""
+project_number() { # sets PROJECT_NUMBER once (not in a subshell, so the value is kept)
+  [ -n "$PROJECT_NUMBER" ] && return
+  PROJECT_NUMBER="$(g projects describe "$PROJECT" --format 'value(projectNumber)')"
+  [ -n "$PROJECT_NUMBER" ] || die "could not read the project number of $PROJECT"
+}
+require_own_bucket() { # <name>: die unless gs://<name> exists and belongs to $PROJECT
+  local owner
+  project_number
+  # --raw: the API resource, whose projectNumber the formatted output leaves out.
+  owner="$(g storage buckets describe "gs://$1" --raw --format 'value(projectNumber)' 2>/dev/null)" ||
+    die "bucket gs://$1 is missing or not readable (stedio-gcp setup creates the project's buckets)"
+  [ "$owner" = "$PROJECT_NUMBER" ] ||
+    die "bucket gs://$1 belongs to project number '${owner:-unknown}', not $PROJECT ($PROJECT_NUMBER): not using it"
+}
+ensure_own_bucket() { # <name>: create it private if this project does not have it (a failed create is fatal), then check
+  local mine
+  mine="$(g storage buckets list --format 'value(name)')" || die "could not list the buckets of $PROJECT"
+  if ! grep -qFx "$1" <<<"$mine"; then
+    say "private bucket gs://$1"
+    g storage buckets create "gs://$1" --location "$REGION" --uniform-bucket-level-access --public-access-prevention ||
+      die "could not create gs://$1 (the name may already be taken in another project)"
+  fi
+  require_own_bucket "$1"
+}
 
 # Settings that are not secrets (the same as deploy/fly/api/fly.toml [env], plus what Google Cloud needs).
 api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STEADY_ROLE)
@@ -246,10 +277,8 @@ JSON
   g services vpc-peerings connect --service servicenetworking.googleapis.com --ranges google-services --network default 2>/dev/null ||
     say "network peering already in place"
   # Buckets: private, uniform access, no public access ever, in the same region.
-  for b in "$EXPORTS_BUCKET" "$BACKUPS_BUCKET"; do
-    g storage buckets describe "gs://$b" >/dev/null 2>&1 ||
-      g storage buckets create "gs://$b" --location "$REGION" --uniform-bucket-level-access --public-access-prevention
-  done
+  # A name held by another project stops setup here, before any role is granted or data written.
+  for b in "$EXPORTS_BUCKET" "$BACKUPS_BUCKET"; do ensure_own_bucket "$b"; done
   # Exports live 7 days (followups); the bucket removes anything left after 8 (export_store's backstop).
   g storage buckets update "gs://$EXPORTS_BUCKET" --lifecycle-file /dev/stdin <<'JSON'
 {"rule":[{"action":{"type":"Delete"},"condition":{"age":8}}]}
@@ -308,6 +337,7 @@ cmd_db() {
   # Cloud SQL reads and writes dump files under its own identity: import (copy-data) needs read, export (backup) write.
   # Create and read only; the bucket's retention policy and lifecycle handle deletion.
   local sql_sa; sql_sa="$(g sql instances describe "$SQL" --format 'value(serviceAccountEmailAddress)')"
+  require_own_bucket "$BACKUPS_BUCKET"
   for role in roles/storage.objectCreator roles/storage.objectViewer; do
     g storage buckets add-iam-policy-binding "gs://$BACKUPS_BUCKET" --member "serviceAccount:$sql_sa" --role "$role" >/dev/null
   done
@@ -446,6 +476,7 @@ run_common() { # <role>: sets RUN_FLAGS, the flags every API-image service and j
 cmd_backup() {
   say "Cloud SQL on-demand backup"
   g sql backups create --instance "$SQL" --description "stedio-gcp $(date -u +%Y%m%dT%H%MZ)"
+  require_own_bucket "$BACKUPS_BUCKET"
   say "plain dump into gs://$BACKUPS_BUCKET/dumps/ (none deletable for 14 days)"
   g sql export sql "$SQL" "gs://$BACKUPS_BUCKET/dumps/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" --database steady --offload
 }
@@ -483,6 +514,7 @@ eval_tests() {
 
 cmd_deploy_api() {
   local trial=""; [ "${1:-}" = --trial ] && trial=1
+  require_own_bucket "$EXPORTS_BUCKET"  # the API and worker write people's exports there (STEADY_EXPORTS_BUCKET)
   eval_tests
   build_api
   grant_secrets "${OPTIONAL_SECRETS[@]}"  # one added by hand since the last deploy is readable before it is wired
@@ -741,6 +773,7 @@ print('wiped', flush=True)"
 cmd_copy_data() {
   command -v fly >/dev/null || die "flyctl is needed to read Fly's database"
   local obj="gs://$BACKUPS_BUCKET/cutover/steady-$(date -u +%Y%m%dT%H%MZ).sql.gz" dir
+  require_own_bucket "$BACKUPS_BUCKET"
   dir="$(mktemp -d)"; trap 'rm -rf "$dir"' RETURN
   say "row counts on Fly (the API there must already be stopped)"
   fly_counts > "$dir/fly"
@@ -869,18 +902,32 @@ cmd_purge_cannabis() { # [--apply]: steady_api.oneoff.purge_cannabis in the depl
     --limit 20 --format 'value(textPayload)' | sort
 }
 
+testset_bucket() { # prints this project's testset bucket, creating it once with an unguessable name
+  # The bucket is kept between runs (only its object is deleted), so its name is never freed for someone else to take,
+  # and the random suffix means nobody can claim it before the first run. Found again through this project's own
+  # bucket list (never by a derived name), then checked by project number like every other bucket.
+  local mine bucket
+  mine="$(g storage buckets list --format 'value(name)')" || die "could not list the buckets of $PROJECT"
+  bucket="$(grep -E "^$PROJECT-testset-[0-9a-f]{16}\$" <<<"$mine" | head -1 || true)"
+  if [ -z "$bucket" ]; then
+    bucket="$PROJECT-testset-$(openssl rand -hex 8)"
+    say "private bucket gs://$bucket (objects deleted after 1 day; the bucket stays)" >&2
+    g storage buckets create "gs://$bucket" --location "$REGION" --uniform-bucket-level-access --public-access-prevention \
+      >&2 || die "could not create gs://$bucket"
+    g storage buckets update "gs://$bucket" --lifecycle-file /dev/stdin >&2 <<'JSON' || die "could not set the lifecycle of gs://$bucket"
+{"rule":[{"action":{"type":"Delete"},"condition":{"age":1}}]}
+JSON
+  fi
+  require_own_bucket "$bucket"
+  printf '%s' "$bucket"
+}
+
 cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args land in job history and audit logs)
-  local out="${1:-}" job="stedio-testset" secret="STEADY_TESTSET_PEOPLE" bucket="$PROJECT-testset"
+  local out="${1:-}" job="stedio-testset" secret="STEADY_TESTSET_PEOPLE" bucket
   [ -n "$out" ] || die "usage: stedio-gcp testset OUT.zip < people.txt"
   [ ! -t 0 ] || die "pipe the people in (one email or account id per line, optional minor-ok)"
   build_api
-  if ! g storage buckets describe "gs://$bucket" >/dev/null 2>&1; then
-    say "private bucket gs://$bucket (objects deleted after 1 day)"
-    g storage buckets create "gs://$bucket" --location "$REGION" --uniform-bucket-level-access --public-access-prevention
-    printf '{"rule":[{"action":{"type":"Delete"},"condition":{"age":1}}]}' > /tmp/stedio-testset-lifecycle.json
-    g storage buckets update "gs://$bucket" --lifecycle-file /tmp/stedio-testset-lifecycle.json
-    rm -f /tmp/stedio-testset-lifecycle.json
-  fi
+  bucket="$(testset_bucket)" || exit 1
   g storage buckets add-iam-policy-binding "gs://$bucket" --member "serviceAccount:$(sa sa-jobs)" \
     --role roles/storage.objectAdmin >/dev/null
   say "people -> secret $secret (never printed)"
@@ -897,9 +944,11 @@ cmd_testset() { # <out.zip>: people on stdin, never on a command line (job args 
   g run jobs execute "$job" --region "$REGION" --wait \
     --args "^@^python3@-m@steady_ml.testset_export@--people-env@$secret@--out@gs://$bucket/testset.zip" || ok=0
   [ "$ok" = 1 ] && g storage cp "gs://$bucket/testset.zip" "$out"
-  say "cleaning up: object, bucket, secret, job"
+  # The bucket itself stays (see testset_bucket); the job's access to it goes with the job.
+  say "cleaning up: object, the job's bucket access, secret, job"
   g storage rm "gs://$bucket/testset.zip" >/dev/null 2>&1 || true
-  g storage buckets delete "gs://$bucket" >/dev/null 2>&1 || true
+  g storage buckets remove-iam-policy-binding "gs://$bucket" --member "serviceAccount:$(sa sa-jobs)" \
+    --role roles/storage.objectAdmin >/dev/null 2>&1 || true
   g secrets delete "$secret" >/dev/null 2>&1 || true
   g run jobs delete "$job" --region "$REGION" >/dev/null 2>&1 || true
   [ "$ok" = 1 ] || die "the job failed: its log (counts only) is in Cloud Logging under $job"
