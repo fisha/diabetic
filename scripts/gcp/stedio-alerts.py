@@ -40,6 +40,7 @@ FIX_CHANNEL = f"{PREFIX} auto-fix (Claude)"  # PM-918: webhook to the alert rela
 # Four probe locations; an outage needs two of them failing for two minutes, so one bad probe never pages.
 REGIONS = ["USA_VIRGINIA", "USA_OREGON", "USA_IOWA", "EUROPE"]
 RUN_SERVICES = ("cloud_run_revision", "cloud_run_worker_pool", "cloud_run_job")
+RELAY_SERVICE = "stedio-alert-relay"  # scripts/gcp/stedio-gcp RELAY
 
 # Thresholds (set from `calibrate` on 13 Dec 2026; change here and run `apply` again).
 FIVEXX_PER_5MIN = 10  # Cloud Run's own scale-up 500s come in ones and twos (PM-853)
@@ -179,8 +180,13 @@ def log_metric_specs(project: str) -> list[dict]:
         {
             "name": "stedio_error_lines",
             "description": "Error lines from our Cloud Run services, worker and jobs (counted, never copied).",
-            "filter": f"{run_resources()} AND NOT {system} AND "
-            '(severity>=ERROR OR textPayload=~"^(ERROR|CRITICAL):" OR textPayload=~" (ERROR|CRITICAL) " '
+            # Real errors only (security scan F4/F9, 19 Dec 2026): structured severity, uvicorn's "ERROR:" prefix, our
+            # loggers' own line format (main._logging: "<time> ERROR steady..."), anchored at the start, and tracebacks.
+            # Not free text that merely contains " ERROR ": a client could write that into an access line. The alert
+            # relay's own lines are left out: anyone can post to it, and its lines are not the API's errors.
+            "filter": f"{run_resources()} AND NOT {system} AND NOT resource.labels.service_name=\"{RELAY_SERVICE}\" AND "
+            '(severity>=ERROR OR textPayload=~"^(ERROR|CRITICAL):" '
+            r'OR textPayload=~"^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2},\\d{3} (ERROR|CRITICAL) steady" '
             'OR textPayload=~"^Traceback \\(most recent call last\\)")',
         },
         {

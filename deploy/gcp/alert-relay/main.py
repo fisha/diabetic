@@ -54,6 +54,11 @@ def text_sms(body: str) -> int:
         return r.status
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address) -> None:  # the default prints a traceback to stderr
+        log.warning("relay: connection failed")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args) -> None:  # no request lines (the URL holds the token)
         pass
@@ -66,9 +71,22 @@ class Handler(BaseHTTPRequestHandler):
         self._end(404)
 
     def do_POST(self) -> None:
+        # Never a traceback on stderr (security scan F4, 19 Dec 2026): anyone can post here, and a traceback line counts
+        # toward the "error lines in logs" alert, which starts the auto-fix run. Unexpected failures log their kind only.
+        try:
+            self._post()
+        except Exception as exc:
+            log.warning("relay: request failed: %s", type(exc).__name__)
+            try:
+                self._end(500)
+            except Exception:
+                pass
+
+    def _post(self) -> None:
         want = os.environ.get("STEDIO_RELAY_TOKEN", "")
         got = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("token", [""])[0]
-        if not want or not hmac.compare_digest(got, want):
+        # Bytes, not str: compare_digest raises TypeError for a str with non-ASCII characters (?token=%C3%A9).
+        if not want or not hmac.compare_digest(got.encode("utf-8", "surrogateescape"), want.encode("utf-8")):
             return self._end(403)
         try:
             size = min(int(self.headers.get("Content-Length", "0")), 256_000)
@@ -108,4 +126,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    ThreadingHTTPServer(("", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
+    Server(("", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
