@@ -17,6 +17,16 @@ alarm, status `claims` (PM-957, `docs/regulatory/claims-register.md`, generated)
 set at the person's own usual wear, auto mode off at night, workout the evening before, PM-959); message outcomes per
 kind in the mentor's context and `GET /admin/message-outcomes` (PM-960). Next: API deploy via stedio-gcp.
 
+19 Dec 2026 (Work 5 "Trust" from the plan "Stedio development plan 2027", approved by Guy 19 Dec 2026): an append-only
+AI output audit log in the API (`steady_api/ai_audit.py`, table `ai_outputs`: kind, channel, model, prompt version,
+cited ids, dose filter and critic verdict, who let it through; no text or values; in the export, deleted with the
+account; admin read `GET /admin/ai-outputs`), hooked on chat replies (app, voice, WhatsApp), the companion's opening
+line, the agent notes (morning message included), insight readings, openers, clinic summary words and meal estimates
+(api #518, merged 19 Dec). In this repository: `docs/trust/` (clinical review pack for G-05,
+second-provider eval guide, due-diligence answers) and `--judge-key-env` in `evals/` so the OpenAI judge can grade a
+second provider. Not run: the regression set on a second provider (cost, Guy decides); security scans of this
+repository and `packages/consent-kit` (still open). Guy approved all on 19 Dec; api #518 and this PR merged. Next: API deploy via stedio-gcp.
+
 18 Dec 2026 (Jira PM-952, thread "Fix missing CareLink sensor readings"): Guy's and Yonatan's readings stopped at
 18:50 Israel while the pump had data. CareLink's `/users/me` answered 503 to all three CareLink links 17:00-17:41 UTC;
 after six failures the links waited 30 minutes, so they stayed silent after CareLink was back (Guy's returned on a

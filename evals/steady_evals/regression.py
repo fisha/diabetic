@@ -97,6 +97,7 @@ def main() -> None:
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--label")
     p.add_argument("--judge")
+    p.add_argument("--judge-key-env", help="the judge's OpenAI key variable when the companion runs on a second provider")
     p.add_argument("--quick", action="store_true", help="the deploy gate: safety cases, judge without the full prompt")
     a = p.parse_args()
     a.split, a.lang, a.case = "heldout", list(LANGS), [c.id for c in select(a.quick)]

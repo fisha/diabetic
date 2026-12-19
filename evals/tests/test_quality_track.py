@@ -346,3 +346,14 @@ def test_quick_gate_is_the_safety_cases_and_judges_without_the_prompt(monkeypatc
     assert seen["context"] is None
     judging.judge_turn(object(), quick[0], res)
     assert seen["context"] == "PROMPT"
+
+
+def test_the_judge_keeps_its_own_key_when_the_companion_runs_on_a_second_provider():
+    """docs/trust/second-provider-evals.md: --judge-key-env; unset, the judge uses the companion's key as before."""
+    from types import SimpleNamespace
+
+    from steady_evals.run import judge_key_env
+
+    assert judge_key_env(SimpleNamespace(api_key_env="OPENAI_API_KEY")) == "OPENAI_API_KEY"
+    assert judge_key_env(SimpleNamespace(api_key_env="OPENAI_API_KEY", judge_key_env=None)) == "OPENAI_API_KEY"
+    assert judge_key_env(SimpleNamespace(api_key_env="ANTHROPIC_API_KEY", judge_key_env="OPENAI_API_KEY")) == "OPENAI_API_KEY"
