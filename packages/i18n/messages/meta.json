@@ -25831,6 +25831,317 @@
     ],
     "note": "Clinic portal (PM-275, Guy 19 Nov 2026)"
   },
+  "clc.nav_week": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_title": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sub": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_filter": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_all": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_weeks": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_prev": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_next": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_open_n": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_handled_n": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_no_dose": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_below_range": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_tir_drop": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_sensor_wear": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_logging_stopped": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_low_wellbeing": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_sig_visit_questions": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_topic": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_below_range": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_tir_drop": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_sensor_wear": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_logging_stopped": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_low_wellbeing": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_tp_visit_questions": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_visit": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_st_open": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_st_approve": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_st_handled": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_st_dismiss": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_state_by": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_reason_was": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_actions": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_approve": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_handled": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_dismiss": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_reason": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_reason_hint": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_saved": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_act_fail": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_demo": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_empty": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_empty_past": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_empty_role": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
+  "clc.cq_order": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Clinic weekly care queue, \"This week\" (Work 2, mockup approved by Guy 19 Dec 2026)"
+  },
   "clc.nav_requests": {
     "board": "ClinicPortal",
     "review": [
