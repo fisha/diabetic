@@ -23,6 +23,11 @@ run again. Fly stays the production host until the cutover below; until then not
 | Secrets | Secret Manager, one per env var | Guy enters values (`stedio-gcp secrets` reads `services/api/.env`, `stedio-gcp secret-set NAME` stores one); never in chat. Every `deploy-api` replaces all of the service's variables and secrets: a setting lives in `api_env`, `API_SECRETS` or `OPTIONAL_SECRETS` in `scripts/gcp/stedio-gcp`, never only in the console |
 | Voice mentor | direct WebRTC, phone <-> OpenAI | `STEADY_LIVE_RTC_ENABLED=true` in `api_env` (PM-827): the API only mints the session; audio never passes through Cloud Run. Without it phones fall back to the relay through us-east1, which sounds choppy. Hebrew Israeli voices: optional secret `STEADY_LIVE_VOICES` |
 | Meal photos | Cloudflare R2 `stedio-meals` (unchanged) | |
+
+Bucket names are global and `<project>-exports` / `<project>-backups` can be derived from the committed project ID, so a
+bucket of that name could sit in someone else's project. `stedio-gcp` never uses a bucket on "describe worked": `setup`,
+`db`, `backup`, `copy-data`, `deploy-api` and `testset` first check that the bucket's project number is this project's
+(`require_own_bucket`) and stop otherwise; a failed create in `setup` or `testset` is fatal.
 | Vector index | Compute Engine VM `stedio-qdrant` (`us-east1-b`, e2-medium, Container-Optimized OS) + disk `stedio-qdrant-data` (20 GB) | Qdrant (PM-872, Guy 12 Dec 2026), see below |
 
 One image (`services/api/Dockerfile`) serves api, worker, migrate and trainer; `deploy/start.sh` picks the role from
@@ -135,8 +140,9 @@ The database is private-IP only and the research login cannot read health tables
 (`steady_ml.testset_export`, de-identified, one READ ONLY transaction) runs as a short-lived Cloud Run job
 `stedio-testset` with the app's own login. Who is in it goes through stdin into the secret `STEADY_TESTSET_PEOPLE`,
 never on a command line (job arguments land in job history and audit logs). The zip goes to the private bucket
-`<project>-testset` (objects deleted after a day), is downloaded, and then the object, the bucket, the secret and the
-job are deleted. The job log holds counts per userN only. Accounts under 18 need `minor-ok` (the confirmed parent's decision,
+`<project>-testset-<16 random hex>` (objects deleted after a day), is downloaded, and then the object, the job's access
+to the bucket, the secret and the job are deleted. The bucket itself is created once and kept, so its name is never
+freed for another project to take; later runs find it in the project's own bucket list, never by a derived name. The job log holds counts per userN only. Accounts under 18 need `minor-ok` (the confirmed parent's decision,
 PM-824). Needs Guy's OK each time: it reads other people's health data.
 
 ## Alerts
