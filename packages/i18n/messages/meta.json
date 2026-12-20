@@ -44435,5 +44435,925 @@
       "translation"
     ],
     "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "prg.title": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.week_of": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.of_weeks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.range": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.this_week": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.so_far": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.met": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.late": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.tick": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.ticked": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.ticked_undo": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.talk": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.swap": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_meals": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_activity": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_sleep": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_workouts": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_weight": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_tick": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.k_talk": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.noticed": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.noticed_basis": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.markers": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weight": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weight_less": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weight_more": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weight_same": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weight_chart": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.active": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.active_now": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.active_usual": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.active_chart": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_last": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_none": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_ask": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_set": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_on": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.test_change": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.weeks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_met": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_partial": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_swapped": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_repeated": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_now": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.st_opens": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.more_weeks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.offer_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.offer_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.offer_start_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.offer_order": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.offer_safe": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.start_sun": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.start_today": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.not_now": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.swap_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.swap_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.swap_repeat": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.swap_go": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.rem_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.rem_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.rem_date": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.rem_save": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.done_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.done_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.stuck": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.stuck_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.stuck_days": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.keep_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.keep_b": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.keep_go": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.again": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.ring": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.card_open": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.before_after": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_notice": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_notice": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_walk_after": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_walk_after": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_drinks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_drinks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_veg_half": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_veg_half": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_sleep_time": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_sleep_time": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_move_more": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_move_more": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_breakfast": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_breakfast": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_fiber_swap": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_fiber_swap": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_calm": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_calm": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_snack_plan": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_snack_plan": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_strength": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_strength": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_weigh": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_weigh": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_look_back": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_look_back": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_keep": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.w_keep": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_stairs": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_water": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_screens_off": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_cook": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.c_fruit": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.r_steps": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.r_drinks": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.r_sleep": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.r_first": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.noticed_x": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.active_so_far": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "prg.lb": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   }
 }
