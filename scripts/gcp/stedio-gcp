@@ -52,6 +52,8 @@
 #   stedio-gcp purge-cannabis [--apply]   One-off (PM-846, Guy 12 Dec 2026): counts, or with --apply deletes, the
 #                             stored cannabis habit data (profile answer, change history, event notes, snapshot
 #                             habits) in the deployed API image; prints counts only
+#   stedio-gcp launch-check   Read-only (PM-1013): prints the go-live numbers of the glucose check suggestion (DAP-96)
+#                             and the learned message timing (DAP-98) from the deployed API image; aggregates only
 #   stedio-gcp testset OUT.zip   One-off de-identified test set for the outside ML reviewer (PM-823): reads the people
 #                             (one email or account id per line, optional "minor-ok") from stdin into a secret, runs a
 #                             Cloud Run job with the app's own DB login in a READ ONLY transaction, downloads the zip
@@ -902,6 +904,17 @@ cmd_purge_cannabis() { # [--apply]: steady_api.oneoff.purge_cannabis in the depl
     --limit 20 --format 'value(textPayload)' | sort
 }
 
+cmd_launch_check() { # steady_api.launch_check in the deployed API image (PM-1013): aggregates only, read-only
+  local since
+  since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  say "launch check (job $MIGRATE)"
+  g run jobs execute "$MIGRATE" --region "$REGION" --wait --args "^@^python3@-m@steady_api.launch_check" >/dev/null \
+    || say "the job reported a failure: see the lines below"
+  sleep 30  # log delivery
+  g logging read "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"$MIGRATE\" AND textPayload:\"launch_check \" AND timestamp>=\"$since\"" \
+    --limit 1 --format 'value(textPayload)' | sed 's/^launch_check //' | python3 -m json.tool
+}
+
 testset_bucket() { # prints this project's testset bucket, creating it once with an unguessable name
   # The bucket is kept between runs (only its object is deleted), so its name is never freed for someone else to take,
   # and the random suffix means nobody can claim it before the first run. Found again through this project's own
@@ -1128,5 +1141,6 @@ case "${1:-help}" in
   testset) shift; cmd_testset "$@" ;;
   wa-templates) shift; cmd_wa_templates "$@" ;;
   purge-cannabis) shift; cmd_purge_cannabis "$@" ;;
-  *) sed -n '2,59p' "$0" | sed 's/^# \{0,1\}//' ;;
+  launch-check) cmd_launch_check ;;
+  *) sed -n '2,64p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
