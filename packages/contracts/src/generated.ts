@@ -101,6 +101,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/ai-outputs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ai Outputs
+         * @description The newest rows (filtered by kind, date and person) and counts per kind, model and prompt version in the window.
+         */
+        get: operations["ai_outputs_admin_ai_outputs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/analytics": {
         parameters: {
             query?: never;
@@ -223,6 +243,47 @@ export interface paths {
         head?: never;
         /** Admin Edit Clinic */
         patch: operations["admin_edit_clinic_admin_clinics__clinic_id__patch"];
+        trace?: never;
+    };
+    "/admin/clinics/{clinic_id}/outcome-targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin Targets
+         * @description Every target agreed for the clinic, retired ones too (who agreed what, and when).
+         */
+        get: operations["admin_targets_admin_clinics__clinic_id__outcome_targets_get"];
+        put?: never;
+        /** Admin Add Target */
+        post: operations["admin_add_target_admin_clinics__clinic_id__outcome_targets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/clinics/{clinic_id}/outcome-targets/{target_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Admin Retire Target
+         * @description A target is retired, not deleted, so what was agreed stays on record. A changed target is a new one.
+         */
+        delete: operations["admin_retire_target_admin_clinics__clinic_id__outcome_targets__target_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/admin/demo-requests": {
@@ -411,6 +472,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/message-outcomes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Message Outcomes
+         * @description Which kinds of message Stedio starts get answered (PM-960): counts per kind across everyone, never a person.
+         */
+        get: operations["message_outcomes_admin_message_outcomes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/organizations": {
         parameters: {
             query?: never;
@@ -539,6 +620,26 @@ export interface paths {
          * @description The form's image, for the admin's eyes only; never cached.
          */
         get: operations["admin_image_admin_parent_forms__form_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sources
+         * @description Health of each data source across everyone (PM-956): counts per source, never a person. See source_health.
+         */
+        get: operations["sources_admin_sources_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1363,6 +1464,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/care-team/{link_id}/outcomes-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Outcomes Consent */
+        get: operations["get_outcomes_consent_care_team__link_id__outcomes_consent_get"];
+        /**
+         * Set Outcomes Consent
+         * @description The person agrees (or no longer agrees) that this clinic's aggregate outcomes report includes their data. A new
+         *     record only when the answer changes; withdrawing takes effect on the clinic's next report.
+         */
+        put: operations["set_outcomes_consent_care_team__link_id__outcomes_consent_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/care-team/{link_id}/questions": {
         parameters: {
             query?: never;
@@ -1447,6 +1570,40 @@ export interface paths {
         };
         /** Clinic Me */
         get: operations["clinic_me_clinic_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clinic/outcomes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clinic Outcomes */
+        get: operations["clinic_outcomes_clinic_outcomes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clinic/outcomes.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clinic Outcomes Pdf */
+        get: operations["clinic_outcomes_pdf_clinic_outcomes_pdf_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1909,6 +2066,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clinic/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clinic Queue */
+        get: operations["clinic_queue_clinic_queue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clinic/queue/{link_id}/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clinic Queue Action */
+        post: operations["clinic_queue_action_clinic_queue__link_id__actions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clinic/requests": {
         parameters: {
             query?: never;
@@ -2024,6 +2215,109 @@ export interface paths {
         get?: never;
         /** Clinic Assign */
         put: operations["clinic_assign_clinic_team__user_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/coach/meal-idea/{record_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Meal Idea
+         * @description One idea for next time from this meal's food groups (DAP-47), or null: a child, nothing to add, or resting.
+         */
+        get: operations["meal_idea_coach_meal_idea__record_id__get"];
+        put?: never;
+        /**
+         * Answer Meal Idea
+         * @description The person's answer to an idea ("I'll try it" / "Not for me"): the mentor learns which ideas fit them.
+         */
+        post: operations["answer_meal_idea_coach_meal_idea__record_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/coach/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Move
+         * @description This week's active minutes and step toward 150 a week (DAP-48); null for minors or when nothing shows movement.
+         */
+        get: operations["move_coach_move_get"];
+        /** Set Move */
+        put: operations["set_move_coach_move_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/coach/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Result
+         * @description What the doctor said (DAP-43): kept for the mentor; three questions for the next visit. No value judged here.
+         */
+        post: operations["result_coach_result_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/coach/sprint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sprint
+         * @description The two-week sensor sprint's state (DAP-50), or null without sensor readings.
+         */
+        get: operations["sprint_coach_sprint_get"];
+        put?: never;
+        /** Start Sprint */
+        post: operations["start_sprint_coach_sprint_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/coach/sprint/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sprint Summary */
+        get: operations["sprint_summary_coach_sprint_summary_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -3835,6 +4129,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/injections/gaps/{gap_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer Gap */
+        post: operations["answer_gap_injections_gaps__gap_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/injections/reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Reminder */
+        get: operations["get_reminder_injections_reminder_get"];
+        /**
+         * Put Reminder
+         * @description Sets, changes or turns off the weekly reminder: a plain reminder at the day and time the person chose, sent like any
+         *     reminder they set (no sound of its own, not time-sensitive, nothing about health on the lock screen; a break lets it
+         *     pass silently).
+         */
+        put: operations["put_reminder_injections_reminder_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/injections/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Summary
+         * @description The track's screen: the last injection logged, the last `weeks` weeks, the run of weeks, the latest weight, this
+         *     week's portions, the reminder and the gap question. The first time a gap's card is returned it counts as asked.
+         */
+        get: operations["summary_injections_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/insights": {
         parameters: {
             query?: never;
@@ -4311,8 +4666,9 @@ export interface paths {
         /**
          * Relay
          * @description The app's native side, with the app closed (PM-782): a card the server started reports its token, a card's token
-         *     changed, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash.
-         *     The same answer whether or not the key is known.
+         *     changed, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash
+         *     and replaced at each registration. A new card token that another registration holds is not taken. The same answer
+         *     whether or not the key is known or the report was taken.
          */
         post: operations["relay_live_activity_relay_post"];
         delete?: never;
@@ -5156,8 +5512,8 @@ export interface paths {
         };
         /**
          * List Records
-         * @description `kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907).
-         *     Older app code gets only the kinds it knows.
+         * @description `kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907);
+         *     `kinds=4`: also weekly injections and "how I felt" (work 6, 19 Dec 2026). Older app code gets only the kinds it knows.
          */
         get: operations["list_records_records_get"];
         put?: never;
@@ -5183,7 +5539,8 @@ export interface paths {
         /**
          * Delete
          * @description Soft delete: gone from the journal and summaries; the row and its revisions stay until account deletion. A device's
-         *     entry can't be deleted (PM-362); it can be hidden.
+         *     entry can't be deleted (PM-362); it can be hidden. A confirmed parent removes only what they logged for the child
+         *     (PM-1007); the child may remove any of their entries.
          */
         delete: operations["delete_records__record_id__delete"];
         options?: never;
@@ -6699,6 +7056,18 @@ export interface components {
             /** Significant */
             significant: boolean;
         };
+        /** ActionIn */
+        ActionIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "approve" | "dismiss" | "handled";
+            /** Reason */
+            reason?: string | null;
+            /** Week */
+            week?: string | null;
+        };
         /** ActivityData */
         ActivityData: {
             /**
@@ -8078,6 +8447,12 @@ export interface components {
              */
             lang: "he" | "en";
             /**
+             * Layout
+             * @default full
+             * @enum {string}
+             */
+            layout: "full" | "family" | "dietitian";
+            /**
              * Name
              * @default
              */
@@ -8092,6 +8467,14 @@ export interface components {
              * @default
              */
             questions: string | string[];
+            /** Sections */
+            sections?: ("readings" | "weight" | "movement" | "food" | "medicines" | "labs" | "habits" | "checkins")[] | null;
+            /**
+             * Weeks
+             * @default 12
+             * @enum {integer}
+             */
+            weeks: 4 | 8 | 12 | 26;
         };
         /** CodeRequestIn */
         CodeRequestIn: {
@@ -8793,7 +9176,7 @@ export interface components {
              * Name
              * @enum {string}
              */
-            name: "why" | "records" | "left_out" | "reading" | "home_more" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk";
+            name: "why" | "records" | "left_out" | "reading" | "home_more" | "record_meal" | "record_workout" | "record_day" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk";
             /**
              * Type
              * @enum {string}
@@ -8928,6 +9311,39 @@ export interface components {
              * @enum {string}
              */
             verdict: "useful" | "wrong_data" | "known" | "not_relevant" | "other" | "mute" | "read";
+        };
+        /**
+         * FeelingData
+         * @description "How I felt" (work 6): nausea, low appetite and getting full early, each optional, on the person's own three-step scale,
+         *     for one local day, and tied to the injection when logged with it. An observation in their words, never interpreted as
+         *     a side effect, a symptom of anything or a reason to change a medicine.
+         */
+        FeelingData: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Early Fullness
+             * @default null
+             */
+            early_fullness: (0 | 1 | 2) | null;
+            /**
+             * Injection Id
+             * @default null
+             */
+            injection_id: string | null;
+            /**
+             * Low Appetite
+             * @default null
+             */
+            low_appetite: (0 | 1 | 2) | null;
+            /**
+             * Nausea
+             * @default null
+             */
+            nausea: (0 | 1 | 2) | null;
         };
         /** FindingOut */
         FindingOut: {
@@ -9439,6 +9855,67 @@ export interface components {
             trivia_done: boolean;
             walk: components["schemas"]["WalkOut"];
         };
+        /** GapAnswerChoice */
+        GapAnswerChoice: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "took_forgot" | "skipped" | "talk_to_team";
+            /** Text */
+            text: string;
+        };
+        /** GapAnswerIn */
+        GapAnswerIn: {
+            /** Answer */
+            answer: ("took_forgot" | "skipped" | "talk_to_team") | null;
+        };
+        /** GapAnswerOut */
+        GapAnswerOut: {
+            /** Answer */
+            answer: string | null;
+            /** Answered At */
+            answered_at: string | null;
+            /** Dismissed At */
+            dismissed_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Offer Log */
+            offer_log: boolean;
+        };
+        /** GapQuestion */
+        GapQuestion: {
+            /** Answer */
+            answer: ("took_forgot" | "skipped" | "talk_to_team") | null;
+            /** Answered At */
+            answered_at: string | null;
+            /** Answers */
+            answers: components["schemas"]["GapAnswerChoice"][];
+            /**
+             * Asked At
+             * Format: date-time
+             */
+            asked_at: string;
+            /** Days */
+            days: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Text */
+            text: string;
+        };
         /** GlanceIn */
         GlanceIn: {
             /** Counts */
@@ -9922,6 +10399,22 @@ export interface components {
             /** Time */
             time: string;
         };
+        /**
+         * InjectionData
+         * @description A weekly injection the person says they took (Guy, 19 Dec 2026, work 6, the Type 2 and GLP-1 track): a GLP-1 medicine
+         *     or a weekly insulin, named as on their own medicines list. Recording only that it was taken, as the person logged it:
+         *     there is no dose, amount or unit field on purpose, and nothing is ever suggested from it (regulatory rule 1).
+         */
+        InjectionData: {
+            /** Medicine */
+            medicine: string;
+            /**
+             * Type
+             * @default glp1
+             * @enum {string}
+             */
+            type: "glp1" | "weekly_insulin" | "other";
+        };
         /** InsightDayOut */
         InsightDayOut: {
             /** Day */
@@ -10365,6 +10858,20 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** LinedUp */
+        LinedUp: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "dinner_breakfast" | "walk_after" | "short_night";
+            /** N */
+            n: number;
+            /** With Mgdl */
+            with_mgdl: number;
+            /** Without Mgdl */
+            without_mgdl: number;
+        };
         /**
          * LinesOut
          * @description The app's lines the phone hands the model, kept here with the rest of the companion's words.
@@ -10501,6 +11008,18 @@ export interface components {
             /** New */
             new: boolean;
         };
+        /** LoggedBy */
+        LoggedBy: {
+            /** Name */
+            name: string;
+            /** Relation */
+            relation?: string | null;
+            /**
+             * You
+             * @default false
+             */
+            you: boolean;
+        };
         /** Me */
         Me: {
             /** Age Band */
@@ -10629,6 +11148,11 @@ export interface components {
              */
             photo_only: boolean;
             /**
+             * Portion
+             * @default null
+             */
+            portion: ("small" | "medium" | "large") | null;
+            /**
              * Protein Total G
              * @default null
              */
@@ -10648,6 +11172,19 @@ export interface components {
              * @default null
              */
             sugar_total_g: number | null;
+        };
+        /** MealIdeaOut */
+        MealIdeaOut: {
+            /** Answer */
+            answer?: ("try" | "no") | null;
+            /** Kind */
+            kind: string;
+            /** Text */
+            text: string;
+            /** Well */
+            well?: string | null;
+            /** Why */
+            why: string;
         };
         /** MealItemData */
         MealItemData: {
@@ -11031,6 +11568,37 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** MoveDay */
+        MoveDay: {
+            /** Day */
+            day: string;
+            /** Minutes */
+            minutes: number;
+        };
+        /** MoveIn */
+        MoveIn: {
+            /** Reminders */
+            reminders?: ("08:00" | "13:00" | "18:30")[] | null;
+            /** Step */
+            step?: number | null;
+        };
+        /** MoveOut */
+        MoveOut: {
+            /** Days */
+            days: components["schemas"]["MoveDay"][];
+            /** Goal */
+            goal: number;
+            /** Last Week */
+            last_week: number | null;
+            /** Minutes */
+            minutes: number;
+            /** Own Step */
+            own_step: boolean;
+            /** Reminders */
+            reminders: string[];
+            /** Step */
+            step: number;
+        };
         /**
          * NicknameIn
          * @description The viewer's own name for the person they follow. Empty or null goes back to the person's own name.
@@ -11102,7 +11670,7 @@ export interface components {
              * For Clinic
              * @default false
              */
-            for_clinic?: boolean;
+            for_clinic: boolean;
             /** Symptoms */
             symptoms?: string[];
             /**
@@ -11418,6 +11986,29 @@ export interface components {
             /** Seats */
             seats?: number | null;
         };
+        /** OutcomesConsentIn */
+        OutcomesConsentIn: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Consent Version */
+            consent_version?: string | null;
+            /** Granted */
+            granted: boolean;
+        };
+        /** OutcomesConsentOut */
+        OutcomesConsentOut: {
+            /** Accepted Version */
+            accepted_version: string | null;
+            /** Changed At */
+            changed_at: string | null;
+            /** Granted */
+            granted: boolean;
+            /** Version */
+            version: string;
+        };
         /** PageIn */
         PageIn: {
             /** Path */
@@ -11689,7 +12280,7 @@ export interface components {
             /** Name */
             name: string;
             /** Perms */
-            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "appointments" | "request")[];
+            perms: ("summary" | "insulin" | "lifestyle" | "labs" | "meals" | "body" | "body_write" | "targets" | "targets_write" | "visits" | "visits_write" | "questions" | "appointments" | "request" | "outcomes")[];
         };
         /** PermProfileOut */
         PermProfileOut: {
@@ -11777,6 +12368,19 @@ export interface components {
              * @enum {string}
              */
             unit: "piece" | "slice" | "serving" | "cup" | "tbsp";
+        };
+        /** Portions */
+        Portions: {
+            /** Large */
+            large: number;
+            /** Marked */
+            marked: number;
+            /** Meals */
+            meals: number;
+            /** Medium */
+            medium: number;
+            /** Small */
+            small: number;
         };
         /** ProfileChangeOut */
         ProfileChangeOut: {
@@ -12126,7 +12730,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep";
+            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep" | "injection" | "feeling";
             /**
              * Occurred At
              * Format: date-time
@@ -12138,21 +12742,8 @@ export interface components {
              */
             source: "manual" | "voice" | "photo-estimate";
         };
-        /** LoggedBy */
-        LoggedBy: {
-            /** Relation */
-            relation?: string | null;
-            /** Name */
-            name: string;
-            /**
-             * You
-             * @default false
-             */
-            you: boolean;
-        };
         /** RecordOut */
         RecordOut: {
-            /** @description Who logged it when someone other than the person did (PM-1007): a confirmed parent. */
             by?: components["schemas"]["LoggedBy"] | null;
             /**
              * By Parent
@@ -12181,7 +12772,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep";
+            kind: "insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep" | "injection" | "feeling";
             /**
              * Occurred At
              * Format: date-time
@@ -12272,6 +12863,28 @@ export interface components {
             prev?: string | null;
             /** Token */
             token: string;
+        };
+        /** ReminderIn */
+        ReminderIn: {
+            /** On */
+            on: boolean;
+            /** Time */
+            time?: string | null;
+            /** Weekday */
+            weekday?: number | null;
+        };
+        /** ReminderOut */
+        ReminderOut: {
+            /** Follow Up Series Id */
+            follow_up_series_id: string | null;
+            /** Next At */
+            next_at: string | null;
+            /** On */
+            on: boolean;
+            /** Time */
+            time: string | null;
+            /** Weekday */
+            weekday: number | null;
         };
         /** RemovedOut */
         RemovedOut: {
@@ -12374,6 +12987,21 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** ResultIn */
+        ResultIn: {
+            /**
+             * Diagnosis
+             * @enum {string}
+             */
+            diagnosis: "prediabetes" | "type2";
+            /** Tests */
+            tests?: ("a1c" | "fasting" | "ogtt")[];
+        };
+        /** ResultOut */
+        ResultOut: {
+            /** Questions */
+            questions: ("repeat" | "program" | "education" | "medicine" | "sensor" | "other_checks")[];
         };
         /** RewardItemOut */
         RewardItemOut: {
@@ -12506,6 +13134,8 @@ export interface components {
          * @description The owner changes what one person sees (permission settings), or who they are to them (PM-312), or both.
          */
         ScopesIn: {
+            /** May Report */
+            may_report?: boolean | null;
             /** Relation */
             relation?: ("dad" | "mom" | "grandpa" | "grandma" | "partner" | "friend" | "family" | "other") | null;
             /** Scopes */
@@ -12926,6 +13556,20 @@ export interface components {
             /** Price */
             price: number;
         };
+        /** Shot */
+        Shot: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Id */
+            id: string;
+            /** Medicine */
+            medicine: string | null;
+            /** Type */
+            type: string | null;
+        };
         /** SignIn */
         SignIn: {
             /**
@@ -13034,6 +13678,55 @@ export interface components {
             /** Minutes */
             minutes: number;
         };
+        /** SprintMeal */
+        SprintMeal: {
+            /** Name */
+            name: string;
+            /** Peak Min */
+            peak_min: number;
+            /** Record Id */
+            record_id: string;
+            /** Rise Mgdl */
+            rise_mgdl: number;
+            /** Times */
+            times: number;
+        };
+        /** SprintOut */
+        SprintOut: {
+            /** Day */
+            day?: number | null;
+            /** Days */
+            days?: number | null;
+            /** Ends On */
+            ends_on?: string | null;
+            /** Meals With Readings */
+            meals_with_readings?: number | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "offer" | "running" | "ready";
+        };
+        /** SprintSummaryOut */
+        SprintSummaryOut: {
+            /** From */
+            from: string;
+            /** Largest */
+            largest: components["schemas"]["SprintMeal"][];
+            /** Lined Up */
+            lined_up: components["schemas"]["LinedUp"][];
+            /** Meals Counted */
+            meals_counted: number;
+            /** Smallest */
+            smallest: components["schemas"]["SprintMeal"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "too_few";
+            /** To */
+            to: string;
+        };
         /** StatusIn */
         StatusIn: {
             /**
@@ -13075,6 +13768,24 @@ export interface components {
             kind: string;
             /** Seen */
             seen: boolean;
+        };
+        /** SummaryOut */
+        SummaryOut: {
+            gap_question: components["schemas"]["GapQuestion"] | null;
+            last_injection: components["schemas"]["Shot"] | null;
+            portions_week: components["schemas"]["Portions"];
+            reminder: components["schemas"]["ReminderOut"];
+            /** Streak Weeks */
+            streak_weeks: number;
+            /** Timezone */
+            timezone: string;
+            /** Weeks */
+            weeks: components["schemas"]["Week"][];
+            /** Weeks Total */
+            weeks_total: number;
+            /** Weeks With */
+            weeks_with: number;
+            weight: components["schemas"]["Weight"] | null;
         };
         /** SupportListOut */
         SupportListOut: {
@@ -13164,21 +13875,6 @@ export interface components {
             grams_per_unit?: number | null;
             /** Target Mgdl */
             target_mgdl?: number | null;
-        };
-        /** TargetIn */
-        TargetIn: {
-            /** Amount */
-            amount: number;
-            /**
-             * Per
-             * @enum {string}
-             */
-            per: "day" | "meal" | "kg_day" | "week";
-            /**
-             * Visit Id
-             * Format: uuid
-             */
-            visit_id: string;
         };
         /** TargetNowOut */
         TargetNowOut: {
@@ -13309,7 +14005,8 @@ export interface components {
              *       "visits_write",
              *       "questions",
              *       "appointments",
-             *       "request"
+             *       "request",
+             *       "outcomes"
              *     ]
              */
             perms: string[];
@@ -13351,7 +14048,8 @@ export interface components {
              *         "visits_write",
              *         "questions",
              *         "appointments",
-             *         "request"
+             *         "request",
+             *         "outcomes"
              *       ],
              *       "nurse": [
              *         "summary",
@@ -13818,8 +14516,30 @@ export interface components {
             id: string;
             /** Label */
             label: string | null;
+            /** Last Report At */
+            last_report_at?: string | null;
             /** Last Viewed At */
             last_viewed_at?: string | null;
+            /**
+             * Log Updates
+             * @default false
+             */
+            log_updates: boolean;
+            /**
+             * May Report
+             * @default false
+             */
+            may_report: boolean;
+            /**
+             * May Report Open
+             * @default false
+             */
+            may_report_open: boolean;
+            /**
+             * Parent Logs
+             * @default false
+             */
+            parent_logs: boolean;
             /** Relation */
             relation?: string | null;
             /**
@@ -13839,23 +14559,13 @@ export interface components {
              * @default false
              */
             waiting_parent: boolean;
-            /**
-             * Parent Logs
-             * @default false
-             */
-            parent_logs: boolean;
-            /**
-             * Log Updates
-             * @default false
-             */
-            log_updates: boolean;
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
-            /** Low */
-            low?: boolean | null;
             /** Log */
             log?: boolean | null;
+            /** Low */
+            low?: boolean | null;
             /** Sensor */
             sensor?: {
                 [key: string]: number[];
@@ -13949,6 +14659,11 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * May Report
+             * @default false
+             */
+            may_report: boolean;
             /** Name */
             name: string;
             /** Nickname */
@@ -14152,6 +14867,15 @@ export interface components {
             /** Token */
             token?: string | null;
         };
+        /** Week */
+        Week: {
+            /** End */
+            end: string;
+            /** Injected */
+            injected: boolean;
+            /** Start */
+            start: string;
+        };
         /** WeekOut */
         WeekOut: {
             /** Days */
@@ -14226,6 +14950,17 @@ export interface components {
             week: string;
             /** Yes */
             yes: number;
+        };
+        /** Weight */
+        Weight: {
+            /** On */
+            on: string | null;
+            /** Source */
+            source: string | null;
+            /** Unit */
+            unit: string | null;
+            /** Value */
+            value: number | null;
         };
         /** WhatsAppOut */
         WhatsAppOut: {
@@ -14497,6 +15232,29 @@ export interface components {
             /** Scopes */
             scopes: ("sensor" | "insulin" | "lifestyle" | "labs" | "questions" | "appointments")[];
         };
+        /** TargetIn */
+        steady_api__routers__clinic_team__TargetIn: {
+            /** Amount */
+            amount: number;
+            /**
+             * Per
+             * @enum {string}
+             */
+            per: "day" | "meal" | "kg_day" | "week";
+            /**
+             * Visit Id
+             * Format: uuid
+             */
+            visit_id: string;
+        };
+        /** AnswerIn */
+        steady_api__routers__coach__AnswerIn: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "try" | "no";
+        };
         /** AcceptIn */
         steady_api__routers__consent__AcceptIn: {
             /**
@@ -14559,6 +15317,35 @@ export interface components {
             text: string;
             /** Topic */
             topic?: string | null;
+        };
+        /** TargetIn */
+        steady_api__routers__outcomes__TargetIn: {
+            /**
+             * Agreed On
+             * Format: date
+             */
+            agreed_on: string;
+            /** Agreed With */
+            agreed_with: string;
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "tir" | "tbr" | "tbr2" | "gmi" | "alerts" | "night_alerts" | "wellbeing_low" | "people";
+            /** Note */
+            note?: string | null;
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: ">=" | "<=";
+            /**
+             * Stat
+             * @enum {string}
+             */
+            stat: "change" | "week12" | "count";
+            /** Value */
+            value: number;
         };
         /** CheckOut */
         steady_api__routers__progress__CheckOut: {
@@ -14782,6 +15569,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminProofOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ai_outputs_admin_ai_outputs_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                since?: string | null;
+                until?: string | null;
+                person?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -15095,6 +15919,106 @@ export interface operations {
             };
         };
     };
+    admin_targets_admin_clinics__clinic_id__outcome_targets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clinic_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_add_target_admin_clinics__clinic_id__outcome_targets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clinic_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__outcomes__TargetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_retire_target_admin_clinics__clinic_id__outcome_targets__target_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clinic_id: string;
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_requests_admin_demo_requests_get: {
         parameters: {
             query?: never;
@@ -15396,6 +16320,28 @@ export interface operations {
             };
         };
     };
+    message_outcomes_admin_message_outcomes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     admin_orgs_admin_organizations_get: {
         parameters: {
             query?: never;
@@ -15692,6 +16638,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sources_admin_sources_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -17189,6 +18157,79 @@ export interface operations {
             };
         };
     };
+    get_outcomes_consent_care_team__link_id__outcomes_consent_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutcomesConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_outcomes_consent_care_team__link_id__outcomes_consent_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutcomesConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutcomesConsentOut"];
+                };
+            };
+            /** @description version_changed (ask again with the current text) or not_for_minors */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     care_questions_care_team__link_id__questions_put: {
         parameters: {
             query?: never;
@@ -17353,6 +18394,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClinicMeOut"];
+                };
+            };
+        };
+    };
+    clinic_outcomes_clinic_outcomes_get: {
+        parameters: {
+            query?: {
+                locale?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clinic_outcomes_pdf_clinic_outcomes_pdf_get: {
+        parameters: {
+            query?: {
+                locale?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -17970,7 +19073,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TargetIn"];
+                "application/json": components["schemas"]["steady_api__routers__clinic_team__TargetIn"];
             };
         };
         responses: {
@@ -18305,6 +19408,79 @@ export interface operations {
             };
         };
     };
+    clinic_queue_clinic_queue_get: {
+        parameters: {
+            query?: {
+                week?: string | null;
+                locale?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clinic_queue_action_clinic_queue__link_id__actions_post: {
+        parameters: {
+            query?: {
+                locale?: string;
+            };
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     clinic_request_clinic_requests_post: {
         parameters: {
             query?: never;
@@ -18542,6 +19718,235 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    meal_idea_coach_meal_idea__record_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealIdeaOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_meal_idea_coach_meal_idea__record_id__post: {
+        parameters: {
+            query: {
+                kind: string;
+            };
+            header?: never;
+            path: {
+                record_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["steady_api__routers__coach__AnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    move_coach_move_get: {
+        parameters: {
+            query?: {
+                first_weekday?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoveOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_move_coach_move_put: {
+        parameters: {
+            query?: {
+                first_weekday?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoveOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    result_coach_result_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResultIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sprint_coach_sprint_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintOut"] | null;
+                };
+            };
+        };
+    };
+    start_sprint_coach_sprint_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintOut"];
+                };
+            };
+        };
+    };
+    sprint_summary_coach_sprint_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SprintSummaryOut"];
                 };
             };
         };
@@ -22159,6 +23564,132 @@ export interface operations {
             };
         };
     };
+    answer_gap_injections_gaps__gap_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gap_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GapAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GapAnswerOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_reminder_injections_reminder_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"];
+                };
+            };
+        };
+    };
+    put_reminder_injections_reminder_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReminderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_injections_summary_get: {
+        parameters: {
+            query?: {
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SummaryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_insights_insights_get: {
         parameters: {
             query?: {
@@ -24647,7 +26178,7 @@ export interface operations {
             query: {
                 since: string;
                 until: string;
-                kind?: ("insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep") | null;
+                kind?: ("insulin" | "activity" | "note" | "meal" | "lab" | "habit" | "sleep" | "injection" | "feeling") | null;
                 include_hidden?: boolean;
                 kinds?: number;
             };
@@ -24985,6 +26516,39 @@ export interface operations {
             };
         };
     };
+    report_invite_open_report_invites_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteOpenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteOpenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_clinic_report_reports_clinic_post: {
         parameters: {
             query?: never;
@@ -25109,39 +26673,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SettingsOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    report_invite_open_report_invites_open_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InviteOpenIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InviteOpenOut"];
                 };
             };
             /** @description Validation Error */

@@ -10,7 +10,7 @@ verified only against test stand-ins or not at all. See `docs/integration-status
 
 20 Dec 2026 (Jira PM-1018, PM-1019, DAP-9/46/44, thread "Build guided weekly programs and progress markers"): Guy
 approved the Sundial mockup for all adults (card, 12:32Z). API (`steady_api/program.py`, `routers/program.py`, tables
-`programs` and `program_weeks`, migration `a3c5e7f9b1d2` on the merge head `f0a1b2c3d4e5`): 13 weeks, one lifestyle
+`programs` and `program_weeks`, migration `a3c5e7f9b1d2` after `b8d4f2a6c0e3`; api #533, app #530): 13 weeks, one lifestyle
 change each, week 1 notice, week 12 weigh-in or look back, week 13 keep; weeks 2-11 picked when each opens from the
 person's own logs (sweet drinks in meals, bedtime spread, few active minutes, late breakfasts, few vegetables), swapped
 changes go last; counted from meals, activity, sleep, workouts or weight, else a daily tick; markers (weight since the
@@ -21,6 +21,19 @@ conversation, the Lifestyle view's `ninety_day_plan`; reach kinds `program_week`
 `ninety_day_plan`, deleted with the account. App: `/program` (offer, plan, swap and reminder sheets, done and
 keep-going), the Overview card in the week's challenge place, Settings > Stedio row. Strings `p90.*`. Privacy line
 queued for the next policy version. Next: API deploy, then OTA to testers.
+
+20 Dec 2026 (Jira PM-1017, DAP-49 and DAP-41, thread "Build visit summaries for family doctor and dietitian"): Guy
+approved the mockup (card, "מאשר"). api #532: `visit_summary.py` builds a one-page summary for the family doctor or the
+dietitian over 4/8/12/26 weeks (weight chart, movement and sleep, food first vs last weeks with the person's own saved
+targets only, readings by part of the day, labs added, medicines with days marked taken and no doses; habits only when
+picked; the dietitian's page starts with food). `pdf_tags.py` tags it (lang, title, headings, lists, table headers,
+figure alt). `POST /reports/clinic` takes `layout`, `weeks` and `sections`. DAP-41: `shares.may_report` and
+`last_report_at` (migration `b8d4f2a6c0e3`). An adult owner lets a follower make the family-doctor page from the shared
+parts only (`deps.REPORT_ACTS`), closed until the next privacy version (`visit_summary.FOLLOWER_POLICY`, pending line
+in memory). app #529: "Who is the visit with?", the one-page form, the owner's switch on Sharing, and the follower's
+entry. Strings `rep.*`/`shr.may_report*` here. Contracts regenerated. e2e `tools/e2e/visit-summary.cjs`: 14 checks
+pass, axe clean on the new forms (the pre-existing Sharing row name mismatch is PM-1024). Next: API deploy, then OTA to
+testers.
 
 20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
 the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
