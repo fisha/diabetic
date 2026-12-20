@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1025, thread "Restore my glucose forecast on day chart"): Guy's owner-only glucose estimate
+(PM-413) had not shown since Sundial shipped (10 Dec): `SundialDayGraph` never got the `estimate` prop, only the removed
+Duet `GlucoseGraph` drew it. App #533 draws the dashed line again with its legend and the experimental-estimate note
+(Day period, own data only; server flag `users.forecast_enabled` unchanged). Next: OTA to testers, then a look on Guy's
+phone (Overview > Day).
+
 20 Dec 2026 (Jira PM-1016, DAP-8, thread "Build the care circle"): Guy approved the Sundial mockup (card, 12:33Z).
 API: `shares.role` ("helps" logs meals, insulin given and notes and removes only its own, `deps.HELPER_ACTS`) and
 `shares.shifts` (on-duty hours in the owner's time zone; circle_log and viewer reminders wait outside them, the PM-737
