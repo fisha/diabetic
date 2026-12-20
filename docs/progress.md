@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1013, thread "Launch glucose check suggestion and message timing"): Guy asked to launch DAP-96
+and DAP-98. Merged api #525: `steady_api/launch_check.py` (aggregates only: check suggestion gate `drop_check` 14/30 d,
+opt-ins, silent pushes and how many were followed by a reading under the person's own low bound 30-60 min later,
+forecast shadow counts, `bandit.report` 30/60 d), run on prod by `scripts/gcp/stedio-gcp launch-check`; and live
+timing for part of the day only (`bandit.live_part`/`waits`, policy reason `timing`, kinds `bandit.TIMED`, later the
+same day only, channel stays the WhatsApp rule's), off until `STEADY_BANDIT_LIVE` and the privacy version in
+`bandit.POLICY`. The check suggestion's app side (Settings row, motion module, silent-push task) and privacy text were
+already live. Next: API deploy, then `stedio-gcp launch-check`; Guy decides `STEADY_CHECK_SUGGEST=true` and
+`STEADY_BANDIT_LIVE=true` (in `api_env`) from the numbers; the timing privacy line waits for the next policy version.
+
 20 Dec 2026 (Jira PM-905, thread "Merge sign-in limits security fix"): merged api #524 (supersedes #523): security
 scan F2 (one WhatsApp number cannot close linking for everyone), F3 (sign-in tries counted in the database, shared by
 every instance, race-free) and F6 (others' failures from other sources do not lock the owner out; visitor read from
