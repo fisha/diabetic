@@ -44365,5 +44365,75 @@
     "review": [
       "translation"
     ]
+  },
+  "ins.rec_all": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.median_q": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_open_meal": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_open_workout": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_open_day": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_carbs": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_min": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_meal": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_cap_meal": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "ins.rec_cap_workout": {
+    "board": "OVR-04",
+    "review": [
+      "translation"
+    ],
+    "note": "Records behind an insight (PM-993, DAP-17)."
   }
 }

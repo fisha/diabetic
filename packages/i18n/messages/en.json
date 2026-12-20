@@ -6661,5 +6661,15 @@
   "ovr.sleep_src_you": "You logged it",
   "slp.store_any": "the health app",
   "com.ql_more_row": "More: note, habit, lab result",
-  "sd.jh_edit_night": "Edit night"
+  "sd.jh_edit_night": "Edit night",
+  "ins.rec_all": "Show all {count}",
+  "ins.median_q": "What is a median?",
+  "ins.rec_open_meal": "Opens this meal in your Journal",
+  "ins.rec_open_workout": "Opens this workout in your Journal",
+  "ins.rec_open_day": "Opens this day in your Journal",
+  "ins.rec_carbs": "{carbs} g carbs",
+  "ins.rec_min": "{min} min",
+  "ins.rec_meal": "Meal",
+  "ins.rec_cap_meal": "Glucose two hours after each meal, from your readings.",
+  "ins.rec_cap_workout": "Glucose after each workout, from your readings."
 }
