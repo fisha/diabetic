@@ -45248,5 +45248,173 @@
       "translation"
     ],
     "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "rep.invite": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report care-team invitation (DAP-107, PM-759, 20 Dec 2026)."
+  },
+  "rep.invite_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report care-team invitation (DAP-107, PM-759, 20 Dec 2026)."
+  },
+  "care.via_report": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic request made with a report's code (DAP-107, PM-759, 20 Dec 2026)."
+  },
+  "clc.add_by": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_by_email": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_by_code": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_code": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_code_b": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_code_privacy": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.add_code_bad": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "clc.via_code": {
+    "board": "ClinicPortal",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "web.fc_rc_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "web.fc_rc_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "web.fc_rc_old_h": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "web.fc_rc_old_b": {
+    "board": "Website",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic report invites the care team (DAP-107, PM-759)"
+  },
+  "wd.an_leads": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_reports": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_opened": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_signups": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_demos": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_other": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_requests": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.an_leads_accepted": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "wd.dm_from_report": {
+    "board": "Admin",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
   }
 }
