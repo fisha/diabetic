@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1016, DAP-8, thread "Build the care circle"): Guy approved the Sundial mockup (card, 12:33Z).
+API: `shares.role` ("helps" logs meals, insulin given and notes and removes only its own, `deps.HELPER_ACTS`) and
+`shares.shifts` (on-duty hours in the owner's time zone; circle_log and viewer reminders wait outside them, the PM-737
+low notice never does); table `circle_items` (sensor and set ends from the person's own data, a low the confirmed parents
+were told of; "I'm on it"; closed by data or time, deleted 90 d after closing; low items only for the person and
+confirmed parents; export `care_circle_items`), migration `f3c1d5a7e9b2` on `f0a1b2c3d4e5`; `/sharing/circle`
+endpoints; the mentor's context names who is in the circle, who is on duty and who took an item. App: Settings >
+Sharing > Care circle (members, role, parts, hours), a parent manages the child's circle from the viewing settings,
+followers see who is on duty and the open items (settings tab and Overview), a helper logs from the PM-1007 card.
+Strings `cir.*` here. Privacy line queued. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
 the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
 only, declined rests 30 d; `coach.py`: weekly active minutes and a step toward 150 from the person's own weeks, the
