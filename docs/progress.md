@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
+the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
+only, declined rests 30 d; `coach.py`: weekly active minutes and a step toward 150 from the person's own weeks, the
+two-week sensor sprint look-back (largest and smallest rises after their own meals, medians, plus dinner/breakfast,
+activity within an hour, short nights, each only with 3+ meals per side), visit questions; `routers/coach.py`; table
+`coach_events` migration `e1c0a4c7d9b2`, export `coach_choices`; the mentor's food and activity view gets `coaches`, own
+adults only) and app #528 (meal idea after saving, sprint and movement cards on one's own Overview, `/coach/move`,
+`/coach/sprint`, `/coach/result`, Lab results row). Strings `cch.*` here. Privacy line queued for the next policy
+version. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-993, DAP-17, thread "Show pattern cards with their records"): Guy approved the mockup. Merged
 api #527 (`insight_records.py`: each finding and meal pattern carries the records behind it, newest first, hidden and
 deleted left out, viewers only with the journal part; learning signal `records_checked` from insight event details
