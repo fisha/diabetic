@@ -8,6 +8,20 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1018, PM-1019, DAP-9/46/44, thread "Build guided weekly programs and progress markers"): Guy
+approved the Sundial mockup for all adults (card, 12:32Z). API (`steady_api/program.py`, `routers/program.py`, tables
+`programs` and `program_weeks`, migration `a3c5e7f9b1d2` after `b8d4f2a6c0e3`; api #533, app #530): 13 weeks, one lifestyle
+change each, week 1 notice, week 12 weigh-in or look back, week 13 keep; weeks 2-11 picked when each opens from the
+person's own logs (sweet drinks in meals, bedtime spread, few active minutes, late breakfasts, few vegetables), swapped
+changes go last; counted from meals, activity, sleep, workouts or weight, else a daily tick; markers (weight since the
+start, active minutes per week against the usual 4 weeks before, last A1c from labs, the reminder on the date the person
+enters); "What Stedio noticed" (own time in range on habit days against other days, only when it holds after the day of
+the week, `effects.measure`). Mentor: `program` tool (view, start, tick, swap/repeat, keep, remind), a line in every
+conversation, the Lifestyle view's `ninety_day_plan`; reach kinds `program_week`, `program_test`, `program_keep`. Export
+`ninety_day_plan`, deleted with the account. App: `/program` (offer, plan, swap and reminder sheets, done and
+keep-going), the Overview card in the week's challenge place, Settings > Stedio row. Strings `p90.*`. Privacy line
+queued for the next policy version. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-1017, DAP-49 and DAP-41, thread "Build visit summaries for family doctor and dietitian"): Guy
 approved the mockup (card, "מאשר"). api #532: `visit_summary.py` builds a one-page summary for the family doctor or the
 dietitian over 4/8/12/26 weeks (weight chart, movement and sleep, food first vs last weeks with the person's own saved
