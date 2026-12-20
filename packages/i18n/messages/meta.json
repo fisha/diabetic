@@ -44435,5 +44435,542 @@
       "translation"
     ],
     "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "cch.idea_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.idea_try": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.idea_not": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.idea_tried": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.idea_no": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.idea_failed": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_of": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_a11y": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_lead": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_lead_last": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_reached": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.move_open": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.step_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.step_label": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.step_auto": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.step_own": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.rem_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.rem_s": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.why_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.why_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.safety": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_offer": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_start": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_day": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_day_a11y": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_meals": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_ready": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_see": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_row_n": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_row_1": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.spr_rise_a11y": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_t": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_lead": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_largest": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_smallest": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_lined": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_note": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_talk": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_share": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.sum_again": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_row": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_row_s": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_lead": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_q_dx": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_q_test": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_prediabetes": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_type2": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_a1c": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_fasting": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_ogtt": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_value": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_value_h": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_explain": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_prediabetes_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_prediabetes_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_type2_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.dx_type2_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_test_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_a1c_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_fasting_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.test_ogtt_b": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_entered": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_helps_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_helps_prediabetes": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_helps_type2": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_qs_t": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_note": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_share": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_talk": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
   }
 }
