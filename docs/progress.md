@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-905, thread "Merge sign-in limits security fix"): merged api #524 (supersedes #523): security
+scan F2 (one WhatsApp number cannot close linking for everyone), F3 (sign-in tries counted in the database, shared by
+every instance, race-free) and F6 (others' failures from other sources do not lock the owner out; visitor read from
+X-Forwarded-For by position, LB address in STEADY_EDGE_LB_IPS). Migration d4e6f8a0b2c1_sign_in_limits moved after
+c4e8a1d2f7b3, so the API keeps one Alembic head. Full suite: 13 failures, 7 the same on main, 6 order-dependent (pass
+alone). Privacy line for the sign-in hashes waits for the next policy version. Next: API deploy via stedio-gcp; Guy's
+optional GCP step (Cloud Run ingress via the LB only, LB accepts only Cloudflare) is in the PR.
+
 19 Dec 2026 (thread "Merge open work and fix conflicts"): Guy approved everything waiting for him and asked to fix
 every conflict. Merged api #518 (AI audit log), #517 (outcomes report; migration moved onto b5e1a7c39d20) and #519
 (GLP-1 track; migration onto b3e8d1c4f702, export and models conflicts kept both sides), so the API has one Alembic
