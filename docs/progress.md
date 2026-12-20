@@ -25,6 +25,13 @@ same day only, channel stays the WhatsApp rule's), off until `STEADY_BANDIT_LIVE
 already live. Next: API deploy, then `stedio-gcp launch-check`; Guy decides `STEADY_CHECK_SUGGEST=true` and
 `STEADY_BANDIT_LIVE=true` (in `api_env`) from the numbers; the timing privacy line waits for the next policy version.
 
+20 Dec 2026 (Jira PM-1007, DAP-24 and DAP-31, thread "Share child log and caregiver notes"): Guy approved the screens.
+A confirmed parent of a child under 18 logs a meal, insulin given or a note in the child's journal; every entry says who
+logged it ("Entered by Mom"), to the whole circle; confirmed parents get a quiet circle_log push (no amounts, app only,
+their own switch) and the child one when a parent logs for them; notes marked "For the clinic" are listed on the report
+form and printed in the child's clinic report with who wrote them. api #528, app #526, root (this PR); e2e
+tools/e2e/child-log.cjs. Privacy line queued for the next policy version. Next: API deploy, then OTA.
+
 20 Dec 2026 (Jira PM-905, thread "Merge sign-in limits security fix"): merged api #524 (supersedes #523): security
 scan F2 (one WhatsApp number cannot close linking for everyone), F3 (sign-in tries counted in the database, shared by
 every instance, race-free) and F6 (others' failures from other sources do not lock the owner out; visitor read from

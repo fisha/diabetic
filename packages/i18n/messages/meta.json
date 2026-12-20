@@ -18058,6 +18058,13 @@
       "translation"
     ]
   },
+  "shr.lead_p": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Owner under 18 with a confirmed parent who may log (PM-1007)."
+  },
   "shr.leave": {
     "board": "Settings",
     "review": [
@@ -44362,6 +44369,196 @@
   },
   "sd.jh_edit_night": {
     "board": "Companion",
+    "review": [
+      "translation"
+    ]
+  },
+  "jrn.by_name": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Who logged an entry, when not the reader (PM-1007): a parent for their child, or the child while a parent views them."
+  },
+  "jrn.by_you": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "While viewing a child: the entry the reading parent logged (PM-1007). No @v variant on purpose."
+  },
+  "pl.t": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent logs for their child (PM-1007, DAP-24). Sheet title and the Journal card."
+  },
+  "pl.card_s": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Under 'Log for {name}' on the child's Journal."
+  },
+  "pl.what": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.meal": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.insulin": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "A record of what was given; never a suggestion."
+  },
+  "pl.note": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.food": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.food_ph": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.carbs": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.err_carbs": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.units": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Insulin already given, recorded; never an amount the app suggests."
+  },
+  "pl.note_l": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.note_ph": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.err_note": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.clinic": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "DAP-31: the note is printed in the child's clinic report."
+  },
+  "pl.clinic_s": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.seen": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.save": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "pl.saved": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ]
+  },
+  "vrem.log": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "A confirmed parent's quiet push about the child's log (PM-1007)."
+  },
+  "vrem.log_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "shr.parent_logs": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Owner under 18, confirmed parent (PM-1007)."
+  },
+  "shr.parent_logs_n": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "rep.notes": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "DAP-31 caregiver notes in the clinic report (PM-1007)."
+  },
+  "rep.notes_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "rep.notes_none": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "rep.notes_more": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ]
+  },
+  "rep.notes_add": {
+    "board": "Settings",
     "review": [
       "translation"
     ]
