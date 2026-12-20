@@ -6926,7 +6926,6 @@
   "p90.r_veg": "Vegetables were in {n} of your last {m} logged meals.",
   "p90.r_breakfast": "No breakfast before 10:00 on {n} of {m} logged days.",
   "p90.noticed_t": "On the days you did “{name}”, {a}% of the day was in your range, against {b}% on other days. This describes your numbers, not what caused them.",
-  "p90.next_t": "Next",
   "p90.stop": "Stop the plan",
   "p90.stop_q": "Stop the 90-day plan? Your weeks so far stay in your data.",
   "p90.stop_yes": "Stop",

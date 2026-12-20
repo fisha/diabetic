@@ -46353,14 +46353,6 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "p90.next_t": {
-    "board": "Program",
-    "review": [
-      "translation",
-      "clinical"
-    ],
-    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
-  },
   "p90.stop": {
     "board": "Program",
     "review": [
