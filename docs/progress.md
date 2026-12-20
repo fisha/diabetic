@@ -8,6 +8,17 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1016, DAP-8, thread "Build the care circle"): Guy approved the Sundial mockup (card, 12:33Z).
+API: `shares.role` ("helps" logs meals, insulin given and notes and removes only its own, `deps.HELPER_ACTS`) and
+`shares.shifts` (on-duty hours in the owner's time zone; circle_log and viewer reminders wait outside them, the PM-737
+low notice never does); table `circle_items` (sensor and set ends from the person's own data, a low the confirmed parents
+were told of; "I'm on it"; closed by data or time, deleted 90 d after closing; low items only for the person and
+confirmed parents; export `care_circle_items`), migration `f3c1d5a7e9b2` on `a3c5e7f9b1d2`; api #534, app #531; `/sharing/circle`
+endpoints; the mentor's context names who is in the circle, who is on duty and who took an item. App: Settings >
+Sharing > Care circle (members, role, parts, hours), a parent manages the child's circle from the viewing settings,
+followers see who is on duty and the open items (settings tab and Overview), a helper logs from the PM-1007 card.
+Strings `cir.*` here. Privacy line queued. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-1018, PM-1019, DAP-9/46/44, thread "Build guided weekly programs and progress markers"): Guy
 approved the Sundial mockup for all adults (card, 12:32Z). API (`steady_api/program.py`, `routers/program.py`, tables
 `programs` and `program_weeks`, migration `a3c5e7f9b1d2` after `b8d4f2a6c0e3`; api #533, app #530): 13 weeks, one lifestyle

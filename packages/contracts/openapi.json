@@ -3740,6 +3740,193 @@
         "title": "ChildLoggedOut",
         "type": "object"
       },
+      "CircleItemOut": {
+        "description": "One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.",
+        "properties": {
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "seen_by": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Seen By",
+            "type": "array"
+          },
+          "taken_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taken At"
+          },
+          "taken_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taken By"
+          },
+          "taken_by_you": {
+            "default": false,
+            "title": "Taken By You",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "due_at"
+        ],
+        "title": "CircleItemOut",
+        "type": "object"
+      },
+      "CircleMemberIn": {
+        "additionalProperties": false,
+        "description": "The circle's manager changes one member (DAP-8): role, hours, and what they see.",
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "enum": [
+                  "follows",
+                  "helps"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "scopes": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "glucose",
+                    "insights",
+                    "journal",
+                    "profile"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scopes"
+          },
+          "shifts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ShiftIn"
+                },
+                "maxItems": 6,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shifts"
+          }
+        },
+        "title": "CircleMemberIn",
+        "type": "object"
+      },
+      "CircleOut": {
+        "description": "A person's care circle as one member, the person or the circle's manager sees it.",
+        "properties": {
+          "can_manage": {
+            "default": false,
+            "title": "Can Manage",
+            "type": "boolean"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CircleItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "members": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ViewerOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "minor": {
+            "default": false,
+            "title": "Minor",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "on_duty": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OnDutyOut"
+            },
+            "title": "On Duty",
+            "type": "array"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "your_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Your Role"
+          }
+        },
+        "required": [
+          "owner_id",
+          "name"
+        ],
+        "title": "CircleOut",
+        "type": "object"
+      },
       "ClientDeviceIn": {
         "additionalProperties": false,
         "properties": {
@@ -13668,6 +13855,24 @@
         "title": "NudgesOut",
         "type": "object"
       },
+      "OnDutyOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "until": {
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "until"
+        ],
+        "title": "OnDutyOut",
+        "type": "object"
+      },
       "OnboardingAnswers": {
         "additionalProperties": false,
         "description": "The onboarding draft from the app (version 1). Free text stays as typed; extra keys are rejected.",
@@ -18935,6 +19140,65 @@
         "title": "SharingOut",
         "type": "object"
       },
+      "ShiftIn": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          },
+          "from": {
+            "maxLength": 5,
+            "minLength": 5,
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "maxLength": 5,
+            "minLength": 5,
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "from",
+          "to"
+        ],
+        "title": "ShiftIn",
+        "type": "object"
+      },
+      "ShiftOut": {
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "from",
+          "to"
+        ],
+        "title": "ShiftOut",
+        "type": "object"
+      },
       "ShopItemOut": {
         "properties": {
           "id": {
@@ -21582,6 +21846,17 @@
             "title": "May Report Open",
             "type": "boolean"
           },
+          "on_duty_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Duty Until"
+          },
           "parent_logs": {
             "default": false,
             "title": "Parent Logs",
@@ -21598,6 +21873,11 @@
             ],
             "title": "Relation"
           },
+          "role": {
+            "default": "follows",
+            "title": "Role",
+            "type": "string"
+          },
           "scopes": {
             "default": [
               "glucose",
@@ -21609,6 +21889,14 @@
               "type": "string"
             },
             "title": "Scopes",
+            "type": "array"
+          },
+          "shifts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ShiftOut"
+            },
+            "title": "Shifts",
             "type": "array"
           },
           "viewer_email": {
@@ -21878,6 +22166,11 @@
               }
             ],
             "title": "Parent Wait"
+          },
+          "role": {
+            "default": "follows",
+            "title": "Role",
+            "type": "string"
           },
           "scopes": {
             "default": [
@@ -41025,6 +41318,247 @@
           }
         ],
         "summary": "Accept",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle": {
+      "get": {
+        "description": "The signed-in person's own care circle.",
+        "operationId": "get_own_circle_sharing_circle_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Own Circle",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/items/{item_id}/take": {
+      "delete": {
+        "description": "\"Not me after all\": only the one who took it.",
+        "operationId": "untake_item_sharing_circle_items__item_id__take_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Untake Item",
+        "tags": [
+          "sharing"
+        ]
+      },
+      "post": {
+        "description": "\"I'm on it\": the circle sees who is handling it. Anyone in the circle may take it, also from another member. It\nnever stops a notice; the item closes by the person's own data.",
+        "operationId": "take_item_sharing_circle_items__item_id__take_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Take Item",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/{owner_id}": {
+      "get": {
+        "description": "A person's care circle: who is on duty now and the open items, for the person and every member; everyone in it,\nwith roles and hours, for the person and the circle's manager. Opening it marks the open items seen.",
+        "operationId": "get_circle_sharing_circle__owner_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Circle",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/{owner_id}/members/{share_id}": {
+      "patch": {
+        "description": "The manager changes a member: the person themselves for an adult, a confirmed parent for a minor (the child can't).\n\"helps\" needs the journal part, so it is turned on with it. A confirmed parent's own role stays \"parent\".",
+        "operationId": "change_member_sharing_circle__owner_id__members__share_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "share_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Share Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CircleMemberIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change Member",
         "tags": [
           "sharing"
         ]

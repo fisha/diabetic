@@ -5897,6 +5897,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sharing/circle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Own Circle
+         * @description The signed-in person's own care circle.
+         */
+        get: operations["get_own_circle_sharing_circle_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sharing/circle/items/{item_id}/take": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take Item
+         * @description "I'm on it": the circle sees who is handling it. Anyone in the circle may take it, also from another member. It
+         *     never stops a notice; the item closes by the person's own data.
+         */
+        post: operations["take_item_sharing_circle_items__item_id__take_post"];
+        /**
+         * Untake Item
+         * @description "Not me after all": only the one who took it.
+         */
+        delete: operations["untake_item_sharing_circle_items__item_id__take_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sharing/circle/{owner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Circle
+         * @description A person's care circle: who is on duty now and the open items, for the person and every member; everyone in it,
+         *     with roles and hours, for the person and the circle's manager. Opening it marks the open items seen.
+         */
+        get: operations["get_circle_sharing_circle__owner_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sharing/circle/{owner_id}/members/{share_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change Member
+         * @description The manager changes a member: the person themselves for an adult, a confirmed parent for a minor (the child can't).
+         *     "helps" needs the journal part, so it is turned on with it. A confirmed parent's own role stays "parent".
+         */
+        patch: operations["change_member_sharing_circle__owner_id__members__share_id__patch"];
+        trace?: never;
+    };
     "/sharing/invites": {
         parameters: {
             query?: never;
@@ -8394,6 +8481,90 @@ export interface components {
             meal: number;
             /** Note */
             note: number;
+        };
+        /**
+         * CircleItemOut
+         * @description One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.
+         */
+        CircleItemOut: {
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Seen By
+             * @default []
+             */
+            seen_by: string[];
+            /** Taken At */
+            taken_at?: string | null;
+            /** Taken By */
+            taken_by?: string | null;
+            /**
+             * Taken By You
+             * @default false
+             */
+            taken_by_you: boolean;
+        };
+        /**
+         * CircleMemberIn
+         * @description The circle's manager changes one member (DAP-8): role, hours, and what they see.
+         */
+        CircleMemberIn: {
+            /** Role */
+            role?: ("follows" | "helps") | null;
+            /** Scopes */
+            scopes?: ("glucose" | "insights" | "journal" | "profile")[] | null;
+            /** Shifts */
+            shifts?: components["schemas"]["ShiftIn"][] | null;
+        };
+        /**
+         * CircleOut
+         * @description A person's care circle as one member, the person or the circle's manager sees it.
+         */
+        CircleOut: {
+            /**
+             * Can Manage
+             * @default false
+             */
+            can_manage: boolean;
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["CircleItemOut"][];
+            /**
+             * Members
+             * @default []
+             */
+            members: components["schemas"]["ViewerOut"][];
+            /**
+             * Minor
+             * @default false
+             */
+            minor: boolean;
+            /** Name */
+            name: string;
+            /**
+             * On Duty
+             * @default []
+             */
+            on_duty: components["schemas"]["OnDutyOut"][];
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Your Role */
+            your_role?: string | null;
         };
         /** ClientDeviceIn */
         ClientDeviceIn: {
@@ -11869,6 +12040,13 @@ export interface components {
             /** Until */
             until: string | null;
         };
+        /** OnDutyOut */
+        OnDutyOut: {
+            /** Name */
+            name: string;
+            /** Until */
+            until: string;
+        };
         /**
          * OnboardingAnswers
          * @description The onboarding draft from the app (version 1). Free text stays as typed; extra keys are rejected.
@@ -13690,6 +13868,24 @@ export interface components {
             /** Viewing */
             viewing: components["schemas"]["ViewingOut"][];
         };
+        /** ShiftIn */
+        ShiftIn: {
+            /** Days */
+            days: number[];
+            /** From */
+            from: string;
+            /** To */
+            to: string;
+        };
+        /** ShiftOut */
+        ShiftOut: {
+            /** Days */
+            days: number[];
+            /** From */
+            from: string;
+            /** To */
+            to: string;
+        };
         /** ShopItemOut */
         ShopItemOut: {
             /** Id */
@@ -14700,6 +14896,8 @@ export interface components {
              * @default false
              */
             may_report_open: boolean;
+            /** On Duty Until */
+            on_duty_until?: string | null;
             /**
              * Parent Logs
              * @default false
@@ -14707,6 +14905,11 @@ export interface components {
             parent_logs: boolean;
             /** Relation */
             relation?: string | null;
+            /**
+             * Role
+             * @default follows
+             */
+            role: string;
             /**
              * Scopes
              * @default [
@@ -14717,6 +14920,11 @@ export interface components {
              *     ]
              */
             scopes: string[];
+            /**
+             * Shifts
+             * @default []
+             */
+            shifts: components["schemas"]["ShiftOut"][];
             /** Viewer Email */
             viewer_email: string | null;
             /**
@@ -14849,6 +15057,11 @@ export interface components {
             parent_form?: string | null;
             /** Parent Wait */
             parent_wait?: string | null;
+            /**
+             * Role
+             * @default follows
+             */
+            role: string;
             /**
              * Scopes
              * @default [
@@ -27110,6 +27323,155 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ViewingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_own_circle_sharing_circle_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CircleOut"];
+                };
+            };
+        };
+    };
+    take_item_sharing_circle_items__item_id__take_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CircleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    untake_item_sharing_circle_items__item_id__take_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CircleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_circle_sharing_circle__owner_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CircleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_member_sharing_circle__owner_id__members__share_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+                share_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CircleMemberIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CircleOut"];
                 };
             };
             /** @description Validation Error */
