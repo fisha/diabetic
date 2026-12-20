@@ -30,6 +30,7 @@ the reason are logged.
 | `check_in` | mentor | A check-in from the mentor |
 | `check_suggest` | safety | The quiet check-glucose suggestion (off unless switched on) |
 | `cheer` | social | A cheer from a parent |
+| `circle_log` | social | Something was logged in a child's journal: which kind and who logged it, never an amount (PM-1007) |
 | `clinic_request` | social | A request from the person's clinic |
 | `concern` | safety | A safety concern about a minor, to the confirmed parent |
 | `daily` | mentor | The morning note about yesterday |

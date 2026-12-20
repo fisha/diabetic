@@ -11098,6 +11098,11 @@ export interface components {
              * @default null
              */
             feeling: ("great" | "good" | "ok" | "hard" | "bad") | null;
+            /**
+             * For Clinic
+             * @default false
+             */
+            for_clinic?: boolean;
             /** Symptoms */
             symptoms?: string[];
             /**
@@ -12133,8 +12138,22 @@ export interface components {
              */
             source: "manual" | "voice" | "photo-estimate";
         };
+        /** LoggedBy */
+        LoggedBy: {
+            /** Relation */
+            relation?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * You
+             * @default false
+             */
+            you: boolean;
+        };
         /** RecordOut */
         RecordOut: {
+            /** @description Who logged it when someone other than the person did (PM-1007): a confirmed parent. */
+            by?: components["schemas"]["LoggedBy"] | null;
             /**
              * By Parent
              * @default false
@@ -13820,11 +13839,23 @@ export interface components {
              * @default false
              */
             waiting_parent: boolean;
+            /**
+             * Parent Logs
+             * @default false
+             */
+            parent_logs: boolean;
+            /**
+             * Log Updates
+             * @default false
+             */
+            log_updates: boolean;
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
             /** Low */
             low?: boolean | null;
+            /** Log */
+            log?: boolean | null;
             /** Sensor */
             sensor?: {
                 [key: string]: number[];
@@ -13838,6 +13869,16 @@ export interface components {
          *     sensor types the person's device services can tell the end of, and the set times for the person's set type.
          */
         ViewerRemindersOut: {
+            /**
+             * Log
+             * @default false
+             */
+            log: boolean;
+            /**
+             * Log Available
+             * @default false
+             */
+            log_available: boolean;
             /**
              * Low
              * @default false
