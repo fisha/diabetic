@@ -180,6 +180,49 @@
         "title": "AchievementOut",
         "type": "object"
       },
+      "ActionIn": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "approve",
+              "dismiss",
+              "handled"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-W\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ActionIn",
+        "type": "object"
+      },
       "ActivityData": {
         "additionalProperties": false,
         "properties": {
@@ -3697,6 +3740,193 @@
         "title": "ChildLoggedOut",
         "type": "object"
       },
+      "CircleItemOut": {
+        "description": "One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.",
+        "properties": {
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "seen_by": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Seen By",
+            "type": "array"
+          },
+          "taken_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taken At"
+          },
+          "taken_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taken By"
+          },
+          "taken_by_you": {
+            "default": false,
+            "title": "Taken By You",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "due_at"
+        ],
+        "title": "CircleItemOut",
+        "type": "object"
+      },
+      "CircleMemberIn": {
+        "additionalProperties": false,
+        "description": "The circle's manager changes one member (DAP-8): role, hours, and what they see.",
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "enum": [
+                  "follows",
+                  "helps"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "scopes": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "glucose",
+                    "insights",
+                    "journal",
+                    "profile"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scopes"
+          },
+          "shifts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ShiftIn"
+                },
+                "maxItems": 6,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shifts"
+          }
+        },
+        "title": "CircleMemberIn",
+        "type": "object"
+      },
+      "CircleOut": {
+        "description": "A person's care circle as one member, the person or the circle's manager sees it.",
+        "properties": {
+          "can_manage": {
+            "default": false,
+            "title": "Can Manage",
+            "type": "boolean"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CircleItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "members": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ViewerOut"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "minor": {
+            "default": false,
+            "title": "Minor",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "on_duty": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OnDutyOut"
+            },
+            "title": "On Duty",
+            "type": "array"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "your_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Your Role"
+          }
+        },
+        "required": [
+          "owner_id",
+          "name"
+        ],
+        "title": "CircleOut",
+        "type": "object"
+      },
       "ClientDeviceIn": {
         "additionalProperties": false,
         "properties": {
@@ -4143,6 +4373,16 @@
             "title": "Lang",
             "type": "string"
           },
+          "layout": {
+            "default": "full",
+            "enum": [
+              "full",
+              "family",
+              "dietitian"
+            ],
+            "title": "Layout",
+            "type": "string"
+          },
           "name": {
             "default": "",
             "maxLength": 80,
@@ -4171,6 +4411,42 @@
             ],
             "default": "",
             "title": "Questions"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "readings",
+                    "weight",
+                    "movement",
+                    "food",
+                    "medicines",
+                    "labs",
+                    "habits",
+                    "checkins"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          },
+          "weeks": {
+            "default": 12,
+            "enum": [
+              4,
+              8,
+              12,
+              26
+            ],
+            "title": "Weeks",
+            "type": "integer"
           }
         },
         "required": [
@@ -6048,6 +6324,9 @@
               "left_out",
               "reading",
               "home_more",
+              "record_meal",
+              "record_workout",
+              "record_day",
               "talk_companion",
               "fix_records",
               "fix_target",
@@ -6469,6 +6748,86 @@
         "title": "FeedbackIn",
         "type": "object"
       },
+      "FeelingData": {
+        "additionalProperties": false,
+        "description": "\"How I felt\" (work 6): nausea, low appetite and getting full early, each optional, on the person's own three-step scale,\nfor one local day, and tied to the injection when logged with it. An observation in their words, never interpreted as\na side effect, a symptom of anything or a reason to change a medicine.",
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "early_fullness": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Early Fullness"
+          },
+          "injection_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Injection Id"
+          },
+          "low_appetite": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Low Appetite"
+          },
+          "nausea": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nausea"
+          }
+        },
+        "required": [
+          "day"
+        ],
+        "title": "FeelingData",
+        "type": "object"
+      },
       "FindingOut": {
         "properties": {
           "advice": {
@@ -6787,6 +7146,14 @@
             "title": "Record Ids",
             "type": "array"
           },
+          "records": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RecordRefOut"
+            },
+            "title": "Records",
+            "type": "array"
+          },
           "slot": {
             "anyOf": [
               {
@@ -6852,14 +7219,6 @@
             },
             "title": "Traits",
             "type": "array"
-          },
-          "records": {
-            "items": {
-              "$ref": "#/components/schemas/RecordRefOut"
-            },
-            "type": "array",
-            "title": "Records",
-            "default": []
           }
         },
         "required": [
@@ -8187,6 +8546,191 @@
           "shop"
         ],
         "title": "GamesOut",
+        "type": "object"
+      },
+      "GapAnswerChoice": {
+        "properties": {
+          "id": {
+            "enum": [
+              "took_forgot",
+              "skipped",
+              "talk_to_team"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "GapAnswerChoice",
+        "type": "object"
+      },
+      "GapAnswerIn": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "took_forgot",
+                  "skipped",
+                  "talk_to_team"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "GapAnswerIn",
+        "type": "object"
+      },
+      "GapAnswerOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "answered_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered At"
+          },
+          "dismissed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dismissed At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "offer_log": {
+            "title": "Offer Log",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "answer",
+          "answered_at",
+          "dismissed_at",
+          "offer_log"
+        ],
+        "title": "GapAnswerOut",
+        "type": "object"
+      },
+      "GapQuestion": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "took_forgot",
+                  "skipped",
+                  "talk_to_team"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "answered_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered At"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/GapAnswerChoice"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "asked_at": {
+            "format": "date-time",
+            "title": "Asked At",
+            "type": "string"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "since",
+          "days",
+          "asked_at",
+          "answer",
+          "answered_at",
+          "text",
+          "answers",
+          "note"
+        ],
+        "title": "GapQuestion",
         "type": "object"
       },
       "GlanceIn": {
@@ -9537,6 +10081,33 @@
         "title": "ImpressionOut",
         "type": "object"
       },
+      "InjectionData": {
+        "additionalProperties": false,
+        "description": "A weekly injection the person says they took (Guy, 19 Dec 2026, work 6, the Type 2 and GLP-1 track): a GLP-1 medicine\nor a weekly insulin, named as on their own medicines list. Recording only that it was taken, as the person logged it:\nthere is no dose, amount or unit field on purpose, and nothing is ever suggested from it (regulatory rule 1).",
+        "properties": {
+          "medicine": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Medicine",
+            "type": "string"
+          },
+          "type": {
+            "default": "glp1",
+            "enum": [
+              "glp1",
+              "weekly_insulin",
+              "other"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "medicine"
+        ],
+        "title": "InjectionData",
+        "type": "object"
+      },
       "InsightDayOut": {
         "properties": {
           "day": {
@@ -10190,6 +10761,21 @@
           "joining_as"
         ],
         "title": "JoiningAsIn",
+        "type": "object"
+      },
+      "KeepIn": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "title": "KeepIn",
         "type": "object"
       },
       "KindOut": {
@@ -10853,6 +11439,39 @@
         "title": "LevelsOut",
         "type": "object"
       },
+      "LinedUp": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "dinner_breakfast",
+              "walk_after",
+              "short_night"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "with_mgdl": {
+            "title": "With Mgdl",
+            "type": "integer"
+          },
+          "without_mgdl": {
+            "title": "Without Mgdl",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "with_mgdl",
+          "without_mgdl",
+          "n"
+        ],
+        "title": "LinedUp",
+        "type": "object"
+      },
       "LinesOut": {
         "description": "The app's lines the phone hands the model, kept here with the rest of the companion's words.",
         "properties": {
@@ -11228,6 +11847,35 @@
         "title": "LogOut",
         "type": "object"
       },
+      "LoggedBy": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "relation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relation"
+          },
+          "you": {
+            "default": false,
+            "title": "You",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "LoggedBy",
+        "type": "object"
+      },
       "Me": {
         "properties": {
           "age_band": {
@@ -11553,6 +12201,23 @@
             "title": "Photo Only",
             "type": "boolean"
           },
+          "portion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Portion"
+          },
           "protein_total_g": {
             "anyOf": [
               {
@@ -11617,6 +12282,55 @@
           "any_unknown"
         ],
         "title": "MealData",
+        "type": "object"
+      },
+      "MealIdeaOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "try",
+                  "no"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "well": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Well"
+          },
+          "why": {
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "why"
+        ],
+        "title": "MealIdeaOut",
         "type": "object"
       },
       "MealItemData": {
@@ -11950,6 +12664,14 @@
             "title": "Record Ids",
             "type": "array"
           },
+          "records": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RecordRefOut"
+            },
+            "title": "Records",
+            "type": "array"
+          },
           "rise_mgdl": {
             "anyOf": [
               {
@@ -11980,14 +12702,6 @@
               }
             ],
             "title": "Start Mgdl"
-          },
-          "records": {
-            "items": {
-              "$ref": "#/components/schemas/RecordRefOut"
-            },
-            "type": "array",
-            "title": "Records",
-            "default": []
           }
         },
         "required": [
@@ -12615,6 +13329,119 @@
         "title": "MomentOut",
         "type": "object"
       },
+      "MoveDay": {
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "minutes": {
+            "title": "Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "minutes"
+        ],
+        "title": "MoveDay",
+        "type": "object"
+      },
+      "MoveIn": {
+        "additionalProperties": false,
+        "properties": {
+          "reminders": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "08:00",
+                    "13:00",
+                    "18:30"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminders"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "maximum": 150.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          }
+        },
+        "title": "MoveIn",
+        "type": "object"
+      },
+      "MoveOut": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/MoveDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "integer"
+          },
+          "last_week": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Week"
+          },
+          "minutes": {
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "own_step": {
+            "title": "Own Step",
+            "type": "boolean"
+          },
+          "reminders": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reminders",
+            "type": "array"
+          },
+          "step": {
+            "title": "Step",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "minutes",
+          "step",
+          "goal",
+          "last_week",
+          "days",
+          "own_step",
+          "reminders"
+        ],
+        "title": "MoveOut",
+        "type": "object"
+      },
       "NicknameIn": {
         "additionalProperties": false,
         "description": "The viewer's own name for the person they follow. Empty or null goes back to the person's own name.",
@@ -12826,6 +13653,11 @@
             "default": null,
             "title": "Feeling"
           },
+          "for_clinic": {
+            "default": false,
+            "title": "For Clinic",
+            "type": "boolean"
+          },
           "symptoms": {
             "items": {
               "type": "string"
@@ -13021,6 +13853,24 @@
           "offer"
         ],
         "title": "NudgesOut",
+        "type": "object"
+      },
+      "OnDutyOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "until": {
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "until"
+        ],
+        "title": "OnDutyOut",
         "type": "object"
       },
       "OnboardingAnswers": {
@@ -13729,6 +14579,80 @@
           }
         },
         "title": "OrgPatch",
+        "type": "object"
+      },
+      "OutcomesConsentIn": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "consent_version": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Version"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "granted",
+          "at"
+        ],
+        "title": "OutcomesConsentIn",
+        "type": "object"
+      },
+      "OutcomesConsentOut": {
+        "properties": {
+          "accepted_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Version"
+          },
+          "changed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed At"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "granted",
+          "version",
+          "accepted_version",
+          "changed_at"
+        ],
+        "title": "OutcomesConsentOut",
         "type": "object"
       },
       "PageIn": {
@@ -14551,11 +15475,12 @@
                 "visits_write",
                 "questions",
                 "appointments",
-                "request"
+                "request",
+                "outcomes"
               ],
               "type": "string"
             },
-            "maxItems": 14,
+            "maxItems": 15,
             "title": "Perms",
             "type": "array"
           }
@@ -14676,7 +15601,7 @@
         "type": "object"
       },
       "PhotoScale": {
-        "description": "The real size of a meal photo, measured on the phone with its depth sensor (PM-510, Guy 25 Nov 2026: \"אני רוצה גם את\nהחיישן עומק\"): the distance from the camera to the food at the centre of the frame, and the width of the long and\nshort sides of the whole photo at that distance. Only these numbers leave the phone, never the depth map.",
+        "description": "The real size of a meal photo, measured on the phone with its depth sensor (PM-510, Guy 25 Nov 2026: \"\u05d0\u05e0\u05d9 \u05e8\u05d5\u05e6\u05d4 \u05d2\u05dd \u05d0\u05ea\n\u05d4\u05d7\u05d9\u05d9\u05e9\u05df \u05e2\u05d5\u05de\u05e7\"): the distance from the camera to the food at the centre of the frame, and the width of the long and\nshort sides of the whole photo at that distance. Only these numbers leave the phone, never the depth map.",
         "properties": {
           "distance_cm": {
             "maximum": 300.0,
@@ -14757,6 +15682,39 @@
           "label"
         ],
         "title": "Portion",
+        "type": "object"
+      },
+      "Portions": {
+        "properties": {
+          "large": {
+            "title": "Large",
+            "type": "integer"
+          },
+          "marked": {
+            "title": "Marked",
+            "type": "integer"
+          },
+          "meals": {
+            "title": "Meals",
+            "type": "integer"
+          },
+          "medium": {
+            "title": "Medium",
+            "type": "integer"
+          },
+          "small": {
+            "title": "Small",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "small",
+          "medium",
+          "large",
+          "marked",
+          "meals"
+        ],
+        "title": "Portions",
         "type": "object"
       },
       "ProfileChangeOut": {
@@ -15758,7 +16716,9 @@
               "meal",
               "lab",
               "habit",
-              "sleep"
+              "sleep",
+              "injection",
+              "feeling"
             ],
             "title": "Kind",
             "type": "string"
@@ -15791,6 +16751,16 @@
       },
       "RecordOut": {
         "properties": {
+          "by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LoggedBy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "by_parent": {
             "default": false,
             "title": "By Parent",
@@ -15827,7 +16797,9 @@
               "meal",
               "lab",
               "habit",
-              "sleep"
+              "sleep",
+              "injection",
+              "feeling"
             ],
             "title": "Kind",
             "type": "string"
@@ -15922,29 +16894,10 @@
       },
       "RecordRefOut": {
         "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
           "at": {
-            "type": "string",
             "format": "date-time",
-            "title": "At"
-          },
-          "kind": {
-            "type": "string",
-            "title": "Kind"
-          },
-          "label": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Label"
+            "title": "At",
+            "type": "string"
           },
           "carbs_g": {
             "anyOf": [
@@ -15956,6 +16909,36 @@
               }
             ],
             "title": "Carbs G"
+          },
+          "end_mgdl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Mgdl"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
           },
           "minutes": {
             "anyOf": [
@@ -15978,26 +16961,15 @@
               }
             ],
             "title": "Start Mgdl"
-          },
-          "end_mgdl": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "End Mgdl"
           }
         },
-        "type": "object",
         "required": [
           "id",
           "at",
           "kind"
         ],
-        "title": "RecordRefOut"
+        "title": "RecordRefOut",
+        "type": "object"
       },
       "RecordRevisionOut": {
         "properties": {
@@ -16093,6 +17065,128 @@
           "token"
         ],
         "title": "RelayIn",
+        "type": "object"
+      },
+      "RemindIn": {
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          }
+        },
+        "required": [
+          "on"
+        ],
+        "title": "RemindIn",
+        "type": "object"
+      },
+      "ReminderIn": {
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          },
+          "weekday": {
+            "anyOf": [
+              {
+                "maximum": 6.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekday"
+          }
+        },
+        "required": [
+          "on"
+        ],
+        "title": "ReminderIn",
+        "type": "object"
+      },
+      "ReminderOut": {
+        "properties": {
+          "follow_up_series_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up Series Id"
+          },
+          "next_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next At"
+          },
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          },
+          "weekday": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekday"
+          }
+        },
+        "required": [
+          "on",
+          "weekday",
+          "time",
+          "next_at",
+          "follow_up_series_id"
+        ],
+        "title": "ReminderOut",
         "type": "object"
       },
       "RemovedOut": {
@@ -16294,6 +17388,61 @@
           "password"
         ],
         "title": "ResetIn",
+        "type": "object"
+      },
+      "ResultIn": {
+        "additionalProperties": false,
+        "properties": {
+          "diagnosis": {
+            "enum": [
+              "prediabetes",
+              "type2"
+            ],
+            "title": "Diagnosis",
+            "type": "string"
+          },
+          "tests": {
+            "items": {
+              "enum": [
+                "a1c",
+                "fasting",
+                "ogtt"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Tests",
+            "type": "array"
+          }
+        },
+        "required": [
+          "diagnosis"
+        ],
+        "title": "ResultIn",
+        "type": "object"
+      },
+      "ResultOut": {
+        "properties": {
+          "questions": {
+            "items": {
+              "enum": [
+                "repeat",
+                "program",
+                "education",
+                "medicine",
+                "sensor",
+                "other_checks"
+              ],
+              "type": "string"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "title": "ResultOut",
         "type": "object"
       },
       "RewardItemOut": {
@@ -16668,6 +17817,17 @@
         "additionalProperties": false,
         "description": "The owner changes what one person sees (permission settings), or who they are to them (PM-312), or both.",
         "properties": {
+          "may_report": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "May Report"
+          },
           "relation": {
             "anyOf": [
               {
@@ -17980,6 +19140,65 @@
         "title": "SharingOut",
         "type": "object"
       },
+      "ShiftIn": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          },
+          "from": {
+            "maxLength": 5,
+            "minLength": 5,
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "maxLength": 5,
+            "minLength": 5,
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "from",
+          "to"
+        ],
+        "title": "ShiftIn",
+        "type": "object"
+      },
+      "ShiftOut": {
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "from",
+          "to"
+        ],
+        "title": "ShiftOut",
+        "type": "object"
+      },
       "ShopItemOut": {
         "properties": {
           "id": {
@@ -17996,6 +19215,49 @@
           "price"
         ],
         "title": "ShopItemOut",
+        "type": "object"
+      },
+      "Shot": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "medicine": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicine"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "medicine",
+          "type"
+        ],
+        "title": "Shot",
         "type": "object"
       },
       "SignIn": {
@@ -18264,6 +19526,178 @@
         "title": "SnoozeIn",
         "type": "object"
       },
+      "SprintMeal": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "peak_min": {
+            "title": "Peak Min",
+            "type": "integer"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "rise_mgdl": {
+            "title": "Rise Mgdl",
+            "type": "integer"
+          },
+          "times": {
+            "title": "Times",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "times",
+          "rise_mgdl",
+          "peak_min",
+          "record_id"
+        ],
+        "title": "SprintMeal",
+        "type": "object"
+      },
+      "SprintOut": {
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "ends_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends On"
+          },
+          "meals_with_readings": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meals With Readings"
+          },
+          "state": {
+            "enum": [
+              "offer",
+              "running",
+              "ready"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "SprintOut",
+        "type": "object"
+      },
+      "SprintSummaryOut": {
+        "properties": {
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "largest": {
+            "items": {
+              "$ref": "#/components/schemas/SprintMeal"
+            },
+            "title": "Largest",
+            "type": "array"
+          },
+          "lined_up": {
+            "items": {
+              "$ref": "#/components/schemas/LinedUp"
+            },
+            "title": "Lined Up",
+            "type": "array"
+          },
+          "meals_counted": {
+            "title": "Meals Counted",
+            "type": "integer"
+          },
+          "smallest": {
+            "items": {
+              "$ref": "#/components/schemas/SprintMeal"
+            },
+            "title": "Smallest",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "too_few"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "from",
+          "to",
+          "meals_counted",
+          "largest",
+          "smallest",
+          "lined_up"
+        ],
+        "title": "SprintSummaryOut",
+        "type": "object"
+      },
+      "StartIn": {
+        "additionalProperties": false,
+        "properties": {
+          "first_weekday": {
+            "default": 0,
+            "enum": [
+              0,
+              1
+            ],
+            "title": "First Weekday",
+            "type": "integer"
+          },
+          "today": {
+            "default": false,
+            "title": "Today",
+            "type": "boolean"
+          }
+        },
+        "title": "StartIn",
+        "type": "object"
+      },
       "StatusIn": {
         "additionalProperties": false,
         "properties": {
@@ -18351,6 +19785,83 @@
         "title": "StickerOut",
         "type": "object"
       },
+      "SummaryOut": {
+        "properties": {
+          "gap_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GapQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_injection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Shot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portions_week": {
+            "$ref": "#/components/schemas/Portions"
+          },
+          "reminder": {
+            "$ref": "#/components/schemas/ReminderOut"
+          },
+          "streak_weeks": {
+            "title": "Streak Weeks",
+            "type": "integer"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/Week"
+            },
+            "title": "Weeks",
+            "type": "array"
+          },
+          "weeks_total": {
+            "title": "Weeks Total",
+            "type": "integer"
+          },
+          "weeks_with": {
+            "title": "Weeks With",
+            "type": "integer"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Weight"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "last_injection",
+          "weeks",
+          "weeks_with",
+          "weeks_total",
+          "streak_weeks",
+          "gap_question",
+          "weight",
+          "portions_week",
+          "reminder",
+          "timezone"
+        ],
+        "title": "SummaryOut",
+        "type": "object"
+      },
       "SupportListOut": {
         "properties": {
           "tickets": {
@@ -18431,6 +19942,25 @@
           "read_by_agent_at"
         ],
         "title": "SupportMessageOut",
+        "type": "object"
+      },
+      "SwapIn": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To"
+          }
+        },
+        "title": "SwapIn",
         "type": "object"
       },
       "SyncAllOut": {
@@ -18648,39 +20178,6 @@
           "from"
         ],
         "title": "TandemSegmentOut",
-        "type": "object"
-      },
-      "TargetIn": {
-        "additionalProperties": false,
-        "properties": {
-          "amount": {
-            "exclusiveMinimum": 0.0,
-            "maximum": 100000.0,
-            "title": "Amount",
-            "type": "number"
-          },
-          "per": {
-            "enum": [
-              "day",
-              "meal",
-              "kg_day",
-              "week"
-            ],
-            "title": "Per",
-            "type": "string"
-          },
-          "visit_id": {
-            "format": "uuid",
-            "title": "Visit Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "amount",
-          "per",
-          "visit_id"
-        ],
-        "title": "TargetIn",
         "type": "object"
       },
       "TargetNowOut": {
@@ -18952,7 +20449,8 @@
               "visits_write",
               "questions",
               "appointments",
-              "request"
+              "request",
+              "outcomes"
             ],
             "items": {
               "type": "string"
@@ -19008,7 +20506,8 @@
                 "visits_write",
                 "questions",
                 "appointments",
-                "request"
+                "request",
+                "outcomes"
               ],
               "nurse": [
                 "summary",
@@ -19078,6 +20577,20 @@
           "messages"
         ],
         "title": "ThreadOut",
+        "type": "object"
+      },
+      "TickIn": {
+        "additionalProperties": false,
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "done"
+        ],
+        "title": "TickIn",
         "type": "object"
       },
       "TicketDetailOut": {
@@ -20294,6 +21807,18 @@
             ],
             "title": "Label"
           },
+          "last_report_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Report At"
+          },
           "last_viewed_at": {
             "anyOf": [
               {
@@ -20306,6 +21831,37 @@
             ],
             "title": "Last Viewed At"
           },
+          "log_updates": {
+            "default": false,
+            "title": "Log Updates",
+            "type": "boolean"
+          },
+          "may_report": {
+            "default": false,
+            "title": "May Report",
+            "type": "boolean"
+          },
+          "may_report_open": {
+            "default": false,
+            "title": "May Report Open",
+            "type": "boolean"
+          },
+          "on_duty_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Duty Until"
+          },
+          "parent_logs": {
+            "default": false,
+            "title": "Parent Logs",
+            "type": "boolean"
+          },
           "relation": {
             "anyOf": [
               {
@@ -20316,6 +21872,11 @@
               }
             ],
             "title": "Relation"
+          },
+          "role": {
+            "default": "follows",
+            "title": "Role",
+            "type": "string"
           },
           "scopes": {
             "default": [
@@ -20328,6 +21889,14 @@
               "type": "string"
             },
             "title": "Scopes",
+            "type": "array"
+          },
+          "shifts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ShiftOut"
+            },
+            "title": "Shifts",
             "type": "array"
           },
           "viewer_email": {
@@ -20361,6 +21930,17 @@
       "ViewerRemindersIn": {
         "additionalProperties": false,
         "properties": {
+          "log": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log"
+          },
           "low": {
             "anyOf": [
               {
@@ -20404,6 +21984,16 @@
       "ViewerRemindersOut": {
         "description": "The viewer's own set and sensor reminders about the person they follow (PM-422), and what can be chosen: the\nsensor types the person's device services can tell the end of, and the set times for the person's set type.",
         "properties": {
+          "log": {
+            "default": false,
+            "title": "Log",
+            "type": "boolean"
+          },
+          "log_available": {
+            "default": false,
+            "title": "Log Available",
+            "type": "boolean"
+          },
           "low": {
             "default": false,
             "title": "Low",
@@ -20514,6 +22104,11 @@
             "title": "Id",
             "type": "string"
           },
+          "may_report": {
+            "default": false,
+            "title": "May Report",
+            "type": "boolean"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -20571,6 +22166,11 @@
               }
             ],
             "title": "Parent Wait"
+          },
+          "role": {
+            "default": "follows",
+            "title": "Role",
+            "type": "string"
           },
           "scopes": {
             "default": [
@@ -21089,6 +22689,29 @@
         "title": "WatchPushTokenIn",
         "type": "object"
       },
+      "Week": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "injected": {
+            "title": "Injected",
+            "type": "boolean"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "injected"
+        ],
+        "title": "Week",
+        "type": "object"
+      },
       "WeekOut": {
         "properties": {
           "days": {
@@ -21353,6 +22976,62 @@
         "title": "WeeklyWeekOut",
         "type": "object"
       },
+      "Weight": {
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "on",
+          "source"
+        ],
+        "title": "Weight",
+        "type": "object"
+      },
       "WhatsAppOut": {
         "properties": {
           "available": {
@@ -21542,7 +23221,7 @@
         "type": "object"
       },
       "WordsIn": {
-        "description": "The card's words in the app's language: range labels, \"not live · {t}\" and \"not current\".",
+        "description": "The card's words in the app's language: range labels, \"not live \u00b7 {t}\" and \"not current\".",
         "properties": {
           "above": {
             "maxLength": 60,
@@ -22318,6 +23997,57 @@
         "title": "AcceptIn",
         "type": "object"
       },
+      "steady_api__routers__clinic_team__TargetIn": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100000.0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "per": {
+            "enum": [
+              "day",
+              "meal",
+              "kg_day",
+              "week"
+            ],
+            "title": "Per",
+            "type": "string"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "per",
+          "visit_id"
+        ],
+        "title": "TargetIn",
+        "type": "object"
+      },
+      "steady_api__routers__coach__AnswerIn": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "enum": [
+              "try",
+              "no"
+            ],
+            "title": "Answer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
       "steady_api__routers__consent__AcceptIn": {
         "additionalProperties": false,
         "properties": {
@@ -22501,6 +24231,81 @@
           "evidence"
         ],
         "title": "Line",
+        "type": "object"
+      },
+      "steady_api__routers__outcomes__TargetIn": {
+        "additionalProperties": false,
+        "properties": {
+          "agreed_on": {
+            "format": "date",
+            "title": "Agreed On",
+            "type": "string"
+          },
+          "agreed_with": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Agreed With",
+            "type": "string"
+          },
+          "metric": {
+            "enum": [
+              "tir",
+              "tbr",
+              "tbr2",
+              "gmi",
+              "alerts",
+              "night_alerts",
+              "wellbeing_low",
+              "people"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "op": {
+            "enum": [
+              ">=",
+              "<="
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "stat": {
+            "enum": [
+              "change",
+              "week12",
+              "count"
+            ],
+            "title": "Stat",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 100000.0,
+            "minimum": -1000.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "metric",
+          "stat",
+          "op",
+          "value",
+          "agreed_with",
+          "agreed_on"
+        ],
+        "title": "TargetIn",
         "type": "object"
       },
       "steady_api__routers__progress__CheckOut": {
@@ -22903,6 +24708,127 @@
           }
         ],
         "summary": "Acceptance Proofs",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/ai-outputs": {
+      "get": {
+        "description": "The newest rows (filtered by kind, date and person) and counts per kind, model and prompt version in the window.",
+        "operationId": "ai_outputs_admin_ai_outputs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          },
+          {
+            "in": "query",
+            "name": "person",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Person"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Ai Outputs Admin Ai Outputs Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Ai Outputs",
         "tags": [
           "admin"
         ]
@@ -23345,6 +25271,170 @@
         ]
       }
     },
+    "/admin/clinics/{clinic_id}/outcome-targets": {
+      "get": {
+        "description": "Every target agreed for the clinic, retired ones too (who agreed what, and when).",
+        "operationId": "admin_targets_admin_clinics__clinic_id__outcome_targets_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clinic_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clinic Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Admin Targets Admin Clinics  Clinic Id  Outcome Targets Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Targets",
+        "tags": [
+          "outcomes"
+        ]
+      },
+      "post": {
+        "operationId": "admin_add_target_admin_clinics__clinic_id__outcome_targets_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clinic_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clinic Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__outcomes__TargetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Admin Add Target Admin Clinics  Clinic Id  Outcome Targets Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Add Target",
+        "tags": [
+          "outcomes"
+        ]
+      }
+    },
+    "/admin/clinics/{clinic_id}/outcome-targets/{target_id}": {
+      "delete": {
+        "description": "A target is retired, not deleted, so what was agreed stays on record. A changed target is a new one.",
+        "operationId": "admin_retire_target_admin_clinics__clinic_id__outcome_targets__target_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clinic_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clinic Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Admin Retire Target",
+        "tags": [
+          "outcomes"
+        ]
+      }
+    },
     "/admin/demo-requests": {
       "get": {
         "operationId": "list_requests_admin_demo_requests_get",
@@ -23772,6 +25862,35 @@
           }
         ],
         "summary": "Merge Mentor Request",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/message-outcomes": {
+      "get": {
+        "description": "Which kinds of message Stedio starts get answered (PM-960): counts per kind across everyone, never a person.",
+        "operationId": "message_outcomes_admin_message_outcomes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Message Outcomes Admin Message Outcomes Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Message Outcomes",
         "tags": [
           "admin"
         ]
@@ -24230,6 +26349,35 @@
         "summary": "Admin Image",
         "tags": [
           "sharing"
+        ]
+      }
+    },
+    "/admin/sources": {
+      "get": {
+        "description": "Health of each data source across everyone (PM-956): counts per source, never a person. See source_health.",
+        "operationId": "sources_admin_sources_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Sources Admin Sources Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Sources",
+        "tags": [
+          "admin"
         ]
       }
     },
@@ -26183,6 +28331,114 @@
         ]
       }
     },
+    "/care-team/{link_id}/outcomes-consent": {
+      "get": {
+        "operationId": "get_outcomes_consent_care_team__link_id__outcomes_consent_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomesConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Outcomes Consent",
+        "tags": [
+          "outcomes"
+        ]
+      },
+      "put": {
+        "description": "The person agrees (or no longer agrees) that this clinic's aggregate outcomes report includes their data. A new\nrecord only when the answer changes; withdrawing takes effect on the clinic's next report.",
+        "operationId": "set_outcomes_consent_care_team__link_id__outcomes_consent_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutcomesConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomesConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "version_changed (ask again with the current text) or not_for_minors"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Outcomes Consent",
+        "tags": [
+          "outcomes"
+        ]
+      }
+    },
     "/care-team/{link_id}/questions": {
       "put": {
         "description": "The person sends their questions for the visit to this clinic. Kept until 7 days after the visit.",
@@ -26416,6 +28672,99 @@
         "summary": "Clinic Me",
         "tags": [
           "clinic"
+        ]
+      }
+    },
+    "/clinic/outcomes": {
+      "get": {
+        "operationId": "clinic_outcomes_clinic_outcomes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "locale",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(en|he)$",
+              "title": "Locale",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Clinic Outcomes Clinic Outcomes Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Outcomes",
+        "tags": [
+          "outcomes"
+        ]
+      }
+    },
+    "/clinic/outcomes.pdf": {
+      "get": {
+        "operationId": "clinic_outcomes_pdf_clinic_outcomes_pdf_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "locale",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(en|he)$",
+              "title": "Locale",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Outcomes Pdf",
+        "tags": [
+          "outcomes"
         ]
       }
     },
@@ -27582,7 +29931,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TargetIn"
+                "$ref": "#/components/schemas/steady_api__routers__clinic_team__TargetIn"
               }
             }
           },
@@ -28087,6 +30436,145 @@
         ]
       }
     },
+    "/clinic/queue": {
+      "get": {
+        "operationId": "clinic_queue_clinic_queue_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "week",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{4}-W\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week"
+            }
+          },
+          {
+            "in": "query",
+            "name": "locale",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(en|he)$",
+              "title": "Locale",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Clinic Queue Clinic Queue Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Queue",
+        "tags": [
+          "clinic"
+        ]
+      }
+    },
+    "/clinic/queue/{link_id}/actions": {
+      "post": {
+        "operationId": "clinic_queue_action_clinic_queue__link_id__actions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "locale",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(en|he)$",
+              "title": "Locale",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Clinic Queue Action Clinic Queue  Link Id  Actions Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Queue Action",
+        "tags": [
+          "clinic"
+        ]
+      }
+    },
     "/clinic/requests": {
       "post": {
         "operationId": "clinic_request_clinic_requests_post",
@@ -28424,6 +30912,389 @@
         "summary": "Clinic Assign",
         "tags": [
           "clinic"
+        ]
+      }
+    },
+    "/coach/meal-idea/{record_id}": {
+      "get": {
+        "description": "One idea for next time from this meal's food groups (DAP-47), or null: a child, nothing to add, or resting.",
+        "operationId": "meal_idea_coach_meal_idea__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MealIdeaOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Meal Idea Coach Meal Idea  Record Id  Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Meal Idea",
+        "tags": [
+          "coach"
+        ]
+      },
+      "post": {
+        "description": "The person's answer to an idea (\"I'll try it\" / \"Not for me\"): the mentor learns which ideas fit them.",
+        "operationId": "answer_meal_idea_coach_meal_idea__record_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "maxLength": 32,
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/steady_api__routers__coach__AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Answer Meal Idea Coach Meal Idea  Record Id  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Answer Meal Idea",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/coach/move": {
+      "get": {
+        "description": "This week's active minutes and step toward 150 a week (DAP-48); null for minors or when nothing shows movement.",
+        "operationId": "move_coach_move_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "first_weekday",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "First Weekday",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MoveOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Move Coach Move Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Move",
+        "tags": [
+          "coach"
+        ]
+      },
+      "put": {
+        "operationId": "set_move_coach_move_put",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "first_weekday",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "First Weekday",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MoveOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Set Move Coach Move Put"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set Move",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/coach/result": {
+      "post": {
+        "description": "What the doctor said (DAP-43): kept for the mentor; three questions for the next visit. No value judged here.",
+        "operationId": "result_coach_result_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResultIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Result",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/coach/sprint": {
+      "get": {
+        "description": "The two-week sensor sprint's state (DAP-50), or null without sensor readings.",
+        "operationId": "sprint_coach_sprint_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SprintOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Sprint Coach Sprint Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Sprint",
+        "tags": [
+          "coach"
+        ]
+      },
+      "post": {
+        "operationId": "start_sprint_coach_sprint_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start Sprint",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/coach/sprint/summary": {
+      "get": {
+        "operationId": "sprint_summary_coach_sprint_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SprintSummaryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Sprint Summary",
+        "tags": [
+          "coach"
         ]
       }
     },
@@ -33500,6 +36371,189 @@
         ]
       }
     },
+    "/injections/gaps/{gap_id}/answer": {
+      "post": {
+        "operationId": "answer_gap_injections_gaps__gap_id__answer_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "gap_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Gap Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GapAnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GapAnswerOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Answer Gap",
+        "tags": [
+          "injections"
+        ]
+      }
+    },
+    "/injections/reminder": {
+      "get": {
+        "operationId": "get_reminder_injections_reminder_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Reminder",
+        "tags": [
+          "injections"
+        ]
+      },
+      "put": {
+        "description": "Sets, changes or turns off the weekly reminder: a plain reminder at the day and time the person chose, sent like any\nreminder they set (no sound of its own, not time-sensitive, nothing about health on the lock screen; a break lets it\npass silently).",
+        "operationId": "put_reminder_injections_reminder_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Reminder",
+        "tags": [
+          "injections"
+        ]
+      }
+    },
+    "/injections/summary": {
+      "get": {
+        "description": "The track's screen: the last injection logged, the last `weeks` weeks, the run of weeks, the latest weight, this\nweek's portions, the reminder and the gap question. The first time a gap's card is returned it counts as asked.",
+        "operationId": "summary_injections_summary_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "weeks",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 26,
+              "minimum": 4,
+              "title": "Weeks",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Summary",
+        "tags": [
+          "injections"
+        ]
+      }
+    },
     "/insights": {
       "get": {
         "description": "`shown=true`: the client lists these insights on screen now, so each listing is kept as learning data.",
@@ -34665,7 +37719,7 @@
     },
     "/live-activity/relay": {
       "post": {
-        "description": "The app's native side, with the app closed (PM-782): a card the server started reports its token, a card's token\nchanged, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash.\nThe same answer whether or not the key is known.",
+        "description": "The app's native side, with the app closed (PM-782): a card the server started reports its token, a card's token\nchanged, or the card was swiped away. No session: the key is a random secret of this install, kept only as a hash\nand replaced at each registration. A new card token that another registration holds is not taken. The same answer\nwhether or not the key is known or the report was taken.",
         "operationId": "relay_live_activity_relay_post",
         "requestBody": {
           "content": {
@@ -36856,6 +39910,306 @@
         ]
       }
     },
+    "/program": {
+      "get": {
+        "description": "offer (no plan yet), soon (starts on its first day), active, done (13 weeks ended), keep, or none (a minor).",
+        "operationId": "get_program_program_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Program Program Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Program",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/keep": {
+      "post": {
+        "description": "The changes the person keeps; after week 13, keep-going mode (one Sunday check-in, no new weeks).",
+        "operationId": "keep_program_keep_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Keep Program Keep Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Keep",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/remind": {
+      "post": {
+        "operationId": "remind_program_remind_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemindIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Remind Program Remind Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remind",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/start": {
+      "post": {
+        "operationId": "start_program_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Start Program Start Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/stop": {
+      "post": {
+        "description": "Stops the plan; its weeks stay in the export until the person deletes their data.",
+        "operationId": "stop_program_stop_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Stop Program Stop Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stop",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/swap": {
+      "post": {
+        "operationId": "swap_program_swap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwapIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Swap Program Swap Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Swap",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/tick": {
+      "post": {
+        "description": "Today only: the person did this week's change today (or takes it back).",
+        "operationId": "tick_program_tick_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TickIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Tick Program Tick Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Tick",
+        "tags": [
+          "program"
+        ]
+      }
+    },
     "/progress": {
       "get": {
         "description": "Wins of the last 14 days, newest first (the daily check runs here too if it is due). `kinds=2`: the client knows\npersonal bests of steps and active energy (G-67); older app code doesn't get them.",
@@ -37121,7 +40475,7 @@
     },
     "/records": {
       "get": {
-        "description": "`kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907).\nOlder app code gets only the kinds it knows.",
+        "description": "`kinds=2`: the client knows lab results and habits (13 Nov 2026); `kinds=3`: also nights the person logged (PM-907);\n`kinds=4`: also weekly injections and \"how I felt\" (work 6, 19 Dec 2026). Older app code gets only the kinds it knows.",
         "operationId": "list_records_records_get",
         "parameters": [
           {
@@ -37158,7 +40512,9 @@
                     "meal",
                     "lab",
                     "habit",
-                    "sleep"
+                    "sleep",
+                    "injection",
+                    "feeling"
                   ],
                   "type": "string"
                 },
@@ -37286,7 +40642,7 @@
     },
     "/records/{record_id}": {
       "delete": {
-        "description": "Soft delete: gone from the journal and summaries; the row and its revisions stay until account deletion. A device's\nentry can't be deleted (PM-362); it can be hidden.",
+        "description": "Soft delete: gone from the journal and summaries; the row and its revisions stay until account deletion. A device's\nentry can't be deleted (PM-362); it can be hidden. A confirmed parent removes only what they logged for the child\n(PM-1007); the child may remove any of their entries.",
         "operationId": "delete_records__record_id__delete",
         "parameters": [
           {
@@ -37962,6 +41318,247 @@
           }
         ],
         "summary": "Accept",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle": {
+      "get": {
+        "description": "The signed-in person's own care circle.",
+        "operationId": "get_own_circle_sharing_circle_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Own Circle",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/items/{item_id}/take": {
+      "delete": {
+        "description": "\"Not me after all\": only the one who took it.",
+        "operationId": "untake_item_sharing_circle_items__item_id__take_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Untake Item",
+        "tags": [
+          "sharing"
+        ]
+      },
+      "post": {
+        "description": "\"I'm on it\": the circle sees who is handling it. Anyone in the circle may take it, also from another member. It\nnever stops a notice; the item closes by the person's own data.",
+        "operationId": "take_item_sharing_circle_items__item_id__take_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Take Item",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/{owner_id}": {
+      "get": {
+        "description": "A person's care circle: who is on duty now and the open items, for the person and every member; everyone in it,\nwith roles and hours, for the person and the circle's manager. Opening it marks the open items seen.",
+        "operationId": "get_circle_sharing_circle__owner_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Circle",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/{owner_id}/members/{share_id}": {
+      "patch": {
+        "description": "The manager changes a member: the person themselves for an adult, a confirmed parent for a minor (the child can't).\n\"helps\" needs the journal part, so it is turned on with it. A confirmed parent's own role stays \"parent\".",
+        "operationId": "change_member_sharing_circle__owner_id__members__share_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "share_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Share Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CircleMemberIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CircleOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change Member",
         "tags": [
           "sharing"
         ]

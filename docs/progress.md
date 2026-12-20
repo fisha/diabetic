@@ -13,11 +13,38 @@ API: `shares.role` ("helps" logs meals, insulin given and notes and removes only
 `shares.shifts` (on-duty hours in the owner's time zone; circle_log and viewer reminders wait outside them, the PM-737
 low notice never does); table `circle_items` (sensor and set ends from the person's own data, a low the confirmed parents
 were told of; "I'm on it"; closed by data or time, deleted 90 d after closing; low items only for the person and
-confirmed parents; export `care_circle_items`), migration `f3c1d5a7e9b2` on `f0a1b2c3d4e5`; `/sharing/circle`
+confirmed parents; export `care_circle_items`), migration `f3c1d5a7e9b2` on `a3c5e7f9b1d2`; api #534, app #531; `/sharing/circle`
 endpoints; the mentor's context names who is in the circle, who is on duty and who took an item. App: Settings >
 Sharing > Care circle (members, role, parts, hours), a parent manages the child's circle from the viewing settings,
 followers see who is on duty and the open items (settings tab and Overview), a helper logs from the PM-1007 card.
 Strings `cir.*` here. Privacy line queued. Next: API deploy, then OTA to testers.
+
+20 Dec 2026 (Jira PM-1018, PM-1019, DAP-9/46/44, thread "Build guided weekly programs and progress markers"): Guy
+approved the Sundial mockup for all adults (card, 12:32Z). API (`steady_api/program.py`, `routers/program.py`, tables
+`programs` and `program_weeks`, migration `a3c5e7f9b1d2` after `b8d4f2a6c0e3`; api #533, app #530): 13 weeks, one lifestyle
+change each, week 1 notice, week 12 weigh-in or look back, week 13 keep; weeks 2-11 picked when each opens from the
+person's own logs (sweet drinks in meals, bedtime spread, few active minutes, late breakfasts, few vegetables), swapped
+changes go last; counted from meals, activity, sleep, workouts or weight, else a daily tick; markers (weight since the
+start, active minutes per week against the usual 4 weeks before, last A1c from labs, the reminder on the date the person
+enters); "What Stedio noticed" (own time in range on habit days against other days, only when it holds after the day of
+the week, `effects.measure`). Mentor: `program` tool (view, start, tick, swap/repeat, keep, remind), a line in every
+conversation, the Lifestyle view's `ninety_day_plan`; reach kinds `program_week`, `program_test`, `program_keep`. Export
+`ninety_day_plan`, deleted with the account. App: `/program` (offer, plan, swap and reminder sheets, done and
+keep-going), the Overview card in the week's challenge place, Settings > Stedio row. Strings `p90.*`. Privacy line
+queued for the next policy version. Next: API deploy, then OTA to testers.
+
+20 Dec 2026 (Jira PM-1017, DAP-49 and DAP-41, thread "Build visit summaries for family doctor and dietitian"): Guy
+approved the mockup (card, "מאשר"). api #532: `visit_summary.py` builds a one-page summary for the family doctor or the
+dietitian over 4/8/12/26 weeks (weight chart, movement and sleep, food first vs last weeks with the person's own saved
+targets only, readings by part of the day, labs added, medicines with days marked taken and no doses; habits only when
+picked; the dietitian's page starts with food). `pdf_tags.py` tags it (lang, title, headings, lists, table headers,
+figure alt). `POST /reports/clinic` takes `layout`, `weeks` and `sections`. DAP-41: `shares.may_report` and
+`last_report_at` (migration `b8d4f2a6c0e3`). An adult owner lets a follower make the family-doctor page from the shared
+parts only (`deps.REPORT_ACTS`), closed until the next privacy version (`visit_summary.FOLLOWER_POLICY`, pending line
+in memory). app #529: "Who is the visit with?", the one-page form, the owner's switch on Sharing, and the follower's
+entry. Strings `rep.*`/`shr.may_report*` here. Contracts regenerated. e2e `tools/e2e/visit-summary.cjs`: 14 checks
+pass, axe clean on the new forms (the pre-existing Sharing row name mismatch is PM-1024). Next: API deploy, then OTA to
+testers.
 
 20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
 the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
