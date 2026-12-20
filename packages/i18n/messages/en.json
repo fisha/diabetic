@@ -6743,5 +6743,15 @@
   "cch.res_qs_t": "Questions for your next visit",
   "cch.res_note": "This explains what your doctor told you, in general terms. It isn’t a diagnosis and doesn’t judge your number. Sources: American Diabetes Association, CDC.",
   "cch.res_share": "Share or print the card",
-  "cch.res_talk": "Ask Stedio about it"
+  "cch.res_talk": "Ask Stedio about it",
+  "cch.lu_dinner_breakfast": "After dinner, rises had a median of {a} {unit}; after breakfast, {b}.",
+  "cch.lu_walk_after": "When activity started within an hour after a meal ({n} times), rises had a median of {a} {unit}; after other meals, {b}.",
+  "cch.lu_short_night": "On days after a night under 6 hours of sleep ({n} meals), rises had a median of {a} {unit}; on other days, {b}.",
+  "cch.q_repeat": "When should I repeat this test, and what result would you like to see then?",
+  "cch.q_program": "Is a lifestyle program right for me, and is there one near me or online?",
+  "cch.q_education": "Is a diabetes education program right for me, and how do I join one?",
+  "cch.q_medicine": "Do I need medicine now, or should we first see how changes in food and activity go?",
+  "cch.q_sensor": "I have a glucose sensor. Which of its numbers should I bring to my next visit?",
+  "cch.q_other_checks": "Which other checks do I need, such as eyes, kidneys, feet or cholesterol, and how often?",
+  "cch.res_failed": "That didn’t go through. Try again."
 }

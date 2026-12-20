@@ -44972,5 +44972,84 @@
       "clinical"
     ],
     "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.lu_dinner_breakfast": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.lu_walk_after": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.lu_short_night": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_repeat": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_program": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_education": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_medicine": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_sensor": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.q_other_checks": {
+    "board": "Coach",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
+  },
+  "cch.res_failed": {
+    "board": "Coach",
+    "review": [
+      "translation"
+    ],
+    "note": "Coaches (Guy, 20 Dec 2026, DAP-43/47/48/50, PM-1020..1023)."
   }
 }
