@@ -10576,6 +10576,21 @@
         "title": "JoiningAsIn",
         "type": "object"
       },
+      "KeepIn": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "title": "KeepIn",
+        "type": "object"
+      },
       "KindOut": {
         "properties": {
           "kind": {
@@ -16847,6 +16862,28 @@
         "title": "RelayIn",
         "type": "object"
       },
+      "RemindIn": {
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          }
+        },
+        "required": [
+          "on"
+        ],
+        "title": "RemindIn",
+        "type": "object"
+      },
       "ReminderIn": {
         "additionalProperties": false,
         "properties": {
@@ -19376,6 +19413,27 @@
         "title": "SprintSummaryOut",
         "type": "object"
       },
+      "StartIn": {
+        "additionalProperties": false,
+        "properties": {
+          "first_weekday": {
+            "default": 0,
+            "enum": [
+              0,
+              1
+            ],
+            "title": "First Weekday",
+            "type": "integer"
+          },
+          "today": {
+            "default": false,
+            "title": "Today",
+            "type": "boolean"
+          }
+        },
+        "title": "StartIn",
+        "type": "object"
+      },
       "StatusIn": {
         "additionalProperties": false,
         "properties": {
@@ -19620,6 +19678,25 @@
           "read_by_agent_at"
         ],
         "title": "SupportMessageOut",
+        "type": "object"
+      },
+      "SwapIn": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To"
+          }
+        },
+        "title": "SwapIn",
         "type": "object"
       },
       "SyncAllOut": {
@@ -20236,6 +20313,20 @@
           "messages"
         ],
         "title": "ThreadOut",
+        "type": "object"
+      },
+      "TickIn": {
+        "additionalProperties": false,
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "done"
+        ],
+        "title": "TickIn",
         "type": "object"
       },
       "TicketDetailOut": {
@@ -39523,6 +39614,306 @@
         "summary": "Put Locale",
         "tags": [
           "profile"
+        ]
+      }
+    },
+    "/program": {
+      "get": {
+        "description": "offer (no plan yet), soon (starts on its first day), active, done (13 weeks ended), keep, or none (a minor).",
+        "operationId": "get_program_program_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Program Program Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Program",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/keep": {
+      "post": {
+        "description": "The changes the person keeps; after week 13, keep-going mode (one Sunday check-in, no new weeks).",
+        "operationId": "keep_program_keep_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Keep Program Keep Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Keep",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/remind": {
+      "post": {
+        "operationId": "remind_program_remind_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemindIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Remind Program Remind Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Remind",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/start": {
+      "post": {
+        "operationId": "start_program_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Start Program Start Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/stop": {
+      "post": {
+        "description": "Stops the plan; its weeks stay in the export until the person deletes their data.",
+        "operationId": "stop_program_stop_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Stop Program Stop Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Stop",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/swap": {
+      "post": {
+        "operationId": "swap_program_swap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwapIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Swap Program Swap Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Swap",
+        "tags": [
+          "program"
+        ]
+      }
+    },
+    "/program/tick": {
+      "post": {
+        "description": "Today only: the person did this week's change today (or takes it back).",
+        "operationId": "tick_program_tick_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TickIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Tick Program Tick Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Tick",
+        "tags": [
+          "program"
         ]
       }
     },
