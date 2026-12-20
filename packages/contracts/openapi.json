@@ -18774,6 +18774,22 @@
             "title": "Set End Reminder",
             "type": "array"
           },
+          "tab_order": {
+            "default": [],
+            "items": {
+              "enum": [
+                "overview",
+                "companion",
+                "journal",
+                "profile",
+                "book",
+                "add"
+              ],
+              "type": "string"
+            },
+            "title": "Tab Order",
+            "type": "array"
+          },
           "timezone": {
             "title": "Timezone",
             "type": "string"
@@ -19066,6 +19082,29 @@
               }
             ],
             "title": "Set End Reminder"
+          },
+          "tab_order": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "overview",
+                    "companion",
+                    "journal",
+                    "profile",
+                    "book",
+                    "add"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tab Order"
           },
           "timezone": {
             "anyOf": [
@@ -31215,7 +31254,7 @@
     },
     "/coach/sprint": {
       "get": {
-        "description": "The two-week sensor sprint's state (DAP-50), or null without sensor readings.",
+        "description": "The sensor sprint's state (DAP-50), or null without sensor readings now or for a sensor worn continuously.",
         "operationId": "sprint_coach_sprint_get",
         "responses": {
           "200": {

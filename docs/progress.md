@@ -8,6 +8,12 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1026, PM-1027, thread "Scroll to top on tab tap"): tapping the current tab again scrolls Overview,
+Journal, Settings and Stickers to the top (`useTabReselect`). A long press lifts any tab bar button, the "+" too, and
+dragging moves it; without dragging, a tap places the lifted button; screen readers get Move left / Move right. Order
+saved in settings `tab_order` (api #536, `routine_state`, no migration) and cached on the phone; app #534. Checked on
+the web export with touch (en + he); not yet on a phone. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-1025, thread "Restore my glucose forecast on day chart"): Guy's owner-only glucose estimate
 (PM-413) had not shown since Sundial shipped (10 Dec): `SundialDayGraph` never got the `estimate` prop, only the removed
 Duet `GlucoseGraph` drew it. App #533 draws the dashed line again with its legend and the experimental-estimate note
