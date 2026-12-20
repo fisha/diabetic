@@ -8,6 +8,19 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1017, DAP-49 and DAP-41, thread "Build visit summaries for family doctor and dietitian"): Guy
+approved the mockup (card, "מאשר"). api #532: `visit_summary.py` builds a one-page summary for the family doctor or the
+dietitian over 4/8/12/26 weeks (weight chart, movement and sleep, food first vs last weeks with the person's own saved
+targets only, readings by part of the day, labs added, medicines with days marked taken and no doses; habits only when
+picked; the dietitian's page starts with food). `pdf_tags.py` tags it (lang, title, headings, lists, table headers,
+figure alt). `POST /reports/clinic` takes `layout`, `weeks` and `sections`. DAP-41: `shares.may_report` and
+`last_report_at` (migration `b8d4f2a6c0e3`). An adult owner lets a follower make the family-doctor page from the shared
+parts only (`deps.REPORT_ACTS`), closed until the next privacy version (`visit_summary.FOLLOWER_POLICY`, pending line
+in memory). app #529: "Who is the visit with?", the one-page form, the owner's switch on Sharing, and the follower's
+entry. Strings `rep.*`/`shr.may_report*` here. Contracts regenerated. e2e `tools/e2e/visit-summary.cjs`: 14 checks
+pass, axe clean on the new forms (the pre-existing Sharing row name mismatch is PM-1024). Next: API deploy, then OTA to
+testers.
+
 20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
 the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
 only, declined rests 30 d; `coach.py`: weekly active minutes and a step toward 150 from the person's own weeks, the

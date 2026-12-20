@@ -45416,5 +45416,243 @@
       "translation"
     ],
     "note": "Clinic leads from patients' reports (DAP-107, PM-759)"
+  },
+  "rep.with": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.s_intro": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.on_page": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.weeks": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.w26": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.make_page": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_weight": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_weight_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_movement": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_movement_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_food": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_food_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_readings": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_readings_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_medicines": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_medicines_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_labs": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_labs_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_habits": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_habits_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_checkins": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_wmf": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.f_title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.f_intro": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.f_note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.fsec_readings_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.fsec_checkins_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.fsec_medicines_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.fsec_wmf_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "rep.sec_not_shared": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "clin.f_report_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "shr.may_report": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "shr.may_report_s": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
+  },
+  "shr.last_report": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Visit summaries for the family doctor and dietitian (DAP-49, DAP-41, PM-1017, 20 Dec 2026)."
   }
 }
