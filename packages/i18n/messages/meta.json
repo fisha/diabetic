@@ -44436,7 +44436,7 @@
     ],
     "note": "Records behind an insight (PM-993, DAP-17)."
   },
-  "prg.title": {
+  "p90.title": {
     "board": "Program",
     "review": [
       "translation",
@@ -44444,7 +44444,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.week_of": {
+  "p90.week_of": {
     "board": "Program",
     "review": [
       "translation",
@@ -44452,7 +44452,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.of_weeks": {
+  "p90.of_weeks": {
     "board": "Program",
     "review": [
       "translation",
@@ -44460,7 +44460,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.range": {
+  "p90.range": {
     "board": "Program",
     "review": [
       "translation",
@@ -44468,7 +44468,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.this_week": {
+  "p90.this_week": {
     "board": "Program",
     "review": [
       "translation",
@@ -44476,7 +44476,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.so_far": {
+  "p90.so_far": {
     "board": "Program",
     "review": [
       "translation",
@@ -44484,7 +44484,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.met": {
+  "p90.met": {
     "board": "Program",
     "review": [
       "translation",
@@ -44492,7 +44492,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.late": {
+  "p90.late": {
     "board": "Program",
     "review": [
       "translation",
@@ -44500,7 +44500,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.tick": {
+  "p90.tick": {
     "board": "Program",
     "review": [
       "translation",
@@ -44508,7 +44508,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.ticked": {
+  "p90.ticked": {
     "board": "Program",
     "review": [
       "translation",
@@ -44516,7 +44516,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.ticked_undo": {
+  "p90.ticked_undo": {
     "board": "Program",
     "review": [
       "translation",
@@ -44524,7 +44524,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.talk": {
+  "p90.talk": {
     "board": "Program",
     "review": [
       "translation",
@@ -44532,7 +44532,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.swap": {
+  "p90.swap": {
     "board": "Program",
     "review": [
       "translation",
@@ -44540,7 +44540,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_meals": {
+  "p90.k_meals": {
     "board": "Program",
     "review": [
       "translation",
@@ -44548,7 +44548,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_activity": {
+  "p90.k_activity": {
     "board": "Program",
     "review": [
       "translation",
@@ -44556,7 +44556,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_sleep": {
+  "p90.k_sleep": {
     "board": "Program",
     "review": [
       "translation",
@@ -44564,7 +44564,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_workouts": {
+  "p90.k_workouts": {
     "board": "Program",
     "review": [
       "translation",
@@ -44572,7 +44572,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_weight": {
+  "p90.k_weight": {
     "board": "Program",
     "review": [
       "translation",
@@ -44580,7 +44580,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_tick": {
+  "p90.k_tick": {
     "board": "Program",
     "review": [
       "translation",
@@ -44588,7 +44588,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.k_talk": {
+  "p90.k_talk": {
     "board": "Program",
     "review": [
       "translation",
@@ -44596,7 +44596,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.noticed": {
+  "p90.noticed": {
     "board": "Program",
     "review": [
       "translation",
@@ -44604,7 +44604,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.noticed_basis": {
+  "p90.noticed_basis": {
     "board": "Program",
     "review": [
       "translation",
@@ -44612,7 +44612,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.markers": {
+  "p90.markers": {
     "board": "Program",
     "review": [
       "translation",
@@ -44620,7 +44620,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weight": {
+  "p90.weight": {
     "board": "Program",
     "review": [
       "translation",
@@ -44628,7 +44628,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weight_less": {
+  "p90.weight_less": {
     "board": "Program",
     "review": [
       "translation",
@@ -44636,7 +44636,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weight_more": {
+  "p90.weight_more": {
     "board": "Program",
     "review": [
       "translation",
@@ -44644,7 +44644,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weight_same": {
+  "p90.weight_same": {
     "board": "Program",
     "review": [
       "translation",
@@ -44652,7 +44652,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weight_chart": {
+  "p90.weight_chart": {
     "board": "Program",
     "review": [
       "translation",
@@ -44660,7 +44660,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.active": {
+  "p90.active": {
     "board": "Program",
     "review": [
       "translation",
@@ -44668,7 +44668,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.active_now": {
+  "p90.active_now": {
     "board": "Program",
     "review": [
       "translation",
@@ -44676,7 +44676,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.active_usual": {
+  "p90.active_usual": {
     "board": "Program",
     "review": [
       "translation",
@@ -44684,7 +44684,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.active_chart": {
+  "p90.active_chart": {
     "board": "Program",
     "review": [
       "translation",
@@ -44692,7 +44692,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test": {
+  "p90.test": {
     "board": "Program",
     "review": [
       "translation",
@@ -44700,7 +44700,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_last": {
+  "p90.test_last": {
     "board": "Program",
     "review": [
       "translation",
@@ -44708,7 +44708,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_none": {
+  "p90.test_none": {
     "board": "Program",
     "review": [
       "translation",
@@ -44716,7 +44716,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_ask": {
+  "p90.test_ask": {
     "board": "Program",
     "review": [
       "translation",
@@ -44724,7 +44724,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_set": {
+  "p90.test_set": {
     "board": "Program",
     "review": [
       "translation",
@@ -44732,7 +44732,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_on": {
+  "p90.test_on": {
     "board": "Program",
     "review": [
       "translation",
@@ -44740,7 +44740,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.test_change": {
+  "p90.test_change": {
     "board": "Program",
     "review": [
       "translation",
@@ -44748,7 +44748,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.weeks": {
+  "p90.weeks": {
     "board": "Program",
     "review": [
       "translation",
@@ -44756,7 +44756,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_met": {
+  "p90.st_met": {
     "board": "Program",
     "review": [
       "translation",
@@ -44764,7 +44764,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_partial": {
+  "p90.st_partial": {
     "board": "Program",
     "review": [
       "translation",
@@ -44772,7 +44772,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_swapped": {
+  "p90.st_swapped": {
     "board": "Program",
     "review": [
       "translation",
@@ -44780,7 +44780,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_repeated": {
+  "p90.st_repeated": {
     "board": "Program",
     "review": [
       "translation",
@@ -44788,7 +44788,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_now": {
+  "p90.st_now": {
     "board": "Program",
     "review": [
       "translation",
@@ -44796,7 +44796,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.st_opens": {
+  "p90.st_opens": {
     "board": "Program",
     "review": [
       "translation",
@@ -44804,7 +44804,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.more_weeks": {
+  "p90.more_weeks": {
     "board": "Program",
     "review": [
       "translation",
@@ -44812,7 +44812,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.offer_t": {
+  "p90.offer_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44820,7 +44820,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.offer_b": {
+  "p90.offer_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44828,7 +44828,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.offer_start_t": {
+  "p90.offer_start_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44836,7 +44836,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.offer_order": {
+  "p90.offer_order": {
     "board": "Program",
     "review": [
       "translation",
@@ -44844,7 +44844,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.offer_safe": {
+  "p90.offer_safe": {
     "board": "Program",
     "review": [
       "translation",
@@ -44852,7 +44852,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.start_sun": {
+  "p90.start_sun": {
     "board": "Program",
     "review": [
       "translation",
@@ -44860,7 +44860,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.start_today": {
+  "p90.start_today": {
     "board": "Program",
     "review": [
       "translation",
@@ -44868,7 +44868,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.not_now": {
+  "p90.not_now": {
     "board": "Program",
     "review": [
       "translation",
@@ -44876,7 +44876,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.swap_t": {
+  "p90.swap_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44884,7 +44884,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.swap_b": {
+  "p90.swap_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44892,7 +44892,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.swap_repeat": {
+  "p90.swap_repeat": {
     "board": "Program",
     "review": [
       "translation",
@@ -44900,7 +44900,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.swap_go": {
+  "p90.swap_go": {
     "board": "Program",
     "review": [
       "translation",
@@ -44908,7 +44908,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.rem_t": {
+  "p90.rem_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44916,7 +44916,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.rem_b": {
+  "p90.rem_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44924,7 +44924,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.rem_date": {
+  "p90.rem_date": {
     "board": "Program",
     "review": [
       "translation",
@@ -44932,7 +44932,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.rem_save": {
+  "p90.rem_save": {
     "board": "Program",
     "review": [
       "translation",
@@ -44940,7 +44940,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.done_t": {
+  "p90.done_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44948,7 +44948,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.done_b": {
+  "p90.done_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44956,7 +44956,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.stuck": {
+  "p90.stuck": {
     "board": "Program",
     "review": [
       "translation",
@@ -44964,7 +44964,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.stuck_b": {
+  "p90.stuck_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44972,7 +44972,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.stuck_days": {
+  "p90.stuck_days": {
     "board": "Program",
     "review": [
       "translation",
@@ -44980,7 +44980,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.keep_t": {
+  "p90.keep_t": {
     "board": "Program",
     "review": [
       "translation",
@@ -44988,7 +44988,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.keep_b": {
+  "p90.keep_b": {
     "board": "Program",
     "review": [
       "translation",
@@ -44996,7 +44996,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.keep_go": {
+  "p90.keep_go": {
     "board": "Program",
     "review": [
       "translation",
@@ -45004,7 +45004,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.again": {
+  "p90.again": {
     "board": "Program",
     "review": [
       "translation",
@@ -45012,7 +45012,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.ring": {
+  "p90.ring": {
     "board": "Program",
     "review": [
       "translation",
@@ -45020,7 +45020,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.card_open": {
+  "p90.card_open": {
     "board": "Program",
     "review": [
       "translation",
@@ -45028,7 +45028,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.before_after": {
+  "p90.before_after": {
     "board": "Program",
     "review": [
       "translation",
@@ -45036,7 +45036,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_notice": {
+  "p90.c_notice": {
     "board": "Program",
     "review": [
       "translation",
@@ -45044,7 +45044,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_notice": {
+  "p90.w_notice": {
     "board": "Program",
     "review": [
       "translation",
@@ -45052,7 +45052,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_walk_after": {
+  "p90.c_walk_after": {
     "board": "Program",
     "review": [
       "translation",
@@ -45060,7 +45060,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_walk_after": {
+  "p90.w_walk_after": {
     "board": "Program",
     "review": [
       "translation",
@@ -45068,7 +45068,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_drinks": {
+  "p90.c_drinks": {
     "board": "Program",
     "review": [
       "translation",
@@ -45076,7 +45076,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_drinks": {
+  "p90.w_drinks": {
     "board": "Program",
     "review": [
       "translation",
@@ -45084,7 +45084,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_veg_half": {
+  "p90.c_veg_half": {
     "board": "Program",
     "review": [
       "translation",
@@ -45092,7 +45092,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_veg_half": {
+  "p90.w_veg_half": {
     "board": "Program",
     "review": [
       "translation",
@@ -45100,7 +45100,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_sleep_time": {
+  "p90.c_sleep_time": {
     "board": "Program",
     "review": [
       "translation",
@@ -45108,7 +45108,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_sleep_time": {
+  "p90.w_sleep_time": {
     "board": "Program",
     "review": [
       "translation",
@@ -45116,7 +45116,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_move_more": {
+  "p90.c_move_more": {
     "board": "Program",
     "review": [
       "translation",
@@ -45124,7 +45124,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_move_more": {
+  "p90.w_move_more": {
     "board": "Program",
     "review": [
       "translation",
@@ -45132,7 +45132,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_breakfast": {
+  "p90.c_breakfast": {
     "board": "Program",
     "review": [
       "translation",
@@ -45140,7 +45140,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_breakfast": {
+  "p90.w_breakfast": {
     "board": "Program",
     "review": [
       "translation",
@@ -45148,7 +45148,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_fiber_swap": {
+  "p90.c_fiber_swap": {
     "board": "Program",
     "review": [
       "translation",
@@ -45156,7 +45156,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_fiber_swap": {
+  "p90.w_fiber_swap": {
     "board": "Program",
     "review": [
       "translation",
@@ -45164,7 +45164,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_calm": {
+  "p90.c_calm": {
     "board": "Program",
     "review": [
       "translation",
@@ -45172,7 +45172,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_calm": {
+  "p90.w_calm": {
     "board": "Program",
     "review": [
       "translation",
@@ -45180,7 +45180,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_snack_plan": {
+  "p90.c_snack_plan": {
     "board": "Program",
     "review": [
       "translation",
@@ -45188,7 +45188,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_snack_plan": {
+  "p90.w_snack_plan": {
     "board": "Program",
     "review": [
       "translation",
@@ -45196,7 +45196,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_strength": {
+  "p90.c_strength": {
     "board": "Program",
     "review": [
       "translation",
@@ -45204,7 +45204,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_strength": {
+  "p90.w_strength": {
     "board": "Program",
     "review": [
       "translation",
@@ -45212,7 +45212,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_weigh": {
+  "p90.c_weigh": {
     "board": "Program",
     "review": [
       "translation",
@@ -45220,7 +45220,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_weigh": {
+  "p90.w_weigh": {
     "board": "Program",
     "review": [
       "translation",
@@ -45228,7 +45228,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_look_back": {
+  "p90.c_look_back": {
     "board": "Program",
     "review": [
       "translation",
@@ -45236,7 +45236,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_look_back": {
+  "p90.w_look_back": {
     "board": "Program",
     "review": [
       "translation",
@@ -45244,7 +45244,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_keep": {
+  "p90.c_keep": {
     "board": "Program",
     "review": [
       "translation",
@@ -45252,7 +45252,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.w_keep": {
+  "p90.w_keep": {
     "board": "Program",
     "review": [
       "translation",
@@ -45260,7 +45260,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_stairs": {
+  "p90.c_stairs": {
     "board": "Program",
     "review": [
       "translation",
@@ -45268,7 +45268,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_water": {
+  "p90.c_water": {
     "board": "Program",
     "review": [
       "translation",
@@ -45276,7 +45276,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_screens_off": {
+  "p90.c_screens_off": {
     "board": "Program",
     "review": [
       "translation",
@@ -45284,7 +45284,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_cook": {
+  "p90.c_cook": {
     "board": "Program",
     "review": [
       "translation",
@@ -45292,7 +45292,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.c_fruit": {
+  "p90.c_fruit": {
     "board": "Program",
     "review": [
       "translation",
@@ -45300,7 +45300,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.r_steps": {
+  "p90.r_drinks": {
     "board": "Program",
     "review": [
       "translation",
@@ -45308,7 +45308,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.r_drinks": {
+  "p90.r_sleep": {
     "board": "Program",
     "review": [
       "translation",
@@ -45316,7 +45316,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.r_sleep": {
+  "p90.r_first": {
     "board": "Program",
     "review": [
       "translation",
@@ -45324,7 +45324,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.r_first": {
+  "p90.active_so_far": {
     "board": "Program",
     "review": [
       "translation",
@@ -45332,7 +45332,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.noticed_x": {
+  "p90.lb": {
     "board": "Program",
     "review": [
       "translation",
@@ -45340,7 +45340,7 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.active_so_far": {
+  "p90.r_active": {
     "board": "Program",
     "review": [
       "translation",
@@ -45348,7 +45348,103 @@
     ],
     "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
   },
-  "prg.lb": {
+  "p90.r_veg": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.r_breakfast": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.noticed_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.next_t": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.stop": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.stop_q": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.stop_yes": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.cancel": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.rem_remove": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.stuck_none": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.failed": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.entry": {
+    "board": "Program",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Guided weekly programs and progress markers (PM-1018, PM-1019; DAP-9, DAP-44, DAP-46)."
+  },
+  "p90.entry_b": {
     "board": "Program",
     "review": [
       "translation",
