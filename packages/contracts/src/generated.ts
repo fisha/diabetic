@@ -2296,7 +2296,7 @@ export interface paths {
         };
         /**
          * Sprint
-         * @description The two-week sensor sprint's state (DAP-50), or null without sensor readings.
+         * @description The sensor sprint's state (DAP-50), or null without sensor readings now or for a sensor worn continuously.
          */
         get: operations["sprint_coach_sprint_get"];
         put?: never;
@@ -13801,6 +13801,11 @@ export interface components {
              * @default []
              */
             set_end_reminder: (72 | 24 | 5)[];
+            /**
+             * Tab Order
+             * @default []
+             */
+            tab_order: ("overview" | "companion" | "journal" | "profile" | "book" | "add")[];
             /** Timezone */
             timezone: string;
             /**
@@ -13852,6 +13857,8 @@ export interface components {
             } | null;
             /** Set End Reminder */
             set_end_reminder?: (72 | 24 | 5)[] | null;
+            /** Tab Order */
+            tab_order?: ("overview" | "companion" | "journal" | "profile" | "book" | "add")[] | null;
             /** Timezone */
             timezone?: string | null;
             /** Watch Glances */

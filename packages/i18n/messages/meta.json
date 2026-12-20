@@ -2505,6 +2505,27 @@
       "translation"
     ]
   },
+  "com.tab_left": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Tab bar button screen-reader action: move it one place to the left (PM-1027)."
+  },
+  "com.tab_right": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Tab bar button screen-reader action: move it one place to the right (PM-1027)."
+  },
+  "com.tab_moved": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Announced after a tab bar button was moved: its name and new place (PM-1027)."
+  },
   "com.tab_j": {
     "board": "Companion",
     "review": [
