@@ -44435,5 +44435,446 @@
       "translation"
     ],
     "note": "Records behind an insight (PM-993, DAP-17)."
+  },
+  "cir.title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.lead": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.now_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.now_line": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.members_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.name_rel": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.pending": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.always": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.minor_note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.lead_p": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_follows": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_follows_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_helps": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_helps_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.role_parent_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.helps_note": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.sees_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.duty_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.always_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.from_to": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.shift_line": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.add_hours": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.duty_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.reach_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.reach_log": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.reach_log_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.low_kept": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.save": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.shift_new_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.shift_edit_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.shift_delete": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.days_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.hours_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.from": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.to": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.hours_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.overnight": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.every_day": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.weekdays": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_su": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_mo": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_tu": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_we": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_th": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_fr": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.d_sa": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.taken": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.taken_you": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.nobody_yet": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.item_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.take": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.untake": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.who_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.you_on_it": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.you_on_it_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.seen_by": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.item_close_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.item_low_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.also_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.v_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "cir.v_nobody": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
   }
 }
