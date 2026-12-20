@@ -2182,6 +2182,14 @@
             "title": "Nights",
             "type": "array"
           },
+          "peers": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PeerOut"
+            },
+            "title": "Peers",
+            "type": "array"
+          },
           "resting_days": {
             "items": {
               "$ref": "#/components/schemas/DayValueOut"
@@ -15221,6 +15229,61 @@
           "until"
         ],
         "title": "PauseOut",
+        "type": "object"
+      },
+      "PeerOut": {
+        "description": "Where the person's last-7-days average sits among people of their age (PM-1028), with the words to show.",
+        "properties": {
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "steps",
+              "sleep",
+              "rhr"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "line": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Line",
+            "type": "object"
+          },
+          "note": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Note",
+            "type": "object"
+          },
+          "pct": {
+            "title": "Pct",
+            "type": "integer"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "days",
+          "pct",
+          "group",
+          "line",
+          "note"
+        ],
+        "title": "PeerOut",
         "type": "object"
       },
       "PendingIn": {

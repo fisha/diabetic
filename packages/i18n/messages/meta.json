@@ -47187,5 +47187,33 @@
       "translation"
     ],
     "note": "Care circle (DAP-8, PM-1016, Guy 20 Dec 2026)."
+  },
+  "bk.peers_t": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Breakdown sheet: the last 7 days next to people of the same age, CDC NHANES (Guy, 20 Dec 2026, PM-1028)."
+  },
+  "bk.peers_steps": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Breakdown sheet: the last 7 days next to people of the same age, CDC NHANES (Guy, 20 Dec 2026, PM-1028)."
+  },
+  "bk.peers_sleep": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Breakdown sheet: the last 7 days next to people of the same age, CDC NHANES (Guy, 20 Dec 2026, PM-1028)."
+  },
+  "bk.peers_rest": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Breakdown sheet: the last 7 days next to people of the same age, CDC NHANES (Guy, 20 Dec 2026, PM-1028)."
   }
 }
