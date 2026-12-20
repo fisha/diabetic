@@ -1926,6 +1926,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clinic/requests/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Clinic Request By Code
+         * @description Asks with the code printed on a person's clinic report (DAP-107, PM-759): the request goes to the person who made
+         *     that report, who decides in the app as for a request by email. An unknown or ended code is a 404 (the member holds
+         *     the paper; nothing about the person is told either way). The same clinic using the code again while its request
+         *     is open sends nothing new.
+         */
+        post: operations["clinic_request_by_code_clinic_requests_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clinic/team": {
         parameters: {
             query?: never;
@@ -5247,6 +5270,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/report-invites/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report Invite Open
+         * @description The website's /r/<code> page counts an open of a report's address (DAP-107) and learns whether the code is live, so
+         *     For clinics can say a patient's report brought the visitor. Nothing about the person is returned or kept beyond
+         *     the count.
+         */
+        post: operations["report_invite_open_report_invites_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/reports/clinic": {
         parameters: {
             query?: never;
@@ -7585,6 +7630,8 @@ export interface components {
             team: {
                 [key: string]: unknown;
             }[];
+            /** Via Report At */
+            via_report_at?: string | null;
         };
         /** CareLinkIn */
         CareLinkIn: {
@@ -8021,6 +8068,11 @@ export interface components {
              */
             health: boolean;
             /**
+             * Invite
+             * @default true
+             */
+            invite: boolean;
+            /**
              * Lang
              * @enum {string}
              */
@@ -8040,6 +8092,11 @@ export interface components {
              * @default
              */
             questions: string | string[];
+        };
+        /** CodeRequestIn */
+        CodeRequestIn: {
+            /** Code */
+            code: string;
         };
         /** ConcernMessageOut */
         ConcernMessageOut: {
@@ -8416,6 +8473,8 @@ export interface components {
              * @default
              */
             organization: string;
+            /** Source */
+            source?: "report" | null;
         };
         /** DemoRequestOut */
         DemoRequestOut: {
@@ -8451,6 +8510,8 @@ export interface components {
             opens: number;
             /** Organization */
             organization: string;
+            /** Source */
+            source?: string | null;
             /** Status */
             status: string;
         };
@@ -10041,6 +10102,16 @@ export interface components {
             /** Scopes */
             scopes: ("glucose" | "insights" | "journal" | "profile")[];
         };
+        /** InviteOpenIn */
+        InviteOpenIn: {
+            /** Code */
+            code: string;
+        };
+        /** InviteOpenOut */
+        InviteOpenOut: {
+            /** Valid */
+            valid: boolean;
+        };
         /**
          * InvitePreviewOut
          * @description What an invite link shows before accepting: whose data and which parts. Nothing else about the owner.
@@ -10090,6 +10161,8 @@ export interface components {
              * @enum {string}
              */
             joining_as: "person" | "clinic";
+            /** Source */
+            source?: "report" | null;
         };
         /** KindOut */
         KindOut: {
@@ -11497,6 +11570,11 @@ export interface components {
             scopes: string[];
             /** Status */
             status: string;
+            /**
+             * Via Report
+             * @default false
+             */
+            via_report: boolean;
         };
         /** PauseIn */
         PauseIn: {
@@ -18207,6 +18285,53 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RequestOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description too_many */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    clinic_request_by_code_clinic_requests_code_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestOut"];
+                };
+            };
+            /** @description code_unknown */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -24943,6 +25068,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_invite_open_report_invites_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteOpenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteOpenOut"];
                 };
             };
             /** @description Validation Error */

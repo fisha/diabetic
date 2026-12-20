@@ -2854,6 +2854,18 @@
             },
             "title": "Team",
             "type": "array"
+          },
+          "via_report_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via Report At"
           }
         },
         "required": [
@@ -4118,6 +4130,11 @@
             "title": "Health",
             "type": "boolean"
           },
+          "invite": {
+            "default": true,
+            "title": "Invite",
+            "type": "boolean"
+          },
           "lang": {
             "enum": [
               "he",
@@ -4160,6 +4177,22 @@
           "lang"
         ],
         "title": "ClinicReportIn",
+        "type": "object"
+      },
+      "CodeRequestIn": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 24,
+            "minLength": 4,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CodeRequestIn",
         "type": "object"
       },
       "ConcernMessageOut": {
@@ -5120,6 +5153,18 @@
             "maxLength": 160,
             "title": "Organization",
             "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "const": "report",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "required": [
@@ -5232,6 +5277,17 @@
           "organization": {
             "title": "Organization",
             "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           },
           "status": {
             "title": "Status",
@@ -9984,6 +10040,35 @@
         "title": "InviteIn",
         "type": "object"
       },
+      "InviteOpenIn": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 24,
+            "minLength": 4,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "InviteOpenIn",
+        "type": "object"
+      },
+      "InviteOpenOut": {
+        "properties": {
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid"
+        ],
+        "title": "InviteOpenOut",
+        "type": "object"
+      },
       "InvitePreviewOut": {
         "description": "What an invite link shows before accepting: whose data and which parts. Nothing else about the owner.",
         "properties": {
@@ -10087,6 +10172,18 @@
             ],
             "title": "Joining As",
             "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "const": "report",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "required": [
@@ -14139,6 +14236,11 @@
           "status": {
             "title": "Status",
             "type": "string"
+          },
+          "via_report": {
+            "default": false,
+            "title": "Via Report",
+            "type": "boolean"
           }
         },
         "required": [
@@ -28034,6 +28136,59 @@
         ]
       }
     },
+    "/clinic/requests/code": {
+      "post": {
+        "description": "Asks with the code printed on a person's clinic report (DAP-107, PM-759): the request goes to the person who made\nthat report, who decides in the app as for a request by email. An unknown or ended code is a 404 (the member holds\nthe paper; nothing about the person is told either way). The same clinic using the code again while its request\nis open sends nothing new.",
+        "operationId": "clinic_request_by_code_clinic_requests_code_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeRequestIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "code_unknown"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "too_many"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Request By Code",
+        "tags": [
+          "clinic"
+        ]
+      }
+    },
     "/clinic/team": {
       "get": {
         "description": "The team with each member's permissions. Everyone on the team may look; only the manager changes it.",
@@ -37510,6 +37665,48 @@
         "summary": "Same As",
         "tags": [
           "records"
+        ]
+      }
+    },
+    "/report-invites/open": {
+      "post": {
+        "description": "The website's /r/<code> page counts an open of a report's address (DAP-107) and learns whether the code is live, so\nFor clinics can say a patient's report brought the visitor. Nothing about the person is returned or kept beyond\nthe count.",
+        "operationId": "report_invite_open_report_invites_open_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteOpenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteOpenOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report Invite Open",
+        "tags": [
+          "clinic"
         ]
       }
     },
