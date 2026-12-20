@@ -8937,6 +8937,11 @@ export interface components {
              * @default []
              */
             record_ids: string[];
+            /**
+             * Records
+             * @default []
+             */
+            records: components["schemas"]["RecordRefOut"][];
             /** Slot */
             slot?: ("breakfast" | "lunch" | "dinner") | null;
             /** Start Mgdl */
@@ -10694,6 +10699,11 @@ export interface components {
             meals: number;
             /** Record Ids */
             record_ids: string[];
+            /**
+             * Records
+             * @default []
+             */
+            records: components["schemas"]["RecordRefOut"][];
             /** Rise Mgdl */
             rise_mgdl?: number | null;
             /**
@@ -12102,6 +12112,28 @@ export interface components {
             } | null;
             /** Occurred At */
             occurred_at?: string | null;
+        };
+        /** RecordRefOut */
+        RecordRefOut: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Carbs G */
+            carbs_g?: number | null;
+            /** End Mgdl */
+            end_mgdl?: number | null;
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label?: string | null;
+            /** Minutes */
+            minutes?: number | null;
+            /** Start Mgdl */
+            start_mgdl?: number | null;
         };
         /** RecordRevisionOut */
         RecordRevisionOut: {

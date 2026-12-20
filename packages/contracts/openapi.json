@@ -6796,6 +6796,14 @@
             },
             "title": "Traits",
             "type": "array"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordRefOut"
+            },
+            "type": "array",
+            "title": "Records",
+            "default": []
           }
         },
         "required": [
@@ -11875,6 +11883,14 @@
               }
             ],
             "title": "Start Mgdl"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordRefOut"
+            },
+            "type": "array",
+            "title": "Records",
+            "default": []
           }
         },
         "required": [
@@ -14558,7 +14574,7 @@
         "type": "object"
       },
       "PhotoScale": {
-        "description": "The real size of a meal photo, measured on the phone with its depth sensor (PM-510, Guy 25 Nov 2026: \"\u05d0\u05e0\u05d9 \u05e8\u05d5\u05e6\u05d4 \u05d2\u05dd \u05d0\u05ea\n\u05d4\u05d7\u05d9\u05d9\u05e9\u05df \u05e2\u05d5\u05de\u05e7\"): the distance from the camera to the food at the centre of the frame, and the width of the long and\nshort sides of the whole photo at that distance. Only these numbers leave the phone, never the depth map.",
+        "description": "The real size of a meal photo, measured on the phone with its depth sensor (PM-510, Guy 25 Nov 2026: \"אני רוצה גם את\nהחיישן עומק\"): the distance from the camera to the food at the centre of the frame, and the width of the long and\nshort sides of the whole photo at that distance. Only these numbers leave the phone, never the depth map.",
         "properties": {
           "distance_cm": {
             "maximum": 300.0,
@@ -15801,6 +15817,85 @@
         },
         "title": "RecordPatch",
         "type": "object"
+      },
+      "RecordRefOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "carbs_g": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "start_mgdl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Mgdl"
+          },
+          "end_mgdl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Mgdl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "kind"
+        ],
+        "title": "RecordRefOut"
       },
       "RecordRevisionOut": {
         "properties": {
@@ -21345,7 +21440,7 @@
         "type": "object"
       },
       "WordsIn": {
-        "description": "The card's words in the app's language: range labels, \"not live \u00b7 {t}\" and \"not current\".",
+        "description": "The card's words in the app's language: range labels, \"not live · {t}\" and \"not current\".",
         "properties": {
           "above": {
             "maxLength": 60,

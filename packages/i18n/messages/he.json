@@ -6661,5 +6661,15 @@
   "ovr.sleep_src_you": "תיעדת בעצמך",
   "slp.store_any": "אפליקציית הבריאות",
   "com.ql_more_row": "עוד: הערה, הרגל, תוצאת בדיקה",
-  "sd.jh_edit_night": "עריכת הלילה"
+  "sd.jh_edit_night": "עריכת הלילה",
+  "ins.rec_all": "להציג את כל {count}",
+  "ins.median_q": "מה זה חציון?",
+  "ins.rec_open_meal": "פותח את הארוחה הזאת ביומן",
+  "ins.rec_open_workout": "פותח את האימון הזה ביומן",
+  "ins.rec_open_day": "פותח את היום הזה ביומן",
+  "ins.rec_carbs": "{carbs} גרם פחמימות",
+  "ins.rec_min": "{min} דק׳",
+  "ins.rec_meal": "ארוחה",
+  "ins.rec_cap_meal": "הסוכר שעתיים אחרי כל ארוחה, מהמדידות שלך.",
+  "ins.rec_cap_workout": "הסוכר אחרי כל אימון, מהמדידות שלך."
 }
