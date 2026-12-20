@@ -7971,6 +7971,11 @@ export interface components {
             heart_hours: components["schemas"]["BodyHourOut"][];
             /** Nights */
             nights: components["schemas"]["NightDayOut"][];
+            /**
+             * Peers
+             * @default []
+             */
+            peers: components["schemas"]["PeerOut"][];
             /** Resting Days */
             resting_days: components["schemas"]["DayValueOut"][];
             /** Segments */
@@ -12497,6 +12502,33 @@ export interface components {
             paused: boolean;
             /** Until */
             until: string | null;
+        };
+        /**
+         * PeerOut
+         * @description Where the person's last-7-days average sits among people of their age (PM-1028), with the words to show.
+         */
+        PeerOut: {
+            /** Days */
+            days: number;
+            /** Group */
+            group: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "steps" | "sleep" | "rhr";
+            /** Line */
+            line: {
+                [key: string]: string;
+            };
+            /** Note */
+            note: {
+                [key: string]: string;
+            };
+            /** Pct */
+            pct: number;
+            /** Value */
+            value: number;
         };
         /** PendingIn */
         PendingIn: {
