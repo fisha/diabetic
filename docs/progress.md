@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-993, DAP-17, thread "Show pattern cards with their records"): Guy approved the mockup. Merged
+api #527 (`insight_records.py`: each finding and meal pattern carries the records behind it, newest first, hidden and
+deleted left out, viewers only with the journal part; learning signal `records_checked` from insight event details
+`record_meal`/`record_workout`/`record_day`) and app #525 (the insight's "What this is based on" card lists meals,
+workouts or days, 4 shown then "Show all", each row opens that Journal entry or day). Strings and contracts in root.
+e2e `tools/e2e/pattern-records.cjs` passes with axe clean. Next: API deploy via stedio-gcp, then OTA to testers.
+
 20 Dec 2026 (Jira PM-1013, thread "Launch glucose check suggestion and message timing"): Guy asked to launch DAP-96
 and DAP-98. Merged api #525: `steady_api/launch_check.py` (aggregates only: check suggestion gate `drop_check` 14/30 d,
 opt-ins, silent pushes and how many were followed by a reading under the person's own low bound 30-60 min later,
