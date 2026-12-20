@@ -7896,6 +7896,90 @@ export interface components {
             note: number;
         };
         /** ClientDeviceIn */
+        /**
+         * CircleItemOut
+         * @description One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.
+         */
+        CircleItemOut: {
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Seen By
+             * @default []
+             */
+            seen_by: string[];
+            /** Taken At */
+            taken_at?: string | null;
+            /** Taken By */
+            taken_by?: string | null;
+            /**
+             * Taken By You
+             * @default false
+             */
+            taken_by_you: boolean;
+        };
+        /**
+         * CircleMemberIn
+         * @description The circle's manager changes one member (DAP-8): role, hours, and what they see.
+         */
+        CircleMemberIn: {
+            /** Role */
+            role?: ("follows" | "helps") | null;
+            /** Scopes */
+            scopes?: ("glucose" | "insights" | "journal" | "profile")[] | null;
+            /** Shifts */
+            shifts?: components["schemas"]["ShiftIn"][] | null;
+        };
+        /**
+         * CircleOut
+         * @description A person's care circle as one member, the person or the circle's manager sees it.
+         */
+        CircleOut: {
+            /**
+             * Can Manage
+             * @default false
+             */
+            can_manage: boolean;
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["CircleItemOut"][];
+            /**
+             * Members
+             * @default []
+             */
+            members: components["schemas"]["ViewerOut"][];
+            /**
+             * Minor
+             * @default false
+             */
+            minor: boolean;
+            /** Name */
+            name: string;
+            /**
+             * On Duty
+             * @default []
+             */
+            on_duty: components["schemas"]["OnDutyOut"][];
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Your Role */
+            your_role?: string | null;
+        };
         ClientDeviceIn: {
             /** App Version */
             app_version?: string | null;
@@ -11165,6 +11249,12 @@ export interface components {
             /** Until */
             until: string | null;
         };
+        OnDutyOut: {
+            /** Name */
+            name: string;
+            /** Until */
+            until: string;
+        };
         /**
          * OnboardingAnswers
          * @description The onboarding draft from the app (version 1). Free text stays as typed; extra keys are rejected.
@@ -12920,6 +13010,22 @@ export interface components {
             viewing: components["schemas"]["ViewingOut"][];
         };
         /** ShopItemOut */
+        ShiftIn: {
+            /** Days */
+            days: number[];
+            /** From */
+            from: string;
+            /** To */
+            to: string;
+        };
+        ShiftOut: {
+            /** Days */
+            days: number[];
+            /** From */
+            from: string;
+            /** To */
+            to: string;
+        };
         ShopItemOut: {
             /** Id */
             id: string;
@@ -13820,8 +13926,25 @@ export interface components {
             label: string | null;
             /** Last Viewed At */
             last_viewed_at?: string | null;
+            /**
+             * Log Updates
+             * @default false
+             */
+            log_updates: boolean;
+            /** On Duty Until */
+            on_duty_until?: string | null;
+            /**
+             * Parent Logs
+             * @default false
+             */
+            parent_logs: boolean;
             /** Relation */
             relation?: string | null;
+            /**
+             * Role
+             * @default follows
+             */
+            role: string;
             /**
              * Scopes
              * @default [
@@ -13832,6 +13955,11 @@ export interface components {
              *     ]
              */
             scopes: string[];
+            /**
+             * Shifts
+             * @default []
+             */
+            shifts: components["schemas"]["ShiftOut"][];
             /** Viewer Email */
             viewer_email: string | null;
             /**
@@ -13839,16 +13967,6 @@ export interface components {
              * @default false
              */
             waiting_parent: boolean;
-            /**
-             * Parent Logs
-             * @default false
-             */
-            parent_logs: boolean;
-            /**
-             * Log Updates
-             * @default false
-             */
-            log_updates: boolean;
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
@@ -13969,6 +14087,11 @@ export interface components {
             parent_form?: string | null;
             /** Parent Wait */
             parent_wait?: string | null;
+            /**
+             * Role
+             * @default follows
+             */
+            role: string;
             /**
              * Scopes
              * @default [

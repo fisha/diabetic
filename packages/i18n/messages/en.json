@@ -6871,5 +6871,14 @@
   "cir.item_low_b": "This only tells the circle who is checking on {name}. Every confirmed parent keeps getting the low notice.",
   "cir.also_b": "{name} already took this. You can still take it too, for example if you're closer.",
   "cir.v_h": "{name}'s circle now",
-  "cir.v_nobody": "Nobody has hours set for now"
+  "cir.v_nobody": "Nobody has hours set for now",
+  "cir.i_sensor": "{name}'s sensor ends at {time}",
+  "cir.i_sensor_b": "From the sensor itself. The next one shows in the data once it connects.",
+  "cir.i_set": "{name}'s set reaches its days at {time}",
+  "cir.i_set_b": "From the last set change in the pump data.",
+  "cir.i_low": "Low notice about {name} at {time}",
+  "cir.i_low_b": "Every confirmed parent got it, with sound.",
+  "cir.item_gone": "This is done: the data already shows it.",
+  "cir.row_b": "Roles, hours and who's on it",
+  "cir.log_own_b": "{name} chooses this in their own app."
 }
