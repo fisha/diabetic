@@ -8,6 +8,16 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+20 Dec 2026 (Jira PM-1020..1023, DAP-47/48/43/50, thread "Build meal, movement and result coaches"): Guy approved
+the Sundial mockup (card). Merged api #530 (`brain/meal_ideas.py`: one idea from the food groups of the logged meal
+only, declined rests 30 d; `coach.py`: weekly active minutes and a step toward 150 from the person's own weeks, the
+two-week sensor sprint look-back (largest and smallest rises after their own meals, medians, plus dinner/breakfast,
+activity within an hour, short nights, each only with 3+ meals per side), visit questions; `routers/coach.py`; table
+`coach_events` migration `e1c0a4c7d9b2`, export `coach_choices`; the mentor's food and activity view gets `coaches`, own
+adults only) and app #528 (meal idea after saving, sprint and movement cards on one's own Overview, `/coach/move`,
+`/coach/sprint`, `/coach/result`, Lab results row). Strings `cch.*` here. Privacy line queued for the next policy
+version. Next: API deploy, then OTA to testers.
+
 20 Dec 2026 (Jira PM-993, DAP-17, thread "Show pattern cards with their records"): Guy approved the mockup. Merged
 api #527 (`insight_records.py`: each finding and meal pattern carries the records behind it, newest first, hidden and
 deleted left out, viewers only with the journal part; learning signal `records_checked` from insight event details
@@ -24,6 +34,13 @@ same day only, channel stays the WhatsApp rule's), off until `STEADY_BANDIT_LIVE
 `bandit.POLICY`. The check suggestion's app side (Settings row, motion module, silent-push task) and privacy text were
 already live. Next: API deploy, then `stedio-gcp launch-check`; Guy decides `STEADY_CHECK_SUGGEST=true` and
 `STEADY_BANDIT_LIVE=true` (in `api_env`) from the numbers; the timing privacy line waits for the next policy version.
+
+20 Dec 2026 (Jira PM-1007, DAP-24 and DAP-31, thread "Share child log and caregiver notes"): Guy approved the screens.
+A confirmed parent of a child under 18 logs a meal, insulin given or a note in the child's journal; every entry says who
+logged it ("Entered by Mom"), to the whole circle; confirmed parents get a quiet circle_log push (no amounts, app only,
+their own switch) and the child one when a parent logs for them; notes marked "For the clinic" are listed on the report
+form and printed in the child's clinic report with who wrote them. api #528, app #526, root (this PR); e2e
+tools/e2e/child-log.cjs. Privacy line queued for the next policy version. Next: API deploy, then OTA.
 
 20 Dec 2026 (Jira PM-905, thread "Merge sign-in limits security fix"): merged api #524 (supersedes #523): security
 scan F2 (one WhatsApp number cannot close linking for everyone), F3 (sign-in tries counted in the database, shared by
