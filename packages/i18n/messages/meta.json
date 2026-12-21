@@ -47557,5 +47557,523 @@
     "review": [
       "translation"
     ]
+  },
+  "mnu.title": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.next": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.next_a11y": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.row_a11y": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.row_a11y_rem": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_line": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_line_at": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_none": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.by": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.by_changed": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.by_mentor_who": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.by_clinic_who": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.by_you_who": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.edit": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.name": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.meal_n": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.foods": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.amount_n": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.food_n": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.amount_ph": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.food_ph": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.add_food": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.remove_food": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.remove_meal": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_at": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_at_meal": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_t": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_s": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_0": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.rem_n": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.add_meal": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.failed": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.name_needed": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.save": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.delete": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.delete_q": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.delete_b": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.saved_line": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.open": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.tab_menu": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.vs_c_menu": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.vl_menu": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_none": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_build": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_edit": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_edit_t": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_edit_note": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_by": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_by_changed": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_by_mentor": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_by_clinic": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_by_person": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_time": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_name": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_foods": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_remind": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_rem": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_rem_0": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_rem_n": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_rem_off": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_meal_n": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_time_of": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_name_of": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_amount": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_food": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_amount_of": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_food_of": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_remove_food": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_remove_meal": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_add_food": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_add_meal": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_save": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "clc.mn_name_needed": {
+    "board": "Clinic",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic menu tab (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "mnu.time_of": {
+    "board": "Menu",
+    "review": [
+      "translation"
+    ],
+    "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
   }
 }
