@@ -6286,6 +6286,7 @@
   "sd.avg_hint": "Tap a time of day to see its average.",
   "sd.avg_of": "average",
   "sd.steps_today": "Steps today",
+  "sd.steps_24h": "Steps, 24 hours",
   "sd.jr_high": "highest today",
   "sd.jr_low": "lowest today",
   "sd.jr_high_day": "highest that day",
