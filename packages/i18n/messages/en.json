@@ -7174,5 +7174,16 @@
   "clc.mn_add_meal": "Add a meal",
   "clc.mn_save": "Save menu",
   "clc.mn_name_needed": "Give each meal a name to save the menu.",
-  "mnu.time_of": "Time of {name}"
+  "mnu.time_of": "Time of {name}",
+  "cir.inv_nav": "Invite to {name}'s circle",
+  "cir.inv_t": "Before you share {name}'s data",
+  "cir.inv_1": "They will see only what you choose here, in their own Stedio app. With \"Helps log\" they can also log meals, insulin given and notes.",
+  "cir.inv_2": "A confirmed parent can change what they see, their role and hours, or remove them at any time. {name} sees them in the circle.",
+  "cir.inv_3": "Stedio sends them no low alerts: those go only to {name} and confirmed parents. This is not monitoring and not for emergencies.",
+  "cir.inv_4": "They can talk with their own mentor about what is shared. Those conversations are theirs, and they are deleted when sharing stops.",
+  "cir.inv_5": "As {name}'s parent or legal guardian, you share their health data with this person. The Consumer Health Data Privacy Policy explains who receives it and how to stop.",
+  "cir.inv_open": "Your invite opens as soon as they accept it, without another OK.",
+  "cir.invites_h": "Invites waiting",
+  "cir.inv_row_b": "Code {code}, until {date}",
+  "cir.inv_cancel": "Cancel invite"
 }

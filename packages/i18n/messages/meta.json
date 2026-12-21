@@ -48075,5 +48075,82 @@
       "translation"
     ],
     "note": "Saved day menu (Guy, 21 Dec 2026, PM-1032)."
+  },
+  "cir.inv_nav": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_t": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_1": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_2": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_3": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_4": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_5": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_open": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.invites_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_row_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "cir.inv_cancel": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
   }
 }

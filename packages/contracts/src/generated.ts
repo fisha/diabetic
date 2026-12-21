@@ -1793,6 +1793,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clinic/patients/{link_id}/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clinic Menu
+         * @description The person's saved menu as it is now, whoever made it (the mentor, the person, this clinic's dietitian).
+         */
+        get: operations["clinic_menu_clinic_patients__link_id__menu_get"];
+        /**
+         * Clinic Menu Set
+         * @description The dietitian (or anyone with targets_write) builds or edits the menu; the person sees it in the app, marked as
+         *     theirs, and can always change it.
+         */
+        put: operations["clinic_menu_set_clinic_patients__link_id__menu_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clinic/patients/{link_id}/notes/{note_id}": {
         parameters: {
             query?: never;
@@ -4943,6 +4968,31 @@ export interface paths {
         patch: operations["edit_memory_memories__memory_id__patch"];
         trace?: never;
     };
+    "/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Menu */
+        get: operations["get_menu_menu_get"];
+        /**
+         * Put Menu
+         * @description The person's own edit: a new version made by them, reminders following it.
+         */
+        put: operations["put_menu_menu_put"];
+        post?: never;
+        /**
+         * Delete Menu
+         * @description No menu now; its reminders are withdrawn. Earlier versions stay until the account is deleted (export).
+         */
+        delete: operations["delete_menu_menu_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/metrics/averages": {
         parameters: {
             query?: never;
@@ -5957,6 +6007,28 @@ export interface paths {
         get: operations["get_circle_sharing_circle__owner_id__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sharing/circle/{owner_id}/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Circle Invite
+         * @description A confirmed parent of a child under 18 invites someone to the child's circle: another parent (`guardian`, who
+         *     confirms it on accepting), family or a helper. The parent's OK is given by making it, so it opens when accepted
+         *     even when new followers wait for a parent. The child sees the person in their circle. Adults invite for themselves.
+         */
+        post: operations["circle_invite_sharing_circle__owner_id__invites_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8488,6 +8560,34 @@ export interface components {
             note: number;
         };
         /**
+         * CircleInviteIn
+         * @description A confirmed parent invites someone to their child's circle (Guy, 21 Dec 2026, PM-1016): what they see, who they
+         *     are and their role. `consent`: the parent confirmed the same consent screen the child's own invite shows.
+         */
+        CircleInviteIn: {
+            /** Consent */
+            consent: boolean;
+            /** Consent Version */
+            consent_version?: string | null;
+            /**
+             * Guardian
+             * @default false
+             */
+            guardian: boolean;
+            /** Label */
+            label?: string | null;
+            /** Relation */
+            relation?: ("dad" | "mom" | "grandpa" | "grandma" | "partner" | "friend" | "family" | "other") | null;
+            /**
+             * Role
+             * @default follows
+             * @enum {string}
+             */
+            role: "follows" | "helps";
+            /** Scopes */
+            scopes: ("glucose" | "insights" | "journal" | "profile")[];
+        };
+        /**
          * CircleItemOut
          * @description One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.
          */
@@ -8541,6 +8641,11 @@ export interface components {
              * @default false
              */
             can_manage: boolean;
+            /**
+             * Invites
+             * @default []
+             */
+            invites: components["schemas"]["ViewerOut"][];
             /**
              * Items
              * @default []
@@ -8682,6 +8787,27 @@ export interface components {
              * Format: uuid
              */
             user_id: string;
+        };
+        /** ClinicMenuIn */
+        ClinicMenuIn: {
+            /** Meals */
+            meals: components["schemas"]["Meal"][];
+            /**
+             * Remind Before
+             * @default 15
+             */
+            remind_before: number;
+            /**
+             * Visit Id
+             * Format: uuid
+             */
+            visit_id: string;
+        };
+        /** ClinicMenuOut */
+        ClinicMenuOut: {
+            /** Can Write */
+            can_write: boolean;
+            menu: components["schemas"]["PlanOut"] | null;
         };
         /** ClinicOut */
         ClinicOut: {
@@ -10951,6 +11077,16 @@ export interface components {
              */
             state: "none" | "open" | "added" | "ready";
         };
+        /** Item */
+        Item: {
+            /**
+             * Amount
+             * @default
+             */
+            amount: string;
+            /** Food */
+            food: string;
+        };
         /**
          * JoiningAsIn
          * @description PM-670: whether the account joins for the person (B2C) or for a clinic or care team (B2B).
@@ -11332,6 +11468,18 @@ export interface components {
              */
             you: boolean;
         };
+        /** MadeBy */
+        MadeBy: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "mentor" | "self" | "clinic";
+            /** Name */
+            name?: string | null;
+            /** Role */
+            role?: string | null;
+        };
         /** Me */
         Me: {
             /** Age Band */
@@ -11395,6 +11543,22 @@ export interface components {
             parent_form?: ("needed" | "pending" | "rejected" | "approved") | null;
             /** Persona */
             persona?: ("self" | "prediabetes" | "child" | "family") | null;
+        };
+        /** Meal */
+        Meal: {
+            /** Id */
+            id?: string | null;
+            /** Items */
+            items?: components["schemas"]["Item"][];
+            /** Name */
+            name: string;
+            /**
+             * Remind
+             * @default true
+             */
+            remind: boolean;
+            /** Time */
+            time: string;
         };
         /** MealData */
         MealData: {
@@ -12699,6 +12863,35 @@ export interface components {
             lat: number;
             /** Lon */
             lon: number;
+        };
+        /** PlanIn */
+        PlanIn: {
+            /** Meals */
+            meals: components["schemas"]["Meal"][];
+            /**
+             * Remind Before
+             * @default 15
+             */
+            remind_before: number;
+        };
+        /** PlanOut */
+        PlanOut: {
+            first_by?: components["schemas"]["MadeBy"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            made_by: components["schemas"]["MadeBy"];
+            /** Meals */
+            meals: components["schemas"]["Meal"][];
+            /** Remind Before */
+            remind_before: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /**
          * Portion
@@ -19197,6 +19390,72 @@ export interface operations {
             };
         };
     };
+    clinic_menu_clinic_patients__link_id__menu_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClinicMenuOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clinic_menu_set_clinic_patients__link_id__menu_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClinicMenuIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClinicMenuOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     note_edit_clinic_patients__link_id__notes__note_id__put: {
         parameters: {
             query?: never;
@@ -25582,6 +25841,77 @@ export interface operations {
             };
         };
     };
+    get_menu_menu_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"] | null;
+                };
+            };
+        };
+    };
+    put_menu_menu_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_menu_menu_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     get_averages_metrics_averages_get: {
         parameters: {
             query?: {
@@ -27475,6 +27805,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CircleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    circle_invite_sharing_circle__owner_id__invites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                owner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CircleInviteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewerOut"];
                 };
             };
             /** @description Validation Error */
