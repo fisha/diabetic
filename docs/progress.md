@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+21 Dec 2026 (Jira PM-1032, thread "Build saved meal plans with reminders"): the mentor could set only one reminder per
+message, so a menu with five meals got one. API #541 lets it set one per meal time (deduped, at most 8). Then the saved
+day menu: the mentor (save_menu, adults only), the person (Overview card + `/menu` editor) and the clinic's dietitian
+(clinic Menu tab, targets_write, logged at a visit) build and edit one menu, kept as versions in `meal_plans`; a daily
+reminder goes N minutes before each meal the person keeps on. The mentor reads the menu and the person's own edits.
+Mockup approved by Guy 21 Dec. API #542, app #538, web #242, root strings. Next: API + web deploy, then OTA; privacy
+line queued for the next version.
+
 21 Dec 2026 (Jira PM-1031, thread "Open the alert screen from push taps"): a low push opened the journal because the
 pump-alarm relay push carried only `{"journal": "alerts"}`, which the app never read. A tap on a low push now opens a
 new Low glucose screen (reading, range badge, last two hours, the general 15 g rule with "I took sugar", a 15-minute
