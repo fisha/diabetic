@@ -63,6 +63,8 @@ FIXTURE_ONLY = {
     "make_report",
     # The 90-day plan (PM-1018, 20 Dec 2026): answered from a case's fixture until a case needs its logic.
     "program",
+    # A sensor the person took out early (PM-1038, 21 Dec 2026).
+    "sensor_removed",
 }
 KNOWN = SIMULATED | FIXTURE_ONLY
 MAX_MEMORIES = prod_tools.MAX_MEMORIES
