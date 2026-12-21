@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+21 Dec 2026 (Jira PM-1038, thread "Let mentor end a removed sensor"): Itay told the mentor on WhatsApp he took out a
+Libre sensor that didn't work well and asked it to end the cycle; it couldn't. New mentor tool `sensor_removed` (app,
+voice, WhatsApp) keeps the person's word in `routine_state.sensor_removed`; `sensor_end` stops counting that sensor
+(Overview days left, sensor sheet, ending reminders, change-ahead, circle, done-for-you, app_data) until the service
+reports a new start. Nothing is written to any device. "Not working" joins the PM-935 early-end log; the next sensor
+counts as told first; in the export. API #544. Next: API deploy; first real use on Itay's Libre.
+
 21 Dec 2026 (Jira PM-1032, thread "Build saved meal plans with reminders"): the mentor could set only one reminder per
 message, so a menu with five meals got one. API #541 lets it set one per meal time (deduped, at most 8). Then the saved
 day menu: the mentor (save_menu, adults only), the person (Overview card + `/menu` editor) and the clinic's dietitian
