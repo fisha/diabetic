@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+21 Dec 2026 (Jira PM-1031, thread "Open the alert screen from push taps"): a low push opened the journal because the
+pump-alarm relay push carried only `{"journal": "alerts"}`, which the app never read. A tap on a low push now opens a
+new Low glucose screen (reading, range badge, last two hours, the general 15 g rule with "I took sugar", a 15-minute
+check reminder, the mentor and the emergency number; once back in range, what happened); a confirmed parent sees the
+child's screen view only. Every other push now opens its own content (`tapRoute.ts`). Mockup approved by Guy 20 Dec.
+API #540, app #537, root strings + `tools/e2e/low-screen.cjs` (41/41 incl. axe, en/he day/night, parent). Next: API
+deploy, then OTA; a real low push tap on a phone.
+
 20 Dec 2026 (Jira PM-1026, PM-1027, thread "Scroll to top on tab tap"): tapping the current tab again scrolls Overview,
 Journal, Settings and Stickers to the top (`useTabReselect`). A long press lifts any tab bar button, the "+" too, and
 dragging moves it; without dragging, a tap places the lifted button; screen readers get Move left / Move right. Order
