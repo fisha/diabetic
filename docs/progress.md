@@ -43,6 +43,13 @@ Duet `GlucoseGraph` drew it. App #533 draws the dashed line again with its legen
 (Day period, own data only; server flag `users.forecast_enabled` unchanged). Next: OTA to testers, then a look on Guy's
 phone (Overview > Day).
 
+21 Dec 2026 (Jira PM-1040, care circle thread): Guy asked that a parent in the care circle can invite the other people
+they want. API #545: `POST /sharing/circle/{owner}/invites` (manager of a minor's circle only, role follows/helps),
+`shares.invited_by` (migration `c7e9a1b3d5f6` on `b4d6f8a0c2e3`), the parent's invite opens without a second parent OK,
+consent version `circle-2026-12-21`, `CircleOut.invites`, a parent may end non-guardian shares of the child. App #543:
+Invite button in the child's circle, invite screen in a for-child mode (`cir.inv_*`) with a role choice, waiting invites
+with cancel. Next: API deploy (migration), then OTA.
+
 20 Dec 2026 (Jira PM-1016, DAP-8, thread "Build the care circle"): Guy approved the Sundial mockup (card, 12:33Z).
 API: `shares.role` ("helps" logs meals, insulin given and notes and removes only its own, `deps.HELPER_ACTS`) and
 `shares.shifts` (on-duty hours in the owner's time zone; circle_log and viewer reminders wait outside them, the PM-737

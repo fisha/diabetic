@@ -3748,6 +3748,96 @@
         "title": "ChildLoggedOut",
         "type": "object"
       },
+      "CircleInviteIn": {
+        "additionalProperties": false,
+        "description": "A confirmed parent invites someone to their child's circle (Guy, 21 Dec 2026, PM-1016): what they see, who they\nare and their role. `consent`: the parent confirmed the same consent screen the child's own invite shows.",
+        "properties": {
+          "consent": {
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Version"
+          },
+          "guardian": {
+            "default": false,
+            "title": "Guardian",
+            "type": "boolean"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "relation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "dad",
+                  "mom",
+                  "grandpa",
+                  "grandma",
+                  "partner",
+                  "friend",
+                  "family",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relation"
+          },
+          "role": {
+            "default": "follows",
+            "enum": [
+              "follows",
+              "helps"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "enum": [
+                "glucose",
+                "insights",
+                "journal",
+                "profile"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Scopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scopes",
+          "consent"
+        ],
+        "title": "CircleInviteIn",
+        "type": "object"
+      },
       "CircleItemOut": {
         "description": "One open matter (DAP-8): a sensor ending, a set reaching its rated days, or a low the parents were told of.",
         "properties": {
@@ -3877,6 +3967,14 @@
             "default": false,
             "title": "Can Manage",
             "type": "boolean"
+          },
+          "invites": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ViewerOut"
+            },
+            "title": "Invites",
+            "type": "array"
           },
           "items": {
             "default": [],
@@ -4219,6 +4317,60 @@
           "team"
         ],
         "title": "ClinicMeOut",
+        "type": "object"
+      },
+      "ClinicMenuIn": {
+        "additionalProperties": false,
+        "properties": {
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "remind_before": {
+            "default": 15,
+            "title": "Remind Before",
+            "type": "integer"
+          },
+          "visit_id": {
+            "format": "uuid",
+            "title": "Visit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "visit_id"
+        ],
+        "title": "ClinicMenuIn",
+        "type": "object"
+      },
+      "ClinicMenuOut": {
+        "properties": {
+          "can_write": {
+            "title": "Can Write",
+            "type": "boolean"
+          },
+          "menu": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "menu",
+          "can_write"
+        ],
+        "title": "ClinicMenuOut",
         "type": "object"
       },
       "ClinicOut": {
@@ -10740,6 +10892,28 @@
         "title": "IosDeviceOut",
         "type": "object"
       },
+      "Item": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Amount",
+            "type": "string"
+          },
+          "food": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Food",
+            "type": "string"
+          }
+        },
+        "required": [
+          "food"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
       "JoiningAsIn": {
         "additionalProperties": false,
         "description": "PM-670: whether the account joins for the person (B2C) or for a clinic or care team (B2B).",
@@ -11884,6 +12058,46 @@
         "title": "LoggedBy",
         "type": "object"
       },
+      "MadeBy": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "mentor",
+              "self",
+              "clinic"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "MadeBy",
+        "type": "object"
+      },
       "Me": {
         "properties": {
           "age_band": {
@@ -12034,6 +12248,53 @@
           "has_profile"
         ],
         "title": "Me",
+        "type": "object"
+      },
+      "Meal": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 12,
+            "title": "Items",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "remind": {
+            "default": true,
+            "title": "Remind",
+            "type": "boolean"
+          },
+          "time": {
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "time",
+          "name"
+        ],
+        "title": "Meal",
         "type": "object"
       },
       "MealData": {
@@ -15714,6 +15975,77 @@
           "lon"
         ],
         "title": "PlaceIn",
+        "type": "object"
+      },
+      "PlanIn": {
+        "additionalProperties": false,
+        "properties": {
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "remind_before": {
+            "default": 15,
+            "title": "Remind Before",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "meals"
+        ],
+        "title": "PlanIn",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "first_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MadeBy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "made_by": {
+            "$ref": "#/components/schemas/MadeBy"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "title": "Meals",
+            "type": "array"
+          },
+          "remind_before": {
+            "title": "Remind Before",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "meals",
+          "remind_before",
+          "made_by",
+          "updated_at"
+        ],
+        "title": "PlanOut",
         "type": "object"
       },
       "Portion": {
@@ -29409,6 +29741,112 @@
         ]
       }
     },
+    "/clinic/patients/{link_id}/menu": {
+      "get": {
+        "description": "The person's saved menu as it is now, whoever made it (the mentor, the person, this clinic's dietitian).",
+        "operationId": "clinic_menu_clinic_patients__link_id__menu_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClinicMenuOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Menu",
+        "tags": [
+          "clinic"
+        ]
+      },
+      "put": {
+        "description": "The dietitian (or anyone with targets_write) builds or edits the menu; the person sees it in the app, marked as\ntheirs, and can always change it.",
+        "operationId": "clinic_menu_set_clinic_patients__link_id__menu_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClinicMenuIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClinicMenuOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Clinic Menu Set",
+        "tags": [
+          "clinic"
+        ]
+      }
+    },
     "/clinic/patients/{link_id}/notes/{note_id}": {
       "delete": {
         "operationId": "note_delete_clinic_patients__link_id__notes__note_id__delete",
@@ -38699,6 +39137,103 @@
         ]
       }
     },
+    "/menu": {
+      "delete": {
+        "description": "No menu now; its reminders are withdrawn. Earlier versions stay until the account is deleted (export).",
+        "operationId": "delete_menu_menu_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Menu",
+        "tags": [
+          "menu"
+        ]
+      },
+      "get": {
+        "operationId": "get_menu_menu_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PlanOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Menu Menu Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Menu",
+        "tags": [
+          "menu"
+        ]
+      },
+      "put": {
+        "description": "The person's own edit: a new version made by them, reminders following it.",
+        "operationId": "put_menu_menu_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Put Menu",
+        "tags": [
+          "menu"
+        ]
+      }
+    },
     "/metrics/averages": {
       "get": {
         "description": "Average glucose by 3-hour part of the day. With from/to: over that shown period (at most 92 days; the part after now\nhas no data yet, and \"days\" counts the whole period). Without: the last 7, 14, 30 or 90 local days, today included.",
@@ -41592,6 +42127,65 @@
           }
         ],
         "summary": "Get Circle",
+        "tags": [
+          "sharing"
+        ]
+      }
+    },
+    "/sharing/circle/{owner_id}/invites": {
+      "post": {
+        "description": "A confirmed parent of a child under 18 invites someone to the child's circle: another parent (`guardian`, who\nconfirms it on accepting), family or a helper. The parent's OK is given by making it, so it opens when accepted\neven when new followers wait for a parent. The child sees the person in their circle. Adults invite for themselves.",
+        "operationId": "circle_invite_sharing_circle__owner_id__invites_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Owner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CircleInviteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViewerOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Circle Invite",
         "tags": [
           "sharing"
         ]
