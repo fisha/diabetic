@@ -47215,5 +47215,347 @@
       "translation"
     ],
     "note": "Breakdown sheet: the last 7 days next to people of the same age, CDC NHANES (Guy, 20 Dec 2026, PM-1028)."
+  },
+  "low.title": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.title_v": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sub": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sub_v": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sub_meter": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sub_plain": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.none_2h": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.back": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.back_v": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.last2": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.live": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.chart_a11y": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.tr_up_fast": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.tr_up": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.tr_flat": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.tr_down": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.tr_down_fast": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.what": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.r_alert": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.r_back": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.over": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.talk": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.talk_v": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.done": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.g_t": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.g_t_v": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.g_b": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.g_b_v": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.s1": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.s2": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.s3": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.foot": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.took": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.remind": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.rem_what": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.reminded": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.taken_you": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.taken": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.nobody": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.on": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.undo": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sh_t": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.c_tabs": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.c_juice": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.c_soda": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.c_candy": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.c_other": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.carbs": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.g": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.carbs_err": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.sw": {
+    "board": "Low",
+    "review": [
+      "translation",
+      "clinical"
+    ],
+    "note": "Low glucose screen opened from a low push (Guy, 21 Dec 2026, PM-1031); the general rule is the mentor's PM-205 wording, legal review PM-1031/PM-206."
+  },
+  "low.save": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
+  },
+  "low.saved": {
+    "board": "Low",
+    "review": [
+      "translation"
+    ]
   }
 }
