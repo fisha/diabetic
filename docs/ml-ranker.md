@@ -71,12 +71,20 @@ The API, the research tool and the outcome windows all use the same functions.
 
 ## 4. Training (`services/api/steady_ml/`, a separate process)
 
-- **Target (label `l1`).**
-  - Relevant (1): the person said the insight was useful, or acted on it, within 7 days of the listing.
+- **Target (label `l2`, PM-1033; `l1` before 21 Dec 2026).**
+  - Relevant (1): the person said the insight was useful, or acted on it, within 7 days of the listing; or (l2)
+    opened it and then started a mentor plan of the same kind (meal: food; activity: activity or sleep; device:
+    routine or logging) that they did not drop.
   - Not relevant (0): they said wrong, known or not relevant, muted it, or it was listed again on 2 later days and
     never opened.
   - No signal gives no label. An open alone is a click, not relevance.
   - The ranker predicts engagement. It is not evidence of better glucose.
+  - **Hidden value reward (PM-1033, Guy 21 Dec 2026; lawyer PM-1034).** Each row also carries `signals`: opened,
+    plan followed, and the glucose reward of the listing: the change in the person's consensus time in range in the 7
+    days after the first showing against the 7 days before, minus any rise in time below range, divided by 10 and
+    kept within -1 and 1 (`ranking_features.glucose_reward`, from `insight_outcomes`). It is never a feature, never
+    shown and never described as the ranker improving glucose. It is read only from the privacy version
+    `GLUCOSE_POLICY` on (until then `None`), for people with the training consent.
 - **Features (`f1`, `ranking_features.py`, shared with the server).**
   - The insight's family, tone, certainty, basis, coverage, share, update kind, age, unread state, whether it is
     about the current part of the day, and its rank in the rules order.
@@ -94,7 +102,9 @@ The API, the research tool and the outcome windows all use the same functions.
     against the rules order on the same rows: AUC, Brier and NDCG@3 per day's list.
   - Gate: at least 200 training rows, 50 test rows, 2 unseen people and 10 test lists with a relevant item; AUC of
     at least 0.6; NDCG@3 at least 0.02 above the rules; and (PM-869) the 90% interval of that NDCG@3 gain, from
-    resampling the unseen people, must be above 0, else the reason is `gain_within_noise`.
+    resampling the unseen people, must be above 0, else the reason is `gain_within_noise`; and (PM-1033) the
+    candidate's order must not be clearly worse than the served order on the value reward (engagement + 0.5 x glucose
+    reward, off-policy, `metrics.ope_value`), else the reason is `value_worse_than_served`.
   - A model that fails is kept as `failed_gate`, with its reasons.
 - **Off-policy evaluation (PM-197, 17 Nov 2026, `steady_ml/ope.py`).**
   - Every listing keeps the probability that each insight was shown at each place (`insight_exposures.positions`,
@@ -209,3 +219,18 @@ STEADY_RESEARCH_TOKEN=<any long secret> uv run --group research streamlit run st
   (could_not_train). That is expected, because a listing becomes a training row only once its 7-day label window has
   closed, and the first listings were on 13 Nov. Rows start on 20 Nov, and the gate needs 200 training rows.
 - Not yet: real data on the Mac, a model trained on real listings (there are none yet), and active mode for testers.
+
+## Every logged signal feeds a loop (PM-1033)
+
+`services/api/steady_api/signals.py` lists every learning signal, where it is written and which function learns from
+it. A signal without a learner names the Jira task that gives it one; `tests/test_signals.py` fails otherwise. Since PM-1035:
+praise answers reach the bandit (they are outreach), set-change answers stop the question once the person's answers and
+the pump agree they change the set apart (`set_ask.apart`), plan look-backs become a per-kind history the mentor starts
+from (`plans.history`), and named causes feed `event_notes.patterns` and `brain.dots`. Left: the nightly snapshot, for
+the drivers model (PM-1030 #3, PM-1035). `python -m steady_ml.status`
+shows each signal's count for the last 30 days under `signals`.
+
+The reach-out bandit (PM-544) keeps on each decision the shadow's probability of the arm actually sent
+(`sent_propensity`), so `report` gives the shadow's answer rate as a range (lower and upper bound) instead of a lower
+bound only, and, when live timing is on (PM-1013), the part the live policy picked and its probability
+(`live_part`, `live_propensity`), the logging propensity for judging live against the rules later.
