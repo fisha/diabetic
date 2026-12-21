@@ -41294,6 +41294,13 @@
     ],
     "note": "Top-right island on the Overview dial without a pump: today's steps from the health store (PM-799)."
   },
+  "sd.steps_24h": {
+    "board": "Overview",
+    "review": [
+      "translation"
+    ],
+    "note": "Top-right island on the Overview dial without a pump, on the 24h filter: steps over the rolling 24 hours, the same span as the Body tiles below (PM-1039)."
+  },
   "sd.jr_high": {
     "board": "Journal",
     "review": [
