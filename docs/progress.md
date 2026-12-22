@@ -8,6 +8,15 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+22 Dec 2026 (Jira PM-972, PM-1047, PM-1048, thread "Check and finish PM-969 to PM-972"): checked works 1, 2, 5 and 6
+live (API and portal). Built the two missing app screens from the mockups Guy approved 19 Dec: the clinic outcomes
+report consent (clinic share screen, adults only, separate yes per clinic) and the weekly injection track (sheet with
+medicine, time, optional "how I felt" and the person's own reminder; Overview card with the gap question, 8 weeks,
+weight and marked portions; journal rows). One privacy version 2026-12-22T22:00:00Z carries every pending line (web
+policy + cookies, API `legal.CURRENT`), opens the waiting gates (site events, learned timing, glucose reward, follower
+summary, outcomes report) and forces a re-accept. Works 3 and 4 opened as PM-1045, PM-1046. Next: Guy's go, then API +
+web deploy together with `STEADY_BANDIT_LIVE=true`, then OTA.
+
 21 Dec 2026 (Jira PM-1038, thread "Let mentor end a removed sensor"): Itay told the mentor on WhatsApp he took out a
 Libre sensor that didn't work well and asked it to end the cycle; it couldn't. New mentor tool `sensor_removed` (app,
 voice, WhatsApp) keeps the person's word in `routine_state.sensor_removed`; `sensor_end` stops counting that sensor

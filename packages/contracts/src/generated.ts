@@ -18822,7 +18822,7 @@ export interface operations {
                     "application/json": components["schemas"]["OutcomesConsentOut"];
                 };
             };
-            /** @description version_changed (ask again with the current text) or not_for_minors */
+            /** @description version_changed (ask again with the current text), policy_not_accepted or not_for_minors */
             409: {
                 headers: {
                     [name: string]: unknown;

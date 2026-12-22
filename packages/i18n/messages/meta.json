@@ -48159,5 +48159,467 @@
       "translation"
     ],
     "note": "Care circle: a parent invites people to the child's circle (PM-1040, Guy 21 Dec 2026)."
+  },
+  "inj.tile": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.title": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.medicine": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.medicine_h": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.med_glp1": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.med_other": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.med_name": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.med_missing": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.when": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.record_only": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.feel_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.f_nausea": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.f_low_appetite": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.f_early_fullness": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.lv_0": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.lv_1": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.lv_2": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.feel_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_every": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_off": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_day": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_time": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_missing": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.rem_fail": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.save": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.saved": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.card_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.gap_skip": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.weeks_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.week_yes": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.week_no": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.summary_last": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.summary": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.weight_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.u_kg": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.u_lb": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.on": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.portions_t": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.portions_d": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.card_note": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "inj.log": {
+    "board": "Companion",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "jrn.inj_title": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "jrn.inj_detail": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "jrn.feel_title": {
+    "board": "Journal",
+    "review": [
+      "translation"
+    ],
+    "note": "Weekly injection track (Guy, 19 Dec 2026, work 6, PM-1048)."
+  },
+  "oc.title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.body": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.clinic_any": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.what": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.i_glucose": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.i_alerts": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.i_a1c": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.groups": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.switch": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.cancel": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.save": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.how": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.saved_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.saved_off": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.minor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.policy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.version": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.row": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.row_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "oc.row_off": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
   }
 }

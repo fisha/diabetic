@@ -190,3 +190,11 @@ export type TargetOut = S['TargetOut'];
 export type WeeklyEmailUserOut = S['WeeklyEmailUserOut'];
 export type WeeklyEmailAdminOut = S['WeeklyEmailAdminOut'];
 export type WeeklyWeekOut = S['WeeklyWeekOut'];
+// The weekly injection track (work 6, PM-1048) and the clinic outcomes report consent (work 1, PM-1047).
+export type InjectionData = S['InjectionData'];
+export type FeelingData = S['FeelingData'];
+export type InjectionSummaryOut = S['SummaryOut'];
+export type InjectionGapQuestion = S['GapQuestion'];
+export type InjectionReminderOut = S['ReminderOut'];
+export type InjectionGapAnswerOut = S['GapAnswerOut'];
+export type OutcomesConsentOut = S['OutcomesConsentOut'];

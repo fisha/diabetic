@@ -2463,3 +2463,11 @@ place on the main screen and Overview) when Stedio's fetch works but the service
 phone for 30 minutes (Tandem 2 hours): title "No new data from {service}" / "אין נתונים חדשים מ-{service}", body naming
 the time and the phone app to check (MiniMed, Dexcom, Libre, Tandem), and no button, since nothing on the connection
 screen fixes it. One push per episode, no sound, after quiet hours, same as the lost push.
+
+## Weekly injection track: marking a meal's portion (PM-1048, 22 Dec 2026)
+
+The approved "Gap" mockup shows "Portions this week: 9 small of 14, as you marked in meals", and the API counts
+`portion` on meals (`injections.portions_week`), but no approved screen lets the person mark a meal's portion as small,
+medium or large. The Overview card shows the portions tile only when some meals carry a portion; nothing was added to
+the meal flow. A portion choice on the meal review needs a mockup and Guy's approval first.
+
