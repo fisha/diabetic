@@ -9,8 +9,8 @@ issues; do not do work 7 (FHIR / data portability law), neither as development n
 |---|---|---|---|
 | 1 | Outcomes report for clinic and HMO | Build | Started 19 Dec 2026 |
 | 2 | Weekly care queue for the clinic | Build | Merged 19 Dec 2026 (api #516, web #236, strings #951) |
-| 3 | Billing and membership | Follow-up, Jira | Jira text ready: `jira-work-3-billing.md` |
-| 4 | Official device data connections | Follow-up, Jira | Jira text ready: `jira-work-4-official-devices.md` |
+| 3 | Billing and membership | Follow-up, Jira | PM-1045 (opened 22 Dec 2026) |
+| 4 | Official device data connections | Follow-up, Jira | PM-1046 (opened 22 Dec 2026) |
 | 5 | Trust: audit log, clinical review pack, model continuity | Build | Started 19 Dec 2026 |
 | 6 | Type 2 and GLP-1 track | Build | Started 19 Dec 2026 |
 | 7 | FHIR and data portability law | Not doing | - |
@@ -28,6 +28,9 @@ logged side effects (work 6). Approved; building.
 
 ## Jira (works 3 and 4)
 
+Opened 22 Dec 2026: PM-1045 (work 3) and PM-1046 (work 4). App screens still to build: PM-1047 (work 1 consent sheet) and PM-1048 (work 6 injection screens), both after the privacy lines in PM-972 go live.
+
+Earlier note: 
 Not opened yet: `STEADY_JIRA_PM_EMAIL` / `STEADY_JIRA_PM_TOKEN` are not set on the machine that ran the 19 Dec session. Guy, 19 Dec 2026: leave it for the Mac ("שמור את זה ל mac ברגע שהוא יתעורר"). The next Mac thread with the token runs, from the main repo root:
 
 ```
