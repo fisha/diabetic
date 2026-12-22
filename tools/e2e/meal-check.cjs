@@ -1,7 +1,8 @@
 // PM-743 / PM-746 (Guy, 1 Dec 2026): the meal check after a photo. One roll cut into two slices was read as two rolls;
 // the picked answer and the amount disagreed. Checks that an answer about the amount sets the amount, a hand change
 // takes its place, the person's own words re-estimate the food and are saved with it, and that a meal can be saved as
-// just its photo without carbs (never 0 g). English and Hebrew, day and night.
+// just its photo without carbs (never 0 g). PM-1044: the photo meal that saved itself opens on this check, and Save
+// changes that meal. English and Hebrew, day and night.
 // Usage: node tools/e2e/meal-check.cjs <web export built with EXPO_PUBLIC_API_URL=http://localhost:8000> <screenshot dir>
 // Needs the test server (tests.e2e_server) on an empty database and a photo at /tmp/meal.png.
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -60,6 +61,10 @@ const server = http.createServer((req, res) => {
       await photo();
       await page.locator('textarea').first().fill(lang === 'he' ? 'לחמנייה עם גבינה' : 'roll with cream cheese');
       await page.getByText(T('meal.use_photo'), { exact: true }).click(); await page.waitForTimeout(3500);
+      // PM-1044 (Guy, 22 Dec 2026): the meal saved itself (PM-943 B4), but the check of the amounts opens first, not
+      // the saved screen.
+      ok(`${tag} opens on the amount check, saved note shown`, await page.getByText(T('meal.auto_saved')).first().isVisible() && !(await page.getByText(T('meal.correct'), { exact: true }).first().isVisible().catch(() => false)));
+      ok(`${tag} estimate already saved once`, (await api(`/records?${range()}&kind=meal`, { token: tok })).json.length === 1);
       ok(`${tag} question about the amount`, await page.getByText(lang === 'he' ? 'כמה לחמניות היו?' : 'How many rolls were there?').first().isVisible());
       await card().scrollIntoViewIfNeeded(); await shot('1-question');
       // Picking an answer sets the amount: two pieces, and the answer collapses with Change.
@@ -76,6 +81,8 @@ const server = http.createServer((req, res) => {
       await card().scrollIntoViewIfNeeded(); await shot('4-described');
       await page.getByText(new RegExp(`^${T('meal.save')}`)).last().click(); await page.waitForTimeout(2500);
       let meals = (await api(`/records?${range()}&kind=meal`, { token: tok })).json;
+      ok(`${tag} save changed that meal, no second one`, meals.length === 1, String(meals.length));
+      ok(`${tag} saved screen after Save`, await page.getByText(T('meal.correct'), { exact: true }).first().isVisible());
       const roll = meals[0] && meals[0].data.items.find((i) => i.qty === 1 && i.unit === 'piece');
       ok(`${tag} saved one roll, about 20 g, with the words and the first estimate`, !!roll && Math.round(roll.carbs_g) === 20 && !!roll.said && roll.est_carbs_g === 82.5, JSON.stringify(roll));
 
