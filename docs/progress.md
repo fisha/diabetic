@@ -43,6 +43,12 @@ Duet `GlucoseGraph` drew it. App #533 draws the dashed line again with its legen
 (Day period, own data only; server flag `users.forecast_enabled` unchanged). Next: OTA to testers, then a look on Guy's
 phone (Overview > Day).
 
+22 Dec 2026 (Jira PM-1044, thread "Fix meal photo skipping amount editing"): Guy (iOS) said a meal photo went straight
+to the logged meal without the amount step. Cause: PM-943 B4 (app #514) saves the estimate at once and opened the saved
+screen. App #546 keeps the self-save but opens the review on the foods and amounts with the note "Saved with the
+estimate"; Save changes that meal (never a second one), back closes the flow. e2e `tools/e2e/meal-check.cjs` extended.
+Next: OTA to testers, then Guy checks on his phone.
+
 21 Dec 2026 (Jira PM-1040, care circle thread): Guy asked that a parent in the care circle can invite the other people
 they want. API #545: `POST /sharing/circle/{owner}/invites` (manager of a minor's circle only, role follows/helps),
 `shares.invited_by` (migration `c7e9a1b3d5f6` on `b4d6f8a0c2e3`), the parent's invite opens without a second parent OK,
