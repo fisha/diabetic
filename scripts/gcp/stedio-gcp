@@ -167,6 +167,10 @@ api_env() { # <role>: api, worker, migrate or trainer (deploy/start.sh reads STE
     # (PM-1013) after the launch check (catches about 1 low in 10, 2 of 3 suggestions false). Adults who turn it on in
     # Settings only; silent push, no value, at most one every 3 hours. Rollback: 'false'.
     "STEADY_CHECK_SUGGEST=true"
+    # Learned timing of the mentor's own messages (DAP-98, PM-1013), approved by Guy on 20 Dec 2026 to go live with the
+    # privacy version that describes it (2026-12-22T22:00:00Z, PM-972): part of the day only, the channel never changes,
+    # lows, reminders and check-ins are never moved. Waits for each person's acceptance of that version. Rollback: 'false'.
+    "STEADY_BANDIT_LIVE=true"
     # Up to 3 API instances x 15 connections + the worker stay well under Cloud SQL's limit for this machine size.
     "STEADY_DB_POOL_SIZE=10"
     "STEADY_DB_MAX_OVERFLOW=5"
