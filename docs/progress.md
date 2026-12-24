@@ -13,7 +13,8 @@ insight order from what people do over "useful" taps. Built: quiet signals (time
 usual, passed over on the main screen, asked the mentor), behaviour the week after an insight (steps, sleep, activity,
 meals logged, late meals, set change; never insulin), the part-of-day glucose reward centred on the person as part of
 one soft training target (t1), and a within-person gate that works with 4 people (`docs/ml-ranker.md`). No visible
-change. Next: API deploy, OTA; quiet signals and behaviour start with the next privacy version (IMPLICIT_POLICY).
+change. Guy approved a privacy version just for it (testers only): privacy 2026-12-24T17:00:00Z (api #550, web #244)
+sets IMPLICIT_POLICY and forces one re-accept. Next: API + web deploy together, then OTA.
 
 22 Dec 2026 (Jira PM-972, PM-1047, PM-1048, thread "Check and finish PM-969 to PM-972"): checked works 1, 2, 5 and 6
 live (API and portal). Built the two missing app screens from the mockups Guy approved 19 Dec: the clinic outcomes
