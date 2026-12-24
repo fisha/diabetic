@@ -10460,6 +10460,13 @@
       "translation"
     ]
   },
+  "lg.health": {
+    "board": "Legal",
+    "review": [
+      "translation"
+    ],
+    "note": "Terms re-accept screen simplified, Guy 24 Dec 2026."
+  },
   "lg.terms": {
     "board": "Onboarding",
     "review": [
@@ -10467,12 +10474,6 @@
     ]
   },
   "lg.privacy": {
-    "board": "Onboarding",
-    "review": [
-      "translation"
-    ]
-  },
-  "lg.updated": {
     "board": "Onboarding",
     "review": [
       "translation"
@@ -43573,20 +43574,6 @@
     "note": "Legal changes 13 Dec 2026 (PM-898..900)."
   },
   "com.ai_break": {
-    "board": "Legal",
-    "review": [
-      "translation"
-    ],
-    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
-  },
-  "hd.t": {
-    "board": "Legal",
-    "review": [
-      "translation"
-    ],
-    "note": "Legal changes 13 Dec 2026 (PM-898..900)."
-  },
-  "hd.b": {
     "board": "Legal",
     "review": [
       "translation"
