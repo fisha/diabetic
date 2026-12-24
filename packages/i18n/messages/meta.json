@@ -15908,6 +15908,48 @@
       "translation"
     ]
   },
+  "set.cg_tidepool_title": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Tidepool connection title (PM-966). Product names, not translated."
+  },
+  "set.cg_tidepool_sub": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Tidepool connection subtitle (PM-966)."
+  },
+  "set.cg_tidepool_how": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Read-only Tidepool connection (PM-966), offered only while the server switch is on."
+  },
+  "set.cg_tp_on": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Tidepool connected line (PM-966)."
+  },
+  "set.cg_tp_upload": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "The devices uploading to Tidepool and its newest data time (PM-966). {devices} are product names."
+  },
+  "set.cg_tp_verify": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Tidepool refused the sign-in until the account's email is verified (PM-966)."
+  },
   "set.cg_tandem_how": {
     "board": "Settings",
     "review": [

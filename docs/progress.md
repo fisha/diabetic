@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+24 Dec 2026 (Jira PM-966, thread "Add more pumps like iLet and twiist"): pump coverage review. twiist's boluses and
+carbs from Apple Health now become the pump's read-only journal records (linked to meals, named twiist). A read-only
+Tidepool connection (twiist on Android, InPen and other uploads) is built behind `STEADY_TIDEPOOL_ENABLED`, off until
+Tidepool consents in writing (its terms ask for it for commercial use); email draft for Guy. iLet has no readable path
+(no API, no Health write, no Glooko/Tidepool upload); glucose already comes from Dexcom/Libre, insulin needs a
+partnership (PM-786). Next: API deploy, then OTA; Tidepool waits for its answer, a privacy line and the lawyer task.
+
 24 Dec 2026 (Jira PM-1051, lawyer PM-1052, thread "Teach the ranker from implicit signals"): Guy prefers learning the
 insight order from what people do over "useful" taps. Built: quiet signals (time on screen against the person's own
 usual, passed over on the main screen, asked the mentor), behaviour the week after an insight (steps, sleep, activity,

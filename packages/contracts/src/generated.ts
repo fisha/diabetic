@@ -3287,6 +3287,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/devices/tidepool": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tidepool Status */
+        get: operations["tidepool_status_devices_tidepool_get"];
+        /**
+         * Tidepool Connect
+         * @description Signs in now. Only a sign-in that worked is kept; a refused one is answered and forgotten.
+         */
+        put: operations["tidepool_connect_devices_tidepool_put"];
+        post?: never;
+        /**
+         * Tidepool Disconnect
+         * @description Forgets the sign-in. With remove_readings, the readings that came from this source are deleted too.
+         */
+        delete: operations["tidepool_disconnect_devices_tidepool_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/devices/tidepool/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tidepool Sync */
+        post: operations["tidepool_sync_devices_tidepool_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices/warmup": {
         parameters: {
             query?: never;
@@ -8395,11 +8437,13 @@ export interface components {
             connected: boolean;
             /** Detail */
             detail?: string | null;
+            /** Devices */
+            devices?: string[] | null;
             /**
              * Kind
              * @enum {string}
              */
-            kind: "dexcom" | "libre" | "tandem" | "glooko";
+            kind: "dexcom" | "libre" | "tandem" | "glooko" | "tidepool";
             /** Last Reading At */
             last_reading_at?: string | null;
             /** Last Sync At */
@@ -8959,7 +9003,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "carelink" | "dexcom" | "libre" | "tandem" | "glooko";
+            kind: "carelink" | "dexcom" | "libre" | "tandem" | "glooko" | "tidepool";
             /** Last Reading At */
             last_reading_at?: string | null;
             /** Last Sync At */
@@ -9605,16 +9649,18 @@ export interface components {
         };
         /** EventIn */
         EventIn: {
+            /** Ms */
+            ms?: number | null;
             /**
              * Name
              * @enum {string}
              */
-            name: "why" | "records" | "left_out" | "reading" | "home_more" | "record_meal" | "record_workout" | "record_day" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk";
+            name: "why" | "records" | "left_out" | "reading" | "home_more" | "record_meal" | "record_workout" | "record_day" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk" | "page" | "card_next" | "card_fold" | "card_away";
             /**
              * Type
              * @enum {string}
              */
-            type: "detail" | "action";
+            type: "detail" | "action" | "quiet";
             /**
              * Via
              * @default app
@@ -13823,7 +13869,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "carelink" | "dexcom" | "libre" | "tandem" | "glooko";
+            source: "carelink" | "dexcom" | "libre" | "tandem" | "glooko" | "tidepool";
             /** Started At */
             started_at?: string | null;
             /** Status At */
@@ -22478,6 +22524,129 @@ export interface operations {
         };
     };
     tandem_sync_devices_tandem_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
+                };
+            };
+        };
+    };
+    tidepool_status_devices_tidepool_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
+                };
+            };
+        };
+    };
+    tidepool_connect_devices_tidepool_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CgmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CgmOut"];
+                };
+            };
+            /** @description needs_verification */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description wrong_credentials */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description locked */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description failed */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    tidepool_disconnect_devices_tidepool_delete: {
+        parameters: {
+            query?: {
+                remove_readings?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RemovedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    tidepool_sync_devices_tidepool_sync_post: {
         parameters: {
             query?: never;
             header?: never;
