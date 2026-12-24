@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+24 Dec 2026 (Jira PM-965, lawyer PM-1054, thread "Polish parent mode for type 1 parents"): end-to-end review of the
+parent flows. Built and approved by Guy (card, 24 Dec): confirmed parents no longer read "Stedio does not send alerts
+about someone else's readings" under the PM-737 below-range switch; a quiet "no new readings" notice to confirmed
+parents (30 min without readings while a sensor was in use, once per gap); a warning when the parent's phone cannot
+receive the notice; at 18 the young adult chooses whether a parent who keeps following still gets the below-range
+notice. api #553, app #552, root #1008. Open for Guy: should "All notifications off" exempt the child's low notice;
+no-readings notice with sound. Next: API deploy, then testers OTA.
+
 24 Dec 2026 (Jira PM-966, thread "Add more pumps like iLet and twiist"): pump coverage review. twiist's boluses and
 carbs from Apple Health now become the pump's read-only journal records (linked to meals, named twiist). A read-only
 Tidepool connection (twiist on Android, InPen and other uploads) is built behind `STEADY_TIDEPOOL_ENABLED`, off until

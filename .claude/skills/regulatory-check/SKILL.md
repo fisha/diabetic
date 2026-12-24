@@ -115,6 +115,13 @@ diagnose, give dosing advice or provide treatment.
   person's own low level, repeating at most every 30 minutes (the person's repeat setting) while still below. Check that
   it stays this narrow: only the person's own low level, no app threshold, no value or advice in the text, the text keeps the device's own alarms in front, never critical, never on WhatsApp, never to a
   follower who is not a confirmed parent, above range stays quiet and passive. Any other widening fails.
+  Widened by Guy (24 Dec 2026, PM-965, decision card in thread "Polish parent mode for type 1 parents"; lawyer
+  review PM-1054): at the handover at 18 the young adult may choose that a parent who keeps following still gets this
+  notice (`viewer_reminders.adult_ok`, `young.HandoverIn.keep_low`, Sharing `parent_low`); it is the adult's own
+  choice, can be turned off at any time, and only for a share that was a confirmed parent's (`was_parent`). The same
+  PR added a quiet "no new readings" notice to confirmed parents (`follower_notice.check_gap`, `parent_no_readings`):
+  30 minutes without a reading while a sensor was in use, once per gap, at most every 3 hours, no value, no sound,
+  not time-sensitive, never WhatsApp, and it points to the sensor's own app.
 - Relaying a device's own alarms is at risk; supply logistics (reservoir, battery, sensor ending, set change) are fine.
 - Routine prompts (meal check-ins, reminders the person set, summaries) are fine. They carry no medical claim.
 

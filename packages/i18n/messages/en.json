@@ -7340,5 +7340,19 @@
   "oc.version": "The wording changed. Close this screen and open it again.",
   "oc.row": "Clinic outcomes report",
   "oc.row_on": "On",
-  "oc.row_off": "Off"
+  "oc.row_off": "Off",
+  "shr.alarm_parent": "As {name}'s parent, you get a notice with sound when {name} is below range, and a quiet one if readings stop reaching Stedio. Readings arrive minutes late, so keep the sensor's own follower alerts on too.",
+  "onb.mi_alarm": "When you're below your range, Stedio tells your parent too. Readings arrive minutes late, so keep your sensor's own alerts on.",
+  "vrem.gap": "When readings from {name} stop",
+  "vrem.gap_b": "A quiet notice when no new reading has reached Stedio for 30 minutes, with the time of the last one, so you know the below-range notice is waiting. Not during a new sensor's warm-up.",
+  "vrem.reach_phone": "Notifications are off for Stedio on this phone, so notices about {name} can't arrive.",
+  "vrem.reach_sound": "Sound is off for Stedio on this phone, so the below-range notice about {name} is silent.",
+  "vrem.reach_all_off": "All notifications are off in your Stedio settings, so notices about {name} don't go out.",
+  "vrem.reach_no_phone": "No phone of yours is signed up for Stedio notifications yet, so notices about {name} can't arrive. Open Stedio on your phone and allow notifications.",
+  "vrem.reach_fix": "Turn notifications on",
+  "vrem.adult_ok": "{name} chose at 18 to keep telling you when they're below range.",
+  "yg.h_low": "Also tell {parent} when I'm below range",
+  "yg.h_low_b": "A notice with sound, and a quiet one if my readings stop reaching Stedio. You can turn it off in Sharing.",
+  "shr.parent_low": "Tell {name} when I'm below range",
+  "shr.parent_low_b": "A notice with sound, and a quiet one if my readings stop reaching Stedio. You chose this at 18."
 }

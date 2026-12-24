@@ -9630,6 +9630,11 @@
           "keep": {
             "title": "Keep",
             "type": "boolean"
+          },
+          "keep_low": {
+            "default": false,
+            "title": "Keep Low",
+            "type": "boolean"
           }
         },
         "required": [
@@ -18257,6 +18262,17 @@
             ],
             "title": "May Report"
           },
+          "parent_low": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Low"
+          },
           "relation": {
             "anyOf": [
               {
@@ -22331,6 +22347,17 @@
             "title": "Parent Logs",
             "type": "boolean"
           },
+          "parent_low": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Low"
+          },
           "relation": {
             "anyOf": [
               {
@@ -22399,6 +22426,17 @@
       "ViewerRemindersIn": {
         "additionalProperties": false,
         "properties": {
+          "gap": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap"
+          },
           "log": {
             "anyOf": [
               {
@@ -22453,6 +22491,16 @@
       "ViewerRemindersOut": {
         "description": "The viewer's own set and sensor reminders about the person they follow (PM-422), and what can be chosen: the\nsensor types the person's device services can tell the end of, and the set times for the person's set type.",
         "properties": {
+          "adult_ok": {
+            "default": false,
+            "title": "Adult Ok",
+            "type": "boolean"
+          },
+          "gap": {
+            "default": false,
+            "title": "Gap",
+            "type": "boolean"
+          },
           "log": {
             "default": false,
             "title": "Log",
@@ -22472,6 +22520,16 @@
             "default": false,
             "title": "Low Available",
             "type": "boolean"
+          },
+          "reach": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "all_off",
+              "no_phone"
+            ],
+            "title": "Reach",
+            "type": "string"
           },
           "sensor": {
             "additionalProperties": {

@@ -53,8 +53,12 @@ the reason are logged.
 | `month_progress` | mentor | The month's progress |
 | `move_cheer` | mentor | Praise for activity |
 | `parent_form` | social | A parent consent form step |
+| `parent_no_readings` | equipment | To a confirmed parent: no new readings from their child have reached Stedio for a while (PM-965) |
 | `plan_due` | mentor | A plan the person chose is due for its look-back |
 | `product_update` | service | A product update from Stedio |
+| `program_keep` | mentor | The keep-going check-in after the 90-day plan |
+| `program_test` | mentor | The blood-test date reminder the person set |
+| `program_week` | mentor | A new week of the 90-day plan the person chose |
 | `progress` | mentor | Progress on something the person is working on |
 | `question` | social | A question on a journal row from someone who follows the person |
 | `reminder` | asked | A reminder the person set (or chose from a suggestion) |

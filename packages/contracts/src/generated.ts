@@ -10703,6 +10703,11 @@ export interface components {
         HandoverIn: {
             /** Keep */
             keep: boolean;
+            /**
+             * Keep Low
+             * @default false
+             */
+            keep_low: boolean;
         };
         /** HandoverOut */
         HandoverOut: {
@@ -13767,6 +13772,8 @@ export interface components {
         ScopesIn: {
             /** May Report */
             may_report?: boolean | null;
+            /** Parent Low */
+            parent_low?: boolean | null;
             /** Relation */
             relation?: ("dad" | "mom" | "grandpa" | "grandma" | "partner" | "friend" | "family" | "other") | null;
             /** Scopes */
@@ -15222,6 +15229,8 @@ export interface components {
              * @default false
              */
             parent_logs: boolean;
+            /** Parent Low */
+            parent_low?: boolean | null;
             /** Relation */
             relation?: string | null;
             /**
@@ -15254,6 +15263,8 @@ export interface components {
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
+            /** Gap */
+            gap?: boolean | null;
             /** Log */
             log?: boolean | null;
             /** Low */
@@ -15271,6 +15282,16 @@ export interface components {
          *     sensor types the person's device services can tell the end of, and the set times for the person's set type.
          */
         ViewerRemindersOut: {
+            /**
+             * Adult Ok
+             * @default false
+             */
+            adult_ok: boolean;
+            /**
+             * Gap
+             * @default false
+             */
+            gap: boolean;
             /**
              * Log
              * @default false
@@ -15291,6 +15312,12 @@ export interface components {
              * @default false
              */
             low_available: boolean;
+            /**
+             * Reach
+             * @default ok
+             * @enum {string}
+             */
+            reach: "ok" | "all_off" | "no_phone";
             /**
              * Sensor
              * @default {}
