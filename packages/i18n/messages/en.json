@@ -949,6 +949,7 @@
   "lrn.st_personal@v": "The order of insights is tailored to {person}.",
   "lrn.st_warming": "No examples yet. Insights are ordered by fixed rules.",
   "lrn.stages_t": "Stages",
+  "lrn.track_days": "{n} of {total} days",
   "lrn.warming_on": "Today is day {day}. On day {ready} ({date}) the first insights you saw become examples to learn from, a week after they were shown.",
   "lrn.warming_on@v": "Today is day {day}. On day {ready} ({date}) the first insights {person} saw become examples to learn from, a week after they were shown.",
   "meal.a1": "Uploading photo",
