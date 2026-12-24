@@ -220,6 +220,36 @@ STEADY_RESEARCH_TOKEN=<any long secret> uv run --group research streamlit run st
   closed, and the first listings were on 13 Nov. Rows start on 20 Nov, and the gate needs 200 training rows.
 - Not yet: real data on the Mac, a model trained on real listings (there are none yet), and active mode for testers.
 
+## Implicit signals, one soft target and the within-person gate (PM-1051)
+
+Guy, 24 Dec 2026: learn which insights to show first from what people do, not from "useful" taps. Production then had
+41 training runs in a row stopped at the gate (1,391 rows, 4 training consents: `too_few_test_lists`,
+`auc_below_minimum`, `not_better_than_rules`).
+
+- **Quiet signals** (`insight_events` type `quiet`, number in `value`): `page` (ms the insight's page stayed open),
+  `card_next` / `card_fold` / `card_away` (ms the main-screen card stayed up, by how it was left), `card_passed` (turned
+  to the next card within `PASS_MS` 2.5 s, named by the server), `asked_mentor` (the mentor's `my_patterns` or
+  `my_numbers` lookup was about an insight listed in the last 2 days, `learning.asked_keys`; once a day per insight; the
+  key only, never the message). Background time does not count; capped at 30 minutes. App: `src/features/overview/dwell.ts`.
+- **Behaviour** (`steady_api/behavior.py`): the person's own week after the first showing against the week before:
+  steps and active days (activity insights), minutes asleep (sleep), late meals (late meals, late rises), meals logged
+  (meal insights), a set change within 3 days (overdue set). Never insulin, doses, carbs on the pump or settings.
+- **Glucose, part of the day** (`steady_ml/target.glucose_part`): that part's change in time in range (minus a rise in
+  time below) minus the whole day's, from `insight_outcomes` (7 days), then centred on the person's own mean over their
+  listings, so a trend or the usual drift back is not credited to an insight. Covered by the 22 Dec privacy line.
+- **Target t1** (`steady_ml/target.py`): weighted mean of explicit (1), quiet (0.75), behaviour (0.5), glucose (0.5),
+  mapped to 0..1; weight = sum present, at most 1. An explicit label alone is exactly the old 0/1. Label l3: asking
+  the mentor counts as relevant. Features f2 add `key_passed_before` and `family_pass_rate`; asking counts as positive.
+- **Gate** (`train.split_within`, `GATE_WITHIN`): while fewer than 5 people are held out by hash, each person's own
+  days are split at their own 70th percentile; trained on everyone's earlier days, judged on everyone's later days; at
+  least 20 test lists; the NDCG@3 gain interval resamples (person, ISO week) blocks. A model clearly worse than the
+  rules on unseen people (when there are 10+ lists of them) still fails (`worse_on_unseen_people`). From 5 unseen
+  people the cross-person gate applies. `metrics.gated_on` names the evaluation; active-mode promotion compares on it.
+- **Mentor**: `describe_for_companion` says what they asked about on their own and what they keep passing over.
+- **Privacy**: quiet events and behaviour are kept and read only from `ranking_features.IMPLICIT_POLICY` (None until
+  the next privacy version; text in `/mnt/project-files/ranker-pm1051/privacy-lines.md`, lawyer PM-1052). The
+  part-of-day glucose target and the within-person gate work now. Export carries `ms_on_screen`.
+
 ## Every logged signal feeds a loop (PM-1033)
 
 `services/api/steady_api/signals.py` lists every learning signal, where it is written and which function learns from
