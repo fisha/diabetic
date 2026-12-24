@@ -26196,6 +26196,93 @@
         ]
       }
     },
+    "/admin/kill-criteria": {
+      "get": {
+        "description": "The kill-criteria dashboard (PM-962): the four business thresholds from the go/no-go (PM-954), their state from\nthe team's entries and source counts. No person and no health data.",
+        "operationId": "kill_criteria_admin_kill_criteria_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Kill Criteria Admin Kill Criteria Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Kill Criteria",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/kill-criteria/{key}": {
+      "put": {
+        "description": "Save the team's entry for one criterion (data_access, regulatory, conversion, pilots).",
+        "operationId": "save_kill_criterion_admin_kill_criteria__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Save Kill Criterion Admin Kill Criteria  Key  Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "description": "invalid"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Kill Criterion",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/admin/mentor-requests": {
       "get": {
         "operationId": "mentor_requests_admin_mentor_requests_get",

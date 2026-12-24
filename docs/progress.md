@@ -15,6 +15,13 @@ Tidepool consents in writing (its terms ask for it for commercial use); email dr
 (no API, no Health write, no Glooko/Tidepool upload); glucose already comes from Dexcom/Libre, insulin needs a
 partnership (PM-786). Next: API deploy, then OTA; Tidepool waits for its answer, a privacy line and the lawyer task.
 
+24 Dec 2026 (Jira PM-962, thread "Build the kill-criteria dashboard"): Admin > Insights > Kill criteria shows the
+four business thresholds from the market research go/no-go (PM-954): CGM data access within 9 months of 19 Dec 2026,
+the regulatory opinion, paid conversion (< 2%) and first annual renewal (< 45%) after two pricing rounds, and the first
+five clinic pilots. States come from the team's own entries (table `kill_criterion_entries`, Edit on each card) and
+live source counts; with no billing yet (PM-961) conversion stays "Not measured" until the team enters store counts.
+Admin only, no person's data. api #551, web #245. Next: API + web deploy together.
+
 24 Dec 2026 (Jira PM-1051, lawyer PM-1052, thread "Teach the ranker from implicit signals"): Guy prefers learning the
 insight order from what people do over "useful" taps. Built: quiet signals (time on screen against the person's own
 usual, passed over on the main screen, asked the mentor), behaviour the week after an insight (steps, sleep, activity,

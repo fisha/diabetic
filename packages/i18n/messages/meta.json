@@ -3998,6 +3998,580 @@
     ],
     "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
   },
+  "wd.kc_t": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_fail": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_overall": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_saved": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_s_met": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_s_open": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_s_not_measured": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_s_at_risk": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_s_tripped": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_data_access": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_regulatory": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_conversion": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilots": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_days": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_of": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_rule": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_r_data_access": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_r_regulatory": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_r_conversion": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_r_pilots": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_started": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_deadline": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_v_dexcom": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_v_abbott": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_v_pump": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_vs_not_started": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_vs_in_talks": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_vs_granted": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_vs_refused": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_sources": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_sources_none": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_sources_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_src": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_src_links": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_src_ok": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_src_failing": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_src_paused": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_status": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_note": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_reg_not_started": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_reg_with_counsel": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_reg_wellness": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_reg_device_fundable": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_reg_device_unfundable": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_no_billing": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_conv": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_conv_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_renew": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_renew_b": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_rounds": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_as_of": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilots_conv": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilots_lost": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilots_none": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilot_later": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_ps_planned": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_ps_running": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_ps_converted": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_ps_not_converted": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_foot": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_updated": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_never": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_edit": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_edit_sr": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_edit_t": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_save": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_cancel": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_optional": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_err": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_err_offline": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_conv_help": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_f_engaged": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_f_paid": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_f_due": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_f_renewed": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_f_source": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilots_help": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilot_n": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilot_name": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilot_remove": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
+  "wd.kc_pilot_add": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
+  },
   "wd.an_total": {
     "board": "WebDashboard",
     "review": [
@@ -36229,6 +36803,13 @@
       "translation"
     ],
     "note": "Admin > Mentor requests (PM-722, Guy 30 Nov 2026)."
+  },
+  "ad.nav_kill_criteria": {
+    "board": "WebDashboard",
+    "review": [
+      "translation"
+    ],
+    "note": "Admin > Kill criteria (PM-962, Guy 24 Dec 2026)."
   },
   "ad.nav_g_areas": {
     "board": "WebDashboard",
