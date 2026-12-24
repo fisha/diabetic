@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+24 Dec 2026 (Jira PM-966, thread "Add more pumps like iLet and twiist"): pump coverage review. twiist's boluses and
+carbs from Apple Health now become the pump's read-only journal records (linked to meals, named twiist). A read-only
+Tidepool connection (twiist on Android, InPen and other uploads) is built behind `STEADY_TIDEPOOL_ENABLED`, off until
+Tidepool consents in writing (its terms ask for it for commercial use); email draft for Guy. iLet has no readable path
+(no API, no Health write, no Glooko/Tidepool upload); glucose already comes from Dexcom/Libre, insulin needs a
+partnership (PM-786). Next: API deploy, then OTA; Tidepool waits for its answer, a privacy line and the lawyer task.
+
 24 Dec 2026 (Jira PM-962, thread "Build the kill-criteria dashboard"): Admin > Insights > Kill criteria shows the
 four business thresholds from the market research go/no-go (PM-954): CGM data access within 9 months of 19 Dec 2026,
 the regulatory opinion, paid conversion (< 2%) and first annual renewal (< 45%) after two pricing rounds, and the first

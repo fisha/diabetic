@@ -73,6 +73,17 @@ Guy, 7 Dec 2026 (decision card: "yes, testers only"). Unofficial: Glooko neither
 | Last upload | yes (devices) | shown on the connection screen; "lost" after 6 h without one |
 | Alarms, pod status, reservoir, battery | no | none |
 
+## twiist, Tidepool and iLet (PM-966, 24 Dec 2026)
+
+| Pump | Where its data goes | Stedio |
+|---|---|---|
+| twiist (iPhone) | its app writes glucose, carbs and insulin delivery to Apple Health; everything goes to Tidepool | glucose labelled "twiist" (PM-785); boluses and carbs become the pump's read-only journal records (source `twiist`), linked to meals; basal stays in the mentor's context |
+| twiist (Android) | Tidepool only (no Health Connect write named by the maker) | Tidepool connection, built and off until Tidepool consents in writing (terms 4.1) |
+| Other devices in Tidepool (InPen, meters, older pumps) | the person's uploads | same Tidepool connection; a maker the person already connects directly is skipped |
+| Beta Bionics iLet | Beta Bionics cloud and the Bionic Circle follower app only | glucose through Dexcom Share or LibreLinkUp; insulin needs a partnership (PM-786) |
+
+Tidepool sends no device states (alarms, reservoir, battery) in what Stedio reads, so none are shown.
+
 ## Order of deploys
 
 The new Libre range source and the Control-IQ off mode need the strings `set.tg_src_libre`, `mode.loop_off` and
