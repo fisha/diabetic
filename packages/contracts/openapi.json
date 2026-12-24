@@ -6477,6 +6477,19 @@
       "EventIn": {
         "additionalProperties": false,
         "properties": {
+          "ms": {
+            "anyOf": [
+              {
+                "maximum": 86400000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ms"
+          },
           "name": {
             "enum": [
               "why",
@@ -6493,7 +6506,11 @@
               "fix_goals",
               "fix_log",
               "step_bedtime",
-              "step_walk"
+              "step_walk",
+              "page",
+              "card_next",
+              "card_fold",
+              "card_away"
             ],
             "title": "Name",
             "type": "string"
@@ -6501,7 +6518,8 @@
           "type": {
             "enum": [
               "detail",
-              "action"
+              "action",
+              "quiet"
             ],
             "title": "Type",
             "type": "string"
@@ -9595,6 +9613,11 @@
         "properties": {
           "keep": {
             "title": "Keep",
+            "type": "boolean"
+          },
+          "keep_low": {
+            "default": false,
+            "title": "Keep Low",
             "type": "boolean"
           }
         },
@@ -18223,6 +18246,17 @@
             ],
             "title": "May Report"
           },
+          "parent_low": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Low"
+          },
           "relation": {
             "anyOf": [
               {
@@ -22296,6 +22330,17 @@
             "title": "Parent Logs",
             "type": "boolean"
           },
+          "parent_low": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Low"
+          },
           "relation": {
             "anyOf": [
               {
@@ -22364,6 +22409,17 @@
       "ViewerRemindersIn": {
         "additionalProperties": false,
         "properties": {
+          "gap": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap"
+          },
           "log": {
             "anyOf": [
               {
@@ -22418,6 +22474,16 @@
       "ViewerRemindersOut": {
         "description": "The viewer's own set and sensor reminders about the person they follow (PM-422), and what can be chosen: the\nsensor types the person's device services can tell the end of, and the set times for the person's set type.",
         "properties": {
+          "adult_ok": {
+            "default": false,
+            "title": "Adult Ok",
+            "type": "boolean"
+          },
+          "gap": {
+            "default": false,
+            "title": "Gap",
+            "type": "boolean"
+          },
           "log": {
             "default": false,
             "title": "Log",
@@ -22437,6 +22503,16 @@
             "default": false,
             "title": "Low Available",
             "type": "boolean"
+          },
+          "reach": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "all_off",
+              "no_phone"
+            ],
+            "title": "Reach",
+            "type": "string"
           },
           "sensor": {
             "additionalProperties": {
@@ -26158,6 +26234,93 @@
         "summary": "Team Link",
         "tags": [
           "demo"
+        ]
+      }
+    },
+    "/admin/kill-criteria": {
+      "get": {
+        "description": "The kill-criteria dashboard (PM-962): the four business thresholds from the go/no-go (PM-954), their state from\nthe team's entries and source counts. No person and no health data.",
+        "operationId": "kill_criteria_admin_kill_criteria_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Kill Criteria Admin Kill Criteria Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Kill Criteria",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/kill-criteria/{key}": {
+      "put": {
+        "description": "Save the team's entry for one criterion (data_access, regulatory, conversion, pilots).",
+        "operationId": "save_kill_criterion_admin_kill_criteria__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Save Kill Criterion Admin Kill Criteria  Key  Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "not_found"
+          },
+          "422": {
+            "description": "invalid"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Kill Criterion",
+        "tags": [
+          "admin"
         ]
       }
     },

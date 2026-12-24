@@ -421,6 +421,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/kill-criteria": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Kill Criteria
+         * @description The kill-criteria dashboard (PM-962): the four business thresholds from the go/no-go (PM-954), their state from
+         *     the team's entries and source counts. No person and no health data.
+         */
+        get: operations["kill_criteria_admin_kill_criteria_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/kill-criteria/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Kill Criterion
+         * @description Save the team's entry for one criterion (data_access, regulatory, conversion, pilots).
+         */
+        put: operations["save_kill_criterion_admin_kill_criteria__key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/mentor-requests": {
         parameters: {
             query?: never;
@@ -9605,16 +9646,18 @@ export interface components {
         };
         /** EventIn */
         EventIn: {
+            /** Ms */
+            ms?: number | null;
             /**
              * Name
              * @enum {string}
              */
-            name: "why" | "records" | "left_out" | "reading" | "home_more" | "record_meal" | "record_workout" | "record_day" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk";
+            name: "why" | "records" | "left_out" | "reading" | "home_more" | "record_meal" | "record_workout" | "record_day" | "talk_companion" | "fix_records" | "fix_target" | "fix_goals" | "fix_log" | "step_bedtime" | "step_walk" | "page" | "card_next" | "card_fold" | "card_away";
             /**
              * Type
              * @enum {string}
              */
-            type: "detail" | "action";
+            type: "detail" | "action" | "quiet";
             /**
              * Via
              * @default app
@@ -10616,6 +10659,11 @@ export interface components {
         HandoverIn: {
             /** Keep */
             keep: boolean;
+            /**
+             * Keep Low
+             * @default false
+             */
+            keep_low: boolean;
         };
         /** HandoverOut */
         HandoverOut: {
@@ -13680,6 +13728,8 @@ export interface components {
         ScopesIn: {
             /** May Report */
             may_report?: boolean | null;
+            /** Parent Low */
+            parent_low?: boolean | null;
             /** Relation */
             relation?: ("dad" | "mom" | "grandpa" | "grandma" | "partner" | "friend" | "family" | "other") | null;
             /** Scopes */
@@ -15135,6 +15185,8 @@ export interface components {
              * @default false
              */
             parent_logs: boolean;
+            /** Parent Low */
+            parent_low?: boolean | null;
             /** Relation */
             relation?: string | null;
             /**
@@ -15167,6 +15219,8 @@ export interface components {
         };
         /** ViewerRemindersIn */
         ViewerRemindersIn: {
+            /** Gap */
+            gap?: boolean | null;
             /** Log */
             log?: boolean | null;
             /** Low */
@@ -15184,6 +15238,16 @@ export interface components {
          *     sensor types the person's device services can tell the end of, and the set times for the person's set type.
          */
         ViewerRemindersOut: {
+            /**
+             * Adult Ok
+             * @default false
+             */
+            adult_ok: boolean;
+            /**
+             * Gap
+             * @default false
+             */
+            gap: boolean;
             /**
              * Log
              * @default false
@@ -15204,6 +15268,12 @@ export interface components {
              * @default false
              */
             low_available: boolean;
+            /**
+             * Reach
+             * @default ok
+             * @enum {string}
+             */
+            reach: "ok" | "all_off" | "no_phone";
             /**
              * Sensor
              * @default {}
@@ -16821,6 +16891,72 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DemoLinkOut"];
                 };
+            };
+        };
+    };
+    kill_criteria_admin_kill_criteria_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    save_kill_criterion_admin_kill_criteria__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description invalid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

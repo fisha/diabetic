@@ -49195,5 +49195,103 @@
       "translation"
     ],
     "note": "Clinic outcomes report consent (Guy, 19 Dec 2026, work 1, PM-1047)."
+  },
+  "shr.alarm_parent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "onb.mi_alarm": {
+    "board": "Onboarding",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.gap": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.gap_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.reach_phone": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.reach_sound": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.reach_all_off": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.reach_no_phone": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.reach_fix": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "vrem.adult_ok": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "yg.h_low": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "yg.h_low_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "shr.parent_low": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
+  },
+  "shr.parent_low_b": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "Parent mode polish for parents of children with type 1 (PM-965, 24 Dec 2026)."
   }
 }
