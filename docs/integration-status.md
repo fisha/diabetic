@@ -8,6 +8,9 @@ Status values: **unconfigured**, **implemented-unverified**, **verified-test**, 
 
 Visual implementation is tracked separately in `docs/design-inventory.md`. Updated 11 Nov 2026.
 
+24 Dec 2026 (PM-1051): insight ranker implicit signals and within-person gate are **verified-test** (synthetic data,
+`tests/test_implicit_signals.py`); quiet signals and behaviour stay off until their privacy version.
+
 | Integration | Status | What exists | Blocker for the next status |
 |---|---|---|---|
 | Tab bar: re-tap scrolls to top; long press + drag (or tap-to-place, screen-reader actions) reorders the buttons, "+" included; order in settings `tab_order` (PM-1026, PM-1027) | verified-test | API `routers/settings.py` `tab_order`, `tests/test_followups.py`, api #536; app `components/SundialTabBar.tsx`, `features/tabs/*`, `components/useTabReselect.ts`, `test/tab-order.test.ts`, app #534; web export drag checked en + he, axe 0 (20 Dec 2026). Not run on a phone yet | API deploy, then OTA |
