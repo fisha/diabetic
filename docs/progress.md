@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+25 Dec 2026 (Jira PM-1056, thread "Hide Hebrew outside Israel on site and app"): outside Israel no Hebrew and no
+language choice. Website: legal pages, sign-in/up, the personal area and the demo's app-language choice still showed the
+globe or Hebrew to everyone; now one hook (`useLanguageChoice`) offers another language only in Israel (Cloudflare
+country) or on a non-English page (web #246). App: Hebrew is offered only when the phone's region is Israel or Hebrew
+is one of the phone's languages; elsewhere the welcome, Settings > Language and onboarding hide the choice and a saved
+Hebrew reads as English (app #554). Next: web deploy, then testers OTA, then a live check from outside Israel.
+
 24 Dec 2026 (Jira PM-965, lawyer PM-1054, thread "Polish parent mode for type 1 parents"): end-to-end review of the
 parent flows. Built and approved by Guy (card, 24 Dec): confirmed parents no longer read "Stedio does not send alerts
 about someone else's readings" under the PM-737 below-range switch; a quiet "no new readings" notice to confirmed
