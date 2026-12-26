@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+26 Dec 2026 (Jira PM-1057, thread "Make carbs field tappable to edit"): Guy needed many taps before the carbs box on
+the Low glucose "What did you take?" sheet opened. The Sundial numeric box is 84 pt high but its input was only as wide
+as the number; now a tap anywhere on a `NumericField` or `TextField` box focuses the input, and Nutrition targets rows do
+the same (app #556). Checked in the web export (tap on the box focuses the input), not yet on a phone. Next: testers OTA.
+
 26 Dec 2026 (Jira PM-1058, thread "Fix \"41 of 14\" workout insight ring"): insight cards. The activity-gap card drew
 days since the last workout as a "seen in" ring ("41/14"); days-since findings (activity_gap, set_overdue) and any
 count above its total now get no ring. Count-of-window cards now lead in words ("In the last two weeks you mostly ate
