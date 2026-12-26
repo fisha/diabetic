@@ -6799,6 +6799,104 @@
     ],
     "note": "Insight lead (PM-943)."
   },
+  "ins.l_act_good": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_auto": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_gap": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_high": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_late": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_late@v": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*. Viewer variant (PM-313); {person} is their name."
+  },
+  "ins.l_range_good": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_range_good@v": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*. Viewer variant (PM-313); {person} is their name."
+  },
+  "ins.l_suspend": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_timing_good": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*."
+  },
+  "ins.l_timing_good@v": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Insight lead in words (PM-1058, Guy 26 Dec 2026): {freq} is all, most (60%+), half (40%+) or other; {span} is ins.span_*. Viewer variant (PM-313); {person} is their name."
+  },
+  "ins.span_14": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Opens an insight lead: the stretch it looked at (PM-1058)."
+  },
+  "ins.span_7": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Opens an insight lead: the stretch it looked at (PM-1058)."
+  },
+  "ins.span_n": {
+    "board": "Insights",
+    "review": [
+      "translation"
+    ],
+    "note": "Opens an insight lead: the stretch it looked at (PM-1058)."
+  },
   "ins.lead_more": {
     "board": "Insights",
     "review": [
