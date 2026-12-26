@@ -14587,13 +14587,6 @@
     ],
     "note": "Clinic report (DAP-10, Guy 16 Nov 2026)."
   },
-  "rep.row_sub": {
-    "board": "Settings",
-    "review": [
-      "translation"
-    ],
-    "note": "Clinic report (DAP-10, Guy 16 Nov 2026)."
-  },
   "rep.intro": {
     "board": "Settings",
     "review": [
@@ -16289,12 +16282,6 @@
     ]
   },
   "set.cap_b": {
-    "board": "Settings",
-    "review": [
-      "translation"
-    ]
-  },
-  "set.care": {
     "board": "Settings",
     "review": [
       "translation"
