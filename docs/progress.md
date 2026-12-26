@@ -8,6 +8,11 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+26 Dec 2026 (Jira PM-1057, thread "Make carbs field tappable to edit"): Guy needed many taps before the carbs box on
+the Low glucose "What did you take?" sheet opened. The Sundial numeric box is 84 pt high but its input was only as wide
+as the number; now a tap anywhere on a `NumericField` or `TextField` box focuses the input, and Nutrition targets rows do
+the same (app #556). Checked in the web export (tap on the box focuses the input), not yet on a phone. Next: testers OTA.
+
 25 Dec 2026 (Jira PM-1056, thread "Hide Hebrew outside Israel on site and app"): outside Israel no Hebrew and no
 language choice. Website: legal pages, sign-in/up, the personal area and the demo's app-language choice still showed the
 globe or Hebrew to everyone; now one hook (`useLanguageChoice`) offers another language only in Israel (Cloudflare
