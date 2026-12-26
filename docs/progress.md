@@ -8,6 +8,13 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+26 Dec 2026 (Jira PM-1061, thread "Stop repeat sensor-ending questions on WhatsApp"): Guy, on WhatsApp, to the
+5-hour "Sensor ending soon" reminder's "Have a spare one ready?": "I already asked today and I said yes". One question
+per sensor now, across the reminder (PM-260) and the change-ahead notice (PM-835): each ask is kept per sensor
+(`routine_state.sensor_asked`); once the person replied after it (a message or a WhatsApp reaction, now stored as kind
+`reaction`) nothing asks again, the chosen reminder goes without the question, and an unanswered one is asked again only
+after 3 hours (api #555, full suite 2191 passed). Next: API deploy.
+
 26 Dec 2026 (Jira PM-1060, thread "Add other doctor to visit report"): Guy: the visit report needs a choice for a
 doctor not about diabetes, and a calendar visit should say which doctor it is. "Other doctor" (רופא/ה אחר/ת) with an
 optional "Which doctor?" field joins the report form and the Next visit card; it makes a one-page summary (layout
