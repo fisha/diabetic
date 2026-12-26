@@ -44140,6 +44140,174 @@
       "translation"
     ]
   },
+  "visit.w_other_doctor": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060 (Guy 26 Dec 2026): a doctor not about diabetes."
+  },
+  "visit.sp_label": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: the specialty of the other doctor."
+  },
+  "visit.sp_ph": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060."
+  },
+  "visit.sp_h": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060."
+  },
+  "rep.o_intro": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: lead of the other-doctor page."
+  },
+  "visit.sp_cardiology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_nephrology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_neurology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_gastroenterology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_dermatology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_gynecology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_urology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_orthopedics": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_ent": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_pulmonology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_rheumatology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_allergy": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_podiatry": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_pediatrics": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_internal": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_oncology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_hematology": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_vascular": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
+  "visit.sp_surgery": {
+    "board": "Settings",
+    "review": [
+      "translation"
+    ],
+    "note": "PM-1060: specialty read from a calendar title (server specialties.py)."
+  },
   "appt.d_when": {
     "board": "Settings",
     "review": [

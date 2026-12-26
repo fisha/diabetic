@@ -8969,7 +8969,7 @@ export interface components {
              * @default full
              * @enum {string}
              */
-            layout: "full" | "family" | "dietitian";
+            layout: "full" | "family" | "dietitian" | "other";
             /**
              * Name
              * @default
@@ -8987,6 +8987,8 @@ export interface components {
             questions: string | string[];
             /** Sections */
             sections?: ("readings" | "weight" | "movement" | "food" | "medicines" | "labs" | "habits" | "checkins")[] | null;
+            /** Specialty */
+            specialty?: string | null;
             /**
              * Weeks
              * @default 12
@@ -15431,10 +15433,12 @@ export interface components {
              * Format: date
              */
             date: string;
+            /** Specialty */
+            specialty?: string | null;
             /** Time */
             time?: string | null;
             /** With */
-            with: ("diabetes_doctor" | "family_doctor" | "dietitian" | "nurse") | ("diabetes_doctor" | "family_doctor" | "dietitian" | "nurse")[];
+            with: ("diabetes_doctor" | "family_doctor" | "dietitian" | "nurse" | "other_doctor") | ("diabetes_doctor" | "family_doctor" | "dietitian" | "nurse" | "other_doctor")[];
         };
         /** VisitOpen */
         VisitOpen: {
@@ -15459,6 +15463,8 @@ export interface components {
             from_calendar: boolean;
             /** Prepares From */
             prepares_from: string;
+            /** Specialty */
+            specialty?: string | null;
             /** Time */
             time?: string | null;
             /** With */
