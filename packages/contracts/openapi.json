@@ -4553,7 +4553,8 @@
             "enum": [
               "full",
               "family",
-              "dietitian"
+              "dietitian",
+              "other"
             ],
             "title": "Layout",
             "type": "string"
@@ -4611,6 +4612,18 @@
               }
             ],
             "title": "Sections"
+          },
+          "specialty": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specialty"
           },
           "weeks": {
             "default": 12,
@@ -22735,6 +22748,18 @@
             "title": "Date",
             "type": "string"
           },
+          "specialty": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specialty"
+          },
           "time": {
             "anyOf": [
               {
@@ -22754,7 +22779,8 @@
                   "diabetes_doctor",
                   "family_doctor",
                   "dietitian",
-                  "nurse"
+                  "nurse",
+                  "other_doctor"
                 ],
                 "type": "string"
               },
@@ -22764,7 +22790,8 @@
                     "diabetes_doctor",
                     "family_doctor",
                     "dietitian",
-                    "nurse"
+                    "nurse",
+                    "other_doctor"
                   ],
                   "type": "string"
                 },
@@ -22833,6 +22860,17 @@
           "prepares_from": {
             "title": "Prepares From",
             "type": "string"
+          },
+          "specialty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specialty"
           },
           "time": {
             "anyOf": [

@@ -8,6 +8,14 @@ without stopping and to ask for everything needed at the end ("תפתח את כ�
 or on a phone yet, and the outside providers (OpenAI, USDA, Expo push, Apple Health, Health Connect, billing) are
 verified only against test stand-ins or not at all. See `docs/integration-status.md`.
 
+26 Dec 2026 (Jira PM-1060, thread "Add other doctor to visit report"): Guy: the visit report needs a choice for a
+doctor not about diabetes, and a calendar visit should say which doctor it is. "Other doctor" (רופא/ה אחר/ת) with an
+optional "Which doctor?" field joins the report form and the Next visit card; it makes a one-page summary (layout
+`other`) titled with the specialty. The API reads the specialty from the appointment title with fixed EN+HE word rules
+(`specialties.py`, no AI): endocrinology -> diabetes doctor, family/PCP -> family doctor, 19 specialties -> other
+doctor; the mentor's visit preparation and after-visit message use it (api #554, app #558, e2e
+`tools/e2e/other-doctor.cjs`). Not yet seen on a phone. Next: API deploy, then testers OTA.
+
 26 Dec 2026 (Jira PM-1059, thread "Remove care team sharing from privacy screen"): Guy: "Share with my care team" is
 not needed on Settings > Privacy and data. The row is gone (app #557, root #1014); the clinic report stays on Profile >
 Clinic. Strings `set.care` and `rep.row_sub` removed. Typecheck, lint and app tests pass; not yet seen on a phone.
